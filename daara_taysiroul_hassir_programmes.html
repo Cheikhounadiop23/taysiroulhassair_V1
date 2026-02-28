@@ -1,0 +1,968 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programmes — Daara Taysiroul Hassir</title>
+
+<meta name="description" content="Decouvrez les programmes de Daara Taysiroul Hassir : cursus islamiques, BTS, licences, master IA et parcours integres.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="style/daara_taysiroul_hassir_programmes.css">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+
+<div class="geo-bg"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-circle">
+      <img src="Fichier 5.svg" alt="Logo de Daara Taysiroul Hassir" width="45" height="45" decoding="async" loading="eager" fetchpriority="high">
+    </div>
+    <div class="logo-text">
+      <span class="logo-ar">دار تيسير العسير</span>
+      <span class="logo-en">DAARA TAYSIROUL HASSIR</span>
+    </div>
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="daara_taysiroul_hassir_programmes.html" class="active">Programmes</a></li>
+    <li><a href="daara_taysiroul_hassir_mission.html">Mission</a></li>
+    <li><a href="daara_taysiroul_hassir_daara.html">Daara</a></li>
+    <li><a href="daara_taysiroul_hassir_elearning.html">E-learning</a></li>
+    <li><a href="daara_taysiroul_hassir_bibliotheque.html">Bibliothèque</a></li>
+    <li><a href="daara_taysiroul_hassir_vie_associative.html">Vie associative</a></li>
+    <li><a href="daara_taysiroul_hassir_actualites.html">Actualités</a></li>
+    <li><a href="daara_taysiroul_hassir_contact.html">Contact</a></li>
+  </ul>
+  <a href="daara_taysiroul_hassir_inscription.html" class="nav-cta">Inscription</a>
+  <button class="hamburger" id="hamburger" type="button" aria-label="Ouvrir le menu principal" aria-controls="nav-links" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══ PAGE HERO ═══ -->
+<section class="page-hero">
+  <div class="hero-rings">
+    <div class="hero-ring"></div><div class="hero-ring"></div>
+    <div class="hero-ring"></div><div class="hero-ring"></div>
+  </div>
+  <div class="page-hero-eyelet">اَلبَرَامِج</div>
+  <div class="page-hero-line"></div>
+  <h1>Nos <em>Programmes</em></h1>
+  <div class="page-hero-sub">Excellence islamique · Maîtrise numérique</div>
+  <p>Des formations d'exception qui unissent la sagesse coranique millénaire et les compétences technologiques du monde contemporain. Du BTS au Doctorat.</p>
+  <div class="hero-breadcrumb">
+    <a href="index.html">Accueil</a>
+    <span>›</span>
+    <span>Programmes</span>
+  </div>
+</section>
+
+<!-- ═══ STATS BAND ═══ -->
+<div class="stats-band" style="position:relative;z-index:1">
+  <div class="stat-item">
+    <div class="stat-num">12</div>
+    <div class="stat-label">Programmes</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Niveaux (BTS→Master)</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">5 000+</div>
+    <div class="stat-label">Diplômés actifs</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">94%</div>
+    <div class="stat-label">Taux d'insertion</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">8</div>
+    <div class="stat-label">Campus à Dakar</div>
+  </div>
+</div>
+
+<!-- ═══ FILTER BAR ═══ -->
+<div class="filter-bar">
+  <button class="filter-tab active" data-action="invoke" data-fn="filterTab" data-args="this,&#x27;tous&#x27;">Tous les programmes <span class="filter-count">12</span></button>
+  <button class="filter-tab" data-action="invoke" data-fn="filterTab" data-args="this,&#x27;islamique&#x27;">Sciences Islamiques <span class="filter-count">4</span></button>
+  <button class="filter-tab" data-action="invoke" data-fn="filterTab" data-args="this,&#x27;informatique&#x27;">Génie Informatique <span class="filter-count">5</span></button>
+  <button class="filter-tab" data-action="invoke" data-fn="filterTab" data-args="this,&#x27;integre&#x27;">Parcours Intégrés <span class="filter-count">3</span></button>
+  <button class="filter-tab" data-action="invoke" data-fn="filterTab" data-args="this,&#x27;bts&#x27;">BTS <span class="filter-count">4</span></button>
+  <button class="filter-tab" data-action="invoke" data-fn="filterTab" data-args="this,&#x27;licence&#x27;">Licence <span class="filter-count">5</span></button>
+  <button class="filter-tab" data-action="invoke" data-fn="filterTab" data-args="this,&#x27;master&#x27;">Master <span class="filter-count">3</span></button>
+</div>
+
+<!-- ═══ PROGRAMMES PHARES ═══ -->
+<section class="section" style="background:var(--bg-dark)">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="eyelet">
+        <div class="eyelet-line"></div>
+        <span class="eyelet-text">Formations phares</span>
+      </div>
+      <h2 class="section-title">Programmes d'<em>Excellence</em></h2>
+      <p class="section-desc">Nos formations signature, fruit de 20 ans d'expérience dans l'enseignement islamique et technologique au Sénégal.</p>
+    </div>
+
+    <div class="featured-grid">
+
+      <!-- Card 1 — Grande (span 2 rows) -->
+      <div class="prog-featured">
+        <div class="prog-num-big">I</div>
+        <div class="prog-badge"><span class="prog-badge-dot"></span> Programme signature</div>
+        <span class="prog-arabic">لِسَانِيَّات القُرآنِ وَالمَعلُومَاتِيَّة</span>
+        <h2 class="prog-title">Licence Hifz Coranique<br>& Génie Informatique</h2>
+        <p class="prog-desc">Le programme le plus complet de Daara Taysiroul Hassir. En 3 ans, les étudiants mémorisent l'intégralité du Coran (30 Juz) tout en obtenant une licence complète en génie informatique — développement, réseaux, bases de données et multimédia. Un parcours unique en Afrique de l'Ouest.</p>
+        <div class="prog-pills">
+          <span class="pill">📖 Hifz complet</span>
+          <span class="pill">💻 Développement logiciel</span>
+          <span class="pill">🌐 Réseaux & sécurité</span>
+          <span class="pill">🎨 Multimédia</span>
+          <span class="pill">🗺️ Géomatique</span>
+          <span class="pill">Arabe + Français</span>
+        </div>
+        <div class="prog-footer">
+          <div class="prog-meta-item">
+            <span class="prog-meta-label">Durée</span>
+            <span class="prog-meta-value">3 ans</span>
+          </div>
+          <div class="prog-meta-item">
+            <span class="prog-meta-label">Niveau</span>
+            <span class="prog-meta-value">Licence (Bac+3)</span>
+          </div>
+          <div class="prog-meta-item">
+            <span class="prog-meta-label">Rentrée</span>
+            <span class="prog-meta-value">Oct. 2025</span>
+          </div>
+          <div class="prog-meta-item">
+            <span class="prog-meta-label">Places</span>
+            <span class="prog-meta-value">40 / an</span>
+          </div>
+          <a href="daara_taysiroul_hassir_inscription.html" class="btn-prog btn-prog-fill">S'inscrire →</a>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="prog-featured">
+        <div class="prog-num-big">II</div>
+        <div class="prog-badge"><span class="prog-badge-dot"></span> Très demandé</div>
+        <span class="prog-arabic">تَطوِير البَرمَجِيَّات</span>
+        <h2 class="prog-title">BTS Développement<br>Web & Mobile</h2>
+        <p class="prog-desc">Formation technique intensive de 2 ans, axée sur le développement d'applications modernes. Intégration des valeurs éthiques islamiques dans les pratiques numériques.</p>
+        <div class="prog-pills">
+          <span class="pill">React / Vue.js</span>
+          <span class="pill">Node.js</span>
+          <span class="pill">Flutter</span>
+          <span class="pill">Éthique numérique</span>
+        </div>
+        <div class="prog-footer">
+          <div class="prog-meta-item">
+            <span class="prog-meta-label">Durée</span>
+            <span class="prog-meta-value">2 ans</span>
+          </div>
+          <div class="prog-meta-item">
+            <span class="prog-meta-label">Niveau</span>
+            <span class="prog-meta-value">BTS (Bac+2)</span>
+          </div>
+          <a href="daara_taysiroul_hassir_programmes.html" class="btn-prog">En savoir plus →</a>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="prog-featured">
+        <div class="prog-num-big">III</div>
+        <div class="prog-badge"><span class="prog-badge-dot"></span> Nouveau 2025</div>
+        <span class="prog-arabic">الذَّكَاء الاِصطِنَاعِي</span>
+        <h2 class="prog-title">Master IA &<br>Éthique Islamique</h2>
+        <p class="prog-desc">Programme inédit alliant intelligence artificielle, data science et réflexion éthique islamique. Former les décideurs du numérique africain de demain.</p>
+        <div class="prog-pills">
+          <span class="pill">Machine Learning</span>
+          <span class="pill">Éthique de l'IA</span>
+          <span class="pill">Big Data</span>
+          <span class="pill">Recherche</span>
+        </div>
+        <div class="prog-footer">
+          <div class="prog-meta-item">
+            <span class="prog-meta-label">Durée</span>
+            <span class="prog-meta-value">2 ans</span>
+          </div>
+          <div class="prog-meta-item">
+            <span class="prog-meta-label">Niveau</span>
+            <span class="prog-meta-value">Master (Bac+5)</span>
+          </div>
+          <a href="daara_taysiroul_hassir_programmes.html" class="btn-prog">En savoir plus →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider" style="position:relative;z-index:1"></div>
+
+<!-- ═══ ACCORDION — DÉTAIL PROGRAMMES ═══ -->
+<section class="section prog-accordion-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="eyelet">
+        <div class="eyelet-line"></div>
+        <span class="eyelet-text">Détail des formations</span>
+      </div>
+      <h2 class="section-title">Explorer chaque <em>Programme</em></h2>
+    </div>
+
+    <div class="prog-accordion-grid">
+      <!-- Sidebar -->
+      <div class="accordion-sidebar">
+        <div class="acc-item active" data-action="invoke" data-fn="showPanel" data-args="0, this">
+          <span class="acc-item-ar">الحِفظ والمعلوماتية</span>
+          <div class="acc-item-name">Licence Hifz & Informatique</div>
+          <div class="acc-item-level">Licence · 3 ans</div>
+        </div>
+        <div class="acc-item" data-action="invoke" data-fn="showPanel" data-args="1, this">
+          <span class="acc-item-ar">تطوير البرمجيات</span>
+          <div class="acc-item-name">BTS Développement Web & Mobile</div>
+          <div class="acc-item-level">BTS · 2 ans</div>
+        </div>
+        <div class="acc-item" data-action="invoke" data-fn="showPanel" data-args="2, this">
+          <span class="acc-item-ar">نظم المعلومات</span>
+          <div class="acc-item-name">Master Systèmes d'Information</div>
+          <div class="acc-item-level">Master · 2 ans</div>
+        </div>
+        <div class="acc-item" data-action="invoke" data-fn="showPanel" data-args="3, this">
+          <span class="acc-item-ar">الجغرافيا الرقمية</span>
+          <div class="acc-item-name">Licence Géomatique & SIG</div>
+          <div class="acc-item-level">Licence · 3 ans</div>
+        </div>
+        <div class="acc-item" data-action="invoke" data-fn="showPanel" data-args="4, this">
+          <span class="acc-item-ar">الذكاء الاصطناعي</span>
+          <div class="acc-item-name">Master IA & Éthique Islamique</div>
+          <div class="acc-item-level">Master · 2 ans · Nouveau</div>
+        </div>
+        <div class="acc-item" data-action="invoke" data-fn="showPanel" data-args="5, this">
+          <span class="acc-item-ar">علوم الشريعة</span>
+          <div class="acc-item-name">Licence Sciences Islamiques</div>
+          <div class="acc-item-level">Licence · 3 ans</div>
+        </div>
+      </div>
+
+      <!-- Panels -->
+      <div id="panel-0" class="accordion-panel visible">
+        <div class="panel-header">
+          <span class="panel-ar">الحِفظ والمعلوماتية</span>
+          <h3 class="panel-title">Licence Hifz Coranique<br>& Génie Informatique</h3>
+          <span class="panel-sub">Licence · Bac+3 · 3 ans · Arabe & Français</span>
+        </div>
+        <div class="panel-quickstats">
+          <div class="qstat"><div class="qstat-num">3</div><div class="qstat-label">Années</div></div>
+          <div class="qstat"><div class="qstat-num">30</div><div class="qstat-label">Juz mémorisés</div></div>
+          <div class="qstat"><div class="qstat-num">40</div><div class="qstat-label">Places / promo</div></div>
+          <div class="qstat"><div class="qstat-num">96%</div><div class="qstat-label">Insertion pro</div></div>
+        </div>
+        <p class="panel-body-text">Ce programme signature est unique en Afrique de l'Ouest. En 3 années intensives, les étudiants réalisent la mémorisation complète du Coran (30 Juz) avec maîtrise du Tajwid et du Tafsir, tout en obtenant une licence complète en génie informatique. Les diplômés sont des ingénieurs profondément enracinés dans leur foi islamique.</p>
+        <div class="panel-modules">
+          <h4>Modules Sciences Islamiques</h4>
+          <div class="modules-grid">
+            <div class="module-item"><span class="module-dot"></span>Mémorisation du Coran (Hifz)</div>
+            <div class="module-item"><span class="module-dot"></span>Tajwid & Récitation</div>
+            <div class="module-item"><span class="module-dot"></span>Tafsir — Exégèse coranique</div>
+            <div class="module-item"><span class="module-dot"></span>Hadith & Sunnah</div>
+            <div class="module-item"><span class="module-dot"></span>Fiqh (Droit islamique)</div>
+            <div class="module-item"><span class="module-dot"></span>Langue arabe classique</div>
+          </div>
+          <h4>Modules Informatique</h4>
+          <div class="modules-grid">
+            <div class="module-item"><span class="module-dot"></span>Algorithmique & Programmation</div>
+            <div class="module-item"><span class="module-dot"></span>Développement Web Full-Stack</div>
+            <div class="module-item"><span class="module-dot"></span>Bases de données</div>
+            <div class="module-item"><span class="module-dot"></span>Réseaux & Cybersécurité</div>
+            <div class="module-item"><span class="module-dot"></span>Systèmes d'exploitation</div>
+            <div class="module-item"><span class="module-dot"></span>Génie logiciel & UML</div>
+          </div>
+        </div>
+        <div class="panel-debouches">
+          <h4>Débouchés professionnels</h4>
+          <div class="debouche-list">
+            <span class="debouche-item">Ingénieur logiciel</span>
+            <span class="debouche-item">Imam & Conseiller numérique</span>
+            <span class="debouche-item">Chef de projet IT</span>
+            <span class="debouche-item">Enseignant coranique</span>
+            <span class="debouche-item">Entrepreneur tech</span>
+            <span class="debouche-item">Consultant ONG islamique</span>
+          </div>
+        </div>
+        <div class="panel-actions">
+          <a href="daara_taysiroul_hassir_inscription.html" class="btn-prog btn-prog-fill">S'inscrire maintenant</a>
+          <a href="daara_taysiroul_hassir_inscription.html" class="btn-prog">Télécharger la fiche PDF</a>
+        </div>
+      </div>
+
+      <div id="panel-1" class="accordion-panel">
+        <div class="panel-header">
+          <span class="panel-ar">تطوير البرمجيات</span>
+          <h3 class="panel-title">BTS Développement<br>Web & Mobile</h3>
+          <span class="panel-sub">BTS · Bac+2 · 2 ans · Français</span>
+        </div>
+        <div class="panel-quickstats">
+          <div class="qstat"><div class="qstat-num">2</div><div class="qstat-label">Années</div></div>
+          <div class="qstat"><div class="qstat-num">6</div><div class="qstat-label">Stages en entreprise</div></div>
+          <div class="qstat"><div class="qstat-num">60</div><div class="qstat-label">Places / promo</div></div>
+          <div class="qstat"><div class="qstat-num">92%</div><div class="qstat-label">Insertion pro</div></div>
+        </div>
+        <p class="panel-body-text">Formation technique intensive axée sur le développement d'applications web et mobile modernes. Les étudiants apprennent les technologies les plus demandées du marché, avec une forte orientation pratique : 40% du temps en projets réels. L'enseignement islamique est intégré sous forme de modules d'éthique numérique.</p>
+        <div class="panel-modules">
+          <h4>Technologies enseignées</h4>
+          <div class="modules-grid">
+            <div class="module-item"><span class="module-dot"></span>HTML5 / CSS3 / JavaScript</div>
+            <div class="module-item"><span class="module-dot"></span>React.js / Vue.js</div>
+            <div class="module-item"><span class="module-dot"></span>Node.js / Express</div>
+            <div class="module-item"><span class="module-dot"></span>Flutter / React Native</div>
+            <div class="module-item"><span class="module-dot"></span>SQL / MongoDB</div>
+            <div class="module-item"><span class="module-dot"></span>Git / DevOps de base</div>
+            <div class="module-item"><span class="module-dot"></span>UI/UX Design</div>
+            <div class="module-item"><span class="module-dot"></span>Éthique numérique islamique</div>
+          </div>
+        </div>
+        <div class="panel-debouches">
+          <h4>Débouchés professionnels</h4>
+          <div class="debouche-list">
+            <span class="debouche-item">Développeur web</span>
+            <span class="debouche-item">Développeur mobile</span>
+            <span class="debouche-item">Intégrateur web</span>
+            <span class="debouche-item">Freelance tech</span>
+            <span class="debouche-item">Junior dev startup</span>
+          </div>
+        </div>
+        <div class="panel-actions">
+          <a href="daara_taysiroul_hassir_inscription.html" class="btn-prog btn-prog-fill">S'inscrire maintenant</a>
+          <a href="daara_taysiroul_hassir_inscription.html" class="btn-prog">Télécharger la fiche PDF</a>
+        </div>
+      </div>
+
+      <div id="panel-2" class="accordion-panel">
+        <div class="panel-header">
+          <span class="panel-ar">نظم المعلومات</span>
+          <h3 class="panel-title">Master Systèmes<br>d'Information</h3>
+          <span class="panel-sub">Master · Bac+5 · 2 ans · Français & Anglais</span>
+        </div>
+        <div class="panel-quickstats">
+          <div class="qstat"><div class="qstat-num">2</div><div class="qstat-label">Années</div></div>
+          <div class="qstat"><div class="qstat-num">1</div><div class="qstat-label">Mémoire de recherche</div></div>
+          <div class="qstat"><div class="qstat-num">25</div><div class="qstat-label">Places / promo</div></div>
+          <div class="qstat"><div class="qstat-num">98%</div><div class="qstat-label">Insertion pro</div></div>
+        </div>
+        <p class="panel-body-text">Programme avancé pour les cadres du numérique. Architecture d'entreprise, gouvernance des données et management des systèmes d'information, le tout enrichi par les principes de gestion islamique. Cours en français et en anglais, avec intervenants professionnels du secteur.</p>
+        <div class="panel-modules">
+          <h4>Modules avancés</h4>
+          <div class="modules-grid">
+            <div class="module-item"><span class="module-dot"></span>Architecture des SI</div>
+            <div class="module-item"><span class="module-dot"></span>Big Data & Analytics</div>
+            <div class="module-item"><span class="module-dot"></span>Cloud Computing (AWS/Azure)</div>
+            <div class="module-item"><span class="module-dot"></span>Cybersécurité avancée</div>
+            <div class="module-item"><span class="module-dot"></span>Management de projet IT</div>
+            <div class="module-item"><span class="module-dot"></span>Finance islamique & SI</div>
+          </div>
+        </div>
+        <div class="panel-debouches">
+          <h4>Débouchés professionnels</h4>
+          <div class="debouche-list">
+            <span class="debouche-item">DSI / CTO</span>
+            <span class="debouche-item">Chef de projet SI</span>
+            <span class="debouche-item">Architecte cloud</span>
+            <span class="debouche-item">Consultant IT</span>
+            <span class="debouche-item">Data Engineer</span>
+          </div>
+        </div>
+        <div class="panel-actions">
+          <a href="daara_taysiroul_hassir_inscription.html" class="btn-prog btn-prog-fill">S'inscrire maintenant</a>
+          <a href="daara_taysiroul_hassir_inscription.html" class="btn-prog">Télécharger la fiche PDF</a>
+        </div>
+      </div>
+
+      <div id="panel-3" class="accordion-panel">
+        <div class="panel-header">
+          <span class="panel-ar">الجغرافيا الرقمية</span>
+          <h3 class="panel-title">Licence Géomatique<br>& Systèmes SIG</h3>
+          <span class="panel-sub">Licence · Bac+3 · 3 ans · Français</span>
+        </div>
+        <div class="panel-quickstats">
+          <div class="qstat"><div class="qstat-num">3</div><div class="qstat-label">Années</div></div>
+          <div class="qstat"><div class="qstat-num">4</div><div class="qstat-label">Sorties terrain</div></div>
+          <div class="qstat"><div class="qstat-num">30</div><div class="qstat-label">Places / promo</div></div>
+          <div class="qstat"><div class="qstat-num">90%</div><div class="qstat-label">Insertion pro</div></div>
+        </div>
+        <p class="panel-body-text">Cartographie numérique, télédétection et systèmes d'information géographique appliqués au développement territorial africain. Formation unique reliant la science islamique de l'astronomie (Falak) à la géomatique moderne.</p>
+        <div class="panel-modules">
+          <h4>Modules clés</h4>
+          <div class="modules-grid">
+            <div class="module-item"><span class="module-dot"></span>Cartographie & SIG</div>
+            <div class="module-item"><span class="module-dot"></span>QGIS / ArcGIS</div>
+            <div class="module-item"><span class="module-dot"></span>Télédétection satellite</div>
+            <div class="module-item"><span class="module-dot"></span>Topographie</div>
+            <div class="module-item"><span class="module-dot"></span>GPS & Géolocalisation</div>
+            <div class="module-item"><span class="module-dot"></span>Astronomie islamique (Falak)</div>
+          </div>
+        </div>
+        <div class="panel-debouches">
+          <h4>Débouchés professionnels</h4>
+          <div class="debouche-list">
+            <span class="debouche-item">Géomaticien</span>
+            <span class="debouche-item">Analyste SIG</span>
+            <span class="debouche-item">Urbaniste numérique</span>
+            <span class="debouche-item">ONG & développement</span>
+          </div>
+        </div>
+        <div class="panel-actions">
+          <a href="daara_taysiroul_hassir_inscription.html" class="btn-prog btn-prog-fill">S'inscrire maintenant</a>
+          <a href="daara_taysiroul_hassir_inscription.html" class="btn-prog">Télécharger la fiche PDF</a>
+        </div>
+      </div>
+
+      <div id="panel-4" class="accordion-panel">
+        <div class="panel-header">
+          <span class="panel-ar">الذكاء الاصطناعي والأخلاق</span>
+          <h3 class="panel-title">Master Intelligence Artificielle<br>& Éthique Islamique</h3>
+          <span class="panel-sub">Master · Bac+5 · 2 ans · Nouveau 2025</span>
+        </div>
+        <div class="panel-quickstats">
+          <div class="qstat"><div class="qstat-num">2</div><div class="qstat-label">Années</div></div>
+          <div class="qstat"><div class="qstat-num">20</div><div class="qstat-label">Places (limité)</div></div>
+          <div class="qstat"><div class="qstat-num">Oct</div><div class="qstat-label">Ouverture 2025</div></div>
+          <div class="qstat"><div class="qstat-num">100%</div><div class="qstat-label">Préprofessionnel</div></div>
+        </div>
+        <p class="panel-body-text">Programme inédit, le premier du genre en Afrique subsaharienne. Il s'agit de former des spécialistes de l'IA qui intègrent une réflexion éthique islamique profonde dans leurs pratiques technologiques. Une réponse concrète aux défis du numérique africain.</p>
+        <div class="panel-modules">
+          <h4>Modules IA & Data</h4>
+          <div class="modules-grid">
+            <div class="module-item"><span class="module-dot"></span>Machine Learning & Deep Learning</div>
+            <div class="module-item"><span class="module-dot"></span>Python / TensorFlow / PyTorch</div>
+            <div class="module-item"><span class="module-dot"></span>NLP — Traitement du langage</div>
+            <div class="module-item"><span class="module-dot"></span>Computer Vision</div>
+            <div class="module-item"><span class="module-dot"></span>Éthique de l'IA & Islam</div>
+            <div class="module-item"><span class="module-dot"></span>IA appliquée à l'arabe</div>
+          </div>
+        </div>
+        <div class="panel-debouches">
+          <h4>Débouchés professionnels</h4>
+          <div class="debouche-list">
+            <span class="debouche-item">Data Scientist</span>
+            <span class="debouche-item">Chercheur IA</span>
+            <span class="debouche-item">Consultant éthique tech</span>
+            <span class="debouche-item">Entrepreneur IA Afrique</span>
+          </div>
+        </div>
+        <div class="panel-actions">
+          <a href="daara_taysiroul_hassir_inscription.html" class="btn-prog btn-prog-fill">Pré-inscription</a>
+          <a href="daara_taysiroul_hassir_inscription.html" class="btn-prog">Télécharger la fiche PDF</a>
+        </div>
+      </div>
+
+      <div id="panel-5" class="accordion-panel">
+        <div class="panel-header">
+          <span class="panel-ar">العلوم الإسلامية</span>
+          <h3 class="panel-title">Licence Sciences<br>Islamiques</h3>
+          <span class="panel-sub">Licence · Bac+3 · 3 ans · Arabe & Français</span>
+        </div>
+        <div class="panel-quickstats">
+          <div class="qstat"><div class="qstat-num">3</div><div class="qstat-label">Années</div></div>
+          <div class="qstat"><div class="qstat-num">5</div><div class="qstat-label">Disciplines</div></div>
+          <div class="qstat"><div class="qstat-num">50</div><div class="qstat-label">Places / promo</div></div>
+          <div class="qstat"><div class="qstat-num">88%</div><div class="qstat-label">Insertion pro</div></div>
+        </div>
+        <p class="panel-body-text">Une formation islamique classique complète, enrichie par une initiation aux outils numériques modernes pour la diffusion et l'enseignement religieux. Les diplômés maîtrisent les sciences coraniques, le fiqh, le hadith et la langue arabe au plus haut niveau.</p>
+        <div class="panel-modules">
+          <h4>Disciplines enseignées</h4>
+          <div class="modules-grid">
+            <div class="module-item"><span class="module-dot"></span>Coran — Hifz & Tafsir</div>
+            <div class="module-item"><span class="module-dot"></span>Hadith & Sciences du Hadith</div>
+            <div class="module-item"><span class="module-dot"></span>Fiqh Malékite</div>
+            <div class="module-item"><span class="module-dot"></span>Aqida — Théologie islamique</div>
+            <div class="module-item"><span class="module-dot"></span>Langue arabe & Littérature</div>
+            <div class="module-item"><span class="module-dot"></span>Outils numériques islamiques</div>
+          </div>
+        </div>
+        <div class="panel-debouches">
+          <h4>Débouchés professionnels</h4>
+          <div class="debouche-list">
+            <span class="debouche-item">Imam</span>
+            <span class="debouche-item">Enseignant coranique</span>
+            <span class="debouche-item">Conseiller religieux</span>
+            <span class="debouche-item">Responsable daara</span>
+            <span class="debouche-item">ONG humanitaire</span>
+          </div>
+        </div>
+        <div class="panel-actions">
+          <a href="daara_taysiroul_hassir_inscription.html" class="btn-prog btn-prog-fill">S'inscrire maintenant</a>
+          <a href="daara_taysiroul_hassir_inscription.html" class="btn-prog">Télécharger la fiche PDF</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider" style="position:relative;z-index:1"></div>
+
+<!-- ═══ TOUS LES PROGRAMMES ═══ -->
+<section class="section all-programs-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="eyelet">
+        <div class="eyelet-line"></div>
+        <span class="eyelet-text">Catalogue complet</span>
+      </div>
+      <h2 class="section-title">Toutes nos <em>Formations</em></h2>
+      <p class="section-desc">12 programmes du BTS au Master, couvrant les sciences islamiques, l'informatique et les parcours intégrés.</p>
+    </div>
+
+    <div class="programs-grid">
+
+      <div class="prog-card">
+        <div class="prog-card-level">BTS · 2 ans</div>
+        <span class="prog-card-ar">تطوير البرمجيات</span>
+        <h3 class="prog-card-title">BTS Développement Web & Mobile</h3>
+        <p class="prog-card-desc">React, Vue.js, Flutter et Node.js. Formation pratique axée sur les projets réels et l'insertion professionnelle rapide.</p>
+        <div class="prog-card-pills"><span class="pill">Web</span><span class="pill">Mobile</span><span class="pill">Éthique</span></div>
+        <div class="prog-card-footer">
+          <span class="prog-card-duration">⏱ 2 ans · 60 places</span>
+          <div class="prog-card-arrow">→</div>
+        </div>
+      </div>
+
+      <div class="prog-card">
+        <div class="prog-card-level">BTS · 2 ans</div>
+        <span class="prog-card-ar">الشبكات والأمن</span>
+        <h3 class="prog-card-title">BTS Réseaux & Cybersécurité</h3>
+        <p class="prog-card-desc">Administration des réseaux, sécurité informatique, Cloud. Les experts de l'infrastructure numérique africaine.</p>
+        <div class="prog-card-pills"><span class="pill">Cisco</span><span class="pill">Linux</span><span class="pill">Sécurité</span></div>
+        <div class="prog-card-footer">
+          <span class="prog-card-duration">⏱ 2 ans · 40 places</span>
+          <div class="prog-card-arrow">→</div>
+        </div>
+      </div>
+
+      <div class="prog-card">
+        <div class="prog-card-level">BTS · 2 ans</div>
+        <span class="prog-card-ar">الوسائط المتعددة</span>
+        <h3 class="prog-card-title">BTS Multimédia & Design</h3>
+        <p class="prog-card-desc">Motion design, illustration numérique islamique, vidéo et production audiovisuelle. Créer du contenu religieux de qualité.</p>
+        <div class="prog-card-pills"><span class="pill">Photoshop</span><span class="pill">After Effects</span><span class="pill">3D</span></div>
+        <div class="prog-card-footer">
+          <span class="prog-card-duration">⏱ 2 ans · 35 places</span>
+          <div class="prog-card-arrow">→</div>
+        </div>
+      </div>
+
+      <div class="prog-card">
+        <div class="prog-card-level">Licence · 3 ans</div>
+        <span class="prog-card-ar">هندسة البرمجيات</span>
+        <h3 class="prog-card-title">Licence Génie Logiciel</h3>
+        <p class="prog-card-desc">Conception orientée objet, génie logiciel, tests et qualité. Former les architectes du code responsable et éthique.</p>
+        <div class="prog-card-pills"><span class="pill">Java</span><span class="pill">UML</span><span class="pill">Agile</span></div>
+        <div class="prog-card-footer">
+          <span class="prog-card-duration">⏱ 3 ans · 50 places</span>
+          <div class="prog-card-arrow">→</div>
+        </div>
+      </div>
+
+      <div class="prog-card">
+        <div class="prog-card-level">Licence · 3 ans</div>
+        <span class="prog-card-ar">العلوم الإسلامية</span>
+        <h3 class="prog-card-title">Licence Sciences Islamiques</h3>
+        <p class="prog-card-desc">Coran, Hadith, Fiqh malékite, Aqida et langue arabe. La tradition savante islamique sénégalaise au plus haut niveau.</p>
+        <div class="prog-card-pills"><span class="pill">Arabe</span><span class="pill">Fiqh</span><span class="pill">Tafsir</span></div>
+        <div class="prog-card-footer">
+          <span class="prog-card-duration">⏱ 3 ans · 50 places</span>
+          <div class="prog-card-arrow">→</div>
+        </div>
+      </div>
+
+      <div class="prog-card">
+        <div class="prog-card-level">Licence · 3 ans</div>
+        <span class="prog-card-ar">الجغرافيا الرقمية</span>
+        <h3 class="prog-card-title">Licence Géomatique & SIG</h3>
+        <p class="prog-card-desc">QGIS, ArcGIS, télédétection et cartographie numérique. Développement territorial et urbanisme au service des communautés.</p>
+        <div class="prog-card-pills"><span class="pill">QGIS</span><span class="pill">GPS</span><span class="pill">Falak</span></div>
+        <div class="prog-card-footer">
+          <span class="prog-card-duration">⏱ 3 ans · 30 places</span>
+          <div class="prog-card-arrow">→</div>
+        </div>
+      </div>
+
+      <div class="prog-card">
+        <div class="prog-card-level">Licence · 3 ans · Intégré ★</div>
+        <span class="prog-card-ar">الحفظ والمعلوماتية</span>
+        <h3 class="prog-card-title">Licence Hifz & Génie Informatique</h3>
+        <p class="prog-card-desc">Notre programme phare. 30 Juz mémorisés + licence informatique complète. Unique en Afrique de l'Ouest.</p>
+        <div class="prog-card-pills"><span class="pill">Hifz</span><span class="pill">Informatique</span><span class="pill">Signature</span></div>
+        <div class="prog-card-footer">
+          <span class="prog-card-duration">⏱ 3 ans · 40 places</span>
+          <div class="prog-card-arrow">→</div>
+        </div>
+      </div>
+
+      <div class="prog-card">
+        <div class="prog-card-level">Master · 2 ans</div>
+        <span class="prog-card-ar">نظم المعلومات</span>
+        <h3 class="prog-card-title">Master Systèmes d'Information</h3>
+        <p class="prog-card-desc">Architecture d'entreprise, gouvernance IT et management des systèmes d'information. Formation bilingue FR/EN.</p>
+        <div class="prog-card-pills"><span class="pill">Cloud</span><span class="pill">Big Data</span><span class="pill">Management</span></div>
+        <div class="prog-card-footer">
+          <span class="prog-card-duration">⏱ 2 ans · 25 places</span>
+          <div class="prog-card-arrow">→</div>
+        </div>
+      </div>
+
+      <div class="prog-card" style="border-color:rgba(200,169,75,0.3)">
+        <div class="prog-card-level" style="color:var(--gold-light)">Master · 2 ans · Nouveau 2025 ✦</div>
+        <span class="prog-card-ar">الذكاء الاصطناعي</span>
+        <h3 class="prog-card-title">Master IA & Éthique Islamique</h3>
+        <p class="prog-card-desc">Le premier programme IA intégrant l'éthique islamique en Afrique subsaharienne. Pré-inscriptions ouvertes.</p>
+        <div class="prog-card-pills"><span class="pill">Machine Learning</span><span class="pill">Éthique</span><span class="pill">NLP arabe</span></div>
+        <div class="prog-card-footer">
+          <span class="prog-card-duration">⏱ 2 ans · 20 places</span>
+          <div class="prog-card-arrow" style="border-color:var(--gold);color:var(--gold)">→</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider" style="position:relative;z-index:1"></div>
+
+<!-- ═══ PARCOURS TIMELINE ═══ -->
+<section class="section parcours-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="eyelet">
+        <div class="eyelet-line"></div>
+        <span class="eyelet-text">Curriculum détaillé</span>
+      </div>
+      <h2 class="section-title">Parcours <em>Intégré</em> — Programme Hifz</h2>
+      <p class="section-desc">Aperçu du programme Licence Hifz & Informatique, semestre par semestre, sur 3 ans.</p>
+    </div>
+
+    <div class="parcours-timeline">
+
+      <div class="timeline-year">
+        <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+        <div class="timeline-year-label">Année 1 — Fondations</div>
+        <div class="timeline-courses">
+          <div class="timeline-course">
+            <div class="tc-subject">Coran</div>
+            <div class="tc-name">Juz 1–10 · Mémorisation initiale</div>
+            <div class="tc-hours">10h / semaine</div>
+          </div>
+          <div class="timeline-course">
+            <div class="tc-subject">Informatique</div>
+            <div class="tc-name">Algorithmique & Programmation Python</div>
+            <div class="tc-hours">8h / semaine</div>
+          </div>
+          <div class="timeline-course">
+            <div class="tc-subject">Arabe</div>
+            <div class="tc-name">Langue arabe classique — Niveau fondamental</div>
+            <div class="tc-hours">6h / semaine</div>
+          </div>
+          <div class="timeline-course">
+            <div class="tc-subject">Sciences isl.</div>
+            <div class="tc-name">Fiqh malékite — Bases & Ibadaat</div>
+            <div class="tc-hours">4h / semaine</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-year">
+        <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+        <div class="timeline-year-label">Année 2 — Approfondissement</div>
+        <div class="timeline-courses">
+          <div class="timeline-course">
+            <div class="tc-subject">Coran</div>
+            <div class="tc-name">Juz 11–22 · Révision & Tajwid avancé</div>
+            <div class="tc-hours">10h / semaine</div>
+          </div>
+          <div class="timeline-course">
+            <div class="tc-subject">Informatique</div>
+            <div class="tc-name">Développement Web Full-Stack</div>
+            <div class="tc-hours">8h / semaine</div>
+          </div>
+          <div class="timeline-course">
+            <div class="tc-subject">Arabe</div>
+            <div class="tc-name">Balagha · Éloquence & Littérature</div>
+            <div class="tc-hours">6h / semaine</div>
+          </div>
+          <div class="timeline-course">
+            <div class="tc-subject">Tafsir</div>
+            <div class="tc-name">Exégèse — Ibn Kathir & Jalalayn</div>
+            <div class="tc-hours">4h / semaine</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-year">
+        <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+        <div class="timeline-year-label">Année 3 — Maîtrise & Projet</div>
+        <div class="timeline-courses">
+          <div class="timeline-course">
+            <div class="tc-subject">Coran</div>
+            <div class="tc-name">Juz 23–30 · Hifz complet + Ijaza</div>
+            <div class="tc-hours">8h / semaine</div>
+          </div>
+          <div class="timeline-course">
+            <div class="tc-subject">Informatique</div>
+            <div class="tc-name">Projet de fin d'études + Stage 6 mois</div>
+            <div class="tc-hours">Projet + stage</div>
+          </div>
+          <div class="timeline-course">
+            <div class="tc-subject">Spécialisation</div>
+            <div class="tc-name">IA / Cybersécurité / Géomatique (choix)</div>
+            <div class="tc-hours">6h / semaine</div>
+          </div>
+          <div class="timeline-course">
+            <div class="tc-subject">Hadith</div>
+            <div class="tc-name">40 Hadiths de Nawawi — Sciences du Hadith</div>
+            <div class="tc-hours">3h / semaine</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider" style="position:relative;z-index:1"></div>
+
+<!-- ═══ ADMISSIONS ═══ -->
+<section class="section admissions-section" id="admission">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="eyelet">
+        <div class="eyelet-line"></div>
+        <span class="eyelet-text">Rejoindre la Daara</span>
+      </div>
+      <h2 class="section-title">Processus d'<em>Admission</em></h2>
+    </div>
+
+    <div class="admissions-layout">
+      <div class="admissions-steps">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Dossier de candidature</h4>
+            <p>Remplissez le formulaire en ligne et joignez vos relevés de notes, une lettre de motivation en français et en arabe, et une attestation de bonne conduite de votre imam ou directeur d'établissement.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Test de niveau — Coran & Sciences</h4>
+            <p>Évaluation de vos bases coraniques (récitation, mémorisation), de votre niveau en langue arabe et de vos connaissances générales. Test sur site ou à distance via notre plateforme e-learning.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Entretien individuel</h4>
+            <p>Rencontre avec un responsable pédagogique et un enseignant islamique pour évaluer votre motivation, votre projet personnel et votre engagement envers les valeurs de Daara Taysiroul Hassir.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h4>Admission & Inscription</h4>
+            <p>Notification de décision sous 15 jours. En cas d'admission, procédure d'inscription administrative, choix du campus et règlement des frais de scolarité (bourses disponibles).</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h4>Rentrée — Octobre 2025</h4>
+            <p>Intégration à la communauté de Daara Taysiroul Hassir. Semaine d'accueil spirituelle, remise du matériel pédagogique, rencontre avec les professeurs et les étudiants de promotion.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="admissions-card">
+        <h3>Pré-inscription 2025</h3>
+        <p class="sub">Rentrée Octobre 2025 · Places limitées</p>
+
+        <div class="form-group">
+          <label>Prénom & Nom</label>
+          <input type="text" placeholder="Amadou Diallo">
+        </div>
+        <div class="form-group">
+          <label>Adresse email</label>
+          <input type="email" placeholder="amadou@example.com">
+        </div>
+        <div class="form-group">
+          <label>Téléphone (WhatsApp)</label>
+          <input type="tel" placeholder="+221 77 000 00 00">
+        </div>
+        <div class="form-group">
+          <label>Programme souhaité</label>
+          <select>
+            <option>Licence Hifz & Informatique</option>
+            <option>BTS Développement Web & Mobile</option>
+            <option>BTS Réseaux & Cybersécurité</option>
+            <option>Licence Sciences Islamiques</option>
+            <option>Licence Géomatique & SIG</option>
+            <option>Master Systèmes d'Information</option>
+            <option>Master IA & Éthique Islamique</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Niveau d'études actuel</label>
+          <select>
+            <option>Baccalauréat</option>
+            <option>BTS / DUT</option>
+            <option>Licence</option>
+            <option>Master</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Campus préféré</label>
+          <select>
+            <option>Dakar — Plateau (Principal)</option>
+            <option>Dakar — Ouakam</option>
+            <option>Dakar — Almadies</option>
+            <option>Dakar — Rufisque</option>
+            <option>Autre campus</option>
+          </select>
+        </div>
+        <button class="form-submit">Envoyer ma pré-inscription →</button>
+        <p class="form-note">Réponse sous 72h · Toutes les informations sont confidentielles</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" style="position:relative;z-index:1"></div>
+
+<!-- ═══ FAQ ═══ -->
+<section class="section faq-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="eyelet">
+        <div class="eyelet-line"></div>
+        <span class="eyelet-text">Questions fréquentes</span>
+      </div>
+      <h2 class="section-title">Foire aux <em>Questions</em></h2>
+    </div>
+
+    <div class="faq-grid">
+      <div class="faq-item">
+        <div class="faq-q">Faut-il déjà mémoriser le Coran pour s'inscrire ? <span class="faq-q-icon">✦</span></div>
+        <p class="faq-a">Non, vous n'avez pas besoin d'avoir mémorisé le Coran au préalable. Le test d'entrée évalue votre niveau de récitation et votre capacité à progresser. Des niveaux d'entrée différents sont possibles selon les programmes.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Les cours se font-ils en arabe ou en français ? <span class="faq-q-icon">✦</span></div>
+        <p class="faq-a">Les cours islamiques se tiennent principalement en arabe et en wolof. Les cours informatiques sont dispensés en français, avec une option anglais pour les masters. Un cours intensif d'arabe est inclus dans tous les programmes.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Des bourses et aides financières sont-elles disponibles ? <span class="faq-q-icon">✦</span></div>
+        <p class="faq-a">Oui. Daara Taysiroul Hassir propose plusieurs types de bourses : bourses mérite (pour les meilleurs résultats au test d'entrée), bourses sociales (sur dossier), et tarifs préférentiels pour les étudiants issus de familles modestes. Contactez-nous pour plus d'information.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Peut-on suivre les cours à distance (e-learning) ? <span class="faq-q-icon">✦</span></div>
+        <p class="faq-a">Certains modules théoriques sont disponibles sur notre plateforme e-learning. Cependant, la mémorisation du Coran et les cours de Tajwid nécessitent une présence physique avec un cheikh qualifié. Des formules hybrides sont étudiées pour 2026.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Quel est le diplôme délivré et est-il reconnu ? <span class="faq-q-icon">✦</span></div>
+        <p class="faq-a">Daara Taysiroul Hassir délivre des diplômes reconnus par le Ministère de l'Enseignement supérieur du Sénégal pour les filières informatiques. Les diplômes islamiques sont accompagnés d'une Ijaza (chaîne de transmission) reconnue par nos cheikhs partenaires.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Y a-t-il un internat ou un hébergement sur le campus ? <span class="faq-q-icon">✦</span></div>
+        <p class="faq-a">Le campus du Plateau dispose d'un internat de 120 places pour les étudiants venant de l'extérieur de Dakar ou de l'étranger. Les résidents bénéficient d'un encadrement spirituel continu avec des séances de révision coraniques quotidiennes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA FINAL ═══ -->
+<section class="cta-section">
+  <div class="cta-ring"></div>
+  <div class="cta-ring"></div>
+  <div class="cta-ring"></div>
+  <div class="cta-inner">
+    <div class="cta-ar">اِقْرَأْ بِاسْمِ رَبِّكَ</div>
+    <div class="cta-line"></div>
+    <h2>Commencez votre <em>voyage</em><br>vers l'excellence</h2>
+    <p>Rejoignez Daara Taysiroul Hassir et devenez l'un des rares ingénieurs du monde à allier la maîtrise du Coran et les compétences numériques du XXIe siècle.</p>
+    <div class="cta-btns">
+      <a href="#admission" class="btn-fill-gold">S'inscrire — Rentrée 2025</a>
+      <a href="daara_taysiroul_hassir_programmes.html" class="btn-ghost">⬇ Télécharger le catalogue PDF</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:4px">
+          <div class="logo-circle">🕌</div>
+          <div class="logo-text-wrap">
+            <span class="logo-ar">دار تيسير العسير</span>
+            <span class="logo-en">DAARA TAYSIROUL HASSIR</span>
+          </div>
+        </div>
+        <div class="footer-brand-ar">نُورٌ عَلَى نُور</div>
+        <p>Lumière sur Lumière. Former les bâtisseurs de l'Afrique numérique dans la tradition islamique sénégalaise depuis 2004.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Programmes</h4>
+        <ul>
+          <li><a href="daara_taysiroul_hassir_programmes.html">Licence Hifz & Informatique</a></li>
+          <li><a href="daara_taysiroul_hassir_programmes.html">BTS Développement Web</a></li>
+          <li><a href="daara_taysiroul_hassir_programmes.html">BTS Réseaux</a></li>
+          <li><a href="daara_taysiroul_hassir_programmes.html">Master SI</a></li>
+          <li><a href="daara_taysiroul_hassir_programmes.html">Master IA & Éthique</a></li>
+          <li><a href="daara_taysiroul_hassir_programmes.html">Tous les programmes →</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>L'institution</h4>
+        <ul>
+          <li><a href="daara_taysiroul_hassir_mission.html">Notre mission</a></li>
+          <li><a href="daara_taysiroul_hassir_daara.html">Nos campus</a></li>
+          <li><a href="daara_taysiroul_hassir_daara.html">Corps enseignant</a></li>
+          <li><a href="daara_taysiroul_hassir_vie_associative.html">Vie associative</a></li>
+          <li><a href="daara_taysiroul_hassir_elearning.html">E-learning</a></li>
+          <li><a href="daara_taysiroul_hassir_actualites.html">Actualités</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact & Admission</h4>
+        <ul>
+          <li><a href="https://maps.google.com/?q=Dakar,Senegal">📍 Dakar, Sénégal</a></li>
+          <li><a href="tel:+221330000000">📞 +221 33 000 00 00</a></li>
+          <li><a href="mailto:admission@daara-taysiroul-hassir.sn">✉️ admission@daara-taysiroul-hassir.sn</a></li>
+          <li><a href="https://wa.me/221770000000">💬 WhatsApp</a></li>
+          <li><a href="daara_taysiroul_hassir_inscription.html">S'inscrire →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Daara Taysiroul Hassir — École Coranique Moderne du Sénégal. Tous droits réservés.</p>
+      <span>بِسْمِ اللَّه</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script/daara_taysiroul_hassir_programmes.js" defer>
+</script>
+<script src="common.js" defer></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,629 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Learning — Daara Taysiroul Hassir</title>
+
+<meta name="description" content="Plateforme e-learning Daara Taysiroul Hassir : cours de tajwid, arabe, informatique et parcours certifiants accessibles partout.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="style/daara_taysiroul_hassir_elearning.css">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="geo-fixed"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-circle">
+      <img src="Fichier 5.svg" alt="Logo de Daara Taysiroul Hassir" width="45" height="45" decoding="async" loading="eager" fetchpriority="high">
+    </div>
+    <div class="logo-text">
+      <span class="logo-ar">دار تيسير العسير</span>
+      <span class="logo-en">DAARA TAYSIROUL HASSIR</span>
+    </div>
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="daara_taysiroul_hassir_programmes.html">Programmes</a></li>
+    <li><a href="daara_taysiroul_hassir_mission.html">Mission</a></li>
+    <li><a href="daara_taysiroul_hassir_daara.html">Daara</a></li>
+    <li><a href="daara_taysiroul_hassir_elearning.html" class="active">E-learning</a></li>
+    <li><a href="daara_taysiroul_hassir_bibliotheque.html">Bibliothèque</a></li>
+    <li><a href="daara_taysiroul_hassir_vie_associative.html">Vie associative</a></li>
+    <li><a href="daara_taysiroul_hassir_actualites.html">Actualités</a></li>
+    <li><a href="daara_taysiroul_hassir_contact.html">Contact</a></li>
+  </ul>
+  <a href="daara_taysiroul_hassir_inscription.html" class="nav-cta">Inscription</a>
+  <button class="hamburger" id="hamburger" type="button" aria-label="Ouvrir le menu principal" aria-controls="nav-links" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-mockup">
+    <div class="hm-bar">
+      <div class="hm-dot" style="background:rgba(255,80,80,0.4)"></div>
+      <div class="hm-dot" style="background:rgba(255,200,0,0.4)"></div>
+      <div class="hm-dot" style="background:rgba(74,222,128,0.4)"></div>
+      <span style="font-size:0.58rem;color:rgba(200,169,75,0.4);margin-left:8px;letter-spacing:1px">DAARA TAYSIROUL HASSIR · E-LEARNING</span>
+    </div>
+    <div class="hm-body">
+      <div class="hm-sidebar">
+        <div class="hm-si active"></div>
+        <div class="hm-si"></div>
+        <div class="hm-si"></div>
+        <div class="hm-si"></div>
+        <div class="hm-si"></div>
+      </div>
+      <div class="hm-content">
+        <div class="hm-title"></div>
+        <div class="hm-progress"><div class="hm-progress-fill"></div></div>
+        <div class="hm-video">📖</div>
+        <div class="hm-line" style="width:75%"></div>
+        <div class="hm-line" style="width:55%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div>
+      <div class="hero-label">التَّعَلُّم عَن بُعد — Apprendre sans frontières</div>
+      <h1 class="hero-h1">
+        E-Learning
+        <em>Taysiroul Hassir</em>
+        <span class="sub">Savoir &amp; Foi, partout</span>
+      </h1>
+      <p class="hero-desc">La plateforme d'apprentissage islamique et technologique de Daara Taysiroul Hassir. Accédez à nos cours de Coran, Fiqh, informatique et intelligence artificielle depuis n'importe où dans le monde — à votre rythme, avec nos meilleurs enseignants.</p>
+      <div class="hero-stats">
+        <div class="hs-item"><span class="hs-num">320+</span><span class="hs-label">Cours disponibles</span></div>
+        <div class="hs-item"><span class="hs-num">12k</span><span class="hs-label">Apprenants actifs</span></div>
+        <div class="hs-item"><span class="hs-num">48</span><span class="hs-label">Instructeurs</span></div>
+        <div class="hs-item"><span class="hs-num">18</span><span class="hs-label">Pays</span></div>
+      </div>
+      <div class="hero-btns">
+        <a href="#catalogue" class="btn-gold">Explorer le catalogue</a>
+        <a href="#demo" class="btn-outline">Voir une démo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BARRE CATÉGORIES -->
+<div class="cat-bar">
+  <button class="cat-btn active" data-action="invoke" data-fn="filterCat" data-args="&#x27;all&#x27;,this">Tout <span class="cat-count">320</span></button>
+  <button class="cat-btn" data-action="invoke" data-fn="filterCat" data-args="&#x27;coran&#x27;,this">Coran &amp; Hifz <span class="cat-count">82</span></button>
+  <button class="cat-btn" data-action="invoke" data-fn="filterCat" data-args="&#x27;info&#x27;,this">Informatique <span class="cat-count">95</span></button>
+  <button class="cat-btn" data-action="invoke" data-fn="filterCat" data-args="&#x27;fiqh&#x27;,this">Fiqh &amp; Aqida <span class="cat-count">44</span></button>
+  <button class="cat-btn" data-action="invoke" data-fn="filterCat" data-args="&#x27;arabe&#x27;,this">Langue arabe <span class="cat-count">38</span></button>
+  <button class="cat-btn" data-action="invoke" data-fn="filterCat" data-args="&#x27;ia&#x27;,this">IA &amp; Éthique <span class="cat-count">28</span></button>
+  <button class="cat-btn" data-action="invoke" data-fn="filterCat" data-args="&#x27;geo&#x27;,this">Géomatique <span class="cat-count">33</span></button>
+  <div class="cat-search"><input type="text" placeholder="🔍 Rechercher un cours…"></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- COURS FEATURED -->
+<section class="section featured-section">
+  <div class="s-inner">
+    <div style="margin-bottom:32px">
+      <div class="eyelet"><div class="el-line"></div><span class="el-txt">Cours en vedette cette semaine</span></div>
+      <h2 class="s-title">Le cours <em>de la semaine</em></h2>
+    </div>
+    <div class="featured-layout">
+      <!-- Lecteur vidéo -->
+      <div class="video-player">
+        <div class="vp-screen" data-action="invoke" data-fn="togglePlay" data-args="this">
+          <div class="vp-pattern"></div>
+          <div class="vp-glow"></div>
+          <div class="vp-play" id="play-btn">▶</div>
+          <div class="vp-overlay-text">
+            <div class="vp-chapter">Chapitre 3 · Leçon 7 sur 24</div>
+            <div class="vp-lesson-t">Les règles de Madd — prolongation vocalique</div>
+          </div>
+        </div>
+        <div class="vp-controls">
+          <button class="vp-cb" data-action="invoke" data-fn="togglePlay" data-args="document.querySelector(&#x27;.vp-screen&#x27;)">▶</button>
+          <button class="vp-cb">⏮</button>
+          <button class="vp-cb">⏭</button>
+          <div class="vp-tl" data-action="invoke" data-fn="seekV" data-args="event,this"><div class="vp-tl-fill" id="tl-fill"></div></div>
+          <span class="vp-time" id="vp-time">12:28 / 35:42</span>
+          <span class="vp-cb">🔊</span>
+          <span class="vp-hd">HD</span>
+        </div>
+        <div class="vp-info">
+          <div class="vp-course-title">Maîtriser le Tajwid — De Débutant à Qari Confirmé</div>
+          <div class="vp-meta">
+            <span class="vp-mi">⭐ 4.9 (1 847 avis)</span>
+            <span class="vp-mi">👥 8 240 inscrits</span>
+            <span class="vp-mi">⏱ 42h de contenu</span>
+            <span class="vp-mi">📱 Accès vie entière</span>
+          </div>
+          <div class="vp-instr">
+            <div class="vp-instr-av">📖</div>
+            <div>
+              <div class="vp-instr-n">Cheikh Abdou Aziz Mbaye</div>
+              <div class="vp-instr-r">Qari certifié · Université Al-Azhar · 22 ans d'enseignement</div>
+            </div>
+          </div>
+          <div class="vp-prog">
+            <div class="vp-prog-lbl"><span>Votre progression</span><span>35% terminé</span></div>
+            <div class="vp-prog-bar"><div class="vp-prog-fill"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Playlist -->
+      <div class="playlist">
+        <div class="pl-head">
+          <div class="pl-title">Contenu du cours</div>
+          <div class="pl-meta">24 leçons · 42h · Certificat</div>
+        </div>
+        <div class="pl-body">
+          <div class="pl-sec">Chapitre 1 — Fondamentaux</div>
+          <div class="pl-item done" data-action="invoke" data-fn="selLesson" data-args="this,&#x27;Introduction au Tajwid&#x27;,&#x27;00:00 / 18:40&#x27;"><div class="pl-num">1</div><div class="pl-b"><div class="pl-t">Introduction au Tajwid — définition et importance</div><div class="pl-m"><span>🎬 18:40</span><span>·</span><span>Arabe + FR</span></div></div><div class="pl-s done">✓</div></div>
+          <div class="pl-item done" data-action="invoke" data-fn="selLesson" data-args="this,&#x27;Makharij Al-Huruf&#x27;,&#x27;00:00 / 28:15&#x27;"><div class="pl-num">2</div><div class="pl-b"><div class="pl-t">Makharij Al-Huruf — points d'articulation</div><div class="pl-m"><span>🎬 28:15</span><span>·</span><span>Exercices</span></div></div><div class="pl-s done">✓</div></div>
+          <div class="pl-item done" data-action="invoke" data-fn="selLesson" data-args="this,&#x27;Sifat Al-Huruf&#x27;,&#x27;00:00 / 22:30&#x27;"><div class="pl-num">3</div><div class="pl-b"><div class="pl-t">Sifat Al-Huruf — caractéristiques des lettres</div><div class="pl-m"><span>🎬 22:30</span></div></div><div class="pl-s done">✓</div></div>
+          <div class="pl-sec">Chapitre 2 — Règles de base</div>
+          <div class="pl-item done" data-action="invoke" data-fn="selLesson" data-args="this,&#x27;Ghunna et Idgham&#x27;,&#x27;00:00 / 31:00&#x27;"><div class="pl-num">4</div><div class="pl-b"><div class="pl-t">Ghunna et Idgham — nasalisation</div><div class="pl-m"><span>🎬 31:00</span></div></div><div class="pl-s done">✓</div></div>
+          <div class="pl-item done" data-action="invoke" data-fn="selLesson" data-args="this,&#x27;Ikhfa et Iqlab&#x27;,&#x27;00:00 / 26:45&#x27;"><div class="pl-num">5</div><div class="pl-b"><div class="pl-t">Ikhfa et Iqlab — occultation et transformation</div><div class="pl-m"><span>🎬 26:45</span></div></div><div class="pl-s done">✓</div></div>
+          <div class="pl-item done" data-action="invoke" data-fn="selLesson" data-args="this,&#x27;Tanwin et Nun Sakin&#x27;,&#x27;00:00 / 24:20&#x27;"><div class="pl-num">6</div><div class="pl-b"><div class="pl-t">Tanwin et Nun Sakin — les quatre règles</div><div class="pl-m"><span>🎬 24:20</span></div></div><div class="pl-s done">✓</div></div>
+          <div class="pl-sec">Chapitre 3 — Prolongations Madd</div>
+          <div class="pl-item done" data-action="invoke" data-fn="selLesson" data-args="this,&#x27;Madd Tabii&#x27;,&#x27;00:00 / 19:00&#x27;"><div class="pl-num">7</div><div class="pl-b"><div class="pl-t">Madd Tabii — la prolongation naturelle</div><div class="pl-m"><span>🎬 19:00</span></div></div><div class="pl-s done">✓</div></div>
+          <div class="pl-item active" data-action="invoke" data-fn="selLesson" data-args="this,&#x27;Les règles de Madd&#x27;,&#x27;12:28 / 35:42&#x27;"><div class="pl-num">8</div><div class="pl-b"><div class="pl-t">Les règles de Madd — prolongation vocalique</div><div class="pl-m"><span>🎬 35:42</span><span>·</span><span>En cours</span></div></div><div class="pl-s playing">▶</div></div>
+          <div class="pl-item" data-action="invoke" data-fn="selLesson" data-args="this,&#x27;Madd Lazim&#x27;,&#x27;00:00 / 28:00&#x27;"><div class="pl-num">9</div><div class="pl-b"><div class="pl-t">Madd Lazim — prolongation obligatoire</div><div class="pl-m"><span>🎬 28:00</span></div></div><div class="pl-s locked">🔒</div></div>
+          <div class="pl-sec">Chapitre 4 — Waqf et Ibtida</div>
+          <div class="pl-item" data-action="invoke" data-fn="selLesson" data-args="this,&#x27;Signes de Waqf&#x27;,&#x27;00:00 / 33:00&#x27;"><div class="pl-num">10</div><div class="pl-b"><div class="pl-t">Les signes de Waqf — comment s'arrêter</div><div class="pl-m"><span>🎬 33:00</span></div></div><div class="pl-s locked">🔒</div></div>
+          <div class="pl-item" data-action="invoke" data-fn="selLesson" data-args="this,&#x27;Qalqala&#x27;,&#x27;00:00 / 21:15&#x27;"><div class="pl-num">11</div><div class="pl-b"><div class="pl-t">Qalqala — la vibration consonantique</div><div class="pl-m"><span>🎬 21:15</span></div></div><div class="pl-s locked">🔒</div></div>
+          <div class="pl-sec">Chapitre 5 — Récitation avancée</div>
+          <div class="pl-item" data-action="invoke" data-fn="selLesson" data-args="this,&#x27;Riwayat Hafs&#x27;,&#x27;00:00 / 40:00&#x27;"><div class="pl-num">12</div><div class="pl-b"><div class="pl-t">Riwayat Hafs — la transmission standard</div><div class="pl-m"><span>🎬 40:00</span></div></div><div class="pl-s locked">🔒</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CATALOGUE -->
+<section class="section catalogue-section" id="catalogue">
+  <div class="s-inner">
+    <div class="eyelet"><div class="el-line"></div><span class="el-txt">Catalogue complet</span></div>
+    <h2 class="s-title">320 cours pour <em>grandir</em></h2>
+    <div class="cat-grid">
+
+      <a href="daara_taysiroul_hassir_elearning.html" class="cc" data-cat="coran">
+        <div class="cc-thumb" style="background:linear-gradient(135deg,#12200a,#080f05)"><div class="cc-thumb-pat"></div><div class="cc-thumb-glow" style="background:radial-gradient(ellipse,rgba(200,169,75,0.15),transparent 65%)"></div><span class="cc-ico">📖</span><span class="cc-lvl" style="color:var(--coran);border-color:rgba(200,169,75,0.3);background:rgba(200,169,75,0.06)">Avancé</span><span class="cc-new">Populaire</span></div>
+        <div class="cc-body"><div class="cc-subj" style="color:var(--coran)">📖 Coran &amp; Hifz</div><div class="cc-title">Mémorisation Accélérée du Coran avec l'IA — Méthode QuranCode</div><div class="cc-desc">Utilisez notre app primée au GOV'ATHON pour mémoriser 2× plus vite avec répétitions espacées et suivi vocal.</div><div class="cc-inst"><div class="cc-inst-av">📖</div><div class="cc-inst-n">Sh. Abdou Aziz Mbaye · 22 ans d'expérience</div></div><div class="cc-prog-lbl"><span>Progression moy.</span><span style="color:var(--coran)">78%</span></div><div class="cc-prog-bar"><div class="cc-prog-fill" style="width:78%;background:linear-gradient(90deg,var(--coran),#e6c97a)"></div></div></div>
+        <div class="cc-footer"><div class="cc-stats"><span class="cc-stat">⭐ 4.9</span><span class="cc-stat">👥 8 240</span><span class="cc-stat">⏱ 42h</span><span class="cc-stat">🎓 Certificat</span></div><button class="cc-enroll" style="color:var(--coran);border-color:rgba(200,169,75,0.3)">Suivre</button></div>
+      </a>
+
+      <a href="daara_taysiroul_hassir_elearning.html" class="cc" data-cat="info">
+        <div class="cc-thumb" style="background:linear-gradient(135deg,#0a1a0a,#050d05)"><div class="cc-thumb-pat"></div><div class="cc-thumb-glow" style="background:radial-gradient(ellipse,rgba(74,222,128,0.15),transparent 65%)"></div><span class="cc-ico">🐍</span><span class="cc-lvl" style="color:var(--info);border-color:rgba(74,222,128,0.3);background:rgba(74,222,128,0.06)">Débutant</span></div>
+        <div class="cc-body"><div class="cc-subj" style="color:var(--info)">💻 Informatique</div><div class="cc-title">Python pour l'IslamTech — construire des apps utiles à la Oumma</div><div class="cc-desc">Apprenez Python en construisant des projets réels : calendrier islamique, calculateur de zakat, app de mémorisation. Zéro prérequis.</div><div class="cc-inst"><div class="cc-inst-av">💻</div><div class="cc-inst-n">M. Ibrahima Sow · Alumni &amp; Lead Dev Al-Mubtakir</div></div><div class="cc-prog-lbl"><span>Progression moy.</span><span style="color:var(--info)">52%</span></div><div class="cc-prog-bar"><div class="cc-prog-fill" style="width:52%;background:linear-gradient(90deg,var(--info),#86efac)"></div></div></div>
+        <div class="cc-footer"><div class="cc-stats"><span class="cc-stat">⭐ 4.8</span><span class="cc-stat">👥 5 632</span><span class="cc-stat">⏱ 38h</span><span class="cc-stat">🎓 Certificat</span></div><button class="cc-enroll" style="color:var(--info);border-color:rgba(74,222,128,0.3)">Suivre</button></div>
+      </a>
+
+      <a href="daara_taysiroul_hassir_elearning.html" class="cc" data-cat="fiqh">
+        <div class="cc-thumb" style="background:linear-gradient(135deg,#0a1015,#06090e)"><div class="cc-thumb-pat"></div><div class="cc-thumb-glow" style="background:radial-gradient(ellipse,rgba(96,165,250,0.15),transparent 65%)"></div><span class="cc-ico">⚖️</span><span class="cc-lvl" style="color:var(--fiqh);border-color:rgba(96,165,250,0.3);background:rgba(96,165,250,0.06)">Intermédiaire</span><span class="cc-new">Nouveau</span></div>
+        <div class="cc-body"><div class="cc-subj" style="color:var(--fiqh)">⚖️ Fiqh &amp; Aqida</div><div class="cc-title">Fiqh des Muamalat — Transactions islamiques à l'ère numérique</div><div class="cc-desc">Crypto, fintech halal, contrats digitaux, e-commerce islamique. La jurisprudence islamique appliquée aux réalités contemporaines.</div><div class="cc-inst"><div class="cc-inst-av">⚖️</div><div class="cc-inst-n">Dr. Moustapha Kane · PhD Sharia, Université de Médine</div></div><div class="cc-prog-lbl"><span>Progression moy.</span><span style="color:var(--fiqh)">34%</span></div><div class="cc-prog-bar"><div class="cc-prog-fill" style="width:34%;background:linear-gradient(90deg,var(--fiqh),#93c5fd)"></div></div></div>
+        <div class="cc-footer"><div class="cc-stats"><span class="cc-stat">⭐ 4.7</span><span class="cc-stat">👥 2 180</span><span class="cc-stat">⏱ 28h</span><span class="cc-stat">🎓 Certificat</span></div><button class="cc-enroll" style="color:var(--fiqh);border-color:rgba(96,165,250,0.3)">Suivre</button></div>
+      </a>
+
+      <a href="daara_taysiroul_hassir_elearning.html" class="cc" data-cat="arabe">
+        <div class="cc-thumb" style="background:linear-gradient(135deg,#180a0f,#0e0608)"><div class="cc-thumb-pat"></div><div class="cc-thumb-glow" style="background:radial-gradient(ellipse,rgba(244,114,182,0.12),transparent 65%)"></div><span class="cc-ico">✒️</span><span class="cc-lvl" style="color:var(--arabe);border-color:rgba(244,114,182,0.3);background:rgba(244,114,182,0.06)">Débutant</span></div>
+        <div class="cc-body"><div class="cc-subj" style="color:var(--arabe)">✒️ Langue arabe</div><div class="cc-title">Arabe Classique Intensif — de Alif à la fluidité en 90 jours</div><div class="cc-desc">Grammaire, conjugaison, vocabulaire coranique, conversation. Un parcours complet pour les francophones avec corrections vocales.</div><div class="cc-inst"><div class="cc-inst-av">✒️</div><div class="cc-inst-n">Ustaza Khadija Mbaye · Linguiste, Al-Azhar</div></div><div class="cc-prog-lbl"><span>Progression moy.</span><span style="color:var(--arabe)">61%</span></div><div class="cc-prog-bar"><div class="cc-prog-fill" style="width:61%;background:linear-gradient(90deg,var(--arabe),#fbcfe8)"></div></div></div>
+        <div class="cc-footer"><div class="cc-stats"><span class="cc-stat">⭐ 4.9</span><span class="cc-stat">👥 6 410</span><span class="cc-stat">⏱ 56h</span><span class="cc-stat">🎓 Certificat</span></div><button class="cc-enroll" style="color:var(--arabe);border-color:rgba(244,114,182,0.3)">Suivre</button></div>
+      </a>
+
+      <a href="daara_taysiroul_hassir_elearning.html" class="cc" data-cat="ia">
+        <div class="cc-thumb" style="background:linear-gradient(135deg,#0e0a18,#08060f)"><div class="cc-thumb-pat"></div><div class="cc-thumb-glow" style="background:radial-gradient(ellipse,rgba(167,139,250,0.15),transparent 65%)"></div><span class="cc-ico">🤖</span><span class="cc-lvl" style="color:var(--ia);border-color:rgba(167,139,250,0.3);background:rgba(167,139,250,0.06)">Avancé</span><span class="cc-new">Exclusif</span></div>
+        <div class="cc-body"><div class="cc-subj" style="color:var(--ia)">🤖 IA &amp; Éthique islamique</div><div class="cc-title">Intelligence Artificielle &amp; Maqasid Al-Sharia — guide pour le développeur musulman</div><div class="cc-desc">Biais algorithmiques, applications halal, rôle de l'ingénieur musulman dans la révolution IA. En partenariat avec Médine.</div><div class="cc-inst"><div class="cc-inst-av">🤖</div><div class="cc-inst-n">Dr. Aminata Diallo · PhD IA, INRIA &amp; chercheuse Maqasid</div></div><div class="cc-prog-lbl"><span>Progression moy.</span><span style="color:var(--ia)">29%</span></div><div class="cc-prog-bar"><div class="cc-prog-fill" style="width:29%;background:linear-gradient(90deg,var(--ia),#c4b5fd)"></div></div></div>
+        <div class="cc-footer"><div class="cc-stats"><span class="cc-stat">⭐ 4.8</span><span class="cc-stat">👥 1 840</span><span class="cc-stat">⏱ 35h</span><span class="cc-stat">🎓 Double certif.</span></div><button class="cc-enroll" style="color:var(--ia);border-color:rgba(167,139,250,0.3)">Suivre</button></div>
+      </a>
+
+      <a href="daara_taysiroul_hassir_elearning.html" class="cc" data-cat="geo">
+        <div class="cc-thumb" style="background:linear-gradient(135deg,#15100a,#0d0905)"><div class="cc-thumb-pat"></div><div class="cc-thumb-glow" style="background:radial-gradient(ellipse,rgba(251,146,60,0.12),transparent 65%)"></div><span class="cc-ico">🗺️</span><span class="cc-lvl" style="color:var(--geo);border-color:rgba(251,146,60,0.3);background:rgba(251,146,60,0.06)">Intermédiaire</span></div>
+        <div class="cc-body"><div class="cc-subj" style="color:var(--geo)">🗺️ Géomatique &amp; SIG</div><div class="cc-title">QGIS pour l'Afrique — cartographier au service du développement islamique</div><div class="cc-desc">Maîtrisez QGIS pour cartographier ressources communautaires et routes de pèlerinage. Projet réel sur le Sénégal inclus.</div><div class="cc-inst"><div class="cc-inst-av">🗺️</div><div class="cc-inst-n">Aïssatou Diallo · Ingénieure ANSD, Alumni promo 2020</div></div><div class="cc-prog-lbl"><span>Progression moy.</span><span style="color:var(--geo)">45%</span></div><div class="cc-prog-bar"><div class="cc-prog-fill" style="width:45%;background:linear-gradient(90deg,var(--geo),#fdba74)"></div></div></div>
+        <div class="cc-footer"><div class="cc-stats"><span class="cc-stat">⭐ 4.7</span><span class="cc-stat">👥 980</span><span class="cc-stat">⏱ 32h</span><span class="cc-stat">🎓 Certificat</span></div><button class="cc-enroll" style="color:var(--geo);border-color:rgba(251,146,60,0.3)">Suivre</button></div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:32px"><a href="daara_taysiroul_hassir_elearning.html#catalogue" class="btn-outline">Voir les 320 cours →</a></div>
+  </div>
+</section>
+
+<script>
+function togglePlay(screen){
+  const btn = screen.querySelector('.vp-play');
+  if(btn){btn.textContent = btn.textContent==='▶' ? '⏸' : '▶';}
+}
+function seekV(e,track){
+  const r = track.getBoundingClientRect();
+  const pct = Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100));
+  document.getElementById('tl-fill').style.width = pct+'%';
+}
+function selLesson(el,title,time){
+  document.querySelectorAll('.pl-item').forEach(i=>{i.classList.remove('active');});
+  el.classList.add('active');
+  document.querySelector('.vp-lesson-t').textContent = title;
+  document.getElementById('vp-time').textContent = time;
+  const pct = time.split('/')[0].trim().split(':');
+  const total = time.split('/')[1].trim().split(':');
+  if(pct[0]==='00'&&pct[1]==='00'){document.getElementById('tl-fill').style.width='0%';}
+}
+function filterCat(cat,btn){
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.cc[data-cat]').forEach(c=>{
+    if(cat==='all'||c.dataset.cat===cat){c.style.opacity='1';c.style.pointerEvents='';}
+    else{c.style.opacity='0.2';c.style.pointerEvents='none';}
+  });
+}
+</script>
+
+<!-- PARTIE 2 : Demo, Parcours, Instructeurs, Avis, Plans, CTA, Footer -->
+
+
+<!-- DEMO INTERACTIVE -->
+<section class="section demo-section" id="demo">
+  <div class="s-inner">
+    <div style="margin-bottom:44px">
+      <div class="eyelet"><div class="el-line"></div><span class="el-txt">Essayez maintenant</span></div>
+      <h2 class="s-title">Vivez l'expérience <em>Taysiroul Hassir</em></h2>
+    </div>
+    <div class="demo-layout">
+      <div class="demo-left">
+        <div class="demo-label">Aperçu de la plateforme</div>
+        <h2 class="demo-h2">Apprendre avec <em>méthode &amp; foi</em></h2>
+        <p class="demo-desc">Notre plateforme combine la pédagogie islamique traditionnelle avec les technologies d'apprentissage modernes. Résultat : des apprenants qui progressent 2× plus vite et retiennent 80% mieux.</p>
+        <div class="demo-features">
+          <div class="df"><div class="df-icon">🎬</div><div><div class="df-title">Vidéos HD avec interactivité</div><div class="df-desc">Pause, questions intégrées, chapitrage intelligent et récapitulatif automatique après chaque leçon.</div></div></div>
+          <div class="df"><div class="df-icon">🧠</div><div><div class="df-title">Quiz adaptatifs par IA</div><div class="df-desc">L'algorithme adapte la difficulté en temps réel selon vos réponses. Jamais décourageant.</div></div></div>
+          <div class="df"><div class="df-icon">📊</div><div><div class="df-title">Tableau de bord de progression</div><div class="df-desc">Visualisez votre parcours, vos points forts et lacunes. Rappels pour maintenir la régularité.</div></div></div>
+          <div class="df"><div class="df-icon">🏆</div><div><div class="df-title">Certificats reconnus dans 18 pays</div><div class="df-desc">Certificats Daara Taysiroul Hassir vérifiables, avec option double diplôme Université de Médine.</div></div></div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="daara_taysiroul_hassir_elearning.html" class="btn-gold">Accéder à la plateforme</a>
+          <a href="#plans" class="btn-outline">Voir les tarifs</a>
+        </div>
+      </div>
+
+      <div class="demo-right">
+        <div class="demo-tabs">
+          <button class="d-tab active" data-action="invoke" data-fn="dTab" data-args="&#x27;lecon&#x27;,this">📖 Leçon</button>
+          <button class="d-tab" data-action="invoke" data-fn="dTab" data-args="&#x27;qcm&#x27;,this">❓ Quiz</button>
+          <button class="d-tab" data-action="invoke" data-fn="dTab" data-args="&#x27;prog&#x27;,this">📊 Progression</button>
+        </div>
+
+        <!-- Panel Leçon -->
+        <div class="d-panel active" id="tab-lecon">
+          <div class="verse-card">
+            <span class="vc-ar">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</span>
+            <div class="vc-tr">Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux</div>
+            <span class="vc-ref">Surah Al-Fatiha · Verset 1 · Règle : Basmala</span>
+          </div>
+          <div style="font-size:0.7rem;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px">Règles de Tajwid à observer</div>
+          <div class="tj-grid">
+            <div class="tj-rule"><div class="tj-lbl" style="color:var(--tajwid)">Idhar</div><div class="tj-ar">الإِظهَار</div><div class="tj-desc">Prononciation claire du Nun Sakin avant certaines lettres de gorge</div></div>
+            <div class="tj-rule"><div class="tj-lbl" style="color:var(--gold)">Madd Tabii</div><div class="tj-ar">مَدٌّ طَبِيعِي</div><div class="tj-desc">Prolongation naturelle de 2 mouvements sur ا، و، ي</div></div>
+            <div class="tj-rule"><div class="tj-lbl" style="color:var(--arabe)">Ghunna</div><div class="tj-ar">الغُنَّة</div><div class="tj-desc">Nasalisation du Mim et du Nun — durée de 2 mouvements</div></div>
+            <div class="tj-rule"><div class="tj-lbl" style="color:var(--fiqh)">Tafkhim</div><div class="tj-ar">التَّفخِيم</div><div class="tj-desc">Emphatisation — prononciation épaisse dans certains contextes</div></div>
+          </div>
+          <div style="background:rgba(200,169,75,0.05);border:1px solid var(--border);padding:12px 14px;font-size:0.78rem;color:var(--tm2);line-height:1.7">
+            <strong style="color:var(--gold-l)">Note du cheikh :</strong> La Basmala contient à elle seule 7 règles de Tajwid fondamentales. En maîtriser la récitation parfaite est la clé pour aborder n'importe quelle sourate.
+          </div>
+        </div>
+
+        <!-- Panel Quiz -->
+        <div class="d-panel" id="tab-qcm">
+          <div class="qcm-q">Question 4 sur 8 — Règles de Tajwid</div>
+          <p class="qcm-context">Dans le mot <span style="font-family:'Amiri',serif;color:var(--gold-l);font-size:1.1rem">الرَّحمَٰنِ</span>, quelle est la règle appliquée sur le Lam solaire ?</p>
+          <div class="qcm-opts" id="qcm-opts">
+            <div class="qcm-opt" data-action="invoke" data-fn="answerQ" data-args="this,&#x27;wrong&#x27;"><div class="qcm-letter">A</div>Idgham — assimilation dans la lettre suivante</div>
+            <div class="qcm-opt" data-action="invoke" data-fn="answerQ" data-args="this,&#x27;correct&#x27;"><div class="qcm-letter">B</div>Ikhfa Shamsi — occultation du Lam sous le Shin solaire</div>
+            <div class="qcm-opt" data-action="invoke" data-fn="answerQ" data-args="this,&#x27;wrong&#x27;"><div class="qcm-letter">C</div>Izhar — prononciation claire du Lam</div>
+            <div class="qcm-opt" data-action="invoke" data-fn="answerQ" data-args="this,&#x27;wrong&#x27;"><div class="qcm-letter">D</div>Ghunna — nasalisation prolongée du Lam</div>
+          </div>
+          <div class="qcm-fb" id="qcm-fb"></div>
+        </div>
+
+        <!-- Panel Progression -->
+        <div class="d-panel" id="tab-prog">
+          <div class="prog-section">
+            <div class="prog-intro">Bonjour Ibrahima 👋 — voici votre semaine</div>
+            <div class="prog-date">Du 17 au 21 février 2025</div>
+            <div class="pm"><div class="pm-lbl"><span>📖 Tajwid — Chapitre 3</span><span style="color:var(--coran)">35%</span></div><div class="pm-bar"><div class="pm-fill" style="width:35%;background:linear-gradient(90deg,var(--coran),#e6c97a)"></div></div></div>
+            <div class="pm" style="margin-top:10px"><div class="pm-lbl"><span>🐍 Python — Module 4</span><span style="color:var(--info)">52%</span></div><div class="pm-bar"><div class="pm-fill" style="width:52%;background:linear-gradient(90deg,var(--info),#86efac)"></div></div></div>
+            <div class="pm" style="margin-top:10px"><div class="pm-lbl"><span>✒️ Arabe Classique — Unité 6</span><span style="color:var(--arabe)">61%</span></div><div class="pm-bar"><div class="pm-fill" style="width:61%;background:linear-gradient(90deg,var(--arabe),#fbcfe8)"></div></div></div>
+            <div class="pm" style="margin-top:10px"><div class="pm-lbl"><span>🤖 IA &amp; Maqasid — Module 2</span><span style="color:var(--ia)">29%</span></div><div class="pm-bar"><div class="pm-fill" style="width:29%;background:linear-gradient(90deg,var(--ia),#c4b5fd)"></div></div></div>
+            <div class="prog-stat-row">
+              <div class="ps"><span class="ps-num">12</span><span class="ps-lbl">Leçons</span></div>
+              <div class="ps"><span class="ps-num">4.2h</span><span class="ps-lbl">Moy/semaine</span></div>
+              <div class="ps"><span class="ps-num">87%</span><span class="ps-lbl">Score QCM</span></div>
+              <div class="ps"><span class="ps-num">🔥14</span><span class="ps-lbl">Jours suite</span></div>
+            </div>
+            <div style="background:rgba(74,222,128,0.05);border:1px solid rgba(74,222,128,0.14);padding:11px 14px;font-size:0.78rem;color:rgba(74,222,128,0.8);margin-top:8px">
+              ✦ Vous êtes dans le top 8% des apprenants actifs. Continuez — يَسِّرَ اللَّه لَكَ
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PARCOURS CERTIFIANTS -->
+<section class="section parcours-section">
+  <div class="s-inner">
+    <div class="eyelet"><div class="el-line"></div><span class="el-txt">Parcours complets</span></div>
+    <h2 class="s-title">Quatre <em>parcours certifiants</em></h2>
+    <p style="color:var(--tm2);font-size:0.93rem;font-weight:300;max-width:480px;margin-top:10px;line-height:1.85">Des parcours structurés de A à Z, validés par un certificat reconnu dans 18 pays — et parfois cosigné par l'Université de Médine.</p>
+    <div class="parc-grid">
+
+      <div class="pc">
+        <div class="pc-top"><div class="pc-stripe" style="background:var(--coran)"></div>
+        <div class="pc-h"><span class="pc-ico">📖💻</span><span class="pc-badge" style="color:var(--coran);border-color:rgba(200,169,75,0.3)">Parcours Phare · 3 ans</span>
+        <div class="pc-title">Hafiz &amp; Ingénieur Logiciel</div>
+        <div class="pc-sub">Le parcours emblématique — mémoriser le Coran intégral en parallèle d'une licence informatique complète. 48 cours · 3 certifications.</div>
+        <div class="pc-steps">
+          <div class="pc-step"><div class="pc-dot" style="color:var(--coran);border-color:rgba(200,169,75,0.4);background:rgba(200,169,75,0.06)">1</div><div class="pc-slbl">Fondamentaux Hifz + Code</div></div>
+          <div class="pc-step"><div class="pc-dot" style="color:var(--coran);border-color:rgba(200,169,75,0.4);background:rgba(200,169,75,0.06)">2</div><div class="pc-slbl">Approfondissement 15 Juz</div></div>
+          <div class="pc-step"><div class="pc-dot" style="color:var(--coran);border-color:rgba(200,169,75,0.4);background:rgba(200,169,75,0.06)">3</div><div class="pc-slbl">Projet Licence + Hifz complet</div></div>
+          <div class="pc-step"><div class="pc-dot" style="color:var(--coran);border-color:rgba(200,169,75,0.3);background:rgba(200,169,75,0.04)">🎓</div><div class="pc-slbl">Ijaza</div></div>
+        </div></div></div>
+        <div class="pc-meta"><div class="pc-mi"><strong>48</strong>Cours</div><div class="pc-mi"><strong>3 ans</strong>Durée</div><div class="pc-mi"><strong>3</strong>Certifs</div><div class="pc-mi"><strong>124</strong>Alumni</div></div>
+        <div class="pc-footer"><span class="pc-certif">🏅 Daara Taysiroul Hassir + Ijaza Médine</span><button class="pc-enroll" style="background:var(--coran);color:var(--bg-d)">S'inscrire</button></div>
+      </div>
+
+      <div class="pc">
+        <div class="pc-top"><div class="pc-stripe" style="background:var(--ia)"></div>
+        <div class="pc-h"><span class="pc-ico">🤖🌙</span><span class="pc-badge" style="color:var(--ia);border-color:rgba(167,139,250,0.3)">Niveau Master · 2 ans</span>
+        <div class="pc-title">Master IA &amp; Éthique Islamique</div>
+        <div class="pc-sub">Premier master combinant IA avancée et cadre éthique islamique. En partenariat avec l'Université de Médine. 36 cours · Double diplôme.</div>
+        <div class="pc-steps">
+          <div class="pc-step"><div class="pc-dot" style="color:var(--ia);border-color:rgba(167,139,250,0.4);background:rgba(167,139,250,0.06)">1</div><div class="pc-slbl">ML / Deep Learning</div></div>
+          <div class="pc-step"><div class="pc-dot" style="color:var(--ia);border-color:rgba(167,139,250,0.4);background:rgba(167,139,250,0.06)">2</div><div class="pc-slbl">Maqasid &amp; Éthique IA</div></div>
+          <div class="pc-step"><div class="pc-dot" style="color:var(--ia);border-color:rgba(167,139,250,0.4);background:rgba(167,139,250,0.06)">3</div><div class="pc-slbl">Recherche appliquée</div></div>
+          <div class="pc-step"><div class="pc-dot" style="color:var(--ia);border-color:rgba(167,139,250,0.3);background:rgba(167,139,250,0.04)">🎓</div><div class="pc-slbl">Soutenance</div></div>
+        </div></div></div>
+        <div class="pc-meta"><div class="pc-mi"><strong>36</strong>Cours</div><div class="pc-mi"><strong>2 ans</strong>Durée</div><div class="pc-mi"><strong>2</strong>Diplômes</div><div class="pc-mi"><strong>Bac+3</strong>Requis</div></div>
+        <div class="pc-footer"><span class="pc-certif">🏅 Double diplôme DAN + Médine</span><button class="pc-enroll" style="background:var(--ia);color:var(--bg-d)">S'inscrire</button></div>
+      </div>
+
+      <div class="pc">
+        <div class="pc-top"><div class="pc-stripe" style="background:var(--fiqh)"></div>
+        <div class="pc-h"><span class="pc-ico">⚖️📿</span><span class="pc-badge" style="color:var(--fiqh);border-color:rgba(96,165,250,0.3)">Licence · 3 ans</span>
+        <div class="pc-title">Licence Sciences Islamiques</div>
+        <div class="pc-sub">Aqida, Fiqh, Tafsir, Hadith, Sirah et Arabe. Un cursus complet pour former des érudits islamiques modernes capables d'adresser les défis contemporains.</div>
+        <div class="pc-steps">
+          <div class="pc-step"><div class="pc-dot" style="color:var(--fiqh);border-color:rgba(96,165,250,0.4);background:rgba(96,165,250,0.06)">1</div><div class="pc-slbl">Fondamentaux &amp; Arabe</div></div>
+          <div class="pc-step"><div class="pc-dot" style="color:var(--fiqh);border-color:rgba(96,165,250,0.4);background:rgba(96,165,250,0.06)">2</div><div class="pc-slbl">Sciences du Coran</div></div>
+          <div class="pc-step"><div class="pc-dot" style="color:var(--fiqh);border-color:rgba(96,165,250,0.4);background:rgba(96,165,250,0.06)">3</div><div class="pc-slbl">Mémoire fin de cycle</div></div>
+          <div class="pc-step"><div class="pc-dot" style="color:var(--fiqh);border-color:rgba(96,165,250,0.3);background:rgba(96,165,250,0.04)">🎓</div><div class="pc-slbl">Diplôme</div></div>
+        </div></div></div>
+        <div class="pc-meta"><div class="pc-mi"><strong>52</strong>Cours</div><div class="pc-mi"><strong>3 ans</strong>Durée</div><div class="pc-mi"><strong>1</strong>Certif.</div><div class="pc-mi"><strong>Bac</strong>Requis</div></div>
+        <div class="pc-footer"><span class="pc-certif">🏅 Certificat Daara Taysiroul Hassir</span><button class="pc-enroll" style="background:var(--fiqh);color:var(--bg-d)">S'inscrire</button></div>
+      </div>
+
+      <div class="pc">
+        <div class="pc-top"><div class="pc-stripe" style="background:var(--info)"></div>
+        <div class="pc-h"><span class="pc-ico">🖥️🌿</span><span class="pc-badge" style="color:var(--info);border-color:rgba(74,222,128,0.3)">BTS · 2 ans</span>
+        <div class="pc-title">BTS Développement Web &amp; Mobile</div>
+        <div class="pc-sub">HTML/CSS, JS, React, Node.js, bases de données, cloud. BTS professionnel avec 6 mois de stage garanti chez un partenaire islamique. 95% d'emploi.</div>
+        <div class="pc-steps">
+          <div class="pc-step"><div class="pc-dot" style="color:var(--info);border-color:rgba(74,222,128,0.4);background:rgba(74,222,128,0.06)">1</div><div class="pc-slbl">Frontend &amp; UI/UX</div></div>
+          <div class="pc-step"><div class="pc-dot" style="color:var(--info);border-color:rgba(74,222,128,0.4);background:rgba(74,222,128,0.06)">2</div><div class="pc-slbl">Backend &amp; API</div></div>
+          <div class="pc-step"><div class="pc-dot" style="color:var(--info);border-color:rgba(74,222,128,0.4);background:rgba(74,222,128,0.06)">3</div><div class="pc-slbl">Stage 6 mois</div></div>
+          <div class="pc-step"><div class="pc-dot" style="color:var(--info);border-color:rgba(74,222,128,0.3);background:rgba(74,222,128,0.04)">🎓</div><div class="pc-slbl">BTS + Emploi</div></div>
+        </div></div></div>
+        <div class="pc-meta"><div class="pc-mi"><strong>44</strong>Cours</div><div class="pc-mi"><strong>2 ans</strong>Durée</div><div class="pc-mi"><strong>95%</strong>Emploi</div><div class="pc-mi"><strong>Bac</strong>Requis</div></div>
+        <div class="pc-footer"><span class="pc-certif">🏅 BTS certifié + Stage garanti</span><button class="pc-enroll" style="background:var(--info);color:var(--bg-d)">S'inscrire</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INSTRUCTEURS -->
+<section class="section inst-section">
+  <div class="s-inner">
+    <div style="text-align:center;margin-bottom:0">
+      <div class="eyelet" style="justify-content:center"><div class="el-line"></div><span class="el-txt">Maîtres &amp; enseignants</span><div class="el-line r"></div></div>
+      <h2 class="s-title" style="text-align:center">48 instructeurs <em>d'exception</em></h2>
+      <p style="color:var(--tm2);font-size:0.93rem;font-weight:300;max-width:480px;margin:10px auto 0;line-height:1.85">Des cheikhs certifiés Al-Azhar, des ingénieurs reconnus et des docteurs en sciences islamiques réunis sur une seule plateforme.</p>
+    </div>
+    <div class="inst-grid">
+      <div class="inst-card"><div class="inst-av"><div class="inst-av-ring"></div>📖<div class="inst-badge-ico">🏅</div></div><div class="inst-name">Sh. Abdou Aziz Mbaye</div><div class="inst-title">Maître Tajwid &amp; Hifz</div><div class="inst-spec">Qari certifié · Al-Azhar · 22 ans · Ijaza en 10 qira'at</div><div class="inst-stats"><div class="inst-stat"><strong>8.2k</strong>Étudiants</div><div class="inst-stat"><strong>4.9⭐</strong>Note</div><div class="inst-stat"><strong>12</strong>Cours</div></div></div>
+      <div class="inst-card"><div class="inst-av"><div class="inst-av-ring"></div>💻<div class="inst-badge-ico">🔬</div></div><div class="inst-name">Dr. Ibrahima Cissé</div><div class="inst-title">Dir. département Informatique</div><div class="inst-spec">PhD Informatique UCAD · IA &amp; Systèmes · Ex-Google Africa</div><div class="inst-stats"><div class="inst-stat"><strong>6.1k</strong>Étudiants</div><div class="inst-stat"><strong>4.8⭐</strong>Note</div><div class="inst-stat"><strong>9</strong>Cours</div></div></div>
+      <div class="inst-card"><div class="inst-av"><div class="inst-av-ring"></div>⚖️<div class="inst-badge-ico">🕌</div></div><div class="inst-name">Dr. Moustapha Kane</div><div class="inst-title">Professeur Fiqh &amp; Sharia</div><div class="inst-spec">PhD Sharia · Médine · Spécialiste Fiqh muamalat numérique</div><div class="inst-stats"><div class="inst-stat"><strong>3.4k</strong>Étudiants</div><div class="inst-stat"><strong>4.9⭐</strong>Note</div><div class="inst-stat"><strong>8</strong>Cours</div></div></div>
+      <div class="inst-card"><div class="inst-av"><div class="inst-av-ring"></div>🤖<div class="inst-badge-ico">🌟</div></div><div class="inst-name">Dr. Aminata Diallo</div><div class="inst-title">Chercheuse IA &amp; Éthique</div><div class="inst-spec">PhD IA · INRIA Paris · Comité ONU IA éthique · HalalAI</div><div class="inst-stats"><div class="inst-stat"><strong>2.1k</strong>Étudiants</div><div class="inst-stat"><strong>4.8⭐</strong>Note</div><div class="inst-stat"><strong>6</strong>Cours</div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- AVIS -->
+<section class="section avis-section">
+  <div class="s-inner">
+    <div style="text-align:center;margin-bottom:44px">
+      <div class="eyelet" style="justify-content:center"><div class="el-line"></div><span class="el-txt">Témoignages apprenants</span><div class="el-line r"></div></div>
+      <h2 class="s-title" style="text-align:center">Ce que disent nos <em>12 000 apprenants</em></h2>
+    </div>
+    <div class="avis-global">
+      <div><div class="avis-big">4.8</div><div class="avis-stars">⭐⭐⭐⭐⭐</div><div class="avis-cnt">Basé sur 8 420 avis vérifiés</div></div>
+      <div class="avis-bars">
+        <div class="avis-br"><div class="avis-br-lbl">5 ★</div><div class="avis-br-track"><div class="avis-br-fill" style="width:74%"></div></div><div class="avis-br-c">74%</div></div>
+        <div class="avis-br"><div class="avis-br-lbl">4 ★</div><div class="avis-br-track"><div class="avis-br-fill" style="width:18%"></div></div><div class="avis-br-c">18%</div></div>
+        <div class="avis-br"><div class="avis-br-lbl">3 ★</div><div class="avis-br-track"><div class="avis-br-fill" style="width:5%"></div></div><div class="avis-br-c">5%</div></div>
+        <div class="avis-br"><div class="avis-br-lbl">2 ★</div><div class="avis-br-track"><div class="avis-br-fill" style="width:2%"></div></div><div class="avis-br-c">2%</div></div>
+        <div class="avis-br"><div class="avis-br-lbl">1 ★</div><div class="avis-br-track"><div class="avis-br-fill" style="width:1%"></div></div><div class="avis-br-c">1%</div></div>
+      </div>
+      <div style="flex-shrink:0;padding:0 16px;text-align:center"><div style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--white);font-weight:700;margin-bottom:4px">Certifié qualité</div><div style="font-size:0.73rem;color:var(--tm3);line-height:1.6;max-width:170px">Avis vérifiés — minimum 30% du cours terminé</div></div>
+    </div>
+    <div class="avis-grid">
+      <div class="avis-card"><div class="avis-top"><div class="avis-av">🇸🇳</div><div><div class="avis-an">Moussa Dieng, Dakar</div><div class="avis-co">Mémorisation Accélérée Coran</div></div><div class="avis-st">⭐⭐⭐⭐⭐</div></div><div class="avis-text">J'ai mémorisé 5 juz en 3 mois grâce à QuranCode. La méthode de répétitions espacées est révolutionnaire. Le cheikh Mbaye corrige chaque faute avec une douceur et une précision rares.</div><div class="avis-date">Publié le 15 janvier 2025</div></div>
+      <div class="avis-card"><div class="avis-top"><div class="avis-av">🇬🇳</div><div><div class="avis-an">Oumar Kouyaté, Conakry</div><div class="avis-co">Python pour l'IslamTech</div></div><div class="avis-st">⭐⭐⭐⭐⭐</div></div><div class="avis-text">Depuis la Guinée, une formation en ligne de cette qualité — je n'aurais jamais imaginé. Les projets pratiques (calculateur de zakat, app Coran) donnent du sens à chaque ligne de code écrite.</div><div class="avis-date">Publié le 3 février 2025</div></div>
+      <div class="avis-card"><div class="avis-top"><div class="avis-av">🇫🇷</div><div><div class="avis-an">Kenza Benali, Lyon</div><div class="avis-co">Arabe Classique Intensif</div></div><div class="avis-st">⭐⭐⭐⭐⭐</div></div><div class="avis-text">Ustaza Khadija est une pédagogue hors pair. En 6 mois, je lis le Coran sans voyelles. La correction vocale intégrée fait toute la différence — on progresse sans attendre une réponse du prof.</div><div class="avis-date">Publié le 20 janvier 2025</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PLANS -->
+<section class="section plans-section" id="plans">
+  <div class="s-inner">
+    <div style="text-align:center;margin-bottom:44px">
+      <div class="eyelet" style="justify-content:center"><div class="el-line"></div><span class="el-txt">Accès &amp; tarifs</span><div class="el-line r"></div></div>
+      <h2 class="s-title" style="text-align:center">Choisissez votre <em>formule</em></h2>
+      <p style="color:var(--tm2);font-size:0.93rem;font-weight:300;max-width:480px;margin:12px auto 0;line-height:1.85">Accès gratuit pour explorer, abonnements flexibles pour progresser, plans institutionnels pour les établissements islamiques.</p>
+    </div>
+    <div class="plans-layout">
+      <div class="plan">
+        <div class="plan-badge">Gratuit</div>
+        <div class="plan-name">Explorateur</div>
+        <div class="plan-price">0 FCFA</div>
+        <div class="plan-period">Pour toujours · Sans carte bancaire</div>
+        <div class="plan-desc">Découvrez la plateforme et accédez aux premiers modules de chaque cours. Idéal pour tester avant de s'engager.</div>
+        <div class="plan-feats">
+          <div class="pf"><span class="pf-yes">✓</span>3 premières leçons de chaque cours</div>
+          <div class="pf"><span class="pf-yes">✓</span>5 cours complets gratuits sélectionnés</div>
+          <div class="pf"><span class="pf-yes">✓</span>Quiz basiques et exercices</div>
+          <div class="pf"><span class="pf-yes">✓</span>Forum communautaire</div>
+          <div class="pf"><span class="pf-no">✗</span><span class="pf-no-text">Certificats de completion</span></div>
+          <div class="pf"><span class="pf-no">✗</span><span class="pf-no-text">Accès hors ligne mobile</span></div>
+          <div class="pf"><span class="pf-no">✗</span><span class="pf-no-text">Correction personnalisée par un prof</span></div>
+        </div>
+        <button class="plan-cta" style="background:transparent;border:1px solid var(--border);color:var(--tm2)">Commencer gratuitement</button>
+      </div>
+
+      <div class="plan featured">
+        <div class="plan-badge" style="background:rgba(200,169,75,0.18);color:var(--gold-l)">⭐ Recommandé</div>
+        <div class="plan-name">Étudiant Taysiroul Hassir</div>
+        <div class="plan-price" style="color:var(--gold-xl)">15 000</div>
+        <div class="plan-period">FCFA / mois · Annulation à tout moment</div>
+        <div class="plan-desc">Accès complet à toute la plateforme. Conçu pour les apprenants sérieux qui veulent progresser vite et obtenir leurs certificats reconnus.</div>
+        <div class="plan-feats">
+          <div class="pf"><span class="pf-yes">✓</span>Accès illimité aux 320+ cours</div>
+          <div class="pf"><span class="pf-yes">✓</span>Tous les certificats de completion</div>
+          <div class="pf"><span class="pf-yes">✓</span>Quiz adaptatifs par IA illimités</div>
+          <div class="pf"><span class="pf-yes">✓</span>Accès hors ligne sur mobile</div>
+          <div class="pf"><span class="pf-yes">✓</span>Correction hebdomadaire par un instructeur</div>
+          <div class="pf"><span class="pf-yes">✓</span>Tableau de bord de progression complet</div>
+          <div class="pf"><span class="pf-yes">✓</span>Accès aux sessions live mensuelles</div>
+        </div>
+        <button class="plan-cta" style="background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--bg-d)">S'abonner maintenant</button>
+      </div>
+
+      <div class="plan">
+        <div class="plan-badge">Institution</div>
+        <div class="plan-name">Établissement</div>
+        <div class="plan-price" style="color:var(--gold-l)">Sur devis</div>
+        <div class="plan-period">Tarif dégressif · À partir de 10 apprenants</div>
+        <div class="plan-desc">Pour les écoles islamiques, mosquées, associations et entreprises. Tableau de bord administrateur, suivi de cohorte, contenu personnalisable.</div>
+        <div class="plan-feats">
+          <div class="pf"><span class="pf-yes">✓</span>Tout le plan Étudiant pour chaque membre</div>
+          <div class="pf"><span class="pf-yes">✓</span>Dashboard administrateur dédié</div>
+          <div class="pf"><span class="pf-yes">✓</span>Rapports de progression par cohorte</div>
+          <div class="pf"><span class="pf-yes">✓</span>Contenu personnalisable &amp; brandé</div>
+          <div class="pf"><span class="pf-yes">✓</span>Formations live privées sur mesure</div>
+          <div class="pf"><span class="pf-yes">✓</span>Gestionnaire de compte dédié</div>
+          <div class="pf"><span class="pf-yes">✓</span>Certificats co-brandés institution</div>
+        </div>
+        <button class="plan-cta" style="background:transparent;border:1px solid rgba(200,169,75,0.3);color:var(--gold)">Demander un devis</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section">
+  <div class="cta-glow"></div>
+  <div class="cta-rings"><div class="cta-ring"></div><div class="cta-ring"></div><div class="cta-ring"></div></div>
+  <div class="cta-inner">
+    <span class="cta-ar">طَلَبُ العِلمِ فَرِيضَةٌ عَلَى كُلِّ مُسلِم</span>
+    <span class="cta-ar-fr">« La recherche du savoir est une obligation pour tout musulman » — Hadith</span>
+    <div class="cta-line"></div>
+    <h2>Commencez votre parcours <em>aujourd'hui</em></h2>
+    <p>12 000 apprenants dans 18 pays apprennent déjà avec Daara Taysiroul Hassir. Rejoignez une communauté qui croit que l'excellence islamique et l'excellence technologique se renforcent mutuellement.</p>
+    <div class="cta-btns">
+      <a href="daara_taysiroul_hassir_elearning.html" class="btn-gold">Accéder à la plateforme</a>
+      <a href="daara_taysiroul_hassir_inscription.html" class="btn-outline">Commencer gratuitement</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;text-decoration:none;margin-bottom:4px">
+          <div style="width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(200,169,75,0.08);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;">🕌</div>
+          <div><span style="font-family:'Amiri',serif;color:var(--gold);font-size:1.1rem;display:block;">دار تيسير العسير</span><span style="color:var(--tm3);font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;display:block;">DAARA TAYSIROUL HASSIR</span></div>
+        </div>
+        <div class="footer-brand-ar">نُورٌ عَلَى نُور</div>
+        <p class="footer-brand-p">Lumière sur Lumière. Former les bâtisseurs de l'Afrique numérique dans la tradition islamique sénégalaise depuis 2004.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Cours phares</h4>
+        <ul>
+          <li><a href="daara_taysiroul_hassir_elearning.html">📖 Tajwid complet</a></li>
+          <li><a href="daara_taysiroul_hassir_elearning.html">🐍 Python IslamTech</a></li>
+          <li><a href="daara_taysiroul_hassir_elearning.html">⚖️ Fiqh numérique</a></li>
+          <li><a href="daara_taysiroul_hassir_elearning.html">✒️ Arabe classique</a></li>
+          <li><a href="daara_taysiroul_hassir_elearning.html">🤖 IA &amp; Maqasid</a></li>
+          <li><a href="daara_taysiroul_hassir_elearning.html">🗺️ QGIS Afrique</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Parcours</h4>
+        <ul>
+          <li><a href="daara_taysiroul_hassir_elearning.html">📖💻 Hafiz &amp; Ingénieur</a></li>
+          <li><a href="daara_taysiroul_hassir_elearning.html">🤖 Master IA islamique</a></li>
+          <li><a href="daara_taysiroul_hassir_elearning.html">⚖️ Sciences islamiques</a></li>
+          <li><a href="daara_taysiroul_hassir_elearning.html">🖥️ BTS Web &amp; Mobile</a></li>
+          <li><a href="daara_taysiroul_hassir_elearning.html">Tous les parcours →</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="daara_taysiroul_hassir_programmes.html">Programmes</a></li>
+          <li><a href="daara_taysiroul_hassir_vie_associative.html">Vie associative</a></li>
+          <li><a href="daara_taysiroul_hassir_actualites.html">Actualités</a></li>
+          <li><a href="daara_taysiroul_hassir_contact.html">Contact</a></li>
+          <li><a href="#plans">Tarifs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Daara Taysiroul Hassir — École Coranique Moderne du Sénégal. Tous droits réservés.</p>
+      <span>بِسْمِ اللَّه</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script/daara_taysiroul_hassir_elearning.js" defer>
+</script>
+
+<script src="common.js" defer></script>
+</body>
+</html>
+
+
+
+
