@@ -911,7 +911,10 @@ footer {
     grid-template-columns: repeat(2, 1fr);
 }
 
-  .prog-footer { flex-direction: column; align-items: flex-start; }
+  .prog-footer { 
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
 
   .footer-bottom {
     border-top: 1px solid rgba(255,255,255,0.05);
@@ -923,3 +926,11 @@ footer {
     gap: 10px;
 }
 }
+
+/* Inline styles migrated from daara_taysiroul_hassir_programmes.html */
+.daara-taysiroul-hassir-programmes-inl-001{position:relative;z-index:1;}
+.daara-taysiroul-hassir-programmes-inl-002{background:var(--bg-dark);}
+.daara-taysiroul-hassir-programmes-inl-003{border-color:rgba(200,169,75,0.3);}
+.daara-taysiroul-hassir-programmes-inl-004{color:var(--gold-light);}
+.daara-taysiroul-hassir-programmes-inl-005{border-color:var(--gold);color:var(--gold);}
+.daara-taysiroul-hassir-programmes-inl-006{margin-bottom:4px;}

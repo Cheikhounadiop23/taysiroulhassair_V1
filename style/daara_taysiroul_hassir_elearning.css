@@ -438,3 +438,100 @@ footer{background:#060c08;border-top:1px solid var(--border);padding:60px 5% 32p
     grid-template-columns: repeat(2, 1fr);
 }
 }
+
+/* Inline styles migrated from daara_taysiroul_hassir_elearning.html */
+.daara-taysiroul-hassir-elearning-inl-001{background:rgba(255,80,80,0.4);}
+.daara-taysiroul-hassir-elearning-inl-002{background:rgba(255,200,0,0.4);}
+.daara-taysiroul-hassir-elearning-inl-003{background:rgba(74,222,128,0.4);}
+.daara-taysiroul-hassir-elearning-inl-004{font-size:0.58rem;color:rgba(200,169,75,0.4);margin-left:8px;letter-spacing:1px;}
+.daara-taysiroul-hassir-elearning-inl-005{width:75%;}
+.daara-taysiroul-hassir-elearning-inl-006{width:55%;}
+.daara-taysiroul-hassir-elearning-inl-007{margin-bottom:32px;}
+.daara-taysiroul-hassir-elearning-inl-008{background:linear-gradient(135deg,#12200a,#080f05);}
+.daara-taysiroul-hassir-elearning-inl-009{background:radial-gradient(ellipse,rgba(200,169,75,0.15),transparent 65%);}
+.daara-taysiroul-hassir-elearning-inl-010{color:var(--coran);border-color:rgba(200,169,75,0.3);background:rgba(200,169,75,0.06);}
+.daara-taysiroul-hassir-elearning-inl-011{color:var(--coran);}
+.daara-taysiroul-hassir-elearning-inl-012{width:78%;background:linear-gradient(90deg,var(--coran),#e6c97a);}
+.daara-taysiroul-hassir-elearning-inl-013{color:var(--coran);border-color:rgba(200,169,75,0.3);}
+.daara-taysiroul-hassir-elearning-inl-014{background:linear-gradient(135deg,#0a1a0a,#050d05);}
+.daara-taysiroul-hassir-elearning-inl-015{background:radial-gradient(ellipse,rgba(74,222,128,0.15),transparent 65%);}
+.daara-taysiroul-hassir-elearning-inl-016{color:var(--info);border-color:rgba(74,222,128,0.3);background:rgba(74,222,128,0.06);}
+.daara-taysiroul-hassir-elearning-inl-017{color:var(--info);}
+.daara-taysiroul-hassir-elearning-inl-018{width:52%;background:linear-gradient(90deg,var(--info),#86efac);}
+.daara-taysiroul-hassir-elearning-inl-019{color:var(--info);border-color:rgba(74,222,128,0.3);}
+.daara-taysiroul-hassir-elearning-inl-020{background:linear-gradient(135deg,#0a1015,#06090e);}
+.daara-taysiroul-hassir-elearning-inl-021{background:radial-gradient(ellipse,rgba(96,165,250,0.15),transparent 65%);}
+.daara-taysiroul-hassir-elearning-inl-022{color:var(--fiqh);border-color:rgba(96,165,250,0.3);background:rgba(96,165,250,0.06);}
+.daara-taysiroul-hassir-elearning-inl-023{color:var(--fiqh);}
+.daara-taysiroul-hassir-elearning-inl-024{width:34%;background:linear-gradient(90deg,var(--fiqh),#93c5fd);}
+.daara-taysiroul-hassir-elearning-inl-025{color:var(--fiqh);border-color:rgba(96,165,250,0.3);}
+.daara-taysiroul-hassir-elearning-inl-026{background:linear-gradient(135deg,#180a0f,#0e0608);}
+.daara-taysiroul-hassir-elearning-inl-027{background:radial-gradient(ellipse,rgba(244,114,182,0.12),transparent 65%);}
+.daara-taysiroul-hassir-elearning-inl-028{color:var(--arabe);border-color:rgba(244,114,182,0.3);background:rgba(244,114,182,0.06);}
+.daara-taysiroul-hassir-elearning-inl-029{color:var(--arabe);}
+.daara-taysiroul-hassir-elearning-inl-030{width:61%;background:linear-gradient(90deg,var(--arabe),#fbcfe8);}
+.daara-taysiroul-hassir-elearning-inl-031{color:var(--arabe);border-color:rgba(244,114,182,0.3);}
+.daara-taysiroul-hassir-elearning-inl-032{background:linear-gradient(135deg,#0e0a18,#08060f);}
+.daara-taysiroul-hassir-elearning-inl-033{background:radial-gradient(ellipse,rgba(167,139,250,0.15),transparent 65%);}
+.daara-taysiroul-hassir-elearning-inl-034{color:var(--ia);border-color:rgba(167,139,250,0.3);background:rgba(167,139,250,0.06);}
+.daara-taysiroul-hassir-elearning-inl-035{color:var(--ia);}
+.daara-taysiroul-hassir-elearning-inl-036{width:29%;background:linear-gradient(90deg,var(--ia),#c4b5fd);}
+.daara-taysiroul-hassir-elearning-inl-037{color:var(--ia);border-color:rgba(167,139,250,0.3);}
+.daara-taysiroul-hassir-elearning-inl-038{background:linear-gradient(135deg,#15100a,#0d0905);}
+.daara-taysiroul-hassir-elearning-inl-039{background:radial-gradient(ellipse,rgba(251,146,60,0.12),transparent 65%);}
+.daara-taysiroul-hassir-elearning-inl-040{color:var(--geo);border-color:rgba(251,146,60,0.3);background:rgba(251,146,60,0.06);}
+.daara-taysiroul-hassir-elearning-inl-041{color:var(--geo);}
+.daara-taysiroul-hassir-elearning-inl-042{width:45%;background:linear-gradient(90deg,var(--geo),#fdba74);}
+.daara-taysiroul-hassir-elearning-inl-043{color:var(--geo);border-color:rgba(251,146,60,0.3);}
+.daara-taysiroul-hassir-elearning-inl-044{text-align:center;margin-top:32px;}
+.daara-taysiroul-hassir-elearning-inl-045{margin-bottom:44px;}
+.daara-taysiroul-hassir-elearning-inl-046{display:flex;gap:12px;flex-wrap:wrap;}
+.daara-taysiroul-hassir-elearning-inl-047{font-size:0.7rem;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;}
+.daara-taysiroul-hassir-elearning-inl-048{color:var(--tajwid);}
+.daara-taysiroul-hassir-elearning-inl-049{color:var(--gold);}
+.daara-taysiroul-hassir-elearning-inl-050{background:rgba(200,169,75,0.05);border:1px solid var(--border);padding:12px 14px;font-size:0.78rem;color:var(--tm2);line-height:1.7;}
+.daara-taysiroul-hassir-elearning-inl-051{color:var(--gold-l);}
+.daara-taysiroul-hassir-elearning-inl-052{font-family:'Amiri',serif;color:var(--gold-l);font-size:1.1rem;}
+.daara-taysiroul-hassir-elearning-inl-053{width:35%;background:linear-gradient(90deg,var(--coran),#e6c97a);}
+.daara-taysiroul-hassir-elearning-inl-054{margin-top:10px;}
+.daara-taysiroul-hassir-elearning-inl-055{background:rgba(74,222,128,0.05);border:1px solid rgba(74,222,128,0.14);padding:11px 14px;font-size:0.78rem;color:rgba(74,222,128,0.8);margin-top:8px;}
+.daara-taysiroul-hassir-elearning-inl-056{color:var(--tm2);font-size:0.93rem;font-weight:300;max-width:480px;margin-top:10px;line-height:1.85;}
+.daara-taysiroul-hassir-elearning-inl-057{background:var(--coran);}
+.daara-taysiroul-hassir-elearning-inl-058{color:var(--coran);border-color:rgba(200,169,75,0.4);background:rgba(200,169,75,0.06);}
+.daara-taysiroul-hassir-elearning-inl-059{color:var(--coran);border-color:rgba(200,169,75,0.3);background:rgba(200,169,75,0.04);}
+.daara-taysiroul-hassir-elearning-inl-060{background:var(--coran);color:var(--bg-d);}
+.daara-taysiroul-hassir-elearning-inl-061{background:var(--ia);}
+.daara-taysiroul-hassir-elearning-inl-062{color:var(--ia);border-color:rgba(167,139,250,0.4);background:rgba(167,139,250,0.06);}
+.daara-taysiroul-hassir-elearning-inl-063{color:var(--ia);border-color:rgba(167,139,250,0.3);background:rgba(167,139,250,0.04);}
+.daara-taysiroul-hassir-elearning-inl-064{background:var(--ia);color:var(--bg-d);}
+.daara-taysiroul-hassir-elearning-inl-065{background:var(--fiqh);}
+.daara-taysiroul-hassir-elearning-inl-066{color:var(--fiqh);border-color:rgba(96,165,250,0.4);background:rgba(96,165,250,0.06);}
+.daara-taysiroul-hassir-elearning-inl-067{color:var(--fiqh);border-color:rgba(96,165,250,0.3);background:rgba(96,165,250,0.04);}
+.daara-taysiroul-hassir-elearning-inl-068{background:var(--fiqh);color:var(--bg-d);}
+.daara-taysiroul-hassir-elearning-inl-069{background:var(--info);}
+.daara-taysiroul-hassir-elearning-inl-070{color:var(--info);border-color:rgba(74,222,128,0.4);background:rgba(74,222,128,0.06);}
+.daara-taysiroul-hassir-elearning-inl-071{color:var(--info);border-color:rgba(74,222,128,0.3);background:rgba(74,222,128,0.04);}
+.daara-taysiroul-hassir-elearning-inl-072{background:var(--info);color:var(--bg-d);}
+.daara-taysiroul-hassir-elearning-inl-073{text-align:center;margin-bottom:0;}
+.daara-taysiroul-hassir-elearning-inl-074{justify-content:center;}
+.daara-taysiroul-hassir-elearning-inl-075{text-align:center;}
+.daara-taysiroul-hassir-elearning-inl-076{color:var(--tm2);font-size:0.93rem;font-weight:300;max-width:480px;margin:10px auto 0;line-height:1.85;}
+.daara-taysiroul-hassir-elearning-inl-077{text-align:center;margin-bottom:44px;}
+.daara-taysiroul-hassir-elearning-inl-078{width:74%;}
+.daara-taysiroul-hassir-elearning-inl-079{width:18%;}
+.daara-taysiroul-hassir-elearning-inl-080{width:5%;}
+.daara-taysiroul-hassir-elearning-inl-081{width:2%;}
+.daara-taysiroul-hassir-elearning-inl-082{width:1%;}
+.daara-taysiroul-hassir-elearning-inl-083{flex-shrink:0;padding:0 16px;text-align:center;}
+.daara-taysiroul-hassir-elearning-inl-084{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--white);font-weight:700;margin-bottom:4px;}
+.daara-taysiroul-hassir-elearning-inl-085{font-size:0.73rem;color:var(--tm3);line-height:1.6;max-width:170px;}
+.daara-taysiroul-hassir-elearning-inl-086{color:var(--tm2);font-size:0.93rem;font-weight:300;max-width:480px;margin:12px auto 0;line-height:1.85;}
+.daara-taysiroul-hassir-elearning-inl-087{background:transparent;border:1px solid var(--border);color:var(--tm2);}
+.daara-taysiroul-hassir-elearning-inl-088{background:rgba(200,169,75,0.18);color:var(--gold-l);}
+.daara-taysiroul-hassir-elearning-inl-089{color:var(--gold-xl);}
+.daara-taysiroul-hassir-elearning-inl-090{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--bg-d);}
+.daara-taysiroul-hassir-elearning-inl-091{background:transparent;border:1px solid rgba(200,169,75,0.3);color:var(--gold);}
+.daara-taysiroul-hassir-elearning-inl-092{display:flex;align-items:center;gap:12px;text-decoration:none;margin-bottom:4px;}
+.daara-taysiroul-hassir-elearning-inl-093{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(200,169,75,0.08);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+.daara-taysiroul-hassir-elearning-inl-094{font-family:'Amiri',serif;color:var(--gold);font-size:1.1rem;display:block;}
+.daara-taysiroul-hassir-elearning-inl-095{color:var(--tm3);font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;display:block;}

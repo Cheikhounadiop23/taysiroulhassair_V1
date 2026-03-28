@@ -410,3 +410,23 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(6,12,8,0.97
   .form-nav{flex-direction:column;align-items:stretch;}
   .btn-next,.btn-prev{justify-content:center;}
 }
+
+/* Inline styles migrated from daara_taysiroul_hassir_inscription.html */
+.daara-taysiroul-hassir-inscription-inl-001{color:var(--gold);}
+.daara-taysiroul-hassir-inscription-inl-002{border-color:var(--gold);}
+.daara-taysiroul-hassir-inscription-inl-003{border-color:rgba(200,169,75,0.3);background:rgba(200,169,75,0.08);}
+.daara-taysiroul-hassir-inscription-inl-004{width:10%;}
+.daara-taysiroul-hassir-inscription-inl-005{color:var(--daara-c);border-color:rgba(200,169,75,0.3);}
+.daara-taysiroul-hassir-inscription-inl-006{color:var(--elearn-c);border-color:rgba(74,222,128,0.3);}
+.daara-taysiroul-hassir-inscription-inl-007{color:var(--asso-c);border-color:rgba(96,165,250,0.3);}
+.daara-taysiroul-hassir-inscription-inl-008{color:var(--partner-c);border-color:rgba(167,139,250,0.3);}
+.daara-taysiroul-hassir-inscription-inl-009{display:none;}
+.daara-taysiroul-hassir-inscription-inl-010{flex-wrap:wrap;}
+.daara-taysiroul-hassir-inscription-inl-011{flex:initial;padding:8px 14px;}
+.daara-taysiroul-hassir-inscription-inl-012{color:var(--tm3);}
+.daara-taysiroul-hassir-inscription-inl-013{font-size:0.65rem;color:var(--tm3);letter-spacing:0;}
+.daara-taysiroul-hassir-inscription-inl-014{background:rgba(200,169,75,0.04);border:1px solid var(--border);padding:14px 18px;font-size:0.8rem;color:var(--tm2);line-height:1.7;}
+.daara-taysiroul-hassir-inscription-inl-015{color:var(--gold-l);}
+.daara-taysiroul-hassir-inscription-inl-016{margin-bottom:20px;}
+.daara-taysiroul-hassir-inscription-inl-017{font-style:italic;max-width:360px;font-size:0.78rem;}
+.daara-taysiroul-hassir-inscription-inl-018{margin-top:20px;}

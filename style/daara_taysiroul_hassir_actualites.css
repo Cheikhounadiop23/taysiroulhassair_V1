@@ -811,3 +811,24 @@ footer{background:#060c08;border-top:1px solid var(--border);padding:60px 5% 32p
     grid-template-columns: repeat(2, 1fr);
 }
 }
+
+/* Inline styles migrated from daara_taysiroul_hassir_actualites.html */
+.daara-taysiroul-hassir-actualites-inl-001{background:radial-gradient(ellipse,rgba(180,100,220,0.08),transparent 70%);}
+.daara-taysiroul-hassir-actualites-inl-002{background:radial-gradient(ellipse,rgba(200,169,75,0.1),transparent 65%);}
+.daara-taysiroul-hassir-actualites-inl-003{color:var(--tm2);font-size:0.93rem;font-weight:300;margin-top:10px;max-width:440px;line-height:1.8;}
+.daara-taysiroul-hassir-actualites-inl-004{font-size:0.65rem;color:var(--tm3);}
+.daara-taysiroul-hassir-actualites-inl-005{margin-bottom:40px;}
+.daara-taysiroul-hassir-actualites-inl-006{display:flex;gap:12px;flex-wrap:wrap;}
+.daara-taysiroul-hassir-actualites-inl-007{margin-bottom:32px;}
+.daara-taysiroul-hassir-actualites-inl-008{background:var(--gold);}
+.daara-taysiroul-hassir-actualites-inl-009{background:rgba(100,200,150,0.7);}
+.daara-taysiroul-hassir-actualites-inl-010{margin-top:14px;background:var(--bg-c);border:1px solid var(--border);}
+.daara-taysiroul-hassir-actualites-inl-011{padding:14px 18px;border-bottom:1px solid var(--border);background:rgba(200,169,75,0.04);}
+.daara-taysiroul-hassir-actualites-inl-012{font-size:0.65rem;color:var(--tm3);letter-spacing:1.5px;text-transform:uppercase;}
+.daara-taysiroul-hassir-actualites-inl-013{padding:14px 18px;border-bottom:1px solid rgba(255,255,255,0.04);}
+.daara-taysiroul-hassir-actualites-inl-014{font-size:0.65rem;color:var(--gold);margin-bottom:3px;}
+.daara-taysiroul-hassir-actualites-inl-015{font-size:0.82rem;color:var(--tm);line-height:1.35;}
+.daara-taysiroul-hassir-actualites-inl-016{padding:14px 18px;}
+.daara-taysiroul-hassir-actualites-inl-017{display:flex;flex-direction:column;gap:12px;align-items:flex-start;}
+.daara-taysiroul-hassir-actualites-inl-018{color:var(--tm2);font-size:0.93rem;font-weight:300;max-width:480px;margin-top:10px;line-height:1.85;}
+.daara-taysiroul-hassir-actualites-inl-019{margin-bottom:4px;}

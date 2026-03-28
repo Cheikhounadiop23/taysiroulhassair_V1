@@ -1,0 +1,328 @@
+const API_BASE = window.__API_BASE__ || 'http://127.0.0.1:8000';
+const STORAGE_TOKEN_KEY = 'taysir_admin_token';
+const STATUS_CLASSES = [
+  'status-new',
+  'status-reviewing',
+  'status-pending_documents',
+  'status-accepted',
+  'status-rejected'
+];
+
+const state = {
+  token: '',
+  dossiers: [],
+  filtered: [],
+  selectedReference: ''
+};
+
+const el = {
+  token: document.getElementById('admin-token'),
+  saveTokenBtn: document.getElementById('save-token-btn'),
+  refreshBtn: document.getElementById('refresh-btn'),
+  search: document.getElementById('search-input'),
+  statusFilter: document.getElementById('status-filter'),
+  parcoursFilter: document.getElementById('parcours-filter'),
+  globalMessage: document.getElementById('global-message'),
+  tbody: document.getElementById('dossiers-tbody'),
+  detailEmpty: document.getElementById('detail-empty'),
+  detailContent: document.getElementById('detail-content'),
+  detailRef: document.getElementById('detail-ref'),
+  detailStatusChip: document.getElementById('detail-status-chip'),
+  detailName: document.getElementById('detail-name'),
+  detailEmail: document.getElementById('detail-email'),
+  detailPhone: document.getElementById('detail-phone'),
+  detailParcours: document.getElementById('detail-parcours'),
+  detailCreated: document.getElementById('detail-created'),
+  detailUpdated: document.getElementById('detail-updated'),
+  detailFiles: document.getElementById('detail-files'),
+  detailPayload: document.getElementById('detail-payload'),
+  detailStatusSelect: document.getElementById('detail-status-select'),
+  detailNote: document.getElementById('detail-note'),
+  statusForm: document.getElementById('status-form'),
+  statusSubmitBtn: document.getElementById('status-submit-btn'),
+  detailMessage: document.getElementById('detail-message')
+};
+
+function formatDate(iso) {
+  if (!iso) return '-';
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return new Intl.DateTimeFormat('fr-FR', {
+    dateStyle: 'medium',
+    timeStyle: 'short'
+  }).format(date);
+}
+
+function showBoxMessage(node, message, type) {
+  if (!node) return;
+  node.hidden = false;
+  node.className = type === 'error' ? 'global-message msg-error' : 'global-message msg-success';
+  if (node.id === 'detail-message') {
+    node.className = type === 'error' ? 'detail-message msg-error' : 'detail-message msg-success';
+  }
+  node.textContent = message;
+}
+
+function hideBoxMessage(node) {
+  if (!node) return;
+  node.hidden = true;
+  node.textContent = '';
+}
+
+function getAdminHeaders(includeJson) {
+  const headers = {};
+  if (state.token) headers['X-Admin-Token'] = state.token;
+  if (includeJson) headers['Content-Type'] = 'application/json';
+  return headers;
+}
+
+async function apiGet(path) {
+  const response = await fetch(API_BASE + path, {
+    headers: getAdminHeaders(false)
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data?.error?.message || 'Erreur API');
+  }
+  return data;
+}
+
+async function apiPost(path, payload) {
+  const response = await fetch(API_BASE + path, {
+    method: 'POST',
+    headers: getAdminHeaders(true),
+    body: JSON.stringify(payload)
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data?.error?.message || 'Erreur API');
+  }
+  return data;
+}
+
+function hydrateParcoursFilter() {
+  const current = el.parcoursFilter.value;
+  const values = Array.from(new Set(state.dossiers.map((item) => item.parcours).filter(Boolean))).sort();
+  el.parcoursFilter.innerHTML = '<option value="">Tous</option>';
+  values.forEach((value) => {
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = value;
+    el.parcoursFilter.appendChild(option);
+  });
+  if (values.includes(current)) {
+    el.parcoursFilter.value = current;
+  }
+}
+
+function applyFilters() {
+  const term = (el.search.value || '').trim().toLowerCase();
+  const status = el.statusFilter.value;
+  const parcours = el.parcoursFilter.value;
+
+  state.filtered = state.dossiers.filter((item) => {
+    if (status && item.status !== status) return false;
+    if (parcours && item.parcours !== parcours) return false;
+    if (!term) return true;
+
+    const haystack = [
+      item.reference,
+      item.fullName,
+      item.email,
+      item.parcours,
+      item.status
+    ].join(' ').toLowerCase();
+
+    return haystack.includes(term);
+  });
+}
+
+function createStatusChip(statusText) {
+  const status = statusText || 'new';
+  const chip = document.createElement('span');
+  chip.className = 'status-chip status-' + status;
+  chip.textContent = status;
+  return chip;
+}
+
+function renderDossiersTable() {
+  el.tbody.innerHTML = '';
+  if (state.filtered.length === 0) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td colspan="6">Aucun dossier.</td>';
+    el.tbody.appendChild(tr);
+    return;
+  }
+
+  state.filtered.forEach((item) => {
+    const tr = document.createElement('tr');
+
+    const refTd = document.createElement('td');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'row-btn';
+    btn.textContent = item.reference;
+    btn.addEventListener('click', () => loadDetail(item.reference));
+    refTd.appendChild(btn);
+    tr.appendChild(refTd);
+
+    const candidateTd = document.createElement('td');
+    candidateTd.textContent = item.fullName || '-';
+    tr.appendChild(candidateTd);
+
+    const parcoursTd = document.createElement('td');
+    parcoursTd.textContent = item.parcours || '-';
+    tr.appendChild(parcoursTd);
+
+    const statusTd = document.createElement('td');
+    statusTd.appendChild(createStatusChip(item.status));
+    tr.appendChild(statusTd);
+
+    const filesTd = document.createElement('td');
+    filesTd.textContent = String(item.fileCount || 0);
+    tr.appendChild(filesTd);
+
+    const dateTd = document.createElement('td');
+    dateTd.textContent = formatDate(item.createdAt);
+    tr.appendChild(dateTd);
+
+    el.tbody.appendChild(tr);
+  });
+}
+
+function renderFiles(files) {
+  el.detailFiles.innerHTML = '';
+  if (!Array.isArray(files) || files.length === 0) {
+    el.detailFiles.textContent = 'Aucun fichier.';
+    return;
+  }
+
+  files.forEach((file) => {
+    const card = document.createElement('div');
+    card.className = 'file-item';
+
+    const title = document.createElement('strong');
+    title.textContent = file.originalName || file.storedName || 'fichier';
+    card.appendChild(title);
+
+    const meta = document.createElement('div');
+    meta.className = 'file-meta';
+    meta.textContent = [
+      file.docKey || 'document',
+      file.contentType || 'n/a',
+      file.size ? (file.size + ' bytes') : 'taille n/a',
+      file.relativePath || ''
+    ].join(' · ');
+    card.appendChild(meta);
+
+    el.detailFiles.appendChild(card);
+  });
+}
+
+function renderDetail(item) {
+  el.detailEmpty.hidden = true;
+  el.detailContent.hidden = false;
+
+  el.detailRef.textContent = item.reference || '-';
+  el.detailStatusChip.textContent = item.status || 'new';
+  STATUS_CLASSES.forEach((cls) => el.detailStatusChip.classList.remove(cls));
+  el.detailStatusChip.classList.add('status-' + (item.status || 'new'));
+
+  el.detailName.textContent = item.fullName || '-';
+  el.detailEmail.textContent = item.email || '-';
+  el.detailPhone.textContent = item.telephone || '-';
+  el.detailParcours.textContent = item.parcours || '-';
+  el.detailCreated.textContent = formatDate(item.createdAt);
+  el.detailUpdated.textContent = formatDate(item.updatedAt);
+
+  el.detailStatusSelect.value = item.status || 'new';
+  el.detailNote.value = item.adminNote || '';
+  el.detailPayload.textContent = JSON.stringify(item.payload || {}, null, 2);
+  renderFiles(item.files || []);
+}
+
+async function loadDossiers() {
+  hideBoxMessage(el.globalMessage);
+  el.refreshBtn.disabled = true;
+  try {
+    const data = await apiGet('/api/admin/dossiers?limit=200');
+    state.dossiers = data.items || [];
+    hydrateParcoursFilter();
+    applyFilters();
+    renderDossiersTable();
+
+    if (state.selectedReference && state.dossiers.some((d) => d.reference === state.selectedReference)) {
+      await loadDetail(state.selectedReference);
+    }
+  } catch (error) {
+    showBoxMessage(el.globalMessage, String(error.message || error), 'error');
+  } finally {
+    el.refreshBtn.disabled = false;
+  }
+}
+
+async function loadDetail(reference) {
+  hideBoxMessage(el.detailMessage);
+  state.selectedReference = reference;
+  try {
+    const data = await apiGet('/api/admin/dossiers/' + encodeURIComponent(reference));
+    renderDetail(data.item || {});
+  } catch (error) {
+    showBoxMessage(el.detailMessage, String(error.message || error), 'error');
+  }
+}
+
+async function submitStatusUpdate(event) {
+  event.preventDefault();
+  if (!state.selectedReference) return;
+
+  hideBoxMessage(el.detailMessage);
+  el.statusSubmitBtn.disabled = true;
+  try {
+    const payload = {
+      status: el.detailStatusSelect.value,
+      note: el.detailNote.value
+    };
+    await apiPost('/api/admin/dossiers/' + encodeURIComponent(state.selectedReference) + '/status', payload);
+    showBoxMessage(el.detailMessage, 'Statut mis a jour.', 'success');
+    await loadDetail(state.selectedReference);
+    await loadDossiers();
+  } catch (error) {
+    showBoxMessage(el.detailMessage, String(error.message || error), 'error');
+  } finally {
+    el.statusSubmitBtn.disabled = false;
+  }
+}
+
+function saveToken() {
+  state.token = (el.token.value || '').trim();
+  localStorage.setItem(STORAGE_TOKEN_KEY, state.token);
+  showBoxMessage(el.globalMessage, 'Token admin enregistre.', 'success');
+}
+
+function bindEvents() {
+  el.saveTokenBtn.addEventListener('click', saveToken);
+  el.refreshBtn.addEventListener('click', loadDossiers);
+  el.search.addEventListener('input', () => {
+    applyFilters();
+    renderDossiersTable();
+  });
+  el.statusFilter.addEventListener('change', () => {
+    applyFilters();
+    renderDossiersTable();
+  });
+  el.parcoursFilter.addEventListener('change', () => {
+    applyFilters();
+    renderDossiersTable();
+  });
+  el.statusForm.addEventListener('submit', submitStatusUpdate);
+}
+
+function bootstrap() {
+  state.token = localStorage.getItem(STORAGE_TOKEN_KEY) || 'taysir-admin';
+  el.token.value = state.token;
+  bindEvents();
+  loadDossiers();
+}
+
+document.addEventListener('DOMContentLoaded', bootstrap);

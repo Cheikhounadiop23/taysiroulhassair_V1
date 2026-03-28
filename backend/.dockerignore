@@ -1,0 +1,13 @@
+__pycache__
+*.py[cod]
+*~
+.env
+uploads/
+data/
+.git
+.gitignore
+tests/
+venv/
+env/
+.venv/
+alembic/versions/*.py

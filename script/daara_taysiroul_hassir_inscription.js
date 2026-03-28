@@ -3,10 +3,18 @@ const state = {
   currentStep: 0,
   parcours: null,
   rgpdChecked: false,
-  uploadedDocs: {}
+  uploadedDocs: {},
+  uploadedFiles: {}
 };
+const API_BASE = window.__API_BASE__ || 'http://127.0.0.1:8000';
 
 const STEPS = 5;
+const uploadRules = {
+  'piece-identite': { accept: '.pdf,.jpg,.jpeg,.png', maxMb: 5, containerId: 'id-upload', iconId: 'id-icon' },
+  'diplome-scolaire': { accept: '.pdf,.jpg,.jpeg,.png', maxMb: 10, containerId: 'diplome-upload' },
+  'attestation-coran': { accept: '.pdf,.jpg,.jpeg,.png', maxMb: 5, containerId: 'coran-upload' },
+  'photo-identite': { accept: '.jpg,.jpeg,.png', maxMb: 2, containerId: 'photo-upload' }
+};
 
 // ─── Données par parcours ───────────────────────────────
 const parcoursData = {
@@ -263,6 +271,8 @@ function updateProgrammeChoices(key) {
     const item = document.createElement('div');
     item.className = 'check-item';
     item.innerHTML = `<div class="check-box"></div><span class="check-label">${prog.label}</span>`;
+    item.dataset.progId = prog.id;
+    item.dataset.progLabel = prog.label;
     item.setAttribute('tabindex', '0');
     item.setAttribute('role', isRadioLike ? 'radio' : 'checkbox');
     item.setAttribute('aria-checked', 'false');
@@ -361,36 +371,222 @@ function toggleRgpd() {
 }
 
 // ─── Soumission ───────────────────────────────────────
-function submitForm() {
-  if (!state.rgpdChecked) return;
-  const layout = document.getElementById('main-layout');
-  layout.style.display = 'none';
-  const success = document.getElementById('success-screen');
-  success.classList.add('active');
-
-  // Personnaliser message succès
-  const prenom = document.getElementById('f-prenom').value || 'Candidat';
-  const email = document.getElementById('f-email').value || '—';
-  const d = parcoursData[state.parcours] || {};
-  const ref = 'DAN-2025-' + Math.floor(1000 + Math.random() * 9000);
-
-  document.getElementById('success-desc').innerHTML =
-    `Mashallah <strong>${prenom}</strong> ! Votre candidature pour le parcours <strong>${d.name || ''}</strong> a été reçue. Un email de confirmation a été envoyé à <strong>${email}</strong>. Notre équipe vous contactera sur WhatsApp sous <strong>48–72h</strong> pour la suite. بارك الله فيكم`;
-  document.getElementById('success-ref').textContent = 'Référence dossier : ' + ref;
-  window.scrollTo({top:0,behavior:'smooth'});
+function getInputValue(id) {
+  const el = document.getElementById(id);
+  if (!el) return '';
+  return (el.value || '').trim();
 }
 
-// ─── Upload simulé ────────────────────────────────────
+function collectSelectedProgrammes() {
+  return Array.from(document.querySelectorAll('#prog-choices .check-item.checked')).map((item) => {
+    const label = item.querySelector('.check-label')?.textContent?.trim() || '';
+    return {
+      id: item.dataset.progId || '',
+      label: label
+    };
+  });
+}
+
+function collectSourceSelections() {
+  const sourceContainer = document.querySelector('#step-2 .form-section:last-of-type .check-grid');
+  if (!sourceContainer) return [];
+  return Array.from(sourceContainer.querySelectorAll('.check-item.checked'))
+    .map((item) => item.querySelector('.check-label')?.textContent?.trim() || '')
+    .filter(Boolean);
+}
+
+function collectLevelSelections() {
+  const levels = {};
+  document.querySelectorAll('.level-selector').forEach((selector, idx) => {
+    const selected = selector.querySelector('.level-opt.sel');
+    if (!selected) return;
+
+    const keyFromGroup = selector.dataset.group;
+    const keyFromLabel =
+      selector.closest('.fg')?.querySelector('label')?.textContent?.replace('*', '').trim() || '';
+    const key = (keyFromGroup || keyFromLabel || ('level_' + idx)).toLowerCase();
+    levels[key] = selected.textContent.replace(/\s+/g, ' ').trim();
+  });
+  return levels;
+}
+
+function buildApplicationPayload() {
+  return {
+    parcours: state.parcours || '',
+    prenom: getInputValue('f-prenom'),
+    nom: getInputValue('f-nom'),
+    dateNaissance: getInputValue('f-dob'),
+    genre: getInputValue('f-genre'),
+    nationalite: getInputValue('f-nationalite'),
+    paysResidence: getInputValue('f-pays'),
+    email: getInputValue('f-email'),
+    telephone: getInputValue('f-tel'),
+    telephoneParent: getInputValue('f-tel-parent'),
+    campus: getInputValue('f-campus'),
+    diplome: getInputValue('f-diplome'),
+    anneeDiplome: getInputValue('f-annee-diplome'),
+    motivation: getInputValue('f-motivation'),
+    programmesSelectionnes: collectSelectedProgrammes(),
+    niveauxSelectionnes: collectLevelSelections(),
+    sources: collectSourceSelections(),
+    uploadedDocs: { ...state.uploadedDocs },
+    rgpdChecked: state.rgpdChecked,
+    submittedAtClient: new Date().toISOString()
+  };
+}
+
+function buildApplicationFormData() {
+  const payload = buildApplicationPayload();
+  const formData = new FormData();
+
+  formData.append('parcours', payload.parcours);
+  formData.append('prenom', payload.prenom);
+  formData.append('nom', payload.nom);
+  formData.append('dateNaissance', payload.dateNaissance);
+  formData.append('genre', payload.genre);
+  formData.append('nationalite', payload.nationalite);
+  formData.append('paysResidence', payload.paysResidence);
+  formData.append('email', payload.email);
+  formData.append('telephone', payload.telephone);
+  formData.append('telephoneParent', payload.telephoneParent);
+  formData.append('campus', payload.campus);
+  formData.append('diplome', payload.diplome);
+  formData.append('anneeDiplome', payload.anneeDiplome);
+  formData.append('motivation', payload.motivation);
+  formData.append('rgpdChecked', String(payload.rgpdChecked));
+  formData.append('submittedAtClient', payload.submittedAtClient);
+  formData.append('programmesSelectionnes', JSON.stringify(payload.programmesSelectionnes || []));
+  formData.append('niveauxSelectionnes', JSON.stringify(payload.niveauxSelectionnes || {}));
+  formData.append('sources', JSON.stringify(payload.sources || []));
+  formData.append('uploadedDocs', JSON.stringify(payload.uploadedDocs || {}));
+
+  Object.entries(state.uploadedFiles).forEach(([docKey, file]) => {
+    if (!file) return;
+    formData.append('file_' + docKey, file, file.name);
+  });
+
+  return formData;
+}
+
+function clearSubmitError() {
+  const err = document.getElementById('inscription-submit-error');
+  if (err) err.remove();
+}
+
+function showSubmitError(message) {
+  clearSubmitError();
+  const nav = document.querySelector('#step-4 .form-nav');
+  if (!nav) return;
+
+  const box = document.createElement('div');
+  box.id = 'inscription-submit-error';
+  box.style.marginTop = '12px';
+  box.style.padding = '10px 12px';
+  box.style.border = '1px solid #b44';
+  box.style.background = 'rgba(180,68,68,0.08)';
+  box.style.color = '#ffd6d6';
+  box.style.fontSize = '0.82rem';
+  box.textContent = message;
+  nav.parentNode.insertBefore(box, nav);
+}
+
+async function submitForm() {
+  if (!state.rgpdChecked) return;
+
+  clearSubmitError();
+  const submitBtn = document.getElementById('submit-btn');
+  const defaultLabel = submitBtn.textContent;
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Envoi en cours...';
+
+  try {
+    const response = await fetch(API_BASE + '/api/applications', {
+      method: 'POST',
+      body: buildApplicationFormData()
+    });
+
+    let data = {};
+    try {
+      data = await response.json();
+    } catch (parseError) {
+      data = {};
+    }
+
+    if (!response.ok) {
+      throw new Error(data?.error?.message || 'Le serveur a refuse la demande.');
+    }
+
+    const layout = document.getElementById('main-layout');
+    layout.style.display = 'none';
+    const success = document.getElementById('success-screen');
+    success.classList.add('active');
+
+    const prenom = document.getElementById('f-prenom').value || 'Candidat';
+    const email = document.getElementById('f-email').value || '—';
+    const parcours = parcoursData[state.parcours] || {};
+    const reference = data.reference || ('DAN-' + new Date().getFullYear() + '-0000');
+
+    document.getElementById('success-desc').innerHTML =
+      `Mashallah <strong>${prenom}</strong> ! Votre candidature pour le parcours <strong>${parcours.name || ''}</strong> a été reçue. Un email de confirmation a été envoyé à <strong>${email}</strong>. Notre équipe vous contactera sur WhatsApp sous <strong>48–72h</strong> pour la suite. بارك الله فيكم`;
+    document.getElementById('success-ref').textContent = 'Référence dossier : ' + reference;
+    window.scrollTo({top:0,behavior:'smooth'});
+  } catch (error) {
+    showSubmitError('Echec de l envoi. Verifiez la connexion backend puis reessayez.');
+    submitBtn.disabled = !state.rgpdChecked;
+    submitBtn.textContent = defaultLabel;
+  }
+}
+
+// ─── Upload fichiers ───────────────────────────────────
 function simulUpload(containerId, docKey) {
-  state.uploadedDocs[docKey] = 'document_' + docKey + '.pdf';
-  const c = document.getElementById(containerId);
-  c.innerHTML = `<div class="upload-badge">✓ document_${docKey}.pdf · Téléchargé avec succès</div>`;
-  if (containerId === 'id-upload') document.getElementById('id-icon').textContent = '✅';
+  const rule = uploadRules[docKey] || {};
+  const inputId = 'upload-input-' + docKey;
+  let input = document.getElementById(inputId);
+
+  if (!input) {
+    input = document.createElement('input');
+    input.type = 'file';
+    input.id = inputId;
+    input.accept = rule.accept || '.pdf,.jpg,.jpeg,.png';
+    input.style.display = 'none';
+    input.addEventListener('change', () => {
+      const file = input.files && input.files[0] ? input.files[0] : null;
+      if (!file) return;
+
+      if (rule.maxMb && file.size > rule.maxMb * 1024 * 1024) {
+        const cTooLarge = document.getElementById(rule.containerId || containerId);
+        if (cTooLarge) {
+          cTooLarge.innerHTML = `<div class="upload-badge" style="border-color:#b44;background:rgba(180,68,68,0.08);color:#ffd6d6">Fichier trop volumineux (max ${rule.maxMb} Mo)</div>`;
+        }
+        return;
+      }
+
+      state.uploadedFiles[docKey] = file;
+      state.uploadedDocs[docKey] = file.name;
+
+      const c = document.getElementById(rule.containerId || containerId);
+      if (c) {
+        const mb = (file.size / (1024 * 1024)).toFixed(2);
+        c.innerHTML = `<div class="upload-badge">✓ ${file.name} · ${mb} Mo</div>`;
+      }
+      if (rule.iconId) {
+        const icon = document.getElementById(rule.iconId);
+        if (icon) icon.textContent = '✅';
+      }
+    });
+    document.body.appendChild(input);
+  }
+
+  input.value = '';
+  input.click();
 }
 
 // ─── Sélecteurs visuels (level, options) ─────────────
 function selectOpt(el, group) {
-  el.closest('.level-selector').querySelectorAll('.level-opt').forEach(o => o.classList.remove('sel'));
+  const selector = el.closest('.level-selector');
+  if (!selector) return;
+  selector.dataset.group = group || '';
+  selector.querySelectorAll('.level-opt').forEach(o => o.classList.remove('sel'));
   el.classList.add('sel');
 }
 

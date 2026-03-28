@@ -481,7 +481,43 @@ footer{background:#060c08;border-top:1px solid var(--border);padding:60px 5% 32p
   }
 
   .hero-content {
-    padding: 40px 5%;
+    padding: 30px 5%;
+}
+
+.hero-desc {
+    margin-bottom: 20px;
+}
+
+.hero-h1 .sub {display: none;
+}
+
+.hero-btns {
+  justify-content: center;
+}
+
+.books-area {
+    padding: 36px 20px;
+}
+
+.reader-header {
+    flex-wrap: wrap;
+    z-index: 1000;
+    align-items: center;
+    padding: 5px 14px;
+}
+
+.reader-controls {
+    flex-wrap: wrap;
+    background-color: #1e7a3d;
+}
+
+.reader-viewer {
+    padding: 20px 0px;
+}
+
+.pdf-page {
+    max-width: 650px;
+    padding: 52px 30px 40px 30px;
 }
 
 .demo-left {
@@ -507,3 +543,72 @@ footer{background:#060c08;border-top:1px solid var(--border);padding:60px 5% 32p
     }
   }
 }
+
+/* Inline styles migrated from daara_taysiroul_hassir_bibliotheque.html */
+.daara-taysiroul-hassir-bibliotheque-inl-001{top:20%;}
+.daara-taysiroul-hassir-bibliotheque-inl-002{top:40%;}
+.daara-taysiroul-hassir-bibliotheque-inl-003{top:60%;}
+.daara-taysiroul-hassir-bibliotheque-inl-004{top:80%;}
+.daara-taysiroul-hassir-bibliotheque-inl-005{position:absolute;top:20%;left:20px;right:0;display:flex;gap:3px;align-items:flex-end;}
+.daara-taysiroul-hassir-bibliotheque-inl-006{height:90px;background:rgba(200,169,75,0.4);}
+.daara-taysiroul-hassir-bibliotheque-inl-007{height:75px;background:rgba(74,222,128,0.3);}
+.daara-taysiroul-hassir-bibliotheque-inl-008{height:105px;background:rgba(96,165,250,0.35);}
+.daara-taysiroul-hassir-bibliotheque-inl-009{height:82px;background:rgba(200,169,75,0.25);}
+.daara-taysiroul-hassir-bibliotheque-inl-010{height:95px;background:rgba(244,114,182,0.3);}
+.daara-taysiroul-hassir-bibliotheque-inl-011{height:70px;background:rgba(167,139,250,0.35);}
+.daara-taysiroul-hassir-bibliotheque-inl-012{height:88px;background:rgba(200,169,75,0.3);}
+.daara-taysiroul-hassir-bibliotheque-inl-013{height:100px;background:rgba(74,222,128,0.25);}
+.daara-taysiroul-hassir-bibliotheque-inl-014{height:78px;background:rgba(251,146,60,0.3);}
+.daara-taysiroul-hassir-bibliotheque-inl-015{height:92px;background:rgba(200,169,75,0.2);}
+.daara-taysiroul-hassir-bibliotheque-inl-016{padding:64px 5%;}
+.daara-taysiroul-hassir-bibliotheque-inl-017{font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);}
+.daara-taysiroul-hassir-bibliotheque-inl-018{background:var(--gold);}
+.daara-taysiroul-hassir-bibliotheque-inl-019{background:var(--c-isl);}
+.daara-taysiroul-hassir-bibliotheque-inl-020{background:var(--c-cours);}
+.daara-taysiroul-hassir-bibliotheque-inl-021{background:var(--c-hadith);}
+.daara-taysiroul-hassir-bibliotheque-inl-022{background:var(--c-tech);}
+.daara-taysiroul-hassir-bibliotheque-inl-023{background:var(--c-tafsir);}
+.daara-taysiroul-hassir-bibliotheque-inl-024{background:var(--c-hist);}
+.daara-taysiroul-hassir-bibliotheque-inl-025{font-size:0.8rem;}
+.daara-taysiroul-hassir-bibliotheque-inl-026{background:linear-gradient(135deg,#12200a,#080f05);}
+.daara-taysiroul-hassir-bibliotheque-inl-027{background:radial-gradient(ellipse,rgba(200,169,75,0.2),transparent 65%);}
+.daara-taysiroul-hassir-bibliotheque-inl-028{color:var(--c-isl);}
+.daara-taysiroul-hassir-bibliotheque-inl-029{color:var(--c-isl);border-color:rgba(200,169,75,0.3);}
+.daara-taysiroul-hassir-bibliotheque-inl-030{background:linear-gradient(135deg,#0a1a0a,#050d05);}
+.daara-taysiroul-hassir-bibliotheque-inl-031{background:radial-gradient(ellipse,rgba(74,222,128,0.2),transparent 65%);}
+.daara-taysiroul-hassir-bibliotheque-inl-032{color:var(--c-cours);}
+.daara-taysiroul-hassir-bibliotheque-inl-033{color:var(--c-cours);border-color:rgba(74,222,128,0.3);}
+.daara-taysiroul-hassir-bibliotheque-inl-034{background:linear-gradient(135deg,#0a1015,#06090e);}
+.daara-taysiroul-hassir-bibliotheque-inl-035{background:radial-gradient(ellipse,rgba(96,165,250,0.2),transparent 65%);}
+.daara-taysiroul-hassir-bibliotheque-inl-036{color:var(--c-hadith);}
+.daara-taysiroul-hassir-bibliotheque-inl-037{color:var(--c-hadith);border-color:rgba(96,165,250,0.3);}
+.daara-taysiroul-hassir-bibliotheque-inl-038{background:linear-gradient(135deg,#0e0a18,#08060f);}
+.daara-taysiroul-hassir-bibliotheque-inl-039{background:radial-gradient(ellipse,rgba(167,139,250,0.2),transparent 65%);}
+.daara-taysiroul-hassir-bibliotheque-inl-040{color:var(--c-tech);}
+.daara-taysiroul-hassir-bibliotheque-inl-041{color:var(--c-tech);border-color:rgba(167,139,250,0.3);}
+.daara-taysiroul-hassir-bibliotheque-inl-042{background:linear-gradient(135deg,#180a0f,#0e0608);}
+.daara-taysiroul-hassir-bibliotheque-inl-043{background:radial-gradient(ellipse,rgba(244,114,182,0.2),transparent 65%);}
+.daara-taysiroul-hassir-bibliotheque-inl-044{color:var(--c-tafsir);}
+.daara-taysiroul-hassir-bibliotheque-inl-045{color:var(--c-tafsir);border-color:rgba(244,114,182,0.3);}
+.daara-taysiroul-hassir-bibliotheque-inl-046{background:linear-gradient(135deg,#15100a,#0d0905);}
+.daara-taysiroul-hassir-bibliotheque-inl-047{background:radial-gradient(ellipse,rgba(251,146,60,0.2),transparent 65%);}
+.daara-taysiroul-hassir-bibliotheque-inl-048{color:var(--c-hist);}
+.daara-taysiroul-hassir-bibliotheque-inl-049{color:var(--c-hist);border-color:rgba(251,146,60,0.3);}
+.daara-taysiroul-hassir-bibliotheque-inl-050{background:radial-gradient(ellipse,rgba(200,169,75,0.15),transparent 65%);}
+.daara-taysiroul-hassir-bibliotheque-inl-051{background:radial-gradient(ellipse,rgba(167,139,250,0.15),transparent 65%);}
+.daara-taysiroul-hassir-bibliotheque-inl-052{text-align:center;margin-top:32px;padding-bottom:40px;}
+.daara-taysiroul-hassir-bibliotheque-inl-053{background:linear-gradient(135deg,#12200a,#06100a);}
+.daara-taysiroul-hassir-bibliotheque-inl-054{position:absolute;inset:0;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(200,169,75,0.1),transparent 65%);}
+.daara-taysiroul-hassir-bibliotheque-inl-055{border-top:2px solid var(--c-isl);}
+.daara-taysiroul-hassir-bibliotheque-inl-056{border-top:2px solid var(--c-cours);}
+.daara-taysiroul-hassir-bibliotheque-inl-057{border-top:2px solid var(--c-hadith);}
+.daara-taysiroul-hassir-bibliotheque-inl-058{border-top:2px solid var(--c-tafsir);}
+.daara-taysiroul-hassir-bibliotheque-inl-059{border-top:2px solid var(--c-hist);}
+.daara-taysiroul-hassir-bibliotheque-inl-060{border-top:2px solid rgba(200,169,75,0.4);}
+.daara-taysiroul-hassir-bibliotheque-inl-061{color:var(--tm3);}
+.daara-taysiroul-hassir-bibliotheque-inl-062{display:flex;align-items:center;gap:12px;}
+.daara-taysiroul-hassir-bibliotheque-inl-063{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(200,169,75,0.08);display:flex;align-items:center;justify-content:center;font-size:1.4rem;}
+.daara-taysiroul-hassir-bibliotheque-inl-064{font-family:'Amiri',serif;color:var(--gold);font-size:1.1rem;display:block;}
+.daara-taysiroul-hassir-bibliotheque-inl-065{color:var(--tm3);font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;display:block;}
+.daara-taysiroul-hassir-bibliotheque-inl-066{position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-l));width:15%;transition:width 0.3s;}
+.daara-taysiroul-hassir-bibliotheque-inl-067{font-size:1.2rem;}

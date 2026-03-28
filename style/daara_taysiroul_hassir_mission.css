@@ -1007,6 +1007,7 @@ footer {
   .ht-item .ht-right,
   .ht-item:nth-child(even) .ht-left,
   .ht-item:nth-child(even) .ht-right {
+    
     display: block;
     order: 2;
     text-align: left;
@@ -1015,6 +1016,13 @@ footer {
     padding-left: 16px;
     padding-right: 0;
   }
+
+  .manifeste-aside {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
   .ht-empty { display: none; }
   .ht-dot-outer { width: 44px; height: 44px; }
   .ht-dot-inner { width: 24px; height: 24px; }
@@ -1047,6 +1055,23 @@ footer {
     gap: 0.1rem;
   }
 
+  .hero-left {
+    padding: 30px 24px; 
+}
+
+  .hero-actions {
+    justify-content: center;
+}
+
+.hero-p {
+    margin-bottom: 30px;
+}
+
+.hero-breadcrumb {
+    bottom: 6px;
+    left: 65%;
+}
+
   .pilier-card {
     padding: 20px 15px;
 }
@@ -1055,3 +1080,18 @@ footer {
     grid-template-columns: repeat(2, 1fr);
 }
 }
+
+/* Inline styles migrated from daara_taysiroul_hassir_mission.html */
+.daara-taysiroul-hassir-mission-inl-001{margin-bottom:18px;}
+.daara-taysiroul-hassir-mission-inl-002{justify-content:center;}
+.daara-taysiroul-hassir-mission-inl-003{border-color:var(--gold);}
+.daara-taysiroul-hassir-mission-inl-004{margin-bottom:52px;}
+.daara-taysiroul-hassir-mission-inl-005{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:var(--white);}
+.daara-taysiroul-hassir-mission-inl-006{color:var(--gold-light);font-style:italic;}
+.daara-taysiroul-hassir-mission-inl-007{color:var(--tm2);font-size:0.93rem;font-weight:300;line-height:1.85;max-width:500px;margin-top:12px;}
+.daara-taysiroul-hassir-mission-inl-008{margin-top:14px;}
+.daara-taysiroul-hassir-mission-inl-009{justify-content:center;margin-bottom:12px;}
+.daara-taysiroul-hassir-mission-inl-010{font-family:'Cormorant Garamond',serif;font-weight:700;color:var(--white);}
+.daara-taysiroul-hassir-mission-inl-011{margin-bottom:16px;}
+.daara-taysiroul-hassir-mission-inl-012{font-size:0.9rem;opacity:0.6;}
+.daara-taysiroul-hassir-mission-inl-013{margin-bottom:4px;}

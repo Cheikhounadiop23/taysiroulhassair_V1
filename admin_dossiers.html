@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dossiers - Daara Taysiroul Hassir</title>
+  <meta name="description" content="Console admin pour suivre les dossiers de candidature.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+  <link rel="stylesheet" href="style/admin_dossiers.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-kicker">ADMIN</span>
+      <h1>Dossiers Candidats</h1>
+      <p class="brand-sub">Suivi des candidatures, pieces jointes et statuts.</p>
+    </div>
+    <a class="back-link" href="index.html">Retour site</a>
+  </header>
+
+  <main class="workspace">
+    <section class="panel panel-list">
+      <div class="panel-head">
+        <h2>Liste des dossiers</h2>
+        <button id="refresh-btn" type="button" class="ghost-btn">Rafraichir</button>
+      </div>
+
+      <div class="toolbar">
+        <label class="field">
+          <span>Token admin</span>
+          <input id="admin-token" type="password" placeholder="taysir-admin">
+        </label>
+        <button id="save-token-btn" type="button" class="ghost-btn">Enregistrer</button>
+      </div>
+
+      <div class="toolbar toolbar-filters">
+        <label class="field">
+          <span>Recherche</span>
+          <input id="search-input" type="text" placeholder="reference, nom, email...">
+        </label>
+        <label class="field">
+          <span>Statut</span>
+          <select id="status-filter">
+            <option value="">Tous</option>
+            <option value="new">new</option>
+            <option value="reviewing">reviewing</option>
+            <option value="pending_documents">pending_documents</option>
+            <option value="accepted">accepted</option>
+            <option value="rejected">rejected</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Parcours</span>
+          <select id="parcours-filter">
+            <option value="">Tous</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="global-message" class="global-message" hidden></div>
+
+      <div class="table-wrap">
+        <table class="dossiers-table">
+          <thead>
+            <tr>
+              <th>Reference</th>
+              <th>Candidat</th>
+              <th>Parcours</th>
+              <th>Statut</th>
+              <th>Fichiers</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="dossiers-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="panel panel-detail">
+      <div id="detail-empty" class="detail-empty">
+        Selectionnez un dossier pour afficher les details.
+      </div>
+
+      <div id="detail-content" hidden>
+        <div class="panel-head">
+          <h2 id="detail-ref">Dossier</h2>
+          <span id="detail-status-chip" class="status-chip">new</span>
+        </div>
+
+        <div class="kv-grid">
+          <div class="kv-item"><span>Nom</span><strong id="detail-name">-</strong></div>
+          <div class="kv-item"><span>Email</span><strong id="detail-email">-</strong></div>
+          <div class="kv-item"><span>Telephone</span><strong id="detail-phone">-</strong></div>
+          <div class="kv-item"><span>Parcours</span><strong id="detail-parcours">-</strong></div>
+          <div class="kv-item"><span>Cree le</span><strong id="detail-created">-</strong></div>
+          <div class="kv-item"><span>Mis a jour</span><strong id="detail-updated">-</strong></div>
+        </div>
+
+        <section class="subpanel">
+          <h3>Pieces jointes</h3>
+          <div id="detail-files" class="files-list"></div>
+        </section>
+
+        <section class="subpanel">
+          <h3>Payload candidature</h3>
+          <pre id="detail-payload" class="payload-view"></pre>
+        </section>
+
+        <section class="subpanel">
+          <h3>Mise a jour statut</h3>
+          <form id="status-form" class="status-form">
+            <label class="field">
+              <span>Nouveau statut</span>
+              <select id="detail-status-select" required>
+                <option value="new">new</option>
+                <option value="reviewing">reviewing</option>
+                <option value="pending_documents">pending_documents</option>
+                <option value="accepted">accepted</option>
+                <option value="rejected">rejected</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Note admin</span>
+              <textarea id="detail-note" rows="4" placeholder="Commentaire interne..."></textarea>
+            </label>
+            <button id="status-submit-btn" type="submit" class="primary-btn">Mettre a jour</button>
+          </form>
+          <div id="detail-message" class="detail-message" hidden></div>
+        </section>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script/admin_dossiers.js" defer></script>
+</body>
+</html>
