@@ -1,0 +1,4 @@
+[build]
+  publish = "frontend"
+  # Comme c'est un site statique basique sans framework (React/Vue), il n'y a pas de commande de build.
+  # Netlify copiera juste le dossier frontend sur ses serveurs.

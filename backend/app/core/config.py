@@ -1,4 +1,5 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import field_validator
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -16,6 +17,13 @@ class Settings(BaseSettings):
     # Database URL format for future Phase 2 (PostgreSQL)
     # Ex: postgresql://user:password@localhost:5432/taysir
     DATABASE_URL: str = f"sqlite:///{BASE_DIR}/data/taysir.db"
+    
+    @field_validator("DATABASE_URL", mode="before")
+    @classmethod
+    def assemble_db_connection(cls, v: str | None) -> str:
+        if isinstance(v, str) and v.startswith("postgres://"):
+            return v.replace("postgres://", "postgresql://", 1)
+        return v or f"sqlite:///{BASE_DIR}/data/taysir.db"
     
     # SQLite local path fallback
     DB_PATH: Path = BASE_DIR / "data" / "taysir.db"
