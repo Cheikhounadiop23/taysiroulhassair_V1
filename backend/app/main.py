@@ -9,6 +9,31 @@ from app.api.middlewares import LoggingMiddleware
 # Init de la base de données au démarrage (temporaire en Phase 1)
 init_db()
 
+@app.on_event("startup")
+def create_initial_admin():
+    from app.db.session import SessionLocal
+    from app.models.user import User
+    from app.core.security import hash_password
+    import datetime
+    db = SessionLocal()
+    try:
+        if not db.query(User).filter(User.email == "admin@taysir.com").first():
+            now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
+            new_admin = User(
+                username="admin", 
+                email="admin@taysir.com", 
+                hashed_password=hash_password("password123"), 
+                is_active=True, 
+                is_admin=True,
+                created_at=now
+            )
+            db.add(new_admin)
+            db.commit()
+            print("ADMIN CREATED ON STARTUP")
+    except Exception as e:
+        print(f"Admin creation error: {e}")
+    finally:
+        db.close()
 app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.PROJECT_VERSION,
