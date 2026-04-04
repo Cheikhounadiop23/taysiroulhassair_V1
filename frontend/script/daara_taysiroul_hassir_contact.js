@@ -1,6 +1,6 @@
 let currentStep = 1;
 const totalSteps = 4;
-const API_BASE = window.__API_BASE__ || 'https://taysir-backend-5dde.onrender.com';
+const API_BASE = window.__API_BASE__ || 'https://taysiroul-hassir-backend.onrender.com';
 
 const choiceState = {
   profile: '',

@@ -1,4 +1,4 @@
-const API_BASE = window.__API_BASE__ || 'https://taysir-backend-5dde.onrender.com';
+const API_BASE = window.__API_BASE__ || 'https://taysiroul-hassir-backend.onrender.com';
 const STORAGE_TOKEN_KEY = 'taysir_admin_token';
 const STATUS_CLASSES = [
   'status-new',

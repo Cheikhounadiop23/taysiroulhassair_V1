@@ -1,4 +1,4 @@
-ï»¿// --- Ã‰tat global ---------------------------------------
+// --- État global ---------------------------------------
 const state = {
   currentStep: 0,
   parcours: null,
@@ -6,7 +6,7 @@ const state = {
   uploadedDocs: {},
   uploadedFiles: {}
 };
-const API_BASE = window.__API_BASE__ || 'https://taysir-backend-5dde.onrender.com';
+const API_BASE = window.__API_BASE__ || 'https://taysiroul-hassir-backend.onrender.com';
 
 const STEPS = 5;
 const uploadRules = {
@@ -16,28 +16,28 @@ const uploadRules = {
   'photo-identite': { accept: '.jpg,.jpeg,.png', maxMb: 2, containerId: 'photo-upload' }
 };
 
-// --- DonnÃ©es par parcours -------------------------------
+// --- Données par parcours -------------------------------
 const parcoursData = {
   daara: {
     color: '#c8a94b',
     glow: 'rgba(200,169,75,0.08)',
     ico: '??',
-    name: 'Daara Taysiroul Hassir â€” PrÃ©sentiel',
+    name: 'Daara Taysiroul Hassir — Présentiel',
     desc: 'Formation sur campus alliant excellence coranique et expertise technologique. Un parcours unique en Afrique de l\'Ouest.',
     quote_ar: '???? ?????? ???????? ????????? ????? ??????',
-    quote_fr: 'Â« Celui qui emprunte un chemin pour y chercher un savoir, Allah lui facilite un chemin vers le Paradis Â»',
-    quote_ref: 'Hadith Â· Muslim',
-    stats: [{n:'8',l:'Campus'},{n:'3â€“5',l:'AnnÃ©es'},{n:'95%',l:'Emploi'}],
-    test_quote: 'Â« Sur ce campus, j\'ai mÃ©morisÃ© 30 juz et obtenu ma licence en dÃ©veloppement. Impossible ailleurs. Â»',
+    quote_fr: '« Celui qui emprunte un chemin pour y chercher un savoir, Allah lui facilite un chemin vers le Paradis »',
+    quote_ref: 'Hadith · Muslim',
+    stats: [{n:'8',l:'Campus'},{n:'3–5',l:'Années'},{n:'95%',l:'Emploi'}],
+    test_quote: '« Sur ce campus, j\'ai mémorisé 30 juz et obtenu ma licence en développement. Impossible ailleurs. »',
     test_name: 'Ibrahima Sow',
-    test_role: 'Lead DÃ©veloppeur Â· Al-Mubtakir Â· Promo 2021',
+    test_role: 'Lead Développeur · Al-Mubtakir · Promo 2021',
     test_av: '??',
     progs: [
       {id:'hifz-info', label:'???? Licence Hifz & Informatique'},
       {id:'sci-isl', label:'???? Licence Sciences Islamiques'},
-      {id:'bts-web', label:'??? BTS DÃ©veloppement Web & Mobile'},
-      {id:'geo', label:'??? Licence GÃ©omatique & SIG'},
-      {id:'master-ia', label:'?? Master IA & Ã‰thique Islamique'},
+      {id:'bts-web', label:'??? BTS Développement Web & Mobile'},
+      {id:'geo', label:'??? Licence Géomatique & SIG'},
+      {id:'master-ia', label:'?? Master IA & Éthique Islamique'},
     ]
   },
   elearning: {
@@ -45,21 +45,21 @@ const parcoursData = {
     glow: 'rgba(74,222,128,0.07)',
     ico: '??',
     name: 'E-Learning Taysiroul Hassir',
-    desc: 'AccÃ©dez Ã  320+ cours depuis n\'importe oÃ¹ dans le monde. Apprenez Ã  votre rythme avec nos meilleurs instructeurs.',
+    desc: 'Accédez à 320+ cours depuis n\'importe où dans le monde. Apprenez à votre rythme avec nos meilleurs instructeurs.',
     quote_ar: '??????? ??????? ??????? ??????? ??????',
-    quote_fr: 'Â« Lis, au nom de ton Seigneur qui a crÃ©Ã© Â»',
-    quote_ref: 'Surah Al-Alaq Â· 96:1',
+    quote_fr: '« Lis, au nom de ton Seigneur qui a créé »',
+    quote_ref: 'Surah Al-Alaq · 96:1',
     stats: [{n:'320+',l:'Cours'},{n:'12k',l:'Apprenants'},{n:'18',l:'Pays'}],
-    test_quote: 'Â« Depuis Lyon, j\'apprends l\'arabe classique avec des professeurs d\'Al-Azhar. Aucune frontiÃ¨re ne m\'arrÃªte. Â»',
+    test_quote: '« Depuis Lyon, j\'apprends l\'arabe classique avec des professeurs d\'Al-Azhar. Aucune frontière ne m\'arrête. »',
     test_name: 'Kenza Benali',
-    test_role: 'Ã‰tudiante e-learning Â· Lyon, France',
+    test_role: 'Étudiante e-learning · Lyon, France',
     test_av: '??',
     progs: [
-      {id:'tajwid', label:'?? Cours de Tajwid â€” DÃ©butant Ã  AvancÃ©'},
+      {id:'tajwid', label:'?? Cours de Tajwid — Débutant à Avancé'},
       {id:'python', label:'?? Python pour l\'IslamTech'},
       {id:'arabe', label:'?? Arabe Classique Intensif'},
-      {id:'fiqh-num', label:'?? Fiqh des Muamalat numÃ©riques'},
-      {id:'ia-eth', label:'?? IA & Ã‰thique Islamique'},
+      {id:'fiqh-num', label:'?? Fiqh des Muamalat numériques'},
+      {id:'ia-eth', label:'?? IA & Éthique Islamique'},
       {id:'parc-cert', label:'?? Parcours certifiant complet'},
     ]
   },
@@ -68,22 +68,22 @@ const parcoursData = {
     glow: 'rgba(96,165,250,0.07)',
     ico: '??',
     name: 'Vie Associative',
-    desc: 'Rejoignez l\'une de nos 6 associations Ã©tudiantes. DÃ©veloppez vos compÃ©tences et servez la communautÃ©.',
+    desc: 'Rejoignez l\'une de nos 6 associations étudiantes. Développez vos compétences et servez la communauté.',
     quote_ar: '???????????? ??????? ??????? ????????',
-    quote_fr: 'Â« Attachez-vous tous ensemble au cÃ¢ble d\'Allah Â»',
-    quote_ref: 'Surah Al-Imran Â· 3:103',
+    quote_fr: '« Attachez-vous tous ensemble au câble d\'Allah »',
+    quote_ref: 'Surah Al-Imran · 3:103',
     stats: [{n:'6',l:'Clubs'},{n:'480',l:'Membres'},{n:'12',l:'Prix'}],
-    test_quote: 'Â« Al-Mubtakir m\'a donnÃ© un rÃ©seau, des compÃ©tences et des frÃ¨res pour la vie. La daara c\'est une famille. Â»',
-    test_name: 'Mariama KeÃ¯ta',
-    test_role: 'VP Projets Â· Al-Mubtakir Â· 3Ã¨me annÃ©e',
+    test_quote: '« Al-Mubtakir m\'a donné un réseau, des compétences et des frères pour la vie. La daara c\'est une famille. »',
+    test_name: 'Mariama Keïta',
+    test_role: 'VP Projets · Al-Mubtakir · 3ème année',
     test_av: '??',
     progs: [
-      {id:'mubtakir', label:'?? Al-Mubtakir â€” Club Informatique'},
-      {id:'halqa', label:'?? Halqat Taysiroul Hassir â€” Cercle Coranique'},
-      {id:'nafaa', label:'?? NafÃ¢a â€” Service Communautaire'},
-      {id:'fasaha', label:'?? Al-Fasaha â€” DÃ©bat & Ã‰loquence'},
-      {id:'quwwa', label:'? Al-Quwwa â€” Sport & Bien-Ãªtre'},
-      {id:'zakhraf', label:'?? Zakhraf â€” Arts Islamiques'},
+      {id:'mubtakir', label:'?? Al-Mubtakir — Club Informatique'},
+      {id:'halqa', label:'?? Halqat Taysiroul Hassir — Cercle Coranique'},
+      {id:'nafaa', label:'?? Nafâa — Service Communautaire'},
+      {id:'fasaha', label:'?? Al-Fasaha — Débat & Éloquence'},
+      {id:'quwwa', label:'? Al-Quwwa — Sport & Bien-être'},
+      {id:'zakhraf', label:'?? Zakhraf — Arts Islamiques'},
     ]
   },
   partner: {
@@ -91,21 +91,21 @@ const parcoursData = {
     glow: 'rgba(167,139,250,0.07)',
     ico: '???',
     name: 'Partenariat / Institution',
-    desc: 'Vous souhaitez collaborer avec Daara Taysiroul Hassir ? Nous accueillons les mosquÃ©es, Ã©coles, entreprises et ONG avec des projets communs.',
+    desc: 'Vous souhaitez collaborer avec Daara Taysiroul Hassir ? Nous accueillons les mosquées, écoles, entreprises et ONG avec des projets communs.',
     quote_ar: '????????????? ????? ??????? ???????????',
-    quote_fr: 'Â« Entraidez-vous dans la piÃ©tÃ© et la crainte d\'Allah Â»',
-    quote_ref: 'Surah Al-Maida Â· 5:2',
+    quote_fr: '« Entraidez-vous dans la piété et la crainte d\'Allah »',
+    quote_ref: 'Surah Al-Maida · 5:2',
     stats: [{n:'28',l:'Partenaires'},{n:'8',l:'Pays'},{n:'50+',l:'Accords'}],
-    test_quote: 'Â« Notre partenariat avec Daara Taysiroul Hassir a permis Ã  50 de nos Ã©tudiants d\'obtenir des bourses et des stages de qualitÃ©. Â»',
-    test_name: 'Dir. Orange Fondation SÃ©nÃ©gal',
+    test_quote: '« Notre partenariat avec Daara Taysiroul Hassir a permis à 50 de nos étudiants d\'obtenir des bourses et des stages de qualité. »',
+    test_name: 'Dir. Orange Fondation Sénégal',
     test_role: 'Partenaire institutionnel depuis 2022',
     test_av: '???',
     progs: [
-      {id:'ecole', label:'?? Ã‰cole islamique partenaire'},
-      {id:'mosquee', label:'?? MosquÃ©e / Association islamique'},
-      {id:'entreprise', label:'?? Entreprise â€” stages & emplois'},
+      {id:'ecole', label:'?? École islamique partenaire'},
+      {id:'mosquee', label:'?? Mosquée / Association islamique'},
+      {id:'entreprise', label:'?? Entreprise — stages & emplois'},
       {id:'ong', label:'?? ONG / Organisation humanitaire'},
-      {id:'media', label:'?? MÃ©dia & Communication islamique'},
+      {id:'media', label:'?? Média & Communication islamique'},
     ]
   }
 };
@@ -149,7 +149,7 @@ function updateProgress() {
 
 function updateNavTxt() { const el = document.getElementById('nav-step-txt'); if (el) { el.textContent = 'Etape ' + (state.currentStep + 1) + ' sur ' + STEPS; } }
 
-// --- SÃ©lection parcours -------------------------------
+// --- Sélection parcours -------------------------------
 function selectParcours(key, el) {
   document.querySelectorAll('.parcours-choice').forEach(c => c.classList.remove('selected'));
   el.classList.add('selected');
@@ -192,7 +192,7 @@ function updateLeftPanel(key) {
     document.getElementById('lp-l' + (i+1)).textContent = s.l;
   });
 
-  // TÃ©moignage
+  // Témoignage
   document.getElementById('lp-test-quote').textContent = d.test_quote;
   document.getElementById('lp-test-quote').style.borderColor = c;
   document.getElementById('lp-test-av').textContent = d.test_av;
@@ -211,28 +211,28 @@ function updateLeftPanel(key) {
     const pc_c = parcoursData[pk].color;
     pc.style.setProperty('--choice-color', pc_c);
   });
-  // Ligne top card sÃ©lectionnÃ©e
+  // Ligne top card sélectionnée
   document.querySelectorAll('.parcours-choice::before');
 }
 
 // --- Champs conditionnels -----------------------------
 function updateConditionalFields(key) {
-  // Section campus â€” uniquement daara prÃ©sentiel
+  // Section campus — uniquement daara présentiel
   document.getElementById('campus-section').style.display =
     key === 'daara' ? 'block' : 'none';
 
-  // Section arabe/Coran â€” sauf partner
+  // Section arabe/Coran — sauf partner
   document.getElementById('arab-coran-section').style.display =
     key === 'partner' ? 'none' : 'block';
 
-  // Section ijaza doc â€” sauf partner et asso
+  // Section ijaza doc — sauf partner et asso
   document.getElementById('ijaza-section').style.display =
     (key === 'daara' || key === 'elearning') ? 'block' : 'none';
 
   // Titres adaptatifs
   if (key === 'partner') {
     document.getElementById('motiv-label').innerHTML =
-      'DÃ©crivez votre organisation et le type de partenariat souhaitÃ© <span class="req">*</span>';
+      'Décrivez votre organisation et le type de partenariat souhaité <span class="req">*</span>';
     document.getElementById('motiv-title').querySelector('[id]');
   } else if (key === 'asso') {
     document.getElementById('motiv-label').innerHTML =
@@ -251,9 +251,9 @@ function updateProgrammeChoices(key) {
   const sectionTitle = document.getElementById('prog-section-title');
 
   const titles = {
-    daara: 'Programme visÃ©',
-    elearning: 'Parcours ou cours principal visÃ©',
-    asso: 'Association souhaitÃ©e',
+    daara: 'Programme visé',
+    elearning: 'Parcours ou cours principal visé',
+    asso: 'Association souhaitée',
     partner: 'Type de partenariat'
   };
   sectionTitle.textContent = titles[key];
@@ -305,17 +305,17 @@ function updateProgrammeChoices(key) {
   container.appendChild(grid);
 }
 
-// --- RÃ©capitulatif ------------------------------------
+// --- Récapitulatif ------------------------------------
 function populateRecap() {
   const prenom = document.getElementById('f-prenom').value;
   const nom = document.getElementById('f-nom').value;
-  document.getElementById('rc-nom').textContent = (prenom + ' ' + nom).trim() || 'â€”';
-  document.getElementById('rc-dob').textContent = document.getElementById('f-dob').value || 'â€”';
-  document.getElementById('rc-nat').textContent = document.getElementById('f-nationalite').value || 'â€”';
-  document.getElementById('rc-pays').textContent = document.getElementById('f-pays').value || 'â€”';
-  document.getElementById('rc-email').textContent = document.getElementById('f-email').value || 'â€”';
-  document.getElementById('rc-tel').textContent = document.getElementById('f-tel').value || 'â€”';
-  document.getElementById('rc-diplome').textContent = document.getElementById('f-diplome').value || 'â€”';
+  document.getElementById('rc-nom').textContent = (prenom + ' ' + nom).trim() || '—';
+  document.getElementById('rc-dob').textContent = document.getElementById('f-dob').value || '—';
+  document.getElementById('rc-nat').textContent = document.getElementById('f-nationalite').value || '—';
+  document.getElementById('rc-pays').textContent = document.getElementById('f-pays').value || '—';
+  document.getElementById('rc-email').textContent = document.getElementById('f-email').value || '—';
+  document.getElementById('rc-tel').textContent = document.getElementById('f-tel').value || '—';
+  document.getElementById('rc-diplome').textContent = document.getElementById('f-diplome').value || '—';
 
   const campus = document.getElementById('f-campus').value;
   const campusRow = document.getElementById('rc-campus-row');
@@ -327,16 +327,16 @@ function populateRecap() {
   }
 
   const motiv = document.getElementById('f-motivation').value;
-  document.getElementById('rc-motiv').textContent = motiv ? (motiv.substring(0, 120) + (motiv.length > 120 ? 'â€¦' : '')) : 'â€”';
+  document.getElementById('rc-motiv').textContent = motiv ? (motiv.substring(0, 120) + (motiv.length > 120 ? '…' : '')) : '—';
 
   // Documents
   ['rc-doc1','rc-doc2','rc-doc3'].forEach(id => {
     const el = document.getElementById(id);
     if (el.textContent.includes('?')) return;
   });
-  document.getElementById('rc-doc1').textContent = state.uploadedDocs['piece-identite'] ? '? ' + state.uploadedDocs['piece-identite'] : 'Non fournie â€” Ã  envoyer par email';
-  document.getElementById('rc-doc2').textContent = state.uploadedDocs['diplome-scolaire'] ? '? ' + state.uploadedDocs['diplome-scolaire'] : 'Non fourni â€” Ã  envoyer par email';
-  document.getElementById('rc-doc3').textContent = state.uploadedDocs['photo-identite'] ? '? ' + state.uploadedDocs['photo-identite'] : 'Non fournie â€” Ã  envoyer par email';
+  document.getElementById('rc-doc1').textContent = state.uploadedDocs['piece-identite'] ? '? ' + state.uploadedDocs['piece-identite'] : 'Non fournie — à envoyer par email';
+  document.getElementById('rc-doc2').textContent = state.uploadedDocs['diplome-scolaire'] ? '? ' + state.uploadedDocs['diplome-scolaire'] : 'Non fourni — à envoyer par email';
+  document.getElementById('rc-doc3').textContent = state.uploadedDocs['photo-identite'] ? '? ' + state.uploadedDocs['photo-identite'] : 'Non fournie — à envoyer par email';
 
   // Badge parcours
   if (state.parcours) {
@@ -348,7 +348,7 @@ function populateRecap() {
   }
 }
 
-// Override goNext pour rÃ©cap
+// Override goNext pour récap
 const _goNext = goNext;
 window.goNext = function() {
   if (state.currentStep === 3) {
@@ -519,13 +519,13 @@ async function submitForm() {
     success.classList.add('active');
 
     const prenom = document.getElementById('f-prenom').value || 'Candidat';
-    const email = document.getElementById('f-email').value || 'â€”';
+    const email = document.getElementById('f-email').value || '—';
     const parcours = parcoursData[state.parcours] || {};
     const reference = data.reference || ('DAN-' + new Date().getFullYear() + '-0000');
 
     document.getElementById('success-desc').innerHTML =
-      `Mashallah <strong>${prenom}</strong> ! Votre candidature pour le parcours <strong>${parcours.name || ''}</strong> a Ã©tÃ© reÃ§ue. Un email de confirmation a Ã©tÃ© envoyÃ© Ã  <strong>${email}</strong>. Notre Ã©quipe vous contactera sur WhatsApp sous <strong>48â€“72h</strong> pour la suite. ???? ???? ????`;
-    document.getElementById('success-ref').textContent = 'RÃ©fÃ©rence dossier : ' + reference;
+      `Mashallah <strong>${prenom}</strong> ! Votre candidature pour le parcours <strong>${parcours.name || ''}</strong> a été reçue. Un email de confirmation a été envoyé à <strong>${email}</strong>. Notre équipe vous contactera sur WhatsApp sous <strong>48–72h</strong> pour la suite. ???? ???? ????`;
+    document.getElementById('success-ref').textContent = 'Référence dossier : ' + reference;
     window.scrollTo({top:0,behavior:'smooth'});
   } catch (error) {
     showSubmitError('Echec de l envoi. Verifiez la connexion backend puis reessayez.');
@@ -564,7 +564,7 @@ function simulUpload(containerId, docKey) {
       const c = document.getElementById(rule.containerId || containerId);
       if (c) {
         const mb = (file.size / (1024 * 1024)).toFixed(2);
-        c.innerHTML = `<div class="upload-badge">? ${file.name} Â· ${mb} Mo</div>`;
+        c.innerHTML = `<div class="upload-badge">? ${file.name} · ${mb} Mo</div>`;
       }
       if (rule.iconId) {
         const icon = document.getElementById(rule.iconId);
@@ -578,7 +578,7 @@ function simulUpload(containerId, docKey) {
   input.click();
 }
 
-// --- SÃ©lecteurs visuels (level, options) -------------
+// --- Sélecteurs visuels (level, options) -------------
 function selectOpt(el, group) {
   const selector = el.closest('.level-selector');
   if (!selector) return;

@@ -2,7 +2,7 @@
 const nav = document.getElementById('main-nav');
 const hamburger = document.getElementById('hamburger');
 const navLinks = document.getElementById('nav-links');
-const API_BASE = window.__API_BASE__ || 'https://taysir-backend-5dde.onrender.com';
+const API_BASE = window.__API_BASE__ || 'https://taysiroul-hassir-backend.onrender.com';
 
 window.addEventListener('scroll', () => {
   nav.classList.toggle('scrolled', window.scrollY > 60);
