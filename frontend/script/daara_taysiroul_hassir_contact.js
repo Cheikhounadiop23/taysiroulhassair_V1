@@ -137,9 +137,11 @@ async function submitForm() {
     }
 
     if (!response.ok) {
+      if (data?.detail && Array.isArray(data.detail)) {
+        throw new Error("Validation invalide (" + data.detail.map(e => e.msg).join(', ') + ")");
+      }
       throw new Error(data?.error?.message || 'Le serveur a refuse la demande.');
     }
-
     document.getElementById('form-nav').style.display = 'none';
     document.getElementById('step-header-4').style.display = 'none';
     document.getElementById('panel-4').style.display = 'none';
@@ -162,7 +164,8 @@ async function submitForm() {
       ref.textContent = 'Reference message : ' + data.reference;
     }
   } catch (error) {
-    showSubmitError('Echec de l envoi. Verifiez la connexion backend puis reessayez.');
+    console.error(error);
+    showSubmitError('Echec : ' + error.message);
     nextBtn.disabled = false;
     nextBtn.textContent = previousLabel;
   }
