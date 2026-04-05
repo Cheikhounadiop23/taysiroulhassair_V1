@@ -40,7 +40,8 @@ const el = {
   detailNote: document.getElementById('detail-note'),
   statusForm: document.getElementById('status-form'),
   statusSubmitBtn: document.getElementById('status-submit-btn'),
-  detailMessage: document.getElementById('detail-message')
+  detailMessage: document.getElementById('detail-message'),
+  detailDeleteBtn: null // Created dynamically or we can just append it
 };
 
 function formatDate(iso) {
@@ -92,6 +93,18 @@ async function apiPost(path, payload) {
     method: 'POST',
     headers: getAdminHeaders(true),
     body: JSON.stringify(payload)
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data?.error?.message || 'Erreur API');
+  }
+  return data;
+}
+
+async function apiDelete(path) {
+  const response = await fetch(API_BASE + path, {
+    method: 'DELETE',
+    headers: getAdminHeaders(false)
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
@@ -239,6 +252,25 @@ function renderDetail(item) {
   el.detailNote.value = item.adminNote || '';
   el.detailPayload.textContent = JSON.stringify(item.payload || {}, null, 2);
   renderFiles(item.files || []);
+
+  // Injecter le bouton Supprimer s'il n'existe pas déjà
+  const formActions = el.statusForm.querySelector('.form-actions');
+  if (formActions && !document.getElementById('detail-delete-btn')) {
+    const delBtn = document.createElement('button');
+    delBtn.id = 'detail-delete-btn';
+    delBtn.type = 'button';
+    delBtn.className = 'btn-danger';
+    delBtn.style.marginLeft = 'auto'; // pour le pousser a droite (ou s'adapter a la disposition)
+    delBtn.style.backgroundColor = '#d32f2f'; // Rouge
+    delBtn.style.color = 'white';
+    delBtn.style.border = 'none';
+    delBtn.style.padding = '8px 16px';
+    delBtn.style.borderRadius = '4px';
+    delBtn.style.cursor = 'pointer';
+    delBtn.textContent = '🗑️ Supprimer le dossier';
+    delBtn.addEventListener('click', confirmDeleteDossier);
+    formActions.appendChild(delBtn);
+  }
 }
 
 async function loadDossiers() {
@@ -291,6 +323,29 @@ async function submitStatusUpdate(event) {
     showBoxMessage(el.detailMessage, String(error.message || error), 'error');
   } finally {
     el.statusSubmitBtn.disabled = false;
+  }
+}
+
+async function confirmDeleteDossier() {
+  if (!state.selectedReference) return;
+
+  const isConfirmed = confirm("Êtes-vous sûr de vouloir supprimer DÉFINITIVEMENT ce dossier (" + state.selectedReference + ") et tous ses fichiers joints sur Cloudinary ? Cette action est irréversible.");
+  if (!isConfirmed) return;
+
+  const btn = document.getElementById('detail-delete-btn');
+  if (btn) btn.disabled = true;
+
+  try {
+    const data = await apiDelete('/api/admin/dossiers/' + encodeURIComponent(state.selectedReference));
+    alert(data.message || 'Dossier supprimé.');
+    el.detailEmpty.hidden = false;
+    el.detailContent.hidden = true;
+    state.selectedReference = '';
+    await loadDossiers();
+  } catch (error) {
+    showBoxMessage(el.detailMessage, String(error.message || error), 'error');
+  } finally {
+    if (btn) btn.disabled = false;
   }
 }
 

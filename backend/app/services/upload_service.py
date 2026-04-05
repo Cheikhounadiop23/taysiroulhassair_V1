@@ -99,3 +99,35 @@ def process_uploaded_files(reference: str, files: list) -> list[dict]:
         })
 
     return saved_files
+
+def extract_public_id(file_url: str) -> str | None:
+    """Extrait le public_id Cloudinary à partir de l'URL sécurisée."""
+    if not file_url or "res.cloudinary.com" not in file_url:
+        return None
+    try:
+        parts = file_url.split("/upload/")
+        if len(parts) < 2:
+            return None
+        path_part = parts[1]
+        import re
+        path_part = re.sub(r'^v\d+/', '', path_part)
+        public_id = path_part.rsplit('.', 1)[0]
+        return public_id
+    except Exception as e:
+        print(f"Error extracting public_id: {e}")
+        return None
+
+def delete_file_from_cloud(public_id: str) -> bool:
+    """Supprime un fichier de Cloudinary via son public_id."""
+    if not IS_CLOUD_ENABLED or not public_id:
+        return False
+    try:
+        # Essayer avec resource_type image (qui est le défaut et gère aussi les PDF)
+        response = cloudinary.uploader.destroy(public_id, resource_type="image", invalidate=True)
+        if response.get("result") != "ok":
+            # Essayer avec raw si non trouvé
+            response = cloudinary.uploader.destroy(public_id, resource_type="raw", invalidate=True)
+        return response.get("result") == "ok"
+    except Exception as e:
+        print(f"Erreur delete Cloudinary pour {public_id}: {e}")
+        return False

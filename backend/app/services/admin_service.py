@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from sqlalchemy.orm import Session
 from app.models.application import Application
 from app.core.config import settings
+from app.services.upload_service import extract_public_id, delete_file_from_cloud
 
 def utc_now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
@@ -68,6 +69,14 @@ def update_dossier_status_raw(conn: sqlite3.Connection, reference: str, new_stat
     conn.commit()
     return cursor.rowcount > 0
 
+def delete_dossier_raw(conn: sqlite3.Connection, reference: str) -> bool:
+    cursor = conn.execute(
+        "DELETE FROM applications WHERE reference = ?",
+        (reference,)
+    )
+    conn.commit()
+    return cursor.rowcount > 0
+
 
 def get_dossiers_orm(db: Session, limit: int = 50, offset: int = 0) -> list[dict]:
     rows = db.query(Application).order_by(Application.created_at.desc()).limit(limit).offset(offset).all()
@@ -106,6 +115,14 @@ def update_dossier_status_orm(db: Session, reference: str, new_status: str, note
     db.commit()
     return True
 
+def delete_dossier_orm(db: Session, reference: str) -> bool:
+    row = db.query(Application).filter(Application.reference == reference).first()
+    if not row:
+        return False
+    db.delete(row)
+    db.commit()
+    return True
+
 
 def get_dossiers(db, limit: int = 50, offset: int = 0) -> list[dict]:
     if settings.USE_SQLITE:
@@ -121,3 +138,23 @@ def update_dossier_status(db, reference: str, new_status: str, note: str) -> boo
     if settings.USE_SQLITE:
         return update_dossier_status_raw(db, reference, new_status, note)
     return update_dossier_status_orm(db, reference, new_status, note)
+
+def delete_dossier_with_files(db, reference: str) -> bool:
+    # 1. Recuperer le dossier pour avoir les files
+    dossier = get_dossier_by_reference(db, reference)
+    if not dossier:
+        return False
+
+    # 2. Supprimer chaque fichier de Cloudinary
+    files = dossier.get("files", [])
+    for f_info in files:
+        url = f_info.get("fileUrl")
+        if url:
+            public_id = extract_public_id(url)
+            if public_id:
+                delete_file_from_cloud(public_id)
+
+    # 3. Supprimer de la base de donnees
+    if settings.USE_SQLITE:
+        return delete_dossier_raw(db, reference)
+    return delete_dossier_orm(db, reference)

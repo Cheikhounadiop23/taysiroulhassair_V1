@@ -3,7 +3,7 @@ from pydantic import BaseModel
 from typing import Any
 from app.db.dependencies import get_db
 from app.api.deps import get_current_admin_user
-from app.services.admin_service import get_dossiers, get_dossier_by_reference, update_dossier_status
+from app.services.admin_service import get_dossiers, get_dossier_by_reference, update_dossier_status, delete_dossier_with_files
 from app.models.user import User
 
 router = APIRouter()
@@ -48,3 +48,14 @@ def update_status(
     if not success:
          raise HTTPException(status_code=404, detail="Dossier introuvable")
     return {"ok": True, "message": "Statut mis à jour"}
+
+@router.delete("/dossiers/{reference}")
+def delete_dossier(
+    reference: str,
+    db: Any = Depends(get_db),
+    current_user: User = Depends(get_current_admin_user)
+):
+    success = delete_dossier_with_files(db, reference)
+    if not success:
+        raise HTTPException(status_code=404, detail="Dossier introuvable")
+    return {"ok": True, "message": "Dossier et fichiers supprimés définitivement"}
