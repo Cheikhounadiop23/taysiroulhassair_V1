@@ -1,9 +1,10 @@
-from fastapi import APIRouter, Depends, Request, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, Request, HTTPException, UploadFile, BackgroundTasks
 from typing import List, Any
 import json
 from app.db.dependencies import get_db
 from app.schemas.application import ApplicationCreate, ApplicationResponse
 from app.services.applications_service import create_application
+from app.services.email_service import send_candidate_confirmation, send_admin_notification
 
 router = APIRouter()
 
@@ -13,7 +14,7 @@ def parse_bool(v):
     return str(v).strip().lower() in {"1", "true", "yes", "on", "oui"}
 
 @router.post("", response_model=ApplicationResponse)
-async def submit_application(request: Request, db: Any = Depends(get_db)):
+async def submit_application(request: Request, background_tasks: BackgroundTasks, db: Any = Depends(get_db)):
     content_type = request.headers.get("Content-Type", "").lower()
     files: List[UploadFile] = []
     
@@ -64,6 +65,12 @@ async def submit_application(request: Request, db: Any = Depends(get_db)):
     
     try:
         result = create_application(db, app_req, files if files else None)
+        
+        # Envoi asynchrone des emails (ne bloque pas la réponse HTTP)
+        if result and "reference" in result:
+            background_tasks.add_task(send_candidate_confirmation, app_req.email, app_req.prenom, result["reference"])
+            background_tasks.add_task(send_admin_notification, result)
+            
         return result
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

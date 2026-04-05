@@ -39,6 +39,13 @@ class Settings(BaseSettings):
     CLOUDINARY_API_KEY: str | None = None
     CLOUDINARY_API_SECRET: str | None = None
     
+    # Email / SMTP (Brevo)
+    SMTP_HOST: str | None = None
+    SMTP_PORT: int = 587
+    SMTP_USER: str | None = None
+    SMTP_PASSWORD: str | None = None
+    EMAIL_FROM: str = "contact@taysiroulhassir.com"
+
     # Ancien système (à retirer progressivement)
     ADMIN_TOKEN: str = "taysir-admin"
     
