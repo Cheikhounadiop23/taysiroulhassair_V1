@@ -86,4 +86,9 @@ app.include_router(api_v1_router, prefix="/api", include_in_schema=False)
 def health_check():
     return {"status": "ok"}
 
+from fastapi.responses import RedirectResponse
 
+@app.get("/", include_in_schema=False)
+def root():
+    # Rassurer l'utilisateur s'il visite le lien de l'API directement
+    return {"message": "Bienvenue sur l'API de Daara Taysiroul Hassir. Le backend est actif et fonctionnel.", "docs": f"{settings.API_V1_STR}/docs"}
