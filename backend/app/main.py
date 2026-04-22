@@ -6,11 +6,24 @@ from app.db.database import init_db
 from app.core.errors import setup_exception_handlers
 from app.api.middlewares import LoggingMiddleware
 
-# Init de la base de données au démarrage (temporaire en Phase 1)
-init_db()
+# Init de la base de données retiré lors de l'import
+
+app = FastAPI(
+    title=settings.PROJECT_NAME,
+    version=settings.PROJECT_VERSION,
+    openapi_url=f"{settings.API_V1_STR}/openapi.json",
+    docs_url=f"{settings.API_V1_STR}/docs",
+    redoc_url=f"{settings.API_V1_STR}/redoc"
+)
 
 @app.on_event("startup")
-def create_initial_admin():
+def startup_event():
+    # Initialisation de la DB
+    try:
+        init_db()
+    except Exception as e:
+        print(f"Database init error: {e}")
+        
     from app.db.session import SessionLocal
     from app.models.user import User
     from app.core.security import hash_password
@@ -34,13 +47,6 @@ def create_initial_admin():
         print(f"Admin creation error: {e}")
     finally:
         db.close()
-app = FastAPI(
-    title=settings.PROJECT_NAME,
-    version=settings.PROJECT_VERSION,
-    openapi_url=f"{settings.API_V1_STR}/openapi.json",
-    docs_url=f"{settings.API_V1_STR}/docs",
-    redoc_url=f"{settings.API_V1_STR}/redoc"
-)
 
 # Configuration custom des exceptions
 setup_exception_handlers(app)
