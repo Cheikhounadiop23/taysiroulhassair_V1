@@ -394,6 +394,7 @@ export default function Home() {
           <a href="daara_taysiroul_hassir_elearning.html" className="btn-gold">Explorer la plateforme</a>
           <a href="daara_taysiroul_hassir_inscription.html" className="btn-out">S'inscrire gratuitement</a>
         </div>
+      </div>
     </div>
   </section>
 
