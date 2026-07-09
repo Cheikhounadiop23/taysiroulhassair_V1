@@ -358,27 +358,6 @@ export default function Home() {
 
   <div className="divider"></div>
 
-  {/* ═══ E-LEARNING ═══ */}
-  <section className="sec elearning-section">
-    <div className="inner el-layout">
-      <div className="el-left reveal">
-        <div className="eyelet">
-          <div className="el-l"></div><span className="el-t">Plateforme numérique</span>
-        </div>
-        <h2 className="s-title">Apprenez <em>partout</em>,<br />sans frontières</h2>
-        <p className="s-desc">Notre plateforme e-learning donne accès à 320+ cours depuis n'importe quel pays. Tajwid,
-          Python, Fiqh, IA — avec les mêmes instructeurs que sur campus.</p>
-
-        <div className="two-btn">
-          <a href="daara_taysiroul_hassir_elearning.html" className="btn-gold">Explorer la plateforme</a>
-          <a href="daara_taysiroul_hassir_inscription.html" className="btn-out">S'inscrire gratuitement</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div className="divider"></div>
-
   {/* ═══ BIBLIOTHÈQUE ═══ */}
   <section className="sec biblio-section">
     <div className="inner biblio-layout">
