@@ -104,7 +104,7 @@ export default function Home() {
 
   {/* ─── NAV ─── */}
   <nav id="main-nav">
-    <a href="index.html" className="nav-logo">
+    <a href="#" className="nav-logo">
       <div className="logo-circle">
         <img src="Fichier 5.svg" alt="Logo de Daara Taysiroul Hassir" width="45" height="45" decoding="async"
           loading="eager" fetchPriority="high" />
@@ -115,17 +115,17 @@ export default function Home() {
       </div>
     </a>
     <ul className="nav-links" id="nav-links">
-      <li><a href="index.html" className="active">Accueil</a></li>
-      <li><a href="daara_taysiroul_hassir_programmes.html">Programmes</a></li>
-      <li><a href="daara_taysiroul_hassir_mission.html">Mission</a></li>
-      <li><a href="daara_taysiroul_hassir_daara.html">Daara</a></li>
-      <li><a href="daara_taysiroul_hassir_elearning.html">E-learning</a></li>
-      <li><a href="daara_taysiroul_hassir_bibliotheque.html">Bibliothèque</a></li>
-      <li><a href="daara_taysiroul_hassir_vie_associative.html">Vie associative</a></li>
-      <li><a href="daara_taysiroul_hassir_actualites.html">Actualités</a></li>
-      <li><a href="daara_taysiroul_hassir_contact.html">Contact</a></li>
+      <li><a href="#" className="active">Accueil</a></li>
+      <li><a href="#">Programmes</a></li>
+      <li><a href="#">Mission</a></li>
+      <li><a href="#">Daara</a></li>
+      <li><a href="#">E-learning</a></li>
+      <li><a href="#">Bibliothèque</a></li>
+      <li><a href="#">Vie associative</a></li>
+      <li><a href="#">Actualités</a></li>
+      <li><a href="#">Contact</a></li>
     </ul>
-    <a href="daara_taysiroul_hassir_inscription.html" className="nav-cta">Inscription</a>
+    <a href="#" className="nav-cta">Inscription</a>
     <button className="hamburger" id="hamburger" type="button" aria-label="Ouvrir le menu principal"
       aria-controls="nav-links" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -153,8 +153,8 @@ export default function Home() {
         islamique vivante, ancrée à Dakar depuis 2004. 3 200 étudiants. 18 pays. Un seul objectif : l'excellence au
         service d'Allah.</p>
       <div className="hero-btns">
-        <a href="daara_taysiroul_hassir_inscription.html" className="btn-gold">S'inscrire — Session 2025</a>
-        <a href="daara_taysiroul_hassir_programmes.html" className="btn-out">Découvrir les programmes</a>
+        <a href="#" className="btn-gold">S'inscrire — Session 2025</a>
+        <a href="#" className="btn-out">Découvrir les programmes</a>
       </div>
       <div className="hero-scroll">
         <div className="hero-scroll-line"></div>
@@ -221,7 +221,7 @@ export default function Home() {
           <p className="s-desc">Depuis 2004, Daara Taysiroul Hassir réunit ce que le monde sépare trop souvent : la rigueur
             de la tradition islamique et l'audace du génie technologique. Nos diplômés construisent l'Afrique de demain
             avec une boussole morale intacte.</p>
-          <a href="daara_taysiroul_hassir_mission.html" className="btn-out">Notre mission →</a>
+          <a href="#" className="btn-out">Notre mission →</a>
         </div>
       </div>
       <div className="identity-right reveal reveal-delay-2">
@@ -279,7 +279,7 @@ export default function Home() {
 
       <div className="progs-grid">
 
-        <a href="daara_taysiroul_hassir_programmes.html" className="prog-card reveal">
+        <a href="#" className="prog-card reveal">
           <div className="prog-stripe"></div>
           <div className="prog-cover">
             <div className="prog-cover-pattern"></div>
@@ -298,7 +298,7 @@ export default function Home() {
           <div className="prog-line"></div>
         </a>
 
-        <a href="daara_taysiroul_hassir_programmes.html" className="prog-card reveal reveal-delay-1">
+        <a href="#" className="prog-card reveal reveal-delay-1">
           <div className="prog-stripe"></div>
           <div className="prog-cover">
             <div className="prog-cover-pattern"></div>
@@ -316,7 +316,7 @@ export default function Home() {
           </div>
         </a>
 
-        <a href="daara_taysiroul_hassir_programmes.html" className="prog-card reveal reveal-delay-2">
+        <a href="#" className="prog-card reveal reveal-delay-2">
           <div className="prog-stripe"></div>
           <div className="prog-cover">
             <div className="prog-cover-pattern"></div>
@@ -334,7 +334,7 @@ export default function Home() {
           </div>
         </a>
 
-        <a href="daara_taysiroul_hassir_programmes.html" className="prog-card reveal reveal-delay-3">
+        <a href="#" className="prog-card reveal reveal-delay-3">
           <div className="prog-stripe"></div>
           <div className="prog-cover">
             <div className="prog-cover-pattern"></div>
@@ -413,8 +413,8 @@ export default function Home() {
         <p className="s-desc">280 ressources en accès libre pour tous. L'intégralité du catalogue est accessible aux
           inscrits Daara Taysiroul Hassir.</p>
         <div>
-          <a href="daara_taysiroul_hassir_bibliotheque.html" className="btn-gold">Parcourir la bibliothèque</a>
-          <a href="daara_taysiroul_hassir_bibliotheque.html" className="btn-out">Accès libre gratuit →</a>
+          <a href="#" className="btn-gold">Parcourir la bibliothèque</a>
+          <a href="#" className="btn-out">Accès libre gratuit →</a>
         </div>
       </div>
     </div>
@@ -477,7 +477,7 @@ export default function Home() {
           <div className="cc-addr">Cité Fadia, Guédiawaye</div>
           <div className="cc-meta"><span className="cc-tag">Nouveau</span><span className="cc-tag">180 étudiants</span></div>
         </div>
-        <a href="daara_taysiroul_hassir_contact.html" className="campus-card campus-more">
+        <a href="#" className="campus-card campus-more">
           + Rufisque en 2026<br /><span>Voir tous les campus →</span>
         </a>
       </div>
@@ -496,7 +496,7 @@ export default function Home() {
           </div>
           <h2 className="s-title">Paroles d'<em>alumni</em></h2>
         </div>
-        <a href="daara_taysiroul_hassir_actualites.html" className="btn-out">Tous les témoignages →</a>
+        <a href="#" className="btn-out">Tous les témoignages →</a>
       </div>
       <div className="temoins-grid">
         <div className="temoin-card reveal">
@@ -562,10 +562,10 @@ export default function Home() {
           </div>
           <h2 className="s-title">Dernières <em>actualités</em></h2>
         </div>
-        <a href="daara_taysiroul_hassir_actualites.html" className="btn-out">Toutes les actualités →</a>
+        <a href="#" className="btn-out">Toutes les actualités →</a>
       </div>
       <div className="actu-grid">
-        <a href="daara_taysiroul_hassir_actualites.html" className="actu-main reveal">
+        <a href="#" className="actu-main reveal">
           <div className="actu-cover">
             <div className="actu-cover-glow"></div>
             🤖
@@ -578,7 +578,7 @@ export default function Home() {
             <div className="actu-date">12 janvier 2025 · 8 min de lecture</div>
           </div>
         </a>
-        <a href="daara_taysiroul_hassir_actualites.html" className="actu-small reveal reveal-delay-2">
+        <a href="#" className="actu-small reveal reveal-delay-2">
           <div className="actu-small-cover">
             <div></div>
             📖
@@ -589,7 +589,7 @@ export default function Home() {
             <div className="actu-date">3 février 2025</div>
           </div>
         </a>
-        <a href="daara_taysiroul_hassir_actualites.html" className="actu-small reveal reveal-delay-3">
+        <a href="#" className="actu-small reveal reveal-delay-3">
           <div className="actu-small-cover">
             <div></div>
             🏆
@@ -622,9 +622,9 @@ export default function Home() {
       <p>Session 2025–2026 ouverte. Candidatures acceptées jusqu'au 30 juin 2025. Bourse d'excellence disponible pour
         les candidats méritants. Présentiel ou e-learning selon votre situation.</p>
       <div className="cta-btns">
-        <a href="daara_taysiroul_hassir_inscription.html" className="btn-gold">Déposer ma candidature</a>
-        <a href="daara_taysiroul_hassir_programmes.html" className="btn-out">Découvrir les programmes</a>
-        <a href="daara_taysiroul_hassir_contact.html" className="btn-out">Nous contacter</a>
+        <a href="#" className="btn-gold">Déposer ma candidature</a>
+        <a href="#" className="btn-out">Découvrir les programmes</a>
+        <a href="#" className="btn-out">Nous contacter</a>
       </div>
     </div>
   </section>
@@ -654,35 +654,35 @@ export default function Home() {
         <div className="footer-col">
           <h4>Formation</h4>
           <ul>
-            <li><a href="daara_taysiroul_hassir_programmes.html">Tous les programmes</a></li>
-            <li><a href="daara_taysiroul_hassir_programmes.html">Licence Hifz & Informatique</a></li>
-            <li><a href="daara_taysiroul_hassir_programmes.html">Master IA & Éthique</a></li>
-            <li><a href="daara_taysiroul_hassir_programmes.html">BTS Développement Web</a></li>
-            <li><a href="daara_taysiroul_hassir_programmes.html">Sciences Islamiques</a></li>
-            <li><a href="daara_taysiroul_hassir_elearning.html">E-Learning Taysiroul Hassir</a></li>
-            <li><a href="daara_taysiroul_hassir_bibliotheque.html">Bibliothèque numérique</a></li>
+            <li><a href="#">Tous les programmes</a></li>
+            <li><a href="#">Licence Hifz & Informatique</a></li>
+            <li><a href="#">Master IA & Éthique</a></li>
+            <li><a href="#">BTS Développement Web</a></li>
+            <li><a href="#">Sciences Islamiques</a></li>
+            <li><a href="#">E-Learning Taysiroul Hassir</a></li>
+            <li><a href="#">Bibliothèque numérique</a></li>
           </ul>
         </div>
 
         <div className="footer-col">
           <h4>L'institution</h4>
           <ul>
-            <li><a href="daara_taysiroul_hassir_mission.html">Notre mission</a></li>
-            <li><a href="daara_taysiroul_hassir_daara.html">La Daara</a></li>
-            <li><a href="daara_taysiroul_hassir_daara.html">Corps enseignant</a></li>
-            <li><a href="daara_taysiroul_hassir_daara.html">Nos campus</a></li>
-            <li><a href="daara_taysiroul_hassir_vie_associative.html">Vie associative</a></li>
-            <li><a href="daara_taysiroul_hassir_actualites.html">Actualités</a></li>
-            <li><a href="daara_taysiroul_hassir_contact.html">Contact</a></li>
+            <li><a href="#">Notre mission</a></li>
+            <li><a href="#">La Daara</a></li>
+            <li><a href="#">Corps enseignant</a></li>
+            <li><a href="#">Nos campus</a></li>
+            <li><a href="#">Vie associative</a></li>
+            <li><a href="#">Actualités</a></li>
+            <li><a href="#">Contact</a></li>
           </ul>
         </div>
 
         <div className="footer-col">
           <h4>Nous rejoindre</h4>
           <ul>
-            <li><a href="daara_taysiroul_hassir_inscription.html">Inscription 2025–2026</a></li>
-            <li><a href="daara_taysiroul_hassir_inscription.html">Bourse d'excellence</a></li>
-            <li><a href="daara_taysiroul_hassir_contact.html">📍 Plateau, Dakar</a></li>
+            <li><a href="#">Inscription 2025–2026</a></li>
+            <li><a href="#">Bourse d'excellence</a></li>
+            <li><a href="#">📍 Plateau, Dakar</a></li>
             <li><a href="tel:+221330000000">📞 +221 33 000 00 00</a></li>
             <li><a href="mailto:contact@daara-taysiroul-hassir.sn">✉️ contact@daara-taysiroul-hassir.sn</a></li>
             <li><a href="https://wa.me/221770000000">💬 WhatsApp</a></li>
@@ -695,7 +695,7 @@ export default function Home() {
         <div className="footer-bottom-right">
           <a href="#mentions">Mentions légales</a>
           <a href="#confidentialite">Politique de confidentialité</a>
-          <a href="daara_taysiroul_hassir_programmes.html">Plan du site</a>
+          <a href="#">Plan du site</a>
         </div>
         <span>بِسْمِ اللَّه</span>
       </div>
