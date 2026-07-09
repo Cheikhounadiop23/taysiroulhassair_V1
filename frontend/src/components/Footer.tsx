@@ -12,7 +12,7 @@ export default function Footer() {
             </div>
             <span className="footer-brand-ar">نُورٌ عَلَى نُور</span>
             <span className="footer-brand-tagline">Lumière sur Lumière</span>
-            <p className="footer-brand-p">Former les bâtisseurs de l'Afrique numérique dans la tradition islamique sénégalaise
+            <p className="footer-brand-p">Préserver et transmettre la sagesse coranique dans la tradition islamique sénégalaise
               depuis 2004. 8 campus · 3 200 étudiants · 18 pays.</p>
             <div className="footer-socials">
               <Link href="https://facebook.com/DaaraAlNourDakar" className="social-btn" title="Facebook">f</Link>
@@ -27,12 +27,11 @@ export default function Footer() {
             <h4>Formation</h4>
             <ul>
               <li><Link href="/programmes">Tous les programmes</Link></li>
-              <li><Link href="#">Licence Hifz & Informatique</Link></li>
-              <li><Link href="#">Master IA & Éthique</Link></li>
-              <li><Link href="#">BTS Développement Web</Link></li>
-              <li><Link href="#">Sciences Islamiques</Link></li>
-              <li><Link href="#">E-Learning Taysiroul Hassir</Link></li>
-              <li><Link href="#">Bibliothèque numérique</Link></li>
+              <li><Link href="/programmes">Section Coranique</Link></li>
+              <li><Link href="/programmes">Primaire Accéléré</Link></li>
+              <li><Link href="/programmes">Primaire Classique</Link></li>
+              <li><Link href="/programmes">Section Majaliss</Link></li>
+              <li><Link href="/bibliotheque">Bibliothèque numérique</Link></li>
             </ul>
           </div>
 

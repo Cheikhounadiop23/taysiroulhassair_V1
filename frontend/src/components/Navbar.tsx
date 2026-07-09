@@ -49,16 +49,15 @@ export default function Navbar() {
       <ul className={`nav-links ${menuOpen ? 'mobile-open' : ''}`} id="nav-links">
         <li><Link href="/" onClick={closeMenu}>Accueil</Link></li>
         <li><Link href="/programmes" onClick={closeMenu}>Programmes</Link></li>
-        <li><Link href="#" onClick={closeMenu}>Mission</Link></li>
-        <li><Link href="#" onClick={closeMenu}>Daara</Link></li>
-        <li><Link href="#" onClick={closeMenu}>E-learning</Link></li>
-        <li><Link href="#" onClick={closeMenu}>Bibliothèque</Link></li>
-        <li><Link href="#" onClick={closeMenu}>Vie associative</Link></li>
-        <li><Link href="#" onClick={closeMenu}>Actualités</Link></li>
-        <li><Link href="#" onClick={closeMenu}>Contact</Link></li>
+        <li><Link href="/mission" onClick={closeMenu}>Mission</Link></li>
+        <li><Link href="/daara" onClick={closeMenu}>Daara</Link></li>
+        <li><Link href="/bibliotheque" onClick={closeMenu}>Bibliothèque</Link></li>
+        <li><Link href="/vie-associative" onClick={closeMenu}>Vie associative</Link></li>
+        <li><Link href="/actualites" onClick={closeMenu}>Actualités</Link></li>
+        <li><Link href="/contact" onClick={closeMenu}>Contact</Link></li>
       </ul>
       
-      <Link href="#" className="nav-cta" onClick={closeMenu}>Inscription</Link>
+      <Link href="/inscription" className="nav-cta" onClick={closeMenu}>Inscription</Link>
       
       <button 
         className={`hamburger ${menuOpen ? 'active' : ''}`} 

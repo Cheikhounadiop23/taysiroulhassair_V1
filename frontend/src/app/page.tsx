@@ -172,33 +172,29 @@ export default function Home() {
           <div className="pillar">
             <div className="pillar-ico">📖</div>
             <div className="pillar-body">
-              <div className="pillar-name">Hifz & Sciences islamiques</div>
-              <div className="pillar-desc">Mémorisation du Coran, Fiqh, Hadith, Aqida, Tafsir — enseignés par des scholars
-                reconnus, dont plusieurs formés à Al-Azhar et à Médine.</div>
+              <div className="pillar-name">Section Coranique</div>
+              <div className="pillar-desc">Mémorisation complète du Saint Coran (Hifz) et apprentissage des règles de lecture (Tajwid) pour les enfants et adolescents.</div>
             </div>
           </div>
           <div className="pillar">
-            <div className="pillar-ico">💻</div>
+            <div className="pillar-ico">⚡</div>
             <div className="pillar-body">
-              <div className="pillar-name">Informatique & Intelligence artificielle</div>
-              <div className="pillar-desc">Python, développement web, réseaux, cybersécurité, IA éthique — des compétences
-                professionnelles directement employables dès la sortie.</div>
+              <div className="pillar-name">Primaire Accéléré</div>
+              <div className="pillar-desc">Un programme intensif de rattrapage permettant d'acquérir les bases académiques en un temps réduit après la mémorisation du Coran.</div>
             </div>
           </div>
           <div className="pillar">
-            <div className="pillar-ico">🗺️</div>
+            <div className="pillar-ico">🏫</div>
             <div className="pillar-body">
-              <div className="pillar-name">Géomatique & Développement</div>
-              <div className="pillar-desc">Cartographie, SIG, QGIS, télédétection appliqués aux enjeux africains — eau,
-                agriculture, urbanisme, aide humanitaire.</div>
+              <div className="pillar-name">Primaire Classique</div>
+              <div className="pillar-desc">Un cursus régulier combinant le programme scolaire officiel et une solide éducation religieuse et spirituelle.</div>
             </div>
           </div>
           <div className="pillar">
-            <div className="pillar-ico">🌍</div>
+            <div className="pillar-ico">📚</div>
             <div className="pillar-body">
-              <div className="pillar-name">Leadership & Vie communautaire</div>
-              <div className="pillar-desc">6 associations étudiantes, projets solidaires, conférences internationales — la
-                formation de la personne entière, pas du seul intellect.</div>
+              <div className="pillar-name">Section Majaliss</div>
+              <div className="pillar-desc">Des cercles de savoir pour l'étude approfondie des sciences islamiques, de la jurisprudence (Fiqh), du dogme (Aqida) et de la langue arabe.</div>
             </div>
           </div>
         </div>
