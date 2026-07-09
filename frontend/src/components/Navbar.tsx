@@ -1,0 +1,76 @@
+"use client";
+
+import Link from 'next/link';
+import { useState, useEffect } from 'react';
+
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // Gérer le scroll de la navbar
+  useEffect(() => {
+    const nav = document.getElementById('main-nav');
+    if (!nav) return;
+
+    const handleScroll = () => {
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Gérer le overflow du body quand le menu est ouvert
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [menuOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <nav id="main-nav">
+      <Link href="/" className="nav-logo" onClick={closeMenu}>
+        <div className="logo-circle">
+          <img src="/Fichier 5.svg" alt="Logo de Daara Taysiroul Hassir" width="45" height="45" decoding="async"
+            loading="eager" fetchPriority="high" />
+        </div>
+        <div className="logo-text">
+          <span className="logo-ar">دار تيسير العسير</span>
+          <span className="logo-en">DAARA TAYSIROUL HASSIR</span>
+        </div>
+      </Link>
+      
+      <ul className={`nav-links ${menuOpen ? 'mobile-open' : ''}`} id="nav-links">
+        <li><Link href="/" onClick={closeMenu}>Accueil</Link></li>
+        <li><Link href="/programmes" onClick={closeMenu}>Programmes</Link></li>
+        <li><Link href="#" onClick={closeMenu}>Mission</Link></li>
+        <li><Link href="#" onClick={closeMenu}>Daara</Link></li>
+        <li><Link href="#" onClick={closeMenu}>E-learning</Link></li>
+        <li><Link href="#" onClick={closeMenu}>Bibliothèque</Link></li>
+        <li><Link href="#" onClick={closeMenu}>Vie associative</Link></li>
+        <li><Link href="#" onClick={closeMenu}>Actualités</Link></li>
+        <li><Link href="#" onClick={closeMenu}>Contact</Link></li>
+      </ul>
+      
+      <Link href="#" className="nav-cta" onClick={closeMenu}>Inscription</Link>
+      
+      <button 
+        className={`hamburger ${menuOpen ? 'active' : ''}`} 
+        id="hamburger" 
+        type="button" 
+        aria-label="Ouvrir le menu principal"
+        aria-controls="nav-links" 
+        aria-expanded={menuOpen}
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  );
+}
