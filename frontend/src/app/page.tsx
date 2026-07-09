@@ -435,49 +435,49 @@ export default function Home() {
           famille, chaque communauté.</p>
       </div>
       <div className="campus-grid">
-        <div className="campus-card principal reveal">
+        <div className="campus-card principal">
           <span className="cc-ico">🏛️</span>
           <div className="cc-name">Plateau</div>
           <div className="cc-addr">Av. Léopold Sédar Senghor, Dakar-Plateau</div>
           <div className="cc-meta"><span className="cc-tag">Siège</span><span className="cc-tag">1 200 étudiants</span></div>
         </div>
-        <div className="campus-card reveal reveal-delay-1">
+        <div className="campus-card">
           <span className="cc-ico">🕌</span>
           <div className="cc-name">Ouakam</div>
           <div className="cc-addr">Route de l'Aéroport, Ouakam</div>
           <div className="cc-meta"><span className="cc-tag">480 étudiants</span></div>
         </div>
-        <div className="campus-card reveal reveal-delay-2">
+        <div className="campus-card">
           <span className="cc-ico">🌊</span>
           <div className="cc-name">Almadies</div>
           <div className="cc-addr">Route des Almadies, Ngor</div>
           <div className="cc-meta"><span className="cc-tag">350 étudiants</span></div>
         </div>
-        <div className="campus-card reveal reveal-delay-3">
+        <div className="campus-card">
           <span className="cc-ico">🔬</span>
           <div className="cc-name">Hann</div>
           <div className="cc-addr">Cité Hann Marinas, Dakar</div>
           <div className="cc-meta"><span className="cc-tag">Tech</span><span className="cc-tag">420 étudiants</span></div>
         </div>
-        <div className="campus-card reveal reveal-delay-1">
+        <div className="campus-card">
           <span className="cc-ico">🏘️</span>
           <div className="cc-name">Parcelles Assainies</div>
           <div className="cc-addr">Unité 15, Parcelles Assainies</div>
           <div className="cc-meta"><span className="cc-tag">290 étudiants</span></div>
         </div>
-        <div className="campus-card reveal reveal-delay-2">
+        <div className="campus-card">
           <span className="cc-ico">📚</span>
           <div className="cc-name">Pikine</div>
           <div className="cc-addr">Rue 10, Pikine Icotaf</div>
           <div className="cc-meta"><span className="cc-tag">260 étudiants</span></div>
         </div>
-        <div className="campus-card reveal reveal-delay-3">
+        <div className="campus-card">
           <span className="cc-ico">🌳</span>
           <div className="cc-name">Guédiawaye</div>
           <div className="cc-addr">Cité Fadia, Guédiawaye</div>
           <div className="cc-meta"><span className="cc-tag">Nouveau</span><span className="cc-tag">180 étudiants</span></div>
         </div>
-        <a href="daara_taysiroul_hassir_contact.html" className="campus-card campus-more reveal reveal-delay-4">
+        <a href="daara_taysiroul_hassir_contact.html" className="campus-card campus-more">
           + Rufisque en 2026<br /><span>Voir tous les campus →</span>
         </a>
       </div>
