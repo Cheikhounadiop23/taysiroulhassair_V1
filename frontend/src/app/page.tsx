@@ -271,11 +271,10 @@ export default function Home() {
       <div className="progs-header reveal">
         <div>
           <div className="eyelet">
-            <div className="el-l"></div><span className="el-t">Formations diplômantes</span>
+            <div className="el-l"></div><span className="el-t">L'Institut Islamique</span>
           </div>
-          <h2 className="s-title">Nos <em>programmes</em></h2>
+          <h2 className="s-title">Nos <em>4 Sections</em></h2>
         </div>
-        <a href="daara_taysiroul_hassir_programmes.html" className="btn-out">Tous les programmes →</a>
       </div>
 
       <div className="progs-grid">
@@ -285,16 +284,15 @@ export default function Home() {
           <div className="prog-cover">
             <div className="prog-cover-pattern"></div>
             <div className="prog-cover-glow"></div>
-            <span className="prog-icon">📖💻</span>
+            <span className="prog-icon">📖</span>
           </div>
           <div className="prog-body">
-            <div className="prog-label">📖 Licence · 3 ans</div>
-            <div className="prog-title">Hifz & Ingénieur Logiciel</div>
-            <div className="prog-desc">Le programme phare de Daara Taysiroul Hassir. Mémorisez le Coran et obtenez une
-              licence en développement logiciel simultanément.</div>
+            <div className="prog-label">📖 Mémorisation & Maîtrise</div>
+            <div className="prog-title">Section Coranique</div>
+            <div className="prog-desc">Cette section est dédiée à l'enseignement rigoureux, à la mémorisation (Hifz) et à la maîtrise parfaite de la récitation coranique.</div>
           </div>
           <div className="prog-footer">
-            <span className="pf-meta">3 ans · Présentiel · Ijaza + Diplôme DAN</span>
+            <span className="pf-meta">Apprentissage fondamental</span>
             <span className="pf-arr">→</span>
           </div>
           <div className="prog-line"></div>
@@ -305,16 +303,15 @@ export default function Home() {
           <div className="prog-cover">
             <div className="prog-cover-pattern"></div>
             <div className="prog-cover-glow"></div>
-            <span className="prog-icon">🤖</span>
+            <span className="prog-icon">⚡</span>
           </div>
           <div className="prog-body">
-            <div className="prog-label">🤖 Master · 2 ans</div>
-            <div className="prog-title">IA & Éthique Islamique</div>
-            <div className="prog-desc">Premier master africain à l'intersection de l'intelligence artificielle et des
-              Maqasid Al-Sharia. Double diplôme DAN + Médine.</div>
+            <div className="prog-label">⚡ Formation intensive · 3 ans</div>
+            <div className="prog-title">Cycle Primaire Accéléré</div>
+            <div className="prog-desc">Pour les élèves ayant mémorisé le Saint Coran. Ce cursus intensif valide le cycle primaire en 3 ans tout en préservant leurs acquis.</div>
           </div>
           <div className="prog-footer">
-            <span className="pf-meta">2 ans · Bac+3 requis · Double diplôme</span>
+            <span className="pf-meta">3 ans · Mémorisants du Coran</span>
             <span className="pf-arr">→</span>
           </div>
         </a>
@@ -324,16 +321,15 @@ export default function Home() {
           <div className="prog-cover">
             <div className="prog-cover-pattern"></div>
             <div className="prog-cover-glow"></div>
-            <span className="prog-icon">🖥️</span>
+            <span className="prog-icon">🎓</span>
           </div>
           <div className="prog-body">
-            <div className="prog-label">💻 BTS · 2 ans</div>
-            <div className="prog-title">Développement Web & Mobile</div>
-            <div className="prog-desc">Formation professionnalisante directement employable. React, Node.js, bases de
-              données, projets réels. 95% d'insertion en 6 mois.</div>
+            <div className="prog-label">🎓 Formation classique · 6 ans</div>
+            <div className="prog-title">Cycle Primaire Classique</div>
+            <div className="prog-desc">Un cursus complet sur 6 ans pour les élèves débutant. Il allie enseignement académique de qualité et éducation religieuse de base.</div>
           </div>
           <div className="prog-footer">
-            <span className="pf-meta">2 ans · Stage garanti · 95% emploi</span>
+            <span className="pf-meta">6 ans · Enseignement standard</span>
             <span className="pf-arr">→</span>
           </div>
         </a>
@@ -343,54 +339,15 @@ export default function Home() {
           <div className="prog-cover">
             <div className="prog-cover-pattern"></div>
             <div className="prog-cover-glow"></div>
-            <span className="prog-icon">⚖️</span>
+            <span className="prog-icon">🕌</span>
           </div>
           <div className="prog-body">
-            <div className="prog-label">⚖️ Licence · 3 ans</div>
-            <div className="prog-title">Sciences Islamiques</div>
-            <div className="prog-desc">Aqida, Fiqh, Tafsir, Hadith, Sirah et Arabe classique. Formation complète selon la
-              méthode des anciens scholars, actualisée.</div>
+            <div className="prog-label">🕌 Sciences Supérieures</div>
+            <div className="prog-title">Section Majaliss</div>
+            <div className="prog-desc">Le pôle d'érudition théologique consacré à l'étude approfondie des sciences islamiques (jurisprudence, exégèse, hadith, langue arabe).</div>
           </div>
           <div className="prog-footer">
-            <span className="pf-meta">3 ans · Présentiel · Ijaza Al-Azhar</span>
-            <span className="pf-arr">→</span>
-          </div>
-        </a>
-
-        <a href="daara_taysiroul_hassir_programmes.html" className="prog-card reveal reveal-delay-4">
-          <div className="prog-stripe"></div>
-          <div className="prog-cover">
-            <div className="prog-cover-pattern"></div>
-            <div className="prog-cover-glow"></div>
-            <span className="prog-icon">🗺️</span>
-          </div>
-          <div className="prog-body">
-            <div className="prog-label">🗺️ Licence · 3 ans</div>
-            <div className="prog-title">Géomatique & SIG</div>
-            <div className="prog-desc">Cartographie numérique, télédétection, QGIS. Appliqué aux enjeux du développement
-              africain : eau, agriculture, urbanisme.</div>
-          </div>
-          <div className="prog-footer">
-            <span className="pf-meta">3 ans · Projets terrain · Partenaires ONG</span>
-            <span className="pf-arr">→</span>
-          </div>
-        </a>
-
-        <a href="daara_taysiroul_hassir_programmes.html" className="prog-card reveal reveal-delay-5">
-          <div className="prog-stripe"></div>
-          <div className="prog-cover">
-            <div className="prog-cover-pattern"></div>
-            <div className="prog-cover-glow"></div>
-            <span className="prog-icon">🔐</span>
-          </div>
-          <div className="prog-body">
-            <div className="prog-label">🔐 BTS · 2 ans</div>
-            <div className="prog-title">Réseaux & Cybersécurité</div>
-            <div className="prog-desc">Administration Linux, protocoles réseau, sécurité offensive et défensive. Les
-              gardiens de l'infrastructure numérique africaine.</div>
-          </div>
-          <div className="prog-footer">
-            <span className="pf-meta">2 ans · Certif. LPIC · Labo dédié</span>
+            <span className="pf-meta">Spécialisation · Savoir avancé</span>
             <span className="pf-arr">→</span>
           </div>
         </a>
