@@ -368,28 +368,7 @@ export default function Home() {
         <h2 className="s-title">Apprenez <em>partout</em>,<br />sans frontières</h2>
         <p className="s-desc">Notre plateforme e-learning donne accès à 320+ cours depuis n'importe quel pays. Tajwid,
           Python, Fiqh, IA — avec les mêmes instructeurs que sur campus.</p>
-        <div className="el-features">
-          <div className="el-feat">
-            <span className="el-feat-ico">📹</span>
-            <div className="el-feat-name">Vidéos HD</div>
-            <div className="el-feat-txt">Cours filmés en studio, sous-titrés, disponibles hors ligne</div>
-          </div>
-          <div className="el-feat">
-            <span className="el-feat-ico">🤖</span>
-            <div className="el-feat-name">Quiz adaptatif IA</div>
-            <div className="el-feat-txt">Évaluations intelligentes qui s'adaptent à votre niveau</div>
-          </div>
-          <div className="el-feat">
-            <span className="el-feat-ico">🏆</span>
-            <div className="el-feat-name">Certificats reconnus</div>
-            <div className="el-feat-txt">Certifiés par Daara Taysiroul Hassir et partenaires académiques</div>
-          </div>
-          <div className="el-feat">
-            <span className="el-feat-ico">🌍</span>
-            <div className="el-feat-name">18 pays</div>
-            <div className="el-feat-txt">12 000 apprenants actifs sur tous les continents</div>
-          </div>
-        </div>
+
         <div className="two-btn">
           <a href="daara_taysiroul_hassir_elearning.html" className="btn-gold">Explorer la plateforme</a>
           <a href="daara_taysiroul_hassir_inscription.html" className="btn-out">S'inscrire gratuitement</a>
