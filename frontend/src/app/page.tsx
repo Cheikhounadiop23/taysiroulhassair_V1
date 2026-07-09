@@ -394,49 +394,6 @@ export default function Home() {
           <a href="daara_taysiroul_hassir_elearning.html" className="btn-gold">Explorer la plateforme</a>
           <a href="daara_taysiroul_hassir_inscription.html" className="btn-out">S'inscrire gratuitement</a>
         </div>
-      </div>
-      <div className="el-right reveal reveal-delay-2">
-        <div className="el-screen">
-          <div className="el-screen-header">
-            <div className="els-dots">
-              <div className="els-dot"></div>
-              <div className="els-dot"></div>
-              <div className="els-dot"></div>
-            </div>
-            <div className="els-title">daara-taysiroul-hassir.sn/elearning</div>
-          </div>
-          <div className="el-player">
-            <div className="el-player-glow"></div>
-            <button className="el-play" id="el-play-toggle" type="button" aria-label="Lire la vidéo de démonstration"
-              aria-pressed="false">▶</button>
-            <div>
-              <div>
-                <div></div>
-              </div>
-              <div>
-                <span>12:28</span>
-                <span>35:42</span>
-              </div>
-            </div>
-          </div>
-          <div className="el-meta">
-            <div className="el-course-title">Maîtriser le Tajwid — Leçon 8 : Al-Madd</div>
-            <div className="el-course-sub">Cheikh Abdou Aziz Mbaye · 8 240 inscrits · ⭐ 4.9</div>
-            <div className="el-progress-wrap">
-              <div className="el-progress-fill"></div>
-            </div>
-            <div className="el-progress-txt"><span>Progression : 42%</span><span>18/42 leçons</span></div>
-          </div>
-          <div className="el-courses-row">
-            <div className="el-mini active">📖</div>
-            <div className="el-mini">🐍</div>
-            <div className="el-mini">⚖️</div>
-            <div className="el-mini">✒️</div>
-            <div className="el-mini">🤖</div>
-            <div className="el-mini">🗺️</div>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 

@@ -422,11 +422,8 @@ nav.scrolled{
 ═══════════════════════════════════════ */
 .elearning-section{background:var(--bg-d);}
 .el-layout{
-  display:grid;
-  justify-content: center;
-  grid-template-columns:1fr 1fr;
-  gap:80px;
-  align-items:center;
+  max-width:800px;
+  margin:0 auto;
 }
 .el-left{}
 .two-btn{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;}
