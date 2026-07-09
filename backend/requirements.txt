@@ -11,3 +11,5 @@ python-jose[cryptography]
 cloudinary
 httpx
 alembic
+slowapi
+python-magic

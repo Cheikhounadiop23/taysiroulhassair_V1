@@ -29,12 +29,17 @@
         <button id="refresh-btn" type="button" class="ghost-btn">Rafraichir</button>
       </div>
 
-      <div class="toolbar">
-        <label class="field">
-          <span>Token admin</span>
-          <input id="admin-token" type="password" placeholder="taysir-admin">
+      <div class="toolbar" id="login-toolbar">
+        <label class="field" id="email-field">
+          <span>Email</span>
+          <input id="admin-email" type="email" placeholder="admin@taysir.com">
         </label>
-        <button id="save-token-btn" type="button" class="ghost-btn">Enregistrer</button>
+        <label class="field" id="password-field">
+          <span>Mot de passe</span>
+          <input id="admin-password" type="password" placeholder="Mot de passe">
+        </label>
+        <button id="login-btn" type="button" class="primary-btn">Connexion</button>
+        <button id="logout-btn" type="button" class="ghost-btn" style="display: none;">Déconnexion</button>
       </div>
 
       <div class="toolbar toolbar-filters">

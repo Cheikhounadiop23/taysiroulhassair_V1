@@ -4,6 +4,7 @@ from fastapi import UploadFile, HTTPException
 import io
 from pathlib import Path
 import secrets
+import magic
 from app.core.config import settings
 
 ALLOWED_MIME_TYPES = ["image/jpeg", "image/png", "application/pdf"]
@@ -32,11 +33,6 @@ def _safe_filename(original_name: str) -> str:
 
 def validate_file(file_bytes: bytes, content_type: str, filename: str) -> None:
     """Valide la taille et le type MIME d'un fichier AVANT upload."""
-    if content_type not in ALLOWED_MIME_TYPES:
-        raise HTTPException(
-            status_code=400,
-            detail=f"Type de fichier non autorisé: '{content_type}'. Acceptés: PDF, JPEG, PNG."
-        )
     if len(file_bytes) > MAX_FILE_SIZE_BYTES:
         raise HTTPException(
             status_code=413,
@@ -44,6 +40,17 @@ def validate_file(file_bytes: bytes, content_type: str, filename: str) -> None:
         )
     if not file_bytes:
         raise HTTPException(status_code=400, detail=f"Le fichier '{filename}' est vide.")
+
+    try:
+        mime = magic.from_buffer(file_bytes[:2048], mime=True)
+    except Exception:
+        mime = content_type
+
+    if mime not in ALLOWED_MIME_TYPES:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Type de fichier non autorisé détecté: '{mime}'. Acceptés: PDF, JPEG, PNG."
+        )
 
 def upload_file_to_cloud(file_bytes: bytes, original_filename: str, folder: str) -> str:
     """

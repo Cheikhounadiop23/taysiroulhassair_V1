@@ -13,7 +13,10 @@ def parse_bool(v):
     if v is None: return False
     return str(v).strip().lower() in {"1", "true", "yes", "on", "oui"}
 
+from app.core.limiter import limiter
+
 @router.post("", response_model=ApplicationResponse)
+@limiter.limit("5/minute")
 async def submit_application(request: Request, background_tasks: BackgroundTasks, db: Any = Depends(get_db)):
     content_type = request.headers.get("Content-Type", "").lower()
     files: List[UploadFile] = []

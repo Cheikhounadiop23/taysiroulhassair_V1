@@ -16,8 +16,12 @@ const state = {
 };
 
 const el = {
-  token: document.getElementById('admin-token'),
-  saveTokenBtn: document.getElementById('save-token-btn'),
+  email: document.getElementById('admin-email'),
+  password: document.getElementById('admin-password'),
+  loginBtn: document.getElementById('login-btn'),
+  logoutBtn: document.getElementById('logout-btn'),
+  emailField: document.getElementById('email-field'),
+  passwordField: document.getElementById('password-field'),
   refreshBtn: document.getElementById('refresh-btn'),
   search: document.getElementById('search-input'),
   statusFilter: document.getElementById('status-filter'),
@@ -72,7 +76,7 @@ function hideBoxMessage(node) {
 
 function getAdminHeaders(includeJson) {
   const headers = {};
-  if (state.token) headers['X-Admin-Token'] = state.token;
+  if (state.token) headers['Authorization'] = `Bearer ${state.token}`;
   if (includeJson) headers['Content-Type'] = 'application/json';
   return headers;
 }
@@ -82,8 +86,9 @@ async function apiGet(path) {
     headers: getAdminHeaders(false)
   });
   const data = await response.json().catch(() => ({}));
+  if (response.status === 401) { logout(); throw new Error("Session expirée, veuillez vous reconnecter."); }
   if (!response.ok) {
-    throw new Error(data?.error?.message || 'Erreur API');
+    throw new Error(data?.error?.message || data?.detail || 'Erreur API');
   }
   return data;
 }
@@ -95,8 +100,9 @@ async function apiPost(path, payload) {
     body: JSON.stringify(payload)
   });
   const data = await response.json().catch(() => ({}));
+  if (response.status === 401) { logout(); throw new Error("Session expirée, veuillez vous reconnecter."); }
   if (!response.ok) {
-    throw new Error(data?.error?.message || 'Erreur API');
+    throw new Error(data?.error?.message || data?.detail || 'Erreur API');
   }
   return data;
 }
@@ -107,8 +113,9 @@ async function apiDelete(path) {
     headers: getAdminHeaders(false)
   });
   const data = await response.json().catch(() => ({}));
+  if (response.status === 401) { logout(); throw new Error("Session expirée, veuillez vous reconnecter."); }
   if (!response.ok) {
-    throw new Error(data?.error?.message || 'Erreur API');
+    throw new Error(data?.error?.message || data?.detail || 'Erreur API');
   }
   return data;
 }
@@ -349,14 +356,60 @@ async function confirmDeleteDossier() {
   }
 }
 
-function saveToken() {
-  state.token = (el.token.value || '').trim();
-  localStorage.setItem(STORAGE_TOKEN_KEY, state.token);
-  showBoxMessage(el.globalMessage, 'Token admin enregistre.', 'success');
+async function login() {
+  const email = (el.email.value || '').trim();
+  const password = (el.password.value || '').trim();
+  if (!email || !password) return showBoxMessage(el.globalMessage, "Veuillez entrer vos identifiants", "error");
+  
+  el.loginBtn.disabled = true;
+  hideBoxMessage(el.globalMessage);
+  try {
+    const formData = new URLSearchParams();
+    formData.append("username", email);
+    formData.append("password", password);
+    const response = await fetch(API_BASE + '/api/v1/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: formData
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || "Erreur de connexion");
+    
+    state.token = data.access_token;
+    localStorage.setItem(STORAGE_TOKEN_KEY, state.token);
+    showBoxMessage(el.globalMessage, "Connecté avec succès.", "success");
+    
+    el.emailField.style.display = 'none';
+    el.passwordField.style.display = 'none';
+    el.loginBtn.style.display = 'none';
+    el.logoutBtn.style.display = 'inline-block';
+    
+    loadDossiers();
+  } catch (error) {
+    showBoxMessage(el.globalMessage, String(error.message || error), "error");
+  } finally {
+    el.loginBtn.disabled = false;
+  }
+}
+
+function logout() {
+  state.token = '';
+  localStorage.removeItem(STORAGE_TOKEN_KEY);
+  el.emailField.style.display = 'inline-block';
+  el.passwordField.style.display = 'inline-block';
+  el.loginBtn.style.display = 'inline-block';
+  el.logoutBtn.style.display = 'none';
+  state.dossiers = [];
+  state.filtered = [];
+  renderDossiersTable();
+  el.detailEmpty.hidden = false;
+  el.detailContent.hidden = true;
+  showBoxMessage(el.globalMessage, "Déconnecté.", "success");
 }
 
 function bindEvents() {
-  el.saveTokenBtn.addEventListener('click', saveToken);
+  el.loginBtn.addEventListener('click', login);
+  el.logoutBtn.addEventListener('click', logout);
   el.refreshBtn.addEventListener('click', loadDossiers);
   el.search.addEventListener('input', () => {
     applyFilters();
@@ -374,10 +427,19 @@ function bindEvents() {
 }
 
 function bootstrap() {
-  state.token = localStorage.getItem(STORAGE_TOKEN_KEY) || 'taysir-admin';
-  el.token.value = state.token;
+  state.token = localStorage.getItem(STORAGE_TOKEN_KEY) || '';
   bindEvents();
-  loadDossiers();
+  
+  if (state.token && state.token !== 'taysir-admin') {
+    el.emailField.style.display = 'none';
+    el.passwordField.style.display = 'none';
+    el.loginBtn.style.display = 'none';
+    el.logoutBtn.style.display = 'inline-block';
+    loadDossiers();
+  } else {
+    state.token = '';
+    localStorage.removeItem(STORAGE_TOKEN_KEY);
+  }
 }
 
 document.addEventListener('DOMContentLoaded', bootstrap);

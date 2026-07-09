@@ -1,12 +1,13 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from slowapi import _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
 from app.core.config import settings
+from app.core.limiter import limiter
 from app.api.routes import contacts, pre_registrations, club_joins, applications, admin
 from app.db.database import init_db
 from app.core.errors import setup_exception_handlers
 from app.api.middlewares import LoggingMiddleware
-
-# Init de la base de données retiré lors de l'import
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -23,33 +24,11 @@ def startup_event():
         init_db()
     except Exception as e:
         print(f"Database init error: {e}")
-        
-    from app.db.session import SessionLocal
-    from app.models.user import User
-    from app.core.security import hash_password
-    import datetime
-    db = SessionLocal()
-    try:
-        if not db.query(User).filter(User.email == "admin@taysir.com").first():
-            now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
-            new_admin = User(
-                username="admin", 
-                email="admin@taysir.com", 
-                hashed_password=hash_password("password123"), 
-                is_active=True, 
-                is_admin=True,
-                created_at=now
-            )
-            db.add(new_admin)
-            db.commit()
-            print("ADMIN CREATED ON STARTUP")
-    except Exception as e:
-        print(f"Admin creation error: {e}")
-    finally:
-        db.close()
 
 # Configuration custom des exceptions
 setup_exception_handlers(app)
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 # Middlewares
 app.add_middleware(LoggingMiddleware)
