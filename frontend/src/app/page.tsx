@@ -361,7 +361,7 @@ export default function Home() {
   {/* ═══ BIBLIOTHÈQUE ═══ */}
   <section className="sec biblio-section">
     <div className="inner biblio-layout">
-      <div className="reveal">
+      <div>
         <div className="biblio-books-preview">
           <div className="bbp-book">
             <div className="bbp-spine"></div>📗
@@ -402,7 +402,7 @@ export default function Home() {
           <div className="bh-ref">Sahih Muslim · 2699 · Hadith du jour</div>
         </div>
       </div>
-      <div className="reveal reveal-delay-2">
+      <div>
         <div className="eyelet">
           <div className="el-l"></div><span className="el-t">Ressources numériques</span>
         </div>

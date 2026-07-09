@@ -859,13 +859,11 @@ footer{background:#060c08;border-top:1px solid var(--border);padding:70px 5% 34p
 .biblio-books-preview .bbp-book:nth-child(6) .bbp-spine{background:#4ade80;}
 .biblio-books-preview .bbp-book:nth-child(7) .bbp-spine{background:var(--gold);}
 .biblio-books-preview .bbp-book:nth-child(8) .bbp-spine{background:#60a5fa;}
-.biblio-layout > .reveal.reveal-delay-2 .s-desc + .s-desc{margin-top:8px;}
-.biblio-layout > .reveal.reveal-delay-2 > div:last-child{
-  display:flex;
-  gap:12px;
-  margin-top:28px;
-  flex-wrap:wrap;
+.biblio-layout > div:last-child .s-desc + .s-desc{margin-top:8px;}
+.biblio-layout > div:last-child > div:last-child{
+  display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;
 }
+.biblio-layout > div:last-child .btn-out{border-color:rgba(200,169,75,0.3);}
 
 .campus-section .inner > .reveal:first-child{text-align:center;margin-bottom:48px;}
 .campus-section .inner > .reveal:first-child .eyelet{justify-content:center;}
