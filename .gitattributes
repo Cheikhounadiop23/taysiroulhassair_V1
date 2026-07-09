@@ -1,0 +1,2 @@
+# Ignorer l'ancien frontend dans les statistiques de langages GitHub
+frontend_legacy/** linguist-vendored
