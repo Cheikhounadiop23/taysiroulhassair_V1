@@ -1,7 +1,7 @@
 "use client";
 
 import Link from 'next/link';
-import { Phone, MessageCircle, Mail, GraduationCap, Handshake, Users, Newspaper, Check, ClipboardList, Landmark, Coins, BookOpen, Monitor, Bot, Map as MapIcon, Moon, Sparkles, MapPin, Globe, Star, Bus, Facebook, Instagram, Linkedin, Laptop } from 'lucide-react';
+import { Phone, MessageCircle, Mail, GraduationCap, Handshake, Users, Newspaper, Check, ClipboardList, Landmark, Coins, BookOpen, Monitor, Bot, Map as MapIcon, Moon, Sparkles, MapPin, Globe, Star, Bus, Laptop } from 'lucide-react';
 
 
 export default function Contact() {
@@ -215,7 +215,7 @@ export default function Contact() {
             </div>
           </div>
           <div className="frow"><div className="fg"><label>Objet du message *</label><input type="text" id="f-objet" placeholder="Résumez votre demande en quelques mots" /></div></div>
-          <div className="frow"><div className="fg"><label>Votre message *</label><textarea id="f-message" rows="5" placeholder="Décrivez votre demande avec le plus de détails possible…" defaultValue=""></textarea><span className="fg-hint">Minimum 30 caractères · Réponse personnalisée sous 72h</span></div></div>
+          <div className="frow"><div className="fg"><label>Votre message *</label><textarea id="f-message" rows={5} placeholder="Décrivez votre demande avec le plus de détails possible…" defaultValue=""></textarea><span className="fg-hint">Minimum 30 caractères · Réponse personnalisée sous 72h</span></div></div>
           <div className="frow cols-2">
             <div className="fg">
               <label>Urgence</label>
@@ -569,14 +569,14 @@ export default function Contact() {
         <p className="daara-taysiroul-hassir-contact-inl-039">Actualités de la daara, conseils coraniques quotidiens, annonces de concours et nouvelles de nos alumni — suivez-nous sur nos réseaux officiels.</p>
         <div className="social-cards">
           <Link href="https://facebook.com/DaaraAlNourDakar" target="_blank" rel="noopener" className="social-card">
-            <span className="social-platform"><Facebook className="w-5 h-5" /></span>
+            <span className="social-platform">📘</span>
             <div className="social-name">Facebook</div>
             <div className="social-handle">@DaaraAlNourDakar</div>
             <div className="social-desc">Actualités, événements et vie de la communauté. Notre réseau le plus actif.</div>
             <div className="social-followers"><strong>12 400</strong>&nbsp;abonnés</div>
           </Link>
           <Link href="https://instagram.com/daara_taysiroul_hassir" target="_blank" rel="noopener" className="social-card">
-            <span className="social-platform"><Instagram className="w-5 h-5" /></span>
+            <span className="social-platform">📸</span>
             <div className="social-name">Instagram</div>
             <div className="social-handle">@daara_taysiroul_hassir</div>
             <div className="social-desc">Photos de la vie quotidienne, galeries et stories des étudiants.</div>
@@ -590,7 +590,7 @@ export default function Contact() {
             <div className="social-followers"><strong>5 600</strong>&nbsp;abonnés</div>
           </Link>
           <Link href="https://linkedin.com/company/daara-taysiroul-hassir" target="_blank" rel="noopener" className="social-card">
-            <span className="social-platform"><Linkedin className="w-5 h-5" /></span>
+            <span className="social-platform">💼</span>
             <div className="social-name">LinkedIn</div>
             <div className="social-handle">Daara Taysiroul Hassir Sénégal</div>
             <div className="social-desc">Actualités académiques, offres de stage et réseau alumni professionnel.</div>
