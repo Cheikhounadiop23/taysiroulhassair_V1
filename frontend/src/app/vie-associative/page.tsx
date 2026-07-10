@@ -4,6 +4,7 @@ import { useState } from 'react';
 
 export default function VieAssociative() {
   const [activeNav, setActiveNav] = useState('club-info');
+  const [selectedClub, setSelectedClub] = useState('Al-Mubtakir');
   const [openClubs, setOpenClubs] = useState<Record<string, boolean>>({
     'club-info': true
   });
@@ -937,37 +938,37 @@ export default function VieAssociative() {
           <span className="join-selector-ar">اِختَر جَمعِيَّتَك</span>
           <span className="join-selector-fr">Choisissez votre association</span>
         </div>
-        <div className="club-choice selected">
+        <div className={`club-choice ${selectedClub === 'Al-Mubtakir' ? 'selected' : ''}`} onClick={() => setSelectedClub('Al-Mubtakir')} style={{cursor: 'pointer'}}>
           <div className="cc-radio"><div className="cc-radio-inner"></div></div>
           <div className="cc-icon">💻</div>
           <div className="cc-body"><div className="cc-name">Al-Mubtakir</div><div className="cc-info">Club Informatique &amp; Innovation</div></div>
           <div className="cc-members">120 membres</div>
         </div>
-        <div className="club-choice">
+        <div className={`club-choice ${selectedClub === 'Halqat Taysiroul Hassir' ? 'selected' : ''}`} onClick={() => setSelectedClub('Halqat Taysiroul Hassir')} style={{cursor: 'pointer'}}>
           <div className="cc-radio"><div className="cc-radio-inner"></div></div>
           <div className="cc-icon">📖</div>
           <div className="cc-body"><div className="cc-name">Halqat Taysiroul Hassir</div><div className="cc-info">Cercle Coranique &amp; Tajwid</div></div>
           <div className="cc-members">95 membres</div>
         </div>
-        <div className="club-choice">
+        <div className={`club-choice ${selectedClub === 'Nafâa' ? 'selected' : ''}`} onClick={() => setSelectedClub('Nafâa')} style={{cursor: 'pointer'}}>
           <div className="cc-radio"><div className="cc-radio-inner"></div></div>
           <div className="cc-icon">🌍</div>
           <div className="cc-body"><div className="cc-name">Nafâa</div><div className="cc-info">Service Communautaire</div></div>
           <div className="cc-members">80 membres</div>
         </div>
-        <div className="club-choice">
+        <div className={`club-choice ${selectedClub === 'Al-Fasaha' ? 'selected' : ''}`} onClick={() => setSelectedClub('Al-Fasaha')} style={{cursor: 'pointer'}}>
           <div className="cc-radio"><div className="cc-radio-inner"></div></div>
           <div className="cc-icon">🎤</div>
           <div className="cc-body"><div className="cc-name">Al-Fasaha</div><div className="cc-info">Débat &amp; Éloquence</div></div>
           <div className="cc-members">65 membres</div>
         </div>
-        <div className="club-choice">
+        <div className={`club-choice ${selectedClub === 'Al-Quwwa' ? 'selected' : ''}`} onClick={() => setSelectedClub('Al-Quwwa')} style={{cursor: 'pointer'}}>
           <div className="cc-radio"><div className="cc-radio-inner"></div></div>
           <div className="cc-icon">⚽</div>
           <div className="cc-body"><div className="cc-name">Al-Quwwa</div><div className="cc-info">Sport &amp; Bien-être</div></div>
           <div className="cc-members">75 membres</div>
         </div>
-        <div className="club-choice">
+        <div className={`club-choice ${selectedClub === 'Zakhraf' ? 'selected' : ''}`} onClick={() => setSelectedClub('Zakhraf')} style={{cursor: 'pointer'}}>
           <div className="cc-radio"><div className="cc-radio-inner"></div></div>
           <div className="cc-icon">🎨</div>
           <div className="cc-body"><div className="cc-name">Zakhraf</div><div className="cc-info">Arts Islamiques &amp; Design</div></div>
@@ -978,7 +979,7 @@ export default function VieAssociative() {
       {/*  Formulaire  */}
       <div className="join-form-panel">
         <div className="join-form-header">
-          <div className="join-form-title">Rejoindre <span id="selected-club-name">Al-Mubtakir</span></div>
+          <div className="join-form-title">Rejoindre <span id="selected-club-name">{selectedClub}</span></div>
           <div className="join-form-sub">Formulaire d'adhésion · Réponse sous 48h · Inscription gratuite pour les étudiants de la daara</div>
         </div>
 
