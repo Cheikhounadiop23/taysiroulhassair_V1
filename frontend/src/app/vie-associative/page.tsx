@@ -1019,12 +1019,12 @@ export default function VieAssociative() {
 
           <div className="daara-taysiroul-hassir-vie-associative-inl-090">Pourquoi voulez-vous rejoindre ? (choisissez tout ce qui s'applique)</div>
           <div className="motivation-choices" id="join-motivations">
-            <div className="mc-item" data-className="sel"><span className="mc-icon">🌱</span>Apprendre &amp; grandir</div>
-            <div className="mc-item" data-className="sel"><span className="mc-icon">🤝</span>Rencontrer des frères/sœurs</div>
-            <div className="mc-item" data-className="sel"><span className="mc-icon">🚀</span>Travailler sur des projets</div>
-            <div className="mc-item" data-className="sel"><span className="mc-icon">🏆</span>Participer à des compétitions</div>
-            <div className="mc-item" data-className="sel"><span className="mc-icon">🤲</span>Servir la communauté</div>
-            <div className="mc-item sel" data-className="sel"><span className="mc-icon">💡</span>Développer mes compétences</div>
+            <div className="mc-item" data-classname="sel"><span className="mc-icon">🌱</span>Apprendre &amp; grandir</div>
+            <div className="mc-item" data-classname="sel"><span className="mc-icon">🤝</span>Rencontrer des frères/sœurs</div>
+            <div className="mc-item" data-classname="sel"><span className="mc-icon">🚀</span>Travailler sur des projets</div>
+            <div className="mc-item" data-classname="sel"><span className="mc-icon">🏆</span>Participer à des compétitions</div>
+            <div className="mc-item" data-classname="sel"><span className="mc-icon">🤲</span>Servir la communauté</div>
+            <div className="mc-item sel" data-classname="sel"><span className="mc-icon">💡</span>Développer mes compétences</div>
           </div>
 
           <div className="jrow">
