@@ -141,25 +141,25 @@
   };
 
   // Declarative interaction binding: HTML only keeps action metadata.
-  document.querySelectorAll('[data-action]').forEach((el) => {
+  // Event delegation for data-action elements
+  document.addEventListener('click', function(event) {
+    const el = event.target.closest('[data-action]');
+    if (!el) return;
+    
     const eventName = (el.dataset.event || 'click').toLowerCase();
-    if (eventName === 'click') {
-      setA11yForCustomClickable(el);
+    if (eventName !== 'click') return; // We only delegate clicks this way for now
+
+    if (el.dataset.stopPropagation === 'true') {
+      event.stopPropagation();
     }
 
-    el.addEventListener(eventName, function (event) {
-      if (this.dataset.stopPropagation === 'true') {
-        event.stopPropagation();
-      }
-
-      const action = this.dataset.action;
-      const handler = actionHandlers[action];
-      if (typeof handler === 'function') {
-        handler(this, event);
-      } else {
-        console.warn(`Unknown data-action "${action}"`, this);
-      }
-    });
+    const action = el.dataset.action;
+    const handler = actionHandlers[action];
+    if (typeof handler === 'function') {
+      handler(el, event);
+    } else {
+      console.warn(`Unknown data-action "${action}"`, el);
+    }
   });
 
   const nav = document.querySelector('nav');
