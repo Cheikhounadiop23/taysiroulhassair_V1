@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 
 export default function VieAssociative() {
+  const [activeNav, setActiveNav] = useState('club-info');
   const [openClubs, setOpenClubs] = useState<Record<string, boolean>>({
     'club-info': true
   });
@@ -63,32 +64,32 @@ export default function VieAssociative() {
 
 {/*  NAVIGATION CLUBS  */}
 <div className="clubs-nav">
-  <a href="#club-info" className="club-nav-btn active">
+  <a href="#club-info" className={`club-nav-btn ${activeNav === 'club-info' ? 'active' : ''}`} onClick={() => setActiveNav('club-info')}>
     <span className="cnb-icon">💻</span>
     <span className="cnb-name">Al-Mubtakir</span>
     <span className="cnb-members">120 membres</span>
   </a>
-  <a href="#club-coran" className="club-nav-btn">
+  <a href="#club-coran" className={`club-nav-btn ${activeNav === 'club-coran' ? 'active' : ''}`} onClick={() => setActiveNav('club-coran')}>
     <span className="cnb-icon">📖</span>
     <span className="cnb-name">Halqat Taysiroul Hassir</span>
     <span className="cnb-members">95 membres</span>
   </a>
-  <a href="#club-nafaa" className="club-nav-btn">
+  <a href="#club-nafaa" className={`club-nav-btn ${activeNav === 'club-nafaa' ? 'active' : ''}`} onClick={() => setActiveNav('club-nafaa')}>
     <span className="cnb-icon">🌍</span>
     <span className="cnb-name">Nafâa</span>
     <span className="cnb-members">80 membres</span>
   </a>
-  <a href="#club-debat" className="club-nav-btn">
+  <a href="#club-debat" className={`club-nav-btn ${activeNav === 'club-debat' ? 'active' : ''}`} onClick={() => setActiveNav('club-debat')}>
     <span className="cnb-icon">🎤</span>
     <span className="cnb-name">Al-Fasaha</span>
     <span className="cnb-members">65 membres</span>
   </a>
-  <a href="#club-sport" className="club-nav-btn">
+  <a href="#club-sport" className={`club-nav-btn ${activeNav === 'club-sport' ? 'active' : ''}`} onClick={() => setActiveNav('club-sport')}>
     <span className="cnb-icon">⚽</span>
     <span className="cnb-name">Al-Quwwa</span>
     <span className="cnb-members">75 membres</span>
   </a>
-  <a href="#club-arts" className="club-nav-btn">
+  <a href="#club-arts" className={`club-nav-btn ${activeNav === 'club-arts' ? 'active' : ''}`} onClick={() => setActiveNav('club-arts')}>
     <span className="cnb-icon">🎨</span>
     <span className="cnb-name">Zakhraf</span>
     <span className="cnb-members">45 membres</span>
