@@ -5112,6 +5112,51 @@ footer{background:#060c08;border-top:1px solid var(--border);padding:60px 5% 32p
 
 
 
+/* ─── UTILITAIRES ─── */
+.eyelet{display:flex;align-items:center;gap:14px;margin-bottom:12px;}
+.el-line{height:1px;width:36px;background:linear-gradient(90deg,transparent,var(--gold));}
+.el-line.r{background:linear-gradient(90deg,var(--gold),transparent);}
+.el-txt{font-size:0.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:500;}
+.s-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:var(--white);line-height:1.15;}
+.s-title em{color:var(--gold-l);font-style:italic;}
+.section{position:relative;z-index:1;padding:96px 5%;}
+.s-inner{max-width:1200px;margin:0 auto;}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--bg-d);padding:12px 32px;border:none;font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-block;transition:opacity 0.2s,transform 0.2s;}
+.btn-gold:hover{opacity:0.9;transform:translateY(-2px);}
+.btn-outline{background:transparent;border:1px solid rgba(200,169,75,0.32);color:var(--gold-l);padding:11px 32px;font-family:'Jost',sans-serif;font-size:0.82rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-block;transition:background 0.25s,border-color 0.25s;}
+.btn-outline:hover{background:rgba(200,169,75,0.07);border-color:var(--gold);}
+
+/* ─── BADGE CATÉGORIE ─── */
+.cat-badge{display:inline-block;font-size:0.6rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;padding:3px 9px;border-radius:1px;}
+.cat-coran{background:rgba(200,169,75,0.15);color:var(--cat-coran);border:1px solid rgba(200,169,75,0.3);}
+.cat-tech{background:rgba(80,200,120,0.1);color:var(--cat-tech);border:1px solid rgba(80,200,120,0.25);}
+.cat-event{background:rgba(100,160,255,0.1);color:var(--cat-event);border:1px solid rgba(100,160,255,0.25);}
+.cat-alumni{background:rgba(220,140,80,0.1);color:var(--cat-alumni);border:1px solid rgba(220,140,80,0.25);}
+.cat-partenariat{background:rgba(180,100,220,0.1);color:var(--cat-partenariat);border:1px solid rgba(180,100,220,0.25);}
+
+/* ─── BREAKING TICKER ─── */
+.ticker-wrap{
+  position:relative;z-index:1;
+  background:var(--gold);
+  height:38px;display:flex;align-items:center;overflow:hidden;
+  margin-top:72px;
+}
+.ticker-label{
+  flex-shrink:0;background:var(--bg-d);
+  padding:0 20px;height:100%;
+  display:flex;align-items:center;gap:8px;
+  font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);font-weight:600;border-right:1px solid rgba(200,169,75,0.3);
+  z-index:2;
+}
+.ticker-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pls 1.5s infinite;}
+.ticker-track{display:flex;gap:0;animation:ticker 40s linear infinite;white-space:nowrap;}
+.ticker-item{
+  font-size:0.72rem;font-weight:500;color:var(--bg-d);
+  padding:0 40px;display:flex;align-items:center;gap:8px;height:38px;
+}
+.ticker-sep{color:rgba(6,12,8,0.4);}
+
 /* ─── HERO EDITORIAL PLEIN ÉCRAN ─── */
 .hero{
   position:relative;z-index:1;
@@ -5855,3 +5900,7 @@ footer{background:#060c08;border-top:1px solid var(--border);padding:60px 5% 32p
 .daara-taysiroul-hassir-actualites-inl-017{display:flex;flex-direction:column;gap:12px;align-items:flex-start;}
 .daara-taysiroul-hassir-actualites-inl-018{color:var(--tm2);font-size:0.93rem;font-weight:300;max-width:480px;margin-top:10px;line-height:1.85;}
 .daara-taysiroul-hassir-actualites-inl-019{margin-bottom:4px;}
+
+/* FIX ACTUALITES NAVBAR OVERLAP */
+.page-actualites { padding-top: 76px; }
+.page-actualites .ticker-wrap { margin-top: 0 !important; }
