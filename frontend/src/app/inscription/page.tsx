@@ -91,7 +91,7 @@ export default function InscriptionPage() {
 
         <div className="parcours-grid">
           {/* Daara présentiel */}
-          <div className="parcours-choice" data-action="invoke" data-fn="selectParcours" data-args="&#x27;daara&#x27;,this" data-p="daara">
+          <div className="parcours-choice" data-action="invoke" data-fn="selectParcours" data-args="'daara',this" data-p="daara">
             <div className="pc-radio"><div className="pc-radio-inner"></div></div>
             <span className="pc-main-ico">🕌</span>
             <div className="pc-name">Daara Taysiroul Hassir</div>
@@ -105,7 +105,7 @@ export default function InscriptionPage() {
           </div>
 
           {/* E-learning */}
-          <div className="parcours-choice" data-action="invoke" data-fn="selectParcours" data-args="&#x27;elearning&#x27;,this" data-p="elearning">
+          <div className="parcours-choice" data-action="invoke" data-fn="selectParcours" data-args="'elearning',this" data-p="elearning">
             <div className="pc-radio"><div className="pc-radio-inner"></div></div>
             <span className="pc-main-ico">💻</span>
             <div className="pc-name">E-Learning Taysiroul Hassir</div>
@@ -119,7 +119,7 @@ export default function InscriptionPage() {
           </div>
 
           {/* Vie associative */}
-          <div className="parcours-choice" data-action="invoke" data-fn="selectParcours" data-args="&#x27;asso&#x27;,this" data-p="asso">
+          <div className="parcours-choice" data-action="invoke" data-fn="selectParcours" data-args="'asso',this" data-p="asso">
             <div className="pc-radio"><div className="pc-radio-inner"></div></div>
             <span className="pc-main-ico">🤝</span>
             <div className="pc-name">Vie Associative</div>
@@ -133,7 +133,7 @@ export default function InscriptionPage() {
           </div>
 
           {/* Partenariat */}
-          <div className="parcours-choice" data-action="invoke" data-fn="selectParcours" data-args="&#x27;partner&#x27;,this" data-p="partner">
+          <div className="parcours-choice" data-action="invoke" data-fn="selectParcours" data-args="'partner',this" data-p="partner">
             <div className="pc-radio"><div className="pc-radio-inner"></div></div>
             <span className="pc-main-ico">🏛️</span>
             <div className="pc-name">Partenariat / Institution</div>
@@ -224,9 +224,9 @@ export default function InscriptionPage() {
             <div className="fg">
               <label>Hébergement souhaité</label>
               <div className="level-selector">
-                <div className="level-opt" data-action="invoke" data-fn="selectOpt" data-args="this,&#x27;hberg&#x27;"><span className="lo-icon">🏠</span>Externe</div>
-                <div className="level-opt" data-action="invoke" data-fn="selectOpt" data-args="this,&#x27;hberg&#x27;"><span className="lo-icon">🛏️</span>Internat</div>
-                <div className="level-opt" data-action="invoke" data-fn="selectOpt" data-args="this,&#x27;hberg&#x27;"><span className="lo-icon">🤔</span>À définir</div>
+                <div className="level-opt" data-action="invoke" data-fn="selectOpt" data-args="this,'hberg'"><span className="lo-icon">🏠</span>Externe</div>
+                <div className="level-opt" data-action="invoke" data-fn="selectOpt" data-args="this,'hberg'"><span className="lo-icon">🛏️</span>Internat</div>
+                <div className="level-opt" data-action="invoke" data-fn="selectOpt" data-args="this,'hberg'"><span className="lo-icon">🤔</span>À définir</div>
               </div>
             </div>
           </div>
@@ -269,10 +269,10 @@ export default function InscriptionPage() {
             <div className="fg">
               <label>Niveau en langue arabe</label>
               <div className="level-selector">
-                <div className="level-opt" data-action="invoke" data-fn="selectOpt" data-args="this,&#x27;arabe-lvl&#x27;"><span className="lo-icon">🌱</span>Débutant</div>
-                <div className="level-opt" data-action="invoke" data-fn="selectOpt" data-args="this,&#x27;arabe-lvl&#x27;"><span className="lo-icon">📘</span>Notions</div>
-                <div className="level-opt" data-action="invoke" data-fn="selectOpt" data-args="this,&#x27;arabe-lvl&#x27;"><span className="lo-icon">📗</span>Interméd.</div>
-                <div className="level-opt" data-action="invoke" data-fn="selectOpt" data-args="this,&#x27;arabe-lvl&#x27;"><span className="lo-icon">⭐</span>Avancé</div>
+                <div className="level-opt" data-action="invoke" data-fn="selectOpt" data-args="this,'arabe-lvl'"><span className="lo-icon">🌱</span>Débutant</div>
+                <div className="level-opt" data-action="invoke" data-fn="selectOpt" data-args="this,'arabe-lvl'"><span className="lo-icon">📘</span>Notions</div>
+                <div className="level-opt" data-action="invoke" data-fn="selectOpt" data-args="this,'arabe-lvl'"><span className="lo-icon">📗</span>Interméd.</div>
+                <div className="level-opt" data-action="invoke" data-fn="selectOpt" data-args="this,'arabe-lvl'"><span className="lo-icon">⭐</span>Avancé</div>
               </div>
             </div>
           </div>
@@ -280,11 +280,11 @@ export default function InscriptionPage() {
             <div className="fg">
               <label>Juz mémorisés (sur 30)</label>
               <div className="level-selector daara-taysiroul-hassir-inscription-inl-010">
-                <div className="level-opt daara-taysiroul-hassir-inscription-inl-011" data-action="invoke" data-fn="selectOpt" data-args="this,&#x27;juz-lvl&#x27;"><span className="lo-icon">0️⃣</span>0</div>
-                <div className="level-opt daara-taysiroul-hassir-inscription-inl-011" data-action="invoke" data-fn="selectOpt" data-args="this,&#x27;juz-lvl&#x27;"><span className="lo-icon">✨</span>1–5</div>
-                <div className="level-opt daara-taysiroul-hassir-inscription-inl-011" data-action="invoke" data-fn="selectOpt" data-args="this,&#x27;juz-lvl&#x27;"><span className="lo-icon">📿</span>6–15</div>
-                <div className="level-opt daara-taysiroul-hassir-inscription-inl-011" data-action="invoke" data-fn="selectOpt" data-args="this,&#x27;juz-lvl&#x27;"><span className="lo-icon">🌙</span>16–25</div>
-                <div className="level-opt daara-taysiroul-hassir-inscription-inl-011" data-action="invoke" data-fn="selectOpt" data-args="this,&#x27;juz-lvl&#x27;"><span className="lo-icon">🏆</span>30</div>
+                <div className="level-opt daara-taysiroul-hassir-inscription-inl-011" data-action="invoke" data-fn="selectOpt" data-args="this,'juz-lvl'"><span className="lo-icon">0️⃣</span>0</div>
+                <div className="level-opt daara-taysiroul-hassir-inscription-inl-011" data-action="invoke" data-fn="selectOpt" data-args="this,'juz-lvl'"><span className="lo-icon">✨</span>1–5</div>
+                <div className="level-opt daara-taysiroul-hassir-inscription-inl-011" data-action="invoke" data-fn="selectOpt" data-args="this,'juz-lvl'"><span className="lo-icon">📿</span>6–15</div>
+                <div className="level-opt daara-taysiroul-hassir-inscription-inl-011" data-action="invoke" data-fn="selectOpt" data-args="this,'juz-lvl'"><span className="lo-icon">🌙</span>16–25</div>
+                <div className="level-opt daara-taysiroul-hassir-inscription-inl-011" data-action="invoke" data-fn="selectOpt" data-args="this,'juz-lvl'"><span className="lo-icon">🏆</span>30</div>
               </div>
             </div>
           </div>
@@ -340,7 +340,7 @@ export default function InscriptionPage() {
 
         <div className="form-section">
           <div className="form-section-title">Pièces d'identité</div>
-          <div className="upload-zone" data-action="invoke" data-fn="simulUpload" data-args="&#x27;id-upload&#x27;,&#x27;piece-identite&#x27;">
+          <div className="upload-zone" data-action="invoke" data-fn="simulUpload" data-args="'id-upload','piece-identite'">
             <span className="upload-icon" id="id-icon">📄</span>
             <div className="upload-text">Pièce d'identité <span className="daara-taysiroul-hassir-inscription-inl-012">(CNI, passeport, extrait de naissance)</span></div>
             <div className="upload-hint">PDF, JPG, PNG — max 5 Mo</div>
@@ -350,7 +350,7 @@ export default function InscriptionPage() {
 
         <div className="form-section">
           <div className="form-section-title">Diplômes &amp; relevés de notes</div>
-          <div className="upload-zone" data-action="invoke" data-fn="simulUpload" data-args="&#x27;diplome-upload&#x27;,&#x27;diplome-scolaire&#x27;">
+          <div className="upload-zone" data-action="invoke" data-fn="simulUpload" data-args="'diplome-upload','diplome-scolaire'">
             <span className="upload-icon">🎓</span>
             <div className="upload-text">Dernier diplôme ou relevé de notes</div>
             <div className="upload-hint">PDF, JPG, PNG — max 10 Mo</div>
@@ -361,7 +361,7 @@ export default function InscriptionPage() {
         {/* Document Coran — affiché pour daara et elearning */}
         <div className="form-section" id="ijaza-section">
           <div className="form-section-title">Attestation coranique <span className="daara-taysiroul-hassir-inscription-inl-013">(optionnel)</span></div>
-          <div className="upload-zone" data-action="invoke" data-fn="simulUpload" data-args="&#x27;coran-upload&#x27;,&#x27;attestation-coran&#x27;">
+          <div className="upload-zone" data-action="invoke" data-fn="simulUpload" data-args="'coran-upload','attestation-coran'">
             <span className="upload-icon">📖</span>
             <div className="upload-text">Attestation de Hifz ou de Tajwid <span className="daara-taysiroul-hassir-inscription-inl-012">(si vous en possédez une)</span></div>
             <div className="upload-hint">Scan ou photo — max 5 Mo</div>
@@ -372,7 +372,7 @@ export default function InscriptionPage() {
         {/* Photo */}
         <div className="form-section">
           <div className="form-section-title">Photo de candidature</div>
-          <div className="upload-zone" data-action="invoke" data-fn="simulUpload" data-args="&#x27;photo-upload&#x27;,&#x27;photo-identite&#x27;">
+          <div className="upload-zone" data-action="invoke" data-fn="simulUpload" data-args="'photo-upload','photo-identite'">
             <span className="upload-icon">🤳</span>
             <div className="upload-text">Photo d'identité récente <span className="daara-taysiroul-hassir-inscription-inl-012">(fond uni)</span></div>
             <div className="upload-hint">JPG, PNG — max 2 Mo</div>
