@@ -1,12 +1,8 @@
+"use client";
+
 import Link from 'next/link';
 import { Phone, MessageCircle, Mail, GraduationCap, Handshake, Users, Newspaper, Check, ClipboardList, Landmark, Coins, BookOpen, Monitor, Bot, Map as MapIcon, Moon, Sparkles, MapPin, Globe, Star, Bus, Facebook, Instagram, Linkedin, Laptop } from 'lucide-react';
 
-import { Metadata } from 'next';
-
-export const metadata: Metadata = {
-  title: 'Contact - Daara Taysiroul Hassir',
-  description: 'Contactez-nous pour toute information concernant nos programmes.',
-};
 
 export default function Contact() {
   return (
