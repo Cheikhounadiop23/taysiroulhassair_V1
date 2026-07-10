@@ -471,13 +471,13 @@ export default function Contact() {
           <div className="map-campus-pin daara-taysiroul-hassir-contact-inl-030"><div className="map-pin-outer"></div><div className="map-pin-name">Pikine</div></div>
           <div className="map-campus-pin daara-taysiroul-hassir-contact-inl-031"><div className="map-pin-outer"></div><div className="map-pin-name">Rufisque</div></div>
           <svg className="daara-taysiroul-hassir-contact-inl-032">
-            <line x1="48%" y1="50%" x2="24%" y2="40%" stroke="#c8a94b" strokeWidth="1" stroke-dasharray="4,4"/>
-            <line x1="48%" y1="50%" x2="10%" y2="52%" stroke="#c8a94b" strokeWidth="1" stroke-dasharray="4,4"/>
-            <line x1="48%" y1="50%" x2="38%" y2="28%" stroke="#c8a94b" strokeWidth="1" stroke-dasharray="4,4"/>
-            <line x1="48%" y1="50%" x2="58%" y2="32%" stroke="#c8a94b" strokeWidth="1" stroke-dasharray="4,4"/>
-            <line x1="48%" y1="50%" x2="64%" y2="62%" stroke="#c8a94b" strokeWidth="1" stroke-dasharray="4,4"/>
-            <line x1="48%" y1="50%" x2="44%" y2="72%" stroke="#c8a94b" strokeWidth="1" stroke-dasharray="4,4"/>
-            <line x1="48%" y1="50%" x2="84%" y2="55%" stroke="#c8a94b" strokeWidth="1" stroke-dasharray="4,4"/>
+            <line x1="48%" y1="50%" x2="24%" y2="40%" stroke="#c8a94b" strokeWidth="1" strokeDasharray="4,4"/>
+            <line x1="48%" y1="50%" x2="10%" y2="52%" stroke="#c8a94b" strokeWidth="1" strokeDasharray="4,4"/>
+            <line x1="48%" y1="50%" x2="38%" y2="28%" stroke="#c8a94b" strokeWidth="1" strokeDasharray="4,4"/>
+            <line x1="48%" y1="50%" x2="58%" y2="32%" stroke="#c8a94b" strokeWidth="1" strokeDasharray="4,4"/>
+            <line x1="48%" y1="50%" x2="64%" y2="62%" stroke="#c8a94b" strokeWidth="1" strokeDasharray="4,4"/>
+            <line x1="48%" y1="50%" x2="44%" y2="72%" stroke="#c8a94b" strokeWidth="1" strokeDasharray="4,4"/>
+            <line x1="48%" y1="50%" x2="84%" y2="55%" stroke="#c8a94b" strokeWidth="1" strokeDasharray="4,4"/>
           </svg>
           <div className="coastline"></div>
           <div className="map-scale"><div className="map-scale-bar"></div><span>5 km</span></div>
