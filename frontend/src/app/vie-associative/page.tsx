@@ -1,7 +1,15 @@
 'use client';
 import Link from 'next/link';
+import { useState } from 'react';
 
 export default function VieAssociative() {
+  const [openClubs, setOpenClubs] = useState<Record<string, boolean>>({
+    'club-info': true
+  });
+  const toggleClub = (id: string) => {
+    setOpenClubs(prev => ({ ...prev, [id]: !prev[id] }));
+  };
+
   return (
     <main className="page-vie">
 {/*  HERO  */}
@@ -99,8 +107,8 @@ export default function VieAssociative() {
     </div>
 
     {/*  ─── CLUB 1 : AL-MUBTAKIR ───  */}
-    <div className="assoc-card open" id="club-info">
-      <div className="assoc-header">
+    <div className={`assoc-card ${openClubs['club-info'] ? 'open' : ''}`} id="club-info">
+      <div className="assoc-header" onClick={() => toggleClub('club-info')} style={{ cursor: 'pointer' }}>
         <div className="assoc-color-col daara-taysiroul-hassir-vie-associative-inl-003">
           <div className="assoc-color-ring daara-taysiroul-hassir-vie-associative-inl-004"></div>
           <span className="daara-taysiroul-hassir-vie-associative-inl-005">💻</span>
@@ -204,8 +212,8 @@ export default function VieAssociative() {
     </div>
 
     {/*  ─── CLUB 2 : HALQAT TAYSIROUL HASSIR ───  */}
-    <div className="assoc-card" id="club-coran">
-      <div className="assoc-header">
+    <div className={`assoc-card ${openClubs['club-coran'] ? 'open' : ''}`} id="club-coran">
+      <div className="assoc-header" onClick={() => toggleClub('club-coran')} style={{ cursor: 'pointer' }}>
         <div className="assoc-color-col daara-taysiroul-hassir-vie-associative-inl-020">
           <div className="assoc-color-ring daara-taysiroul-hassir-vie-associative-inl-021"></div>
           <span className="daara-taysiroul-hassir-vie-associative-inl-005">📖</span>
@@ -294,8 +302,8 @@ export default function VieAssociative() {
     </div>
 
     {/*  ─── CLUB 3 : NAFÂA ───  */}
-    <div className="assoc-card" id="club-nafaa">
-      <div className="assoc-header">
+    <div className={`assoc-card ${openClubs['club-nafaa'] ? 'open' : ''}`} id="club-nafaa">
+      <div className="assoc-header" onClick={() => toggleClub('club-nafaa')} style={{ cursor: 'pointer' }}>
         <div className="assoc-color-col daara-taysiroul-hassir-vie-associative-inl-031">
           <div className="assoc-color-ring daara-taysiroul-hassir-vie-associative-inl-032"></div>
           <span className="daara-taysiroul-hassir-vie-associative-inl-005">🌍</span>
@@ -383,8 +391,8 @@ export default function VieAssociative() {
     </div>
 
     {/*  ─── CLUB 4 : AL-FASAHA ───  */}
-    <div className="assoc-card" id="club-debat">
-      <div className="assoc-header">
+    <div className={`assoc-card ${openClubs['club-debat'] ? 'open' : ''}`} id="club-debat">
+      <div className="assoc-header" onClick={() => toggleClub('club-debat')} style={{ cursor: 'pointer' }}>
         <div className="assoc-color-col daara-taysiroul-hassir-vie-associative-inl-042">
           <div className="assoc-color-ring daara-taysiroul-hassir-vie-associative-inl-043"></div>
           <span className="daara-taysiroul-hassir-vie-associative-inl-005">🎤</span>
@@ -472,8 +480,8 @@ export default function VieAssociative() {
     </div>
 
     {/*  ─── CLUB 5 : AL-QUWWA ───  */}
-    <div className="assoc-card" id="club-sport">
-      <div className="assoc-header">
+    <div className={`assoc-card ${openClubs['club-sport'] ? 'open' : ''}`} id="club-sport">
+      <div className="assoc-header" onClick={() => toggleClub('club-sport')} style={{ cursor: 'pointer' }}>
         <div className="assoc-color-col daara-taysiroul-hassir-vie-associative-inl-053">
           <div className="assoc-color-ring daara-taysiroul-hassir-vie-associative-inl-054"></div>
           <span className="daara-taysiroul-hassir-vie-associative-inl-005">⚽</span>
@@ -561,8 +569,8 @@ export default function VieAssociative() {
     </div>
 
     {/*  ─── CLUB 6 : ZAKHRAF ───  */}
-    <div className="assoc-card" id="club-arts">
-      <div className="assoc-header">
+    <div className={`assoc-card ${openClubs['club-arts'] ? 'open' : ''}`} id="club-arts">
+      <div className="assoc-header" onClick={() => toggleClub('club-arts')} style={{ cursor: 'pointer' }}>
         <div className="assoc-color-col daara-taysiroul-hassir-vie-associative-inl-064">
           <div className="assoc-color-ring daara-taysiroul-hassir-vie-associative-inl-065"></div>
           <span className="daara-taysiroul-hassir-vie-associative-inl-005">🎨</span>
