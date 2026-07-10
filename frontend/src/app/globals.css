@@ -5905,7 +5905,9 @@ footer{background:#060c08;border-top:1px solid var(--border);padding:60px 5% 32p
 .page-actualites { padding-top: 76px; }
 .page-actualites .ticker-wrap { margin-top: 0 !important; }
 
-/* ========================================= */
+/* 
+.page-contact {
+========================================= */
 /*       CSS AJOUTÉ POUR LA PAGE CONTACT     */
 /* ========================================= */
 
@@ -6341,3 +6343,5 @@ footer{background:#060c08;border-top:1px solid var(--border);padding:60px 5% 32p
 .daara-taysiroul-hassir-contact-inl-039{color:var(--tm2);font-size:0.93rem;font-weight:300;line-height:1.85;margin-bottom:28px;max-width:460px;}
 .daara-taysiroul-hassir-contact-inl-040{margin-bottom:4px;}
 
+
+}
