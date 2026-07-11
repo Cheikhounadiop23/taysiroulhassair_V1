@@ -18822,11 +18822,11 @@ html, body, *, ::-webkit-scrollbar {
     display: flex !important;
   }
   .nav-links.mobile-open {
-    position: fixed !important;
+    position: absolute !important;
     top: 76px !important;
     left: 0 !important;
     right: 0 !important;
-    bottom: 0 !important;
+    height: calc(100vh - 76px) !important;
     background: var(--bg-d) !important;
     display: flex !important;
     flex-direction: column !important;
