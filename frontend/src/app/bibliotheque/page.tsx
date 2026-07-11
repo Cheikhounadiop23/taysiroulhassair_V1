@@ -2,6 +2,34 @@
 import { useState } from 'react';
 import Link from 'next/link';
 
+const hadithsList = [
+  {
+    ar: "مَنْ سَلَكَ طَرِيقًا يَلتَمِسُ فِيهِ عِلمًا، سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الجَنَّة",
+    fr: "« Celui qui emprunte un chemin pour y chercher un savoir, Allah lui facilite par cela un chemin vers le Paradis. »",
+    ref: "Sahih Muslim · Livre de dhikr et du'a · Hadith 2699 · Rapporté par Abu Hurayra (رضي الله عنه)"
+  },
+  {
+    ar: "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى",
+    fr: "« Les actes ne valent que par les intentions et chacun n'a pour lui que ce qu'il a eu l'intention de faire. »",
+    ref: "Sahih al-Bukhari · Livre de la révélation · Hadith 1 · Rapporté par 'Umar bin Al-Khattab (رضي الله عنه)"
+  },
+  {
+    ar: "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",
+    fr: "« Le meilleur d'entre vous est celui qui apprend le Coran et l'enseigne. »",
+    ref: "Sahih al-Bukhari · Livre des mérites du Coran · Hadith 5027 · Rapporté par 'Uthman bin 'Affan (رضي الله عنه)"
+  },
+  {
+    ar: "الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ",
+    fr: "« La bonne parole est une aumône. »",
+    ref: "Sahih al-Bukhari · Livre du Jihad et des Campagnes · Hadith 2989 · Rapporté par Abu Hurayra (رضي الله عنه)"
+  },
+  {
+    ar: "لاَ يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
+    fr: "« Aucun de vous ne sera un véritable croyant tant qu'il n'aimera pas pour son frère ce qu'il aime pour lui-même. »",
+    ref: "Sahih al-Bukhari · Livre de la Foi · Hadith 13 · Rapporté par Anas (رضي الله عنه)"
+  }
+];
+
 export default function Bibliotheque() {
   const [readerOpen, setReaderOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState('Toutes les ressources');
@@ -9,6 +37,10 @@ export default function Bibliotheque() {
   const [activeAccess, setActiveAccess] = useState('Toutes les ressources');
   const [activeTag, setActiveTag] = useState('');
   const [addModalOpen, setAddModalOpen] = useState(false);
+  const [activeHadith, setActiveHadith] = useState(0);
+
+  const prevHadith = () => setActiveHadith((prev) => (prev === 0 ? hadithsList.length - 1 : prev - 1));
+  const nextHadith = () => setActiveHadith((prev) => (prev === hadithsList.length - 1 ? 0 : prev + 1));
 
   const isVisible = (cat: string, lang: string, access: string, tags: string[]) => {
     let catMatch = true;
@@ -105,21 +137,23 @@ export default function Bibliotheque() {
     </div>
 
     <div id="hadith-display">
-      <div className="hadith-ar" id="h-ar">مَنْ سَلَكَ طَرِيقًا يَلتَمِسُ فِيهِ عِلمًا، سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الجَنَّة</div>
-      <div className="hadith-fr" id="h-fr">« Celui qui emprunte un chemin pour y chercher un savoir, Allah lui facilite par cela un chemin vers le Paradis. »</div>
-      <div className="hadith-ref" id="h-ref">Sahih Muslim · Livre de dhikr et du'a · Hadith 2699 · Rapporté par Abu Hurayra (رضي الله عنه)</div>
+      <div className="hadith-ar" id="h-ar">{hadithsList[activeHadith].ar}</div>
+      <div className="hadith-fr" id="h-fr">{hadithsList[activeHadith].fr}</div>
+      <div className="hadith-ref" id="h-ref">{hadithsList[activeHadith].ref}</div>
     </div>
 
     <div className="hadith-nav">
-      <button className="hadith-btn">←</button>
+      <button className="hadith-btn" onClick={prevHadith}>←</button>
       <div className="hadith-dots" id="h-dots">
-        <div className="h-dot active"></div>
-        <div className="h-dot"></div>
-        <div className="h-dot"></div>
-        <div className="h-dot"></div>
-        <div className="h-dot"></div>
+        {hadithsList.map((_, i) => (
+          <div 
+            key={i} 
+            className={`h-dot ${i === activeHadith ? 'active' : ''}`}
+            onClick={() => setActiveHadith(i)}
+          ></div>
+        ))}
       </div>
-      <button className="hadith-btn">→</button>
+      <button className="hadith-btn" onClick={nextHadith}>→</button>
     </div>
   </div>
 </section>
@@ -134,13 +168,23 @@ export default function Bibliotheque() {
       <span className="search-icon">↵</span>
     </div>
     <div className="filter-chips">
-      <button className="chip active">Tout</button>
-      <button className="chip">📗 Islamiques</button>
-      <button className="chip">📚 Cours</button>
-      <button className="chip">📿 Hadith</button>
-      <button className="chip">💻 Tech</button>
-      <button className="chip">✨ Tafsir</button>
-      <button className="chip">🏛️ Histoire</button>
+      {[
+        { label: 'Tout', value: 'Toutes les ressources' },
+        { label: '📗 Islamiques', value: 'Sciences islamiques' },
+        { label: '📚 Cours', value: 'Cours & pédagogie' },
+        { label: '📿 Hadith', value: 'Hadith & Sunnah' },
+        { label: '💻 Tech', value: 'Informatique & Tech' },
+        { label: '✨ Tafsir', value: 'Tafsir & Coran' },
+        { label: '🏛️ Histoire', value: 'Histoire islamique' }
+      ].map((chip) => (
+        <button 
+          key={chip.label}
+          className={`chip ${activeCategory === chip.value ? 'active' : ''}`}
+          onClick={() => setActiveCategory(chip.value)}
+        >
+          {chip.label}
+        </button>
+      ))}
     </div>
     <select className="sort-select">
       <option value="recent">Plus récents</option>
@@ -663,60 +707,11 @@ export default function Bibliotheque() {
       </div>
     </div>
     <div className="cta-btns">
-      <a href="#" className="btn-gold">S'inscrire — Accès complet</a>
+      <Link href="/inscription" className="btn-gold">S'inscrire — Accès complet</Link>
       <a href="#catalogue" className="btn-out">Parcourir les ressources libres</a>
     </div>
   </div>
 </section>
-
-{/* FOOTER */}
-<footer>
-  <div className="footer-top">
-    <div>
-      <div className="daara-taysiroul-hassir-bibliotheque-inl-062">
-        <div className="daara-taysiroul-hassir-bibliotheque-inl-063">🕌</div>
-        <div><span className="daara-taysiroul-hassir-bibliotheque-inl-064">دار تيسير العسير</span><span className="daara-taysiroul-hassir-bibliotheque-inl-065">DAARA TAYSIROUL HASSIR</span></div>
-      </div>
-      <div className="footer-brand-ar">نُورٌ عَلَى نُور</div>
-      <p className="footer-brand-p">Lumière sur Lumière. Former les bâtisseurs de l'Afrique numérique dans la tradition islamique sénégalaise depuis 2004.</p>
-    </div>
-    <div className="footer-col">
-      <h4>Bibliothèque</h4>
-      <ul>
-        <li><a href="#">📗 Sciences islamiques</a></li>
-        <li><a href="#">💻 Informatique</a></li>
-        <li><a href="#">📿 Hadith & Sunnah</a></li>
-        <li><a href="#">✨ Tafsir & Coran</a></li>
-        <li><a href="#">🏛️ Histoire islamique</a></li>
-        <li><a href="#">📚 Toutes les collections</a></li>
-      </ul>
-    </div>
-    <div className="footer-col">
-      <h4>Navigation</h4>
-      <ul>
-        <li><a href="#">Accueil</a></li>
-        <li><a href="#">Programmes</a></li>
-        <li><a href="#">E-learning</a></li>
-        <li><a href="#">Vie associative</a></li>
-        <li><a href="#">Actualités</a></li>
-        <li><a href="#">Inscription</a></li>
-      </ul>
-    </div>
-    <div className="footer-col">
-      <h4>Contact</h4>
-      <ul>
-        <li><a href="https://maps.google.com/?q=Plateau,Dakar,Senegal">📍 Plateau, Dakar</a></li>
-        <li><a href="tel:+221330000000">📞 +221 33 000 00 00</a></li>
-        <li><a href="mailto:bibliotheque@daara-taysiroul-hassir.sn">✉️ bibliotheque@daara-taysiroul-hassir.sn</a></li>
-        <li><a href="https://wa.me/221770000000">💬 WhatsApp</a></li>
-      </ul>
-    </div>
-  </div>
-  <div className="footer-bottom">
-    <p>© 2025 Daara Taysiroul Hassir · Bibliothèque numérique islamique · Tous droits réservés</p>
-    <span>بِسْمِ اللَّه</span>
-  </div>
-</footer>
 
 {/* ═══════════════════════════════════════
      LECTEUR DE DOCUMENT INTÉGRÉ (OVERLAY)

@@ -96,7 +96,7 @@ export default function Home() {
         islamique vivante, ancrée à Dakar depuis 2004. 3 200 étudiants. 18 pays. Un seul objectif : l'excellence au
         service d'Allah.</p>
       <div className="hero-btns">
-        <Link href="#" className="btn-gold">S'inscrire — Session 2025</Link>
+        <Link href="/inscription" className="btn-gold">S'inscrire — Session 2025</Link>
         <Link href="/programmes" className="btn-out">Découvrir les programmes</Link>
       </div>
       <div className="hero-scroll">
@@ -111,11 +111,10 @@ export default function Home() {
         <div className="hero-ring"></div>
 
         <div className="hero-lantern">
-          <div className="hl-outer"></div>
-          <div className="hl-inner"></div>
-          <div className="hl-glow"></div>
           <div className="hl-content">
-            <span className="hl-mosque">🕌</span>
+            <span className="hl-mosque">
+              <img src="/Fichier 5.svg" alt="Logo de Daara Taysiroul Hassir" width="70" height="70" decoding="async" loading="eager" fetchPriority="high" />
+            </span>
             <div className="hl-title-ar">دار تيسير العسير</div>
             <div className="hl-separator"></div>
             <div className="hl-tagline-fr">Lumière sur Lumière<br />Science · Foi · Excellence</div>
@@ -164,7 +163,7 @@ export default function Home() {
           <p className="s-desc">Depuis 2004, Daara Taysiroul Hassir réunit ce que le monde sépare trop souvent : la rigueur
             de la tradition islamique et l'audace du génie technologique. Nos diplômés construisent l'Afrique de demain
             avec une boussole morale intacte.</p>
-          <Link href="#" className="btn-out">Notre mission →</Link>
+          <Link href="/mission" className="btn-out">Notre mission →</Link>
         </div>
       </div>
       <div className="identity-right reveal reveal-delay-2">
@@ -217,8 +216,7 @@ export default function Home() {
       </div>
 
       <div className="progs-grid">
-
-        <Link href="#" className="prog-card reveal">
+        <Link href="/programmes" className="prog-card reveal">
           <div className="prog-stripe"></div>
           <div className="prog-cover">
             <div className="prog-cover-pattern"></div>
@@ -236,8 +234,7 @@ export default function Home() {
           </div>
           <div className="prog-line"></div>
         </Link>
-
-        <Link href="#" className="prog-card reveal reveal-delay-1">
+        <Link href="/programmes" className="prog-card reveal reveal-delay-1">
           <div className="prog-stripe"></div>
           <div className="prog-cover">
             <div className="prog-cover-pattern"></div>
@@ -254,8 +251,7 @@ export default function Home() {
             <span className="pf-arr">→</span>
           </div>
         </Link>
-
-        <Link href="#" className="prog-card reveal reveal-delay-2">
+        <Link href="/programmes" className="prog-card reveal reveal-delay-2">
           <div className="prog-stripe"></div>
           <div className="prog-cover">
             <div className="prog-cover-pattern"></div>
@@ -272,8 +268,7 @@ export default function Home() {
             <span className="pf-arr">→</span>
           </div>
         </Link>
-
-        <Link href="#" className="prog-card reveal reveal-delay-3">
+        <Link href="/programmes" className="prog-card reveal reveal-delay-3">
           <div className="prog-stripe"></div>
           <div className="prog-cover">
             <div className="prog-cover-pattern"></div>
@@ -311,8 +306,8 @@ export default function Home() {
         <p className="s-desc">280 ressources en accès libre pour tous. L'intégralité du catalogue est accessible aux
           inscrits Daara Taysiroul Hassir.</p>
         <div>
-          <Link href="#" className="btn-gold">Parcourir la bibliothèque</Link>
-          <Link href="#" className="btn-out">Accès libre gratuit →</Link>
+          <Link href="/bibliotheque" className="btn-gold">Parcourir la bibliothèque</Link>
+          <Link href="/bibliotheque" className="btn-out">Accès libre gratuit →</Link>
         </div>
       </div>
       <div>
@@ -416,7 +411,7 @@ export default function Home() {
           <div className="cc-addr">Cité Fadia, Guédiawaye</div>
           <div className="cc-meta"><span className="cc-tag">Nouveau</span><span className="cc-tag">180 étudiants</span></div>
         </div>
-        <Link href="#" className="campus-card campus-more">
+        <Link href="/daara" className="campus-card campus-more">
           + Rufisque en 2026<br /><span>Voir tous les campus →</span>
         </Link>
       </div>
@@ -435,7 +430,7 @@ export default function Home() {
           </div>
           <h2 className="s-title">Paroles d'<em>alumni</em></h2>
         </div>
-        <Link href="#" className="btn-out">Tous les témoignages →</Link>
+        <Link href="/daara" className="btn-out">Tous les témoignages →</Link>
       </div>
       <div className="temoins-grid">
         <div className="temoin-card reveal">
@@ -445,7 +440,7 @@ export default function Home() {
             technique de niveau international sans sacrifier ma foi. J'ai mémorisé 30 juz tout en obtenant ma licence en
             informatique. »</div>
           <div className="tc-bottom">
-            <div className="tc-av">👨‍💻</div>
+            <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Ibrahima Sow" className="tc-av" style={{ objectFit: 'cover', padding: 0 }} />
             <div>
               <div className="tc-name">Ibrahima Sow</div>
               <div className="tc-role">Lead Développeur · Al-Mubtakir Tech · Promo 2021</div>
@@ -461,7 +456,7 @@ export default function Home() {
             réseau et une formation. Aujourd'hui je dirige une startup d'AgriTech islamique avec 3 projets au Sahel. »
           </div>
           <div className="tc-bottom">
-            <div className="tc-av">👨‍🌾</div>
+            <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Mamadou Kouyaté" className="tc-av" style={{ objectFit: 'cover', padding: 0 }} />
             <div>
               <div className="tc-name">Mamadou Kouyaté</div>
               <div className="tc-role">CEO · AgriHalal Sahel · Promo 2020</div>
@@ -477,7 +472,7 @@ export default function Home() {
             est comparable aux meilleures universités européennes — avec en plus une profondeur spirituelle qu'on ne
             trouve nulle part ailleurs. »</div>
           <div className="tc-bottom">
-            <div className="tc-av">👩‍🔬</div>
+            <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="Kenza Benali" className="tc-av" style={{ objectFit: 'cover', padding: 0 }} />
             <div>
               <div className="tc-name">Kenza Benali</div>
               <div className="tc-role">Data Scientist · ONG IslamicAI · Lyon, France</div>
@@ -501,10 +496,10 @@ export default function Home() {
           </div>
           <h2 className="s-title">Dernières <em>actualités</em></h2>
         </div>
-        <Link href="#" className="btn-out">Toutes les actualités →</Link>
+        <Link href="/actualites" className="btn-out">Toutes les actualités →</Link>
       </div>
       <div className="actu-grid">
-        <Link href="#" className="actu-main reveal">
+        <Link href="/actualites" className="actu-main reveal">
           <div className="actu-cover">
             <div className="actu-cover-glow"></div>
             🤖
@@ -517,7 +512,7 @@ export default function Home() {
             <div className="actu-date">12 janvier 2025 · 8 min de lecture</div>
           </div>
         </Link>
-        <Link href="#" className="actu-small reveal reveal-delay-2">
+        <Link href="/actualites" className="actu-small reveal reveal-delay-2">
           <div className="actu-small-cover">
             <div></div>
             📖
@@ -528,7 +523,7 @@ export default function Home() {
             <div className="actu-date">3 février 2025</div>
           </div>
         </Link>
-        <Link href="#" className="actu-small reveal reveal-delay-3">
+        <Link href="/actualites" className="actu-small reveal reveal-delay-3">
           <div className="actu-small-cover">
             <div></div>
             🏆
@@ -561,9 +556,9 @@ export default function Home() {
       <p>Session 2025–2026 ouverte. Candidatures acceptées jusqu'au 30 juin 2025. Bourse d'excellence disponible pour
         les candidats méritants. Présentiel ou e-learning selon votre situation.</p>
       <div className="cta-btns">
-        <Link href="#" className="btn-gold">Déposer ma candidature</Link>
+        <Link href="/inscription" className="btn-gold">Déposer ma candidature</Link>
         <Link href="/programmes" className="btn-out">Découvrir les programmes</Link>
-        <Link href="#" className="btn-out">Nous contacter</Link>
+        <Link href="/contact" className="btn-out">Nous contacter</Link>
       </div>
     </div>
   </section>

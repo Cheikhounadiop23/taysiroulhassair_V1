@@ -577,6 +577,21 @@ export default function Daara() {
                 </div>
               </div>
             </div>
+
+            <div className={`reg-accordion ${activeAcc === 3 ? 'open' : ''}`}>
+              <div className="reg-acc-header" onClick={() => toggleAcc(3)}>
+                <span className="reg-acc-icon">🤝</span>
+                <span className="reg-acc-title">Relation avec les parents</span>
+                <span className="reg-acc-toggle">{activeAcc === 3 ? '−' : '+'}</span>
+              </div>
+              <div className="reg-acc-body" style={{ maxHeight: activeAcc === 3 ? '500px' : '0px' }}>
+                <div className="reg-acc-content">
+                  <div className="reg-rule"><span className="reg-rule-num">1.</span>Les parents sont des partenaires éducatifs ; leur implication est indispensable.</div>
+                  <div className="reg-rule"><span className="reg-rule-num">2.</span>Les visites sont organisées selon un calendrier précis pour préserver la concentration.</div>
+                  <div className="reg-rule"><span className="reg-rule-num">3.</span>Un suivi pédagogique et comportemental régulier est communiqué aux familles.</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

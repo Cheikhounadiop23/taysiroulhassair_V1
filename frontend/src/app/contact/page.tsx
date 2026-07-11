@@ -2,7 +2,9 @@
 
 import Link from 'next/link';
 import Script from 'next/script';
-import { Phone, MessageCircle, Mail, GraduationCap, Handshake, Users, Newspaper, Check, ClipboardList, Landmark, Coins, BookOpen, Monitor, Bot, Map as MapIcon, Moon, Sparkles, MapPin, Globe, Star, Bus, Laptop } from 'lucide-react';
+import { Phone, MessageCircle, Mail, GraduationCap, Handshake, Users, Newspaper, Check, ClipboardList, Landmark, Coins, BookOpen, Monitor, Bot, Map as MapIcon, Moon, Sparkles, MapPin, Globe, Star, Bus, Laptop, Award, HelpCircle, Trophy } from 'lucide-react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faFacebook, faInstagram, faYoutube, faLinkedin } from '@fortawesome/free-brands-svg-icons';
 
 
 export default function Contact() {
@@ -166,7 +168,7 @@ export default function Contact() {
           <div className="choice-grid cols-3 daara-taysiroul-hassir-contact-inl-006">
             <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;profile&#x27;,&#x27;etudiant&#x27;"><span className="choice-icon"><GraduationCap className="w-5 h-5" /></span><div className="choice-label"><strong>Futur étudiant</strong>Candidature &amp; infos</div></div>
             <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;profile&#x27;,&#x27;parent&#x27;"><span className="choice-icon"><Users className="w-5 h-5" /></span><div className="choice-label"><strong>Parent / Tuteur</strong>Accompagnement</div></div>
-            <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;profile&#x27;,&#x27;alumni&#x27;"><span className="choice-icon">🎖️</span><div className="choice-label"><strong>Alumni</strong>Ancien étudiant</div></div>
+            <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,'profile','alumni'"><span className="choice-icon"><Award className="w-5 h-5" /></span><div className="choice-label"><strong>Alumni</strong>Ancien étudiant</div></div>
             <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;profile&#x27;,&#x27;partenaire&#x27;"><span className="choice-icon"><Handshake className="w-5 h-5" /></span><div className="choice-label"><strong>Partenaire</strong>Institution / Entreprise</div></div>
             <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;profile&#x27;,&#x27;presse&#x27;"><span className="choice-icon"><Newspaper className="w-5 h-5" /></span><div className="choice-label"><strong>Presse / Chercheur</strong>Médias &amp; recherche</div></div>
             <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;profile&#x27;,&#x27;autre&#x27;"><span className="choice-icon"><MessageCircle className="w-5 h-5" /></span><div className="choice-label"><strong>Autre</strong>Question générale</div></div>
@@ -208,7 +210,7 @@ export default function Contact() {
             <label className="daara-taysiroul-hassir-contact-inl-009">Sujet de votre demande *</label>
             <div className="choice-grid">
               <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;sujet&#x27;,&#x27;inscription&#x27;"><span className="choice-icon"><ClipboardList className="w-5 h-5" /></span><div className="choice-label"><strong>Inscription &amp; Admission</strong>Dossier, tests, rentrée</div></div>
-              <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;sujet&#x27;,&#x27;programmes&#x27;"><span className="choice-icon">📚</span><div className="choice-label"><strong>Programmes &amp; Cursus</strong>Contenu, durée, niveau</div></div>
+              <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,'sujet','programmes'"><span className="choice-icon"><BookOpen className="w-5 h-5" /></span><div className="choice-label"><strong>Programmes &amp; Cursus</strong>Contenu, durée, niveau</div></div>
               <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;sujet&#x27;,&#x27;campus&#x27;"><span className="choice-icon"><Landmark className="w-5 h-5" /></span><div className="choice-label"><strong>Campus &amp; Internat</strong>Logement, vie quotidienne</div></div>
               <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;sujet&#x27;,&#x27;bourses&#x27;"><span className="choice-icon"><Coins className="w-5 h-5" /></span><div className="choice-label"><strong>Bourses &amp; Financement</strong>Aides, tarifs, facilités</div></div>
               <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;sujet&#x27;,&#x27;partenariat&#x27;"><span className="choice-icon"><Handshake className="w-5 h-5" /></span><div className="choice-label"><strong>Partenariat</strong>Convention, stage, don</div></div>
@@ -254,9 +256,9 @@ export default function Contact() {
               <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;prog&#x27;,&#x27;hifz&#x27;"><span className="choice-icon"><BookOpen className="w-5 h-5 inline-block mr-1" /></span><div className="choice-label"><strong>Licence Hifz &amp; Informatique</strong>Programme phare · 3 ans</div></div>
               <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;prog&#x27;,&#x27;bts-web&#x27;"><span className="choice-icon"><Monitor className="w-5 h-5" /></span><div className="choice-label"><strong>BTS Dev Web &amp; Mobile</strong>2 ans · BTS+</div></div>
               <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;prog&#x27;,&#x27;master-ia&#x27;"><span className="choice-icon"><Bot className="w-5 h-5" /></span><div className="choice-label"><strong>Master IA &amp; Éthique</strong>Nouveau 2025</div></div>
-              <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;prog&#x27;,&#x27;islamique&#x27;"><span className="choice-icon">🌙</span><div className="choice-label"><strong>Licence Sciences Islamiques</strong>3 ans</div></div>
+              <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,'prog','islamique'"><span className="choice-icon"><Moon className="w-5 h-5" /></span><div className="choice-label"><strong>Licence Sciences Islamiques</strong>3 ans</div></div>
               <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;prog&#x27;,&#x27;geomatique&#x27;"><span className="choice-icon"><MapIcon className="w-5 h-5" /></span><div className="choice-label"><strong>Licence Géomatique &amp; SIG</strong>3 ans</div></div>
-              <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;prog&#x27;,&#x27;incertain&#x27;"><span className="choice-icon">🤔</span><div className="choice-label"><strong>Pas encore décidé</strong>Besoin de conseils</div></div>
+              <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,'prog','incertain'"><span className="choice-icon"><HelpCircle className="w-5 h-5" /></span><div className="choice-label"><strong>Pas encore décidé</strong>Besoin de conseils</div></div>
             </div>
           </div>
           <div className="frow cols-2">
@@ -570,28 +572,28 @@ export default function Contact() {
         <p className="daara-taysiroul-hassir-contact-inl-039">Actualités de la daara, conseils coraniques quotidiens, annonces de concours et nouvelles de nos alumni — suivez-nous sur nos réseaux officiels.</p>
         <div className="social-cards">
           <Link href="https://facebook.com/DaaraAlNourDakar" target="_blank" rel="noopener" className="social-card">
-            <span className="social-platform">📘</span>
+            <span className="social-platform"><FontAwesomeIcon icon={faFacebook} className="w-6 h-6 text-current" /></span>
             <div className="social-name">Facebook</div>
             <div className="social-handle">@DaaraAlNourDakar</div>
             <div className="social-desc">Actualités, événements et vie de la communauté. Notre réseau le plus actif.</div>
             <div className="social-followers"><strong>12 400</strong>&nbsp;abonnés</div>
           </Link>
           <Link href="https://instagram.com/daara_taysiroul_hassir" target="_blank" rel="noopener" className="social-card">
-            <span className="social-platform">📸</span>
+            <span className="social-platform"><FontAwesomeIcon icon={faInstagram} className="w-6 h-6 text-current" /></span>
             <div className="social-name">Instagram</div>
             <div className="social-handle">@daara_taysiroul_hassir</div>
             <div className="social-desc">Photos de la vie quotidienne, galeries et stories des étudiants.</div>
             <div className="social-followers"><strong>8 200</strong>&nbsp;abonnés</div>
           </Link>
           <Link href="https://youtube.com/@DaaraAlNourTV" target="_blank" rel="noopener" className="social-card">
-            <span className="social-platform">▶️</span>
+            <span className="social-platform"><FontAwesomeIcon icon={faYoutube} className="w-6 h-6 text-current" /></span>
             <div className="social-name">YouTube</div>
             <div className="social-handle">Daara Taysiroul Hassir TV</div>
             <div className="social-desc">Conférences islamiques, récitations coraniques et tutoriels tech.</div>
             <div className="social-followers"><strong>5 600</strong>&nbsp;abonnés</div>
           </Link>
           <Link href="https://linkedin.com/company/daara-taysiroul-hassir" target="_blank" rel="noopener" className="social-card">
-            <span className="social-platform">💼</span>
+            <span className="social-platform"><FontAwesomeIcon icon={faLinkedin} className="w-6 h-6 text-current" /></span>
             <div className="social-name">LinkedIn</div>
             <div className="social-handle">Daara Taysiroul Hassir Sénégal</div>
             <div className="social-desc">Actualités académiques, offres de stage et réseau alumni professionnel.</div>
@@ -612,7 +614,7 @@ export default function Contact() {
           <span className="nl-topic"><BookOpen className="w-5 h-5 inline-block mr-1" /> Coran du vendredi</span>
           <span className="nl-topic"><GraduationCap className="w-5 h-5" /> Bourses &amp; admissions</span>
           <span className="nl-topic"><Laptop className="w-4 h-4 inline-block mr-1" /> Tech islamique</span>
-          <span className="nl-topic">🏆 Succès alumni</span>
+          <span className="nl-topic"><Trophy className="w-4 h-4 inline-block mr-1" /> Succès alumni</span>
           <span className="nl-topic"><Globe className="w-4 h-4 inline-block mr-1" /> Actu daara</span>
         </div>
       </div>

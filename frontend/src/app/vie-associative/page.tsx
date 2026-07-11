@@ -767,11 +767,11 @@ export default function VieAssociative() {
 
     <div className="temoignages-grid">
 
-      <div className="temoignage-card tall">
+      <div className="temoignage-card">
         <span className="temoignage-assoc-badge daara-taysiroul-hassir-vie-associative-inl-082">Al-Mubtakir</span>
         <blockquote className="temoignage-quote daara-taysiroul-hassir-vie-associative-inl-004">« Je suis arrivée à Daara Taysiroul Hassir sans savoir programmer. Deux ans plus tard, j'ai co-conçu QuranCode qui aide 5 000 personnes à mémoriser le Coran. Al-Mubtakir m'a donné les outils — l'Islam m'a donné la direction. »</blockquote>
         <div className="temoignage-author">
-          <div className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-083">👩‍💻</div>
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Mariama Keïta" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-083" style={{ objectFit: 'cover', padding: 0 }} />
           <div>
             <div className="temoignage-name">Mariama Keïta</div>
             <div className="temoignage-role">VP Projets Al-Mubtakir · 3ème année Licence</div>
@@ -784,7 +784,7 @@ export default function VieAssociative() {
         <span className="temoignage-assoc-badge daara-taysiroul-hassir-vie-associative-inl-024">Halqat Taysiroul Hassir</span>
         <blockquote className="temoignage-quote daara-taysiroul-hassir-vie-associative-inl-021">« Les sessions Fajr du cercle ont structuré toute ma vie d'étudiant. Se lever à l'aube pour réciter ensemble, c'est la discipline la plus douce qui soit. »</blockquote>
         <div className="temoignage-author">
-          <div className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-084">📖</div>
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Cheikh Alioune Traoré" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-084" style={{ objectFit: 'cover', padding: 0 }} />
           <div>
             <div className="temoignage-name">Cheikh Alioune Traoré</div>
             <div className="temoignage-role">Président Halqat Taysiroul Hassir · Hafiz complet</div>
@@ -797,7 +797,7 @@ export default function VieAssociative() {
         <span className="temoignage-assoc-badge daara-taysiroul-hassir-vie-associative-inl-035">Nafâa</span>
         <blockquote className="temoignage-quote daara-taysiroul-hassir-vie-associative-inl-032">« Servir 600 personnes chaque soir du Ramadan — voir leurs sourires en rompant le jeûne — aucun diplôme ne m'a autant appris sur le sens de la vie. »</blockquote>
         <div className="temoignage-author">
-          <div className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-085">🌍</div>
+          <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Adja Sylla" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-085" style={{ objectFit: 'cover', padding: 0 }} />
           <div>
             <div className="temoignage-name">Adja Sylla</div>
             <div className="temoignage-role">Présidente Nafâa · 3ème année</div>
@@ -806,11 +806,11 @@ export default function VieAssociative() {
         <div className="temoignage-deco">"</div>
       </div>
 
-      <div className="temoignage-card tall">
+      <div className="temoignage-card">
         <span className="temoignage-assoc-badge daara-taysiroul-hassir-vie-associative-inl-068">Zakhraf</span>
         <blockquote className="temoignage-quote daara-taysiroul-hassir-vie-associative-inl-065">« On m'a toujours dit que la calligraphie et l'informatique n'avaient rien à voir. À Daara Taysiroul Hassir, je conçois des interfaces en m'inspirant de la géométrie islamique. La beauté n'a pas de frontières — et Allah est Al-Jamîl, le Beau. »</blockquote>
         <div className="temoignage-author">
-          <div className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-086">🎨</div>
+          <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Rokhaya Dème" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-086" style={{ objectFit: 'cover', padding: 0 }} />
           <div>
             <div className="temoignage-name">Rokhaya Dème</div>
             <div className="temoignage-role">Présidente Zakhraf · Designer UI islamique</div>
@@ -823,7 +823,7 @@ export default function VieAssociative() {
         <span className="temoignage-assoc-badge daara-taysiroul-hassir-vie-associative-inl-046">Al-Fasaha</span>
         <blockquote className="temoignage-quote daara-taysiroul-hassir-vie-associative-inl-043">« Débattre en arabe classique sur des questions de bioéthique islamique contemporaine — Al-Fasaha m'a donné un niveau d'expression que je n'aurais jamais imaginé. »</blockquote>
         <div className="temoignage-author">
-          <div className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-087">🎤</div>
+          <img src="https://randomuser.me/api/portraits/women/8.jpg" alt="Aminata Diop" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-087" style={{ objectFit: 'cover', padding: 0 }} />
           <div>
             <div className="temoignage-name">Aminata Diop</div>
             <div className="temoignage-role">Présidente Al-Fasaha · Finaliste tournoi national</div>
@@ -836,7 +836,7 @@ export default function VieAssociative() {
         <span className="temoignage-assoc-badge daara-taysiroul-hassir-vie-associative-inl-057">Al-Quwwa</span>
         <blockquote className="temoignage-quote daara-taysiroul-hassir-vie-associative-inl-054">« Courir 5km après Fajr avec 20 frères, c'est une expérience spirituelle autant que sportive. Le sport halal dans un cadre islamique, c'est possible et c'est magnifique. »</blockquote>
         <div className="temoignage-author">
-          <div className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-088">⚽</div>
+          <img src="https://randomuser.me/api/portraits/men/46.jpg" alt="Abdou Guèye" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-088" style={{ objectFit: 'cover', padding: 0 }} />
           <div>
             <div className="temoignage-name">Abdou Guèye</div>
             <div className="temoignage-role">Président Al-Quwwa · Capitaine de l'équipe</div>
@@ -1070,49 +1070,49 @@ export default function VieAssociative() {
 
     <div className="galerie-mosaic">
       <div className="gal-item gb-1">
-        <div className="gal-bg">🏆</div>
+        <img className="gal-bg" src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=800" alt="Tech" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         <div className="gal-corner"></div>
         <div className="gal-overlay"></div>
         <div className="gal-label">GOV'ATHON 2025 — La victoire Al-Mubtakir</div>
       </div>
       <div className="gal-item gb-2">
-        <div className="gal-bg">📖</div>
+        <img className="gal-bg" src="https://images.unsplash.com/photo-1603349136288-95d87bd0a268?auto=format&fit=crop&q=80&w=800" alt="Quran" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         <div className="gal-corner"></div>
         <div className="gal-overlay"></div>
         <div className="gal-label">Session Fajr — Halqat Taysiroul Hassir</div>
       </div>
       <div className="gal-item gb-3">
-        <div className="gal-bg">🌙</div>
+        <img className="gal-bg" src="https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&q=80&w=800" alt="Mosque" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         <div className="gal-corner"></div>
         <div className="gal-overlay"></div>
         <div className="gal-label">Laylat Al-Qadr 2024 — 800 présents</div>
       </div>
       <div className="gal-item gb-4">
-        <div className="gal-bg">🍱</div>
+        <img className="gal-bg" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=800" alt="Food" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         <div className="gal-corner"></div>
         <div className="gal-overlay"></div>
         <div className="gal-label">Iftâr Nafâa — 600 sourires</div>
       </div>
       <div className="gal-item gb-5">
-        <div className="gal-bg">⚽</div>
+        <img className="gal-bg" src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&q=80&w=800" alt="Soccer" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         <div className="gal-corner"></div>
         <div className="gal-overlay"></div>
         <div className="gal-label">Coupe Al-Quwwa 2024</div>
       </div>
       <div className="gal-item gb-6">
-        <div className="gal-bg">🎤</div>
+        <img className="gal-bg" src="https://images.unsplash.com/photo-1475721028314-3905c1926639?auto=format&fit=crop&q=80&w=800" alt="Speaking" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         <div className="gal-corner"></div>
         <div className="gal-overlay"></div>
         <div className="gal-label">Tournoi éloquence — Al-Fasaha</div>
       </div>
       <div className="gal-item gb-7">
-        <div className="gal-bg">✒️</div>
+        <img className="gal-bg" src="https://images.unsplash.com/photo-1579783901586-d88db74b4fe4?auto=format&fit=crop&q=80&w=800" alt="Art" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         <div className="gal-corner"></div>
         <div className="gal-overlay"></div>
         <div className="gal-label">Expo Basmala 2024 — Zakhraf</div>
       </div>
       <div className="gal-item gb-8">
-        <div className="gal-bg">🌅</div>
+        <img className="gal-bg" src="https://images.unsplash.com/photo-1530549387722-4c2813583594?auto=format&fit=crop&q=80&w=800" alt="Running" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         <div className="gal-corner"></div>
         <div className="gal-overlay"></div>
         <div className="gal-label">Running du Fajr — Campus Plateau</div>
@@ -1133,62 +1133,11 @@ export default function VieAssociative() {
     <p>La vie associative de Daara Taysiroul Hassir est une invitation : venez apporter votre énergie, vos compétences et votre foi. Chaque club a une place pour vous — et vous avez une place dans chaque club.</p>
     <div className="cta-btns">
       <a href="#join" className="btn-gold">Rejoindre une association</a>
-      <a href="#" className="btn-outline">S'inscrire à la daara</a>
+      <Link href="/inscription" className="btn-outline">S'inscrire à la daara</Link>
     </div>
   </div>
 </section>
 
-{/*  FOOTER  */}
-<footer>
-  <div className="footer-inner">
-    <div className="footer-top">
-      <div>
-        <div className="nav-logo daara-taysiroul-hassir-vie-associative-inl-093">
-          <div className="logo-circle">🕌</div>
-          <div><span className="logo-ar">دار تيسير العسير</span><span className="logo-en">DAARA TAYSIROUL HASSIR</span></div>
-        </div>
-        <div className="footer-brand-ar">نُورٌ عَلَى نُور</div>
-        <p className="footer-brand-p">Lumière sur Lumière. Former les bâtisseurs de l'Afrique numérique dans la tradition islamique sénégalaise depuis 2004.</p>
-      </div>
-      <div className="footer-col">
-        <h4>Associations</h4>
-        <ul>
-          <li><a href="#club-info">💻 Al-Mubtakir</a></li>
-          <li><a href="#club-coran">📖 Halqat Taysiroul Hassir</a></li>
-          <li><a href="#club-nafaa">🌍 Nafâa</a></li>
-          <li><a href="#club-debat">🎤 Al-Fasaha</a></li>
-          <li><a href="#club-sport">⚽ Al-Quwwa</a></li>
-          <li><a href="#club-arts">🎨 Zakhraf</a></li>
-        </ul>
-      </div>
-      <div className="footer-col">
-        <h4>Navigation</h4>
-        <ul>
-          <li><a href="#">Accueil</a></li>
-          <li><a href="#">Programmes</a></li>
-          <li><a href="#">Mission</a></li>
-          <li><a href="#">La Daara</a></li>
-          <li><a href="#">Actualités</a></li>
-          <li><a href="#">Contact</a></li>
-        </ul>
-      </div>
-      <div className="footer-col">
-        <h4>Actions</h4>
-        <ul>
-          <li><a href="#join">Rejoindre une association</a></li>
-          <li><a href="#">S'inscrire à la daara</a></li>
-          <li><a href="#">Newsletter hebdo</a></li>
-          <li><a href="#">Témoigner</a></li>
-          <li><a href="#">Soutenir Nafâa</a></li>
-        </ul>
-      </div>
-    </div>
-    <div className="footer-bottom">
-      <p>© 2025 Daara Taysiroul Hassir — École Coranique Moderne du Sénégal. Tous droits réservés.</p>
-      <span>بِسْمِ اللَّه</span>
-    </div>
-  </div>
-</footer>
 
 
     </main>

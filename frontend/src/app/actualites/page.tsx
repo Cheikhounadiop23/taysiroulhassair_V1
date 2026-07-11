@@ -58,11 +58,11 @@ export default function Actualites() {
   <div className="hero-main">
     {/* Article principal */}
     <div className="hero-visual">
-      <div className="hero-visual-pattern"></div>
+      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=1200" alt="Govathon" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.5, mixBlendMode: 'overlay' }} />
       <div className="hero-visual-glow"></div>
       <div className="hero-art-num">01</div>
       <div className="hero-visual-content">
-        <span className="hero-icon-large">🏆</span>
+        <span className="hero-icon-large" style={{ display: 'none' }}></span>
         <div className="hero-cat-row">
           <span className="hero-breaking">Breaking</span>
           <span className="cat-badge cat-tech">Tech &amp; Innovation</span>
@@ -394,7 +394,7 @@ export default function Actualites() {
       {/* Article héros */}
       <Link href="/actualites" className="une-card hero-une bg-1">
         <div className="une-deco-num">01</div>
-        <div className="une-card-bg rbg-1">🏆</div>
+        <div className="une-card-bg rbg-1"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=800" alt="Tech" style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.5 }} /></div>
         <div className="une-card-overlay"></div>
         <div className="une-card-content">
           <div className="une-card-label">
@@ -416,7 +416,7 @@ export default function Actualites() {
       {/* Article mid 1 */}
       <Link href="/actualites" className="une-card mid bg-2">
         <div className="une-deco-num">02</div>
-        <div className="une-card-bg rbg-2">🎓</div>
+        <div className="une-card-bg rbg-2"><img src="https://images.unsplash.com/photo-1603349136288-95d87bd0a268?auto=format&fit=crop&q=80&w=800" alt="Coran" style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.5 }} /></div>
         <div className="une-card-overlay"></div>
         <div className="une-card-content">
           <div className="une-card-label"><span className="cat-badge cat-coran">Coran</span></div>
@@ -428,7 +428,7 @@ export default function Actualites() {
       {/* Article mid 2 */}
       <Link href="/actualites" className="une-card mid bg-3">
         <div className="une-deco-num">03</div>
-        <div className="une-card-bg rbg-3">🤝</div>
+        <div className="une-card-bg rbg-3"><img src="https://images.unsplash.com/photo-1556761175-5973dc0f32d7?auto=format&fit=crop&q=80&w=800" alt="Partenariat" style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.5 }} /></div>
         <div className="une-card-overlay"></div>
         <div className="une-card-content">
           <div className="une-card-label"><span className="cat-badge cat-partenariat">Partenariat</span></div>
@@ -440,7 +440,7 @@ export default function Actualites() {
       {/* Article mid 3 */}
       <Link href="/actualites" className="une-card mid bg-4">
         <div className="une-deco-num">04</div>
-        <div className="une-card-bg rbg-4">🌍</div>
+        <div className="une-card-bg rbg-4"><img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&q=80&w=800" alt="Alumni" style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.5 }} /></div>
         <div className="une-card-overlay"></div>
         <div className="une-card-content">
           <div className="une-card-label"><span className="cat-badge cat-alumni">Alumni</span></div>
@@ -452,7 +452,7 @@ export default function Actualites() {
       {/* Article mid 4 */}
       <Link href="/actualites" className="une-card mid bg-1">
         <div className="une-deco-num">05</div>
-        <div className="une-card-bg rbg-1">🏛️</div>
+        <div className="une-card-bg rbg-1"><img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&q=80&w=800" alt="Campus Rufisque" style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.5 }} /></div>
         <div className="une-card-overlay"></div>
         <div className="une-card-content">
           <div className="une-card-label"><span className="cat-badge cat-event">Événement</span></div>
@@ -729,37 +729,37 @@ export default function Actualites() {
 
     <div className="reportage-mosaic">
       <div className="rep-item rbg-1">
-        <div className="rep-bg">🏆</div>
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800" alt="Le podium — la victoire" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.6 }} />
         <div className="rep-corner"></div>
         <div className="rep-overlay"></div>
         <div className="rep-label">Le podium — la victoire</div>
       </div>
       <div className="rep-item rbg-2">
-        <div className="rep-bg">💻</div>
+        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee57d5?auto=format&fit=crop&q=80&w=800" alt="Nuit de codage — 3h du matin" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.6 }} />
         <div className="rep-corner"></div>
         <div className="rep-overlay"></div>
         <div className="rep-label">Nuit de codage — 3h du matin</div>
       </div>
       <div className="rep-item rbg-3">
-        <div className="rep-bg">📖</div>
+        <img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?auto=format&fit=crop&q=80&w=800" alt="Salat Al-Fajr entre deux sprints" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.6 }} />
         <div className="rep-corner"></div>
         <div className="rep-overlay"></div>
         <div className="rep-label">Salat Al-Fajr entre deux sprints</div>
       </div>
       <div className="rep-item rbg-4">
-        <div className="rep-bg">🎤</div>
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800" alt="Présentation devant le jury" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.6 }} />
         <div className="rep-corner"></div>
         <div className="rep-overlay"></div>
         <div className="rep-label">Présentation devant le jury</div>
       </div>
       <div className="rep-item rbg-5">
-        <div className="rep-bg">🤝</div>
+        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800" alt="Remise du chèque au Ministère" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.6 }} />
         <div className="rep-corner"></div>
         <div className="rep-overlay"></div>
         <div className="rep-label">Remise du chèque au Ministère</div>
       </div>
       <div className="rep-item rbg-6">
-        <div className="rep-bg">🌟</div>
+        <img src="https://images.unsplash.com/photo-1523580494112-071dcb85170d?auto=format&fit=crop&q=80&w=800" alt="Célébration au campus" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.6 }} />
         <div className="rep-corner"></div>
         <div className="rep-overlay"></div>
         <div className="rep-label">Célébration au campus</div>

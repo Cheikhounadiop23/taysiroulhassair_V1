@@ -7,7 +7,9 @@ export default function Footer() {
         <div className="footer-top">
           <div>
             <div className="footer-brand-logo">
-              <div>🕌</div>
+              <div className="logo-circle">
+                <img src="/Fichier 5.svg" alt="Logo de Daara Taysiroul Hassir" width="45" height="45" decoding="async" loading="lazy" />
+              </div>
               <div><span>دار تيسير العسير</span><span>DAARA TAYSIROUL HASSIR</span></div>
             </div>
             <span className="footer-brand-ar">نُورٌ عَلَى نُور</span>
@@ -38,22 +40,22 @@ export default function Footer() {
           <div className="footer-col">
             <h4>L'institution</h4>
             <ul>
-              <li><Link href="#">Notre mission</Link></li>
-              <li><Link href="#">La Daara</Link></li>
-              <li><Link href="#">Corps enseignant</Link></li>
-              <li><Link href="#">Nos campus</Link></li>
-              <li><Link href="#">Vie associative</Link></li>
-              <li><Link href="#">Actualités</Link></li>
-              <li><Link href="#">Contact</Link></li>
+              <li><Link href="/mission">Notre mission</Link></li>
+              <li><Link href="/daara">La Daara</Link></li>
+              <li><Link href="/daara">Corps enseignant</Link></li>
+              <li><Link href="/daara">Nos campus</Link></li>
+              <li><Link href="/vie-associative">Vie associative</Link></li>
+              <li><Link href="/actualites">Actualités</Link></li>
+              <li><Link href="/contact">Contact</Link></li>
             </ul>
           </div>
 
           <div className="footer-col">
             <h4>Nous rejoindre</h4>
             <ul>
-              <li><Link href="#">Inscription 2025–2026</Link></li>
-              <li><Link href="#">Bourse d'excellence</Link></li>
-              <li><Link href="#">📍 Plateau, Dakar</Link></li>
+              <li><Link href="/inscription">Inscription 2025–2026</Link></li>
+              <li><Link href="/inscription">Bourse d'excellence</Link></li>
+              <li><Link href="/daara">📍 Plateau, Dakar</Link></li>
               <li><Link href="tel:+221330000000">📞 +221 33 000 00 00</Link></li>
               <li><Link href="mailto:contact@daara-taysiroul-hassir.sn">✉️ contact@daara-taysiroul-hassir.sn</Link></li>
               <li><Link href="https://wa.me/221770000000">💬 WhatsApp</Link></li>
@@ -64,9 +66,9 @@ export default function Footer() {
         <div className="footer-bottom">
           <p>© 2025 Daara Taysiroul Hassir · Tous droits réservés · Dakar, Sénégal</p>
           <div className="footer-bottom-right">
-            <Link href="#">Mentions légales</Link>
-            <Link href="#">Politique de confidentialité</Link>
-            <Link href="#">Plan du site</Link>
+            <Link href="/mentions-legales">Mentions légales</Link>
+            <Link href="/confidentialite">Politique de confidentialité</Link>
+            <Link href="/plan-du-site">Plan du site</Link>
           </div>
           <span>بِسْمِ اللَّه</span>
         </div>
