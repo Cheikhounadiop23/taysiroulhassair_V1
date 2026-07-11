@@ -9,6 +9,8 @@ export default function InscriptionPage() {
 
   return (
     <div className="page-inscription">
+      <Script src="/common.js" strategy="afterInteractive" />
+      <Script src="/script/daara_taysiroul_hassir_inscription.js" strategy="afterInteractive" />
       {/* LAYOUT PRINCIPAL */}
 <div className="split-layout" id="main-layout">
 

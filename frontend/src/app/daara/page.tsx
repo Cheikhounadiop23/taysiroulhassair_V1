@@ -246,7 +246,7 @@ export default function Daara() {
               </div>
             </div>
 
-            <div className="vie-card wide">
+            <div className="vie-card">
               <div className="vie-card-inner">
                 <span className="vie-icon">📚</span>
                 <span className="vie-card-ar">عُلُومُ الشَّرِيعَة</span>

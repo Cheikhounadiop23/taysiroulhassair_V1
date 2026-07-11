@@ -4,6 +4,45 @@ import Link from 'next/link';
 
 export default function Bibliotheque() {
   const [readerOpen, setReaderOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState('Toutes les ressources');
+  const [activeLang, setActiveLang] = useState('');
+  const [activeAccess, setActiveAccess] = useState('Toutes les ressources');
+  const [activeTag, setActiveTag] = useState('');
+  const [addModalOpen, setAddModalOpen] = useState(false);
+
+  const isVisible = (cat: string, lang: string, access: string, tags: string[]) => {
+    let catMatch = true;
+    if (activeCategory !== 'Toutes les ressources') {
+      const catMap: Record<string, string> = {
+        'isl': 'Sciences islamiques',
+        'cours': 'Cours & pédagogie',
+        'hadith': 'Hadith & Sunnah',
+        'tech': 'Informatique & Tech',
+        'tafsir': 'Tafsir & Coran',
+        'hist': 'Histoire islamique'
+      };
+      catMatch = activeCategory === catMap[cat];
+    }
+    
+    let langMatch = true;
+    if (activeLang) {
+      langMatch = lang.includes(activeLang);
+    }
+    
+    let accessMatch = true;
+    if (activeAccess === 'Accès libre 🟢') {
+      accessMatch = access === 'libre';
+    } else if (activeAccess === 'Inscrits uniquement ⭐') {
+      accessMatch = access === 'inscrits';
+    }
+    
+    let tagMatch = true;
+    if (activeTag) {
+      tagMatch = tags.includes(activeTag);
+    }
+    
+    return catMatch && langMatch && accessMatch && tagMatch;
+  };
 
   return (
     <main className="page-biblio">
@@ -124,89 +163,83 @@ export default function Bibliotheque() {
     <aside className="cat-sidebar">
       <div className="sidebar-section">
         <div className="sidebar-title">Catégories</div>
-        <div className="cat-item active">
-          <div className="cat-item-left"><div className="cat-dot daara-taysiroul-hassir-bibliotheque-inl-018"></div><span className="cat-name">Toutes les ressources</span></div>
-          <span className="cat-count">1 428</span>
-        </div>
-        <div className="cat-item">
-          <div className="cat-item-left"><div className="cat-dot daara-taysiroul-hassir-bibliotheque-inl-019"></div><span className="cat-name">Sciences islamiques</span></div>
-          <span className="cat-count">384</span>
-        </div>
-        <div className="cat-item">
-          <div className="cat-item-left"><div className="cat-dot daara-taysiroul-hassir-bibliotheque-inl-020"></div><span className="cat-name">Cours & pédagogie</span></div>
-          <span className="cat-count">312</span>
-        </div>
-        <div className="cat-item">
-          <div className="cat-item-left"><div className="cat-dot daara-taysiroul-hassir-bibliotheque-inl-021"></div><span className="cat-name">Hadith & Sunnah</span></div>
-          <span className="cat-count">198</span>
-        </div>
-        <div className="cat-item">
-          <div className="cat-item-left"><div className="cat-dot daara-taysiroul-hassir-bibliotheque-inl-022"></div><span className="cat-name">Informatique & Tech</span></div>
-          <span className="cat-count">256</span>
-        </div>
-        <div className="cat-item">
-          <div className="cat-item-left"><div className="cat-dot daara-taysiroul-hassir-bibliotheque-inl-023"></div><span className="cat-name">Tafsir & Coran</span></div>
-          <span className="cat-count">144</span>
-        </div>
-        <div className="cat-item">
-          <div className="cat-item-left"><div className="cat-dot daara-taysiroul-hassir-bibliotheque-inl-024"></div><span className="cat-name">Histoire islamique</span></div>
-          <span className="cat-count">134</span>
-        </div>
+        {[
+          { name: 'Toutes les ressources', count: '1 428', colorClass: 'daara-taysiroul-hassir-bibliotheque-inl-018' },
+          { name: 'Sciences islamiques', count: '384', colorClass: 'daara-taysiroul-hassir-bibliotheque-inl-019' },
+          { name: 'Cours & pédagogie', count: '312', colorClass: 'daara-taysiroul-hassir-bibliotheque-inl-020' },
+          { name: 'Hadith & Sunnah', count: '198', colorClass: 'daara-taysiroul-hassir-bibliotheque-inl-021' },
+          { name: 'Informatique & Tech', count: '256', colorClass: 'daara-taysiroul-hassir-bibliotheque-inl-022' },
+          { name: 'Tafsir & Coran', count: '144', colorClass: 'daara-taysiroul-hassir-bibliotheque-inl-023' },
+          { name: 'Histoire islamique', count: '134', colorClass: 'daara-taysiroul-hassir-bibliotheque-inl-024' },
+        ].map(cat => (
+          <div 
+            key={cat.name}
+            className={`cat-item ${activeCategory === cat.name ? 'active' : ''}`}
+            onClick={() => setActiveCategory(cat.name)}
+          >
+            <div className="cat-item-left">
+              <div className={`cat-dot ${cat.colorClass}`}></div>
+              <span className="cat-name">{cat.name}</span>
+            </div>
+            <span className="cat-count">{cat.count}</span>
+          </div>
+        ))}
       </div>
 
       <div className="sidebar-section">
         <div className="sidebar-title">Langue</div>
-        <div className="cat-item active-lang" data-class="active">
-          <div className="cat-item-left"><span className="daara-taysiroul-hassir-bibliotheque-inl-025">🇫🇷</span><span className="cat-name">Français</span></div>
-          <span className="cat-count">680</span>
-        </div>
-        <div className="cat-item" data-class="active">
-          <div className="cat-item-left"><span className="daara-taysiroul-hassir-bibliotheque-inl-025">🇸🇦</span><span className="cat-name">عربي</span></div>
-          <span className="cat-count">520</span>
-        </div>
-        <div className="cat-item" data-class="active">
-          <div className="cat-item-left"><span className="daara-taysiroul-hassir-bibliotheque-inl-025">🇬🇧</span><span className="cat-name">English</span></div>
-          <span className="cat-count">148</span>
-        </div>
-        <div className="cat-item" data-class="active">
-          <div className="cat-item-left"><span className="daara-taysiroul-hassir-bibliotheque-inl-025">🌍</span><span className="cat-name">Wolof / Pulaar</span></div>
-          <span className="cat-count">80</span>
-        </div>
+        {[
+          { name: 'Français', emoji: '🇫🇷', count: '680' },
+          { name: 'عربي', emoji: '🇸🇦', count: '520' },
+          { name: 'English', emoji: '🇬🇧', count: '148' },
+          { name: 'Wolof / Pulaar', emoji: '🌍', count: '80' },
+        ].map(lang => (
+          <div 
+            key={lang.name}
+            className={`cat-item ${activeLang === lang.name ? 'active-lang active' : ''}`}
+            onClick={() => setActiveLang(activeLang === lang.name ? '' : lang.name)}
+          >
+            <div className="cat-item-left">
+              <span className="daara-taysiroul-hassir-bibliotheque-inl-025">{lang.emoji}</span>
+              <span className="cat-name">{lang.name}</span>
+            </div>
+            <span className="cat-count">{lang.count}</span>
+          </div>
+        ))}
       </div>
 
       <div className="sidebar-section">
         <div className="sidebar-title">Accès</div>
         <div className="access-filter">
-          <div className="acc-item active">
-            <div className="acc-radio"><div className="acc-radio-inner"></div></div>
-            <span className="acc-label">Toutes les ressources</span>
-          </div>
-          <div className="acc-item">
-            <div className="acc-radio"><div className="acc-radio-inner"></div></div>
-            <span className="acc-label">Accès libre 🟢</span>
-          </div>
-          <div className="acc-item">
-            <div className="acc-radio"><div className="acc-radio-inner"></div></div>
-            <span className="acc-label">Inscrits uniquement ⭐</span>
-          </div>
+          {[
+            'Toutes les ressources',
+            'Accès libre 🟢',
+            'Inscrits uniquement ⭐'
+          ].map(acc => (
+            <div 
+              key={acc}
+              className={`acc-item ${activeAccess === acc ? 'active' : ''}`}
+              onClick={() => setActiveAccess(acc)}
+            >
+              <div className="acc-radio"><div className="acc-radio-inner"></div></div>
+              <span className="acc-label">{acc}</span>
+            </div>
+          ))}
         </div>
       </div>
 
       <div className="sidebar-section">
         <div className="sidebar-title">Tags populaires</div>
         <div className="tag-cloud">
-          <span className="tag-pill active" data-class="active">Tajwid</span>
-          <span className="tag-pill" data-class="active">Fiqh</span>
-          <span className="tag-pill" data-class="active">Python</span>
-          <span className="tag-pill" data-class="active">Aqida</span>
-          <span className="tag-pill" data-class="active">Hadith</span>
-          <span className="tag-pill" data-class="active">Sirah</span>
-          <span className="tag-pill" data-class="active">IA</span>
-          <span className="tag-pill" data-class="active">Quran</span>
-          <span className="tag-pill" data-class="active">Usul</span>
-          <span className="tag-pill" data-class="active">Linux</span>
-          <span className="tag-pill" data-class="active">Sarf</span>
-          <span className="tag-pill" data-class="active">Nahw</span>
+          {['Tajwid', 'Fiqh', 'Python', 'Aqida', 'Hadith', 'Sirah', 'IA', 'Quran', 'Usul', 'Linux', 'Sarf', 'Nahw'].map(tag => (
+            <span 
+              key={tag}
+              className={`tag-pill ${activeTag === tag ? 'active' : ''}`}
+              onClick={() => setActiveTag(activeTag === tag ? '' : tag)}
+            >
+              {tag}
+            </span>
+          ))}
         </div>
       </div>
     </aside>
@@ -224,48 +257,53 @@ export default function Bibliotheque() {
       <div className="books-grid" id="books-grid">
 
         {/* Livre 1 */}
+        {isVisible('isl', 'Français عربي', 'inscrits', ['Fiqh', 'Aqida']) && (
         <div className="book-card" data-cat="isl">
           <div className="book-spine-deco daara-taysiroul-hassir-bibliotheque-inl-019"></div>
-          <div className="book-cover daara-taysiroul-hassir-bibliotheque-inl-026">
+          <div className="book-cover daara-taysiroul-hassir-bibliotheque-inl-050">
             <div className="bc-pattern"></div>
-            <div className="bc-glow daara-taysiroul-hassir-bibliotheque-inl-027"></div>
-            <span className="bc-icon">📗</span>
-            <div className="bc-badges"><span className="bc-badge libre">Libre</span></div>
+            <div className="bc-glow daara-taysiroul-hassir-bibliotheque-inl-051"></div>
+            <span className="bc-icon">📜</span>
+            <div className="bc-badges"><span className="bc-badge">Inscrits</span></div>
           </div>
           <div className="book-info">
-            <div className="bi-cat daara-taysiroul-hassir-bibliotheque-inl-028">📗 Sciences islamiques · Fiqh</div>
-            <div className="bi-title">Al-Muwattaʾ — الموطأ</div>
-            <div className="bi-author">Imam Malik ibn Anas (711–795)</div>
-            <div className="bi-desc">Le premier recueil de hadith systématisé de l'histoire islamique. Fondement du Mazhab Maliki et référence universelle du Fiqh classique.</div>
+            <div className="bi-cat daara-taysiroul-hassir-bibliotheque-inl-052">📗 Sciences islamiques · Aqida</div>
+            <div className="bi-title">Al-Aqida At-Tahawiyya</div>
+            <div className="bi-author">Imam Abu Jafar at-Tahawi (853–933)</div>
+            <div className="bi-desc">Le traité fondamental sur les croyances islamiques. Une synthèse claire et consensuelle de l'orthodoxie sunnite.</div>
           </div>
           <div className="book-footer">
-            <div className="bf-stats"><span className="bf-stat">📄 1 894 hadiths</span><span className="bf-stat">⭐ 4.9</span><span className="bf-stat">👁 12.4k</span></div>
-            <button className="bf-action daara-taysiroul-hassir-bibliotheque-inl-029" data-stop-propagation="true">Lire</button>
+            <div className="bf-stats"><span className="bf-stat">📄 142 p.</span><span className="bf-stat">⭐ 4.8</span><span className="bf-stat">👁 8.7k</span></div>
+            <button className="bf-action daara-taysiroul-hassir-bibliotheque-inl-053">Lire</button>
           </div>
         </div>
+        )}
 
         {/* Livre 2 */}
+        {isVisible('cours', 'Français', 'inscrits', ['Python', 'IA', 'Informatique']) && (
         <div className="book-card" data-cat="cours">
           <div className="book-spine-deco daara-taysiroul-hassir-bibliotheque-inl-020"></div>
           <div className="book-cover daara-taysiroul-hassir-bibliotheque-inl-030">
             <div className="bc-pattern"></div>
             <div className="bc-glow daara-taysiroul-hassir-bibliotheque-inl-031"></div>
-            <span className="bc-icon">🐍</span>
-            <div className="bc-badges"><span className="bc-badge premium">⭐ Inscrits</span><span className="bc-badge nouveau">Nouveau</span></div>
+            <span className="bc-icon">🤖</span>
+            <div className="bc-badges"><span className="bc-badge">Inscrits</span><span className="bc-badge new">Nouveau</span></div>
           </div>
           <div className="book-info">
-            <div className="bi-cat daara-taysiroul-hassir-bibliotheque-inl-032">💻 Informatique · Python</div>
+            <div className="bi-cat daara-taysiroul-hassir-bibliotheque-inl-032">🤖 Informatique · Python</div>
             <div className="bi-title">Python pour l'IslamTech</div>
             <div className="bi-author">M. Ibrahima Sow · Daara Taysiroul Hassir, 2024</div>
-            <div className="bi-desc">Manuel complet pour apprendre Python en construisant des projets islamiques : Zakat, calendrier hijri, app Coran. 380 pages, exercices inclus.</div>
+            <div className="bi-desc">Manuel complet pour apprendre Python en construisant des projets liés aux horaires de prière et API islamiques.</div>
           </div>
           <div className="book-footer">
             <div className="bf-stats"><span className="bf-stat">📄 380 p.</span><span className="bf-stat">⭐ 4.8</span><span className="bf-stat">👁 5.2k</span></div>
-            <button className="bf-action daara-taysiroul-hassir-bibliotheque-inl-033" data-stop-propagation="true">Lire</button>
+            <button className="bf-action daara-taysiroul-hassir-bibliotheque-inl-033">Lire</button>
           </div>
         </div>
+        )}
 
         {/* Livre 3 */}
+        {isVisible('hadith', 'Français عربي', 'libre', ['Hadith', 'Sunnah']) && (
         <div className="book-card" data-cat="hadith">
           <div className="book-spine-deco daara-taysiroul-hassir-bibliotheque-inl-021"></div>
           <div className="book-cover daara-taysiroul-hassir-bibliotheque-inl-034">
@@ -278,78 +316,86 @@ export default function Bibliotheque() {
             <div className="bi-cat daara-taysiroul-hassir-bibliotheque-inl-036">📿 Hadith · Sunnah</div>
             <div className="bi-title">Sahih Al-Bukhari — Sélection commentée</div>
             <div className="bi-author">Imam Muhammad Al-Bukhari (810–870)</div>
-            <div className="bi-desc">Sélection de 500 hadiths parmi les plus authentiques, avec chaîne de transmission (Isnad), contexte et commentaire en français.</div>
+            <div className="bi-desc">Sélection de 500 hadiths parmi les plus authentiques, avec chaîne de transmission complète et annotations pédagogiques.</div>
           </div>
           <div className="book-footer">
             <div className="bf-stats"><span className="bf-stat">📄 500 hadiths</span><span className="bf-stat">⭐ 5.0</span><span className="bf-stat">👁 18.1k</span></div>
-            <button className="bf-action daara-taysiroul-hassir-bibliotheque-inl-037" data-stop-propagation="true">Lire</button>
+            <button className="bf-action daara-taysiroul-hassir-bibliotheque-inl-037">Lire</button>
           </div>
         </div>
+        )}
 
         {/* Livre 4 */}
+        {isVisible('tech', 'Français', 'inscrits', ['IA', 'Tech', 'Usul']) && (
         <div className="book-card" data-cat="tech">
           <div className="book-spine-deco daara-taysiroul-hassir-bibliotheque-inl-022"></div>
           <div className="book-cover daara-taysiroul-hassir-bibliotheque-inl-038">
             <div className="bc-pattern"></div>
             <div className="bc-glow daara-taysiroul-hassir-bibliotheque-inl-039"></div>
-            <span className="bc-icon">🤖</span>
-            <div className="bc-badges"><span className="bc-badge premium">⭐ Inscrits</span></div>
+            <span className="bc-icon">✨</span>
+            <div className="bc-badges"><span className="bc-badge">Inscrits</span></div>
           </div>
           <div className="book-info">
             <div className="bi-cat daara-taysiroul-hassir-bibliotheque-inl-040">🤖 IA · Éthique islamique</div>
             <div className="bi-title">IA & Maqasid Al-Sharia</div>
-            <div className="bi-author">Dr. Aminata Diallo · INRIA / Daara Taysiroul Hassir, 2025</div>
-            <div className="bi-desc">Premier ouvrage en français sur l'intelligence artificielle vue à travers le prisme des Maqasid Al-Sharia. Référence pour l'ingénieur musulman.</div>
+            <div className="bi-author">Dr. Aminata Diallo - INRIA / Daara Taysiroul Hassir, 2025</div>
+            <div className="bi-desc">Premier ouvrage en français sur l'intelligence artificielle vue à travers le prisme des finalités de la charia islamique.</div>
           </div>
           <div className="book-footer">
             <div className="bf-stats"><span className="bf-stat">📄 290 p.</span><span className="bf-stat">⭐ 4.9</span><span className="bf-stat">👁 3.8k</span></div>
-            <button className="bf-action daara-taysiroul-hassir-bibliotheque-inl-041" data-stop-propagation="true">Lire</button>
+            <button className="bf-action daara-taysiroul-hassir-bibliotheque-inl-041">Lire</button>
           </div>
         </div>
+        )}
 
         {/* Livre 5 */}
+        {isVisible('tafsir', 'Français عربي', 'libre', ['Quran', 'Tafsir']) && (
         <div className="book-card" data-cat="tafsir">
           <div className="book-spine-deco daara-taysiroul-hassir-bibliotheque-inl-023"></div>
           <div className="book-cover daara-taysiroul-hassir-bibliotheque-inl-042">
             <div className="bc-pattern"></div>
             <div className="bc-glow daara-taysiroul-hassir-bibliotheque-inl-043"></div>
-            <span className="bc-icon">✨</span>
+            <span className="bc-icon">🏛️</span>
             <div className="bc-badges"><span className="bc-badge libre">Libre</span></div>
           </div>
           <div className="book-info">
             <div className="bi-cat daara-taysiroul-hassir-bibliotheque-inl-044">✨ Tafsir · Coran</div>
-            <div className="bi-title">Tafsir Al-Fatiha — Exégèse complète</div>
-            <div className="bi-author">Cheikh Abdou Aziz Mbaye · Daara Taysiroul Hassir</div>
-            <div className="bi-desc">Une exégèse approfondie de la Mère du Livre. Analyse linguistique, spirituelle et jurisprudentielle verset par verset. Bilingue arabe-français.</div>
+            <div className="bi-title">Tafsir Ibn Kathir (Vol. 1)</div>
+            <div className="bi-author">Imam Imad ad-Din Ibn Kathir (1301–1373)</div>
+            <div className="bi-desc">L'une des exégèses coraniques les plus reconnues, basée sur l'explication du Coran par le Coran lui-même et par la Sunnah authentique.</div>
           </div>
           <div className="book-footer">
-            <div className="bf-stats"><span className="bf-stat">📄 148 p.</span><span className="bf-stat">⭐ 4.9</span><span className="bf-stat">👁 9.6k</span></div>
-            <button className="bf-action daara-taysiroul-hassir-bibliotheque-inl-045" data-stop-propagation="true">Lire</button>
+            <div className="bf-stats"><span className="bf-stat">📄 842 p.</span><span className="bf-stat">⭐ 5.0</span><span className="bf-stat">👁 22.1k</span></div>
+            <button className="bf-action daara-taysiroul-hassir-bibliotheque-inl-045">Lire</button>
           </div>
         </div>
+        )}
 
         {/* Livre 6 */}
+        {isVisible('hist', 'Français', 'libre', ['Sirah', 'Histoire']) && (
         <div className="book-card" data-cat="hist">
           <div className="book-spine-deco daara-taysiroul-hassir-bibliotheque-inl-024"></div>
           <div className="book-cover daara-taysiroul-hassir-bibliotheque-inl-046">
             <div className="bc-pattern"></div>
             <div className="bc-glow daara-taysiroul-hassir-bibliotheque-inl-047"></div>
-            <span className="bc-icon">🌙</span>
+            <span className="bc-icon">🐍</span>
             <div className="bc-badges"><span className="bc-badge libre">Libre</span></div>
           </div>
           <div className="book-info">
-            <div className="bi-cat daara-taysiroul-hassir-bibliotheque-inl-048">🏛️ Histoire · Sirah</div>
-            <div className="bi-title">La Sirah du Prophète ﷺ</div>
-            <div className="bi-author">D'après Ibn Hisham · Adaptation Daara Taysiroul Hassir</div>
-            <div className="bi-desc">La vie du Prophète Muhammad ﷺ racontée pour les jeunes générations africaines. Langue accessible, contexte africain, illustrations historiques.</div>
+            <div className="bi-cat daara-taysiroul-hassir-bibliotheque-inl-048">🏛️ Histoire islamique</div>
+            <div className="bi-title">La Sirah prophétique</div>
+            <div className="bi-author">Cheikh Safi-ur-Rahman al-Mubarakpuri</div>
+            <div className="bi-desc">La biographie scellée (Ar-Raheeq Al-Makhtum) - Étude détaillée et primée de la vie du Prophète Muhammad ﷺ.</div>
           </div>
           <div className="book-footer">
-            <div className="bf-stats"><span className="bf-stat">📄 520 p.</span><span className="bf-stat">⭐ 4.8</span><span className="bf-stat">👁 14.2k</span></div>
-            <button className="bf-action daara-taysiroul-hassir-bibliotheque-inl-049" data-stop-propagation="true">Lire</button>
+            <div className="bf-stats"><span className="bf-stat">📄 592 p.</span><span className="bf-stat">⭐ 4.9</span><span className="bf-stat">👁 15.3k</span></div>
+            <button className="bf-action daara-taysiroul-hassir-bibliotheque-inl-049">Lire</button>
           </div>
         </div>
+        )}
 
         {/* Livre 7 */}
+        {isVisible('isl', 'Français عربي', 'inscrits', ['Nahw', 'Sarf', 'Langue arabe']) && (
         <div className="book-card" data-cat="isl">
           <div className="book-spine-deco daara-taysiroul-hassir-bibliotheque-inl-019"></div>
           <div className="book-cover daara-taysiroul-hassir-bibliotheque-inl-026">
@@ -369,8 +415,10 @@ export default function Bibliotheque() {
             <button className="bf-action daara-taysiroul-hassir-bibliotheque-inl-029" data-stop-propagation="true">Lire</button>
           </div>
         </div>
+        )}
 
         {/* Livre 8 */}
+        {isVisible('tech', 'Français', 'inscrits', ['Linux', 'Systèmes', 'Tech']) && (
         <div className="book-card" data-cat="tech">
           <div className="book-spine-deco daara-taysiroul-hassir-bibliotheque-inl-022"></div>
           <div className="book-cover daara-taysiroul-hassir-bibliotheque-inl-038">
@@ -390,11 +438,11 @@ export default function Bibliotheque() {
             <button className="bf-action daara-taysiroul-hassir-bibliotheque-inl-041" data-stop-propagation="true">Lire</button>
           </div>
         </div>
-
-      </div>{/* /books-grid */}
+        )}
+      </div>
 
       <div className="daara-taysiroul-hassir-bibliotheque-inl-052">
-        <button className="btn-out">Charger plus de ressources (1 428 au total)</button>
+        <button className="btn-out" onClick={() => setAddModalOpen(true)}>Ajouter une ressource</button>
       </div>
     </div>{/* /books-area */}
   </div>{/* /catalogue-layout */}
@@ -812,6 +860,99 @@ export default function Bibliotheque() {
   </div>
 </div>
 
+{/* ═══ MODAL AJOUT RESSOURCE ═══ */}
+<div className={`am-overlay ${addModalOpen ? 'open' : ''}`}>
+  <div className="absolute inset-0" style={{position:'absolute', inset:0}} onClick={() => setAddModalOpen(false)}></div>
+  
+  <div className="am-modal" style={{position:'relative'}}>
+    <div className="am-header">
+      <div>
+        <h2 className="am-title">Ajouter une ressource</h2>
+        <p className="am-subtitle">Enrichissez la bibliothèque avec de nouveaux contenus.</p>
+      </div>
+      <button onClick={() => setAddModalOpen(false)} className="am-close">✕</button>
+    </div>
+
+    <form onSubmit={(e) => { e.preventDefault(); setAddModalOpen(false); }}>
+      
+      {/* Informations Générales */}
+      <div className="am-form-grid">
+        <div className="am-form-group">
+          <label className="am-label">Titre de la ressource</label>
+          <input type="text" placeholder="Ex: Sahih Muslim" className="am-input" required />
+        </div>
+        <div className="am-form-group">
+          <label className="am-label">Auteur</label>
+          <input type="text" placeholder="Ex: Imam Muslim" className="am-input" required />
+        </div>
+      </div>
+
+      {/* Critères de Filtrage */}
+      <div className="am-section-box">
+        <h3 className="am-section-title">Critères de Filtrage</h3>
+        
+        <div className="am-form-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
+          <div className="am-form-group">
+            <label className="am-label">Catégorie</label>
+            <select className="am-select" required>
+              <option value="">Sélectionner...</option>
+              <option value="isl">Sciences islamiques</option>
+              <option value="cours">Cours & pédagogie</option>
+              <option value="hadith">Hadith & Sunnah</option>
+              <option value="tech">Informatique & Tech</option>
+              <option value="tafsir">Tafsir & Coran</option>
+              <option value="hist">Histoire islamique</option>
+            </select>
+          </div>
+          
+          <div className="am-form-group">
+            <label className="am-label">Langue</label>
+            <select className="am-select" required>
+              <option value="">Sélectionner...</option>
+              <option value="Français">Français</option>
+              <option value="عربي">عربي (Arabe)</option>
+              <option value="English">English</option>
+              <option value="Wolof">Wolof / Pulaar</option>
+            </select>
+          </div>
+
+          <div className="am-form-group">
+            <label className="am-label">Accès</label>
+            <select className="am-select" required>
+              <option value="">Sélectionner...</option>
+              <option value="libre">Libre</option>
+              <option value="inscrits">Inscrits uniquement</option>
+            </select>
+          </div>
+        </div>
+
+        <div className="am-form-group" style={{ marginTop: '20px' }}>
+          <label className="am-label">Tags (séparés par des virgules)</label>
+          <input type="text" placeholder="Ex: Fiqh, Quran, Tajwid..." className="am-input" />
+        </div>
+      </div>
+
+      <div className="am-form-group" style={{ marginBottom: '24px' }}>
+        <label className="am-label">Description</label>
+        <textarea placeholder="Brève description du contenu..." className="am-textarea"></textarea>
+      </div>
+
+      <div className="am-form-group">
+        <label className="am-label">Fichier ou Lien</label>
+        <label className="am-file-drop">
+          <div className="am-file-text"><strong>Cliquez pour téléverser</strong> ou glissez-déposez</div>
+          <div className="am-file-subtext">PDF, EPUB, DOCX (MAX. 50MB)</div>
+          <input type="file" className="am-file-input" />
+        </label>
+      </div>
+
+      <div className="am-footer">
+        <button type="button" onClick={() => setAddModalOpen(false)} className="am-btn-cancel">Annuler</button>
+        <button type="submit" className="am-btn-submit">Ajouter la ressource</button>
+      </div>
+    </form>
+  </div>
+</div>
 
     </main>
   );

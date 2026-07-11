@@ -1,6 +1,7 @@
 "use client";
 
 import Link from 'next/link';
+import Script from 'next/script';
 import { Phone, MessageCircle, Mail, GraduationCap, Handshake, Users, Newspaper, Check, ClipboardList, Landmark, Coins, BookOpen, Monitor, Bot, Map as MapIcon, Moon, Sparkles, MapPin, Globe, Star, Bus, Laptop } from 'lucide-react';
 
 
@@ -637,7 +638,8 @@ export default function Contact() {
 </section>
 
 {/* FOOTER */}
-
+      <Script src="/common.js" strategy="lazyOnload" />
+      <Script src="/script/daara_taysiroul_hassir_contact.js" strategy="lazyOnload" />
     </main>
   );
 }

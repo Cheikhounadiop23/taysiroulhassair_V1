@@ -301,6 +301,21 @@ export default function Home() {
   <section className="sec biblio-section">
     <div className="inner biblio-layout">
       <div>
+        <div className="eyelet">
+          <div className="el-l"></div><span className="el-t">Ressources numériques</span>
+        </div>
+        <h2 className="s-title">La <em>Bibliothèque</em><br />Taysiroul Hassir</h2>
+        <p className="s-desc">1 428 ressources soigneusement sélectionnées — ouvrages islamiques classiques, manuels
+          techniques, références de hadith, tafsirs et supports pédagogiques. En arabe, français, anglais, wolof et
+          pulaar.</p>
+        <p className="s-desc">280 ressources en accès libre pour tous. L'intégralité du catalogue est accessible aux
+          inscrits Daara Taysiroul Hassir.</p>
+        <div>
+          <Link href="#" className="btn-gold">Parcourir la bibliothèque</Link>
+          <Link href="#" className="btn-out">Accès libre gratuit →</Link>
+        </div>
+      </div>
+      <div>
         <div className="biblio-books-preview">
           <div className="bbp-book">
             <div className="bbp-spine"></div>📗
@@ -339,21 +354,6 @@ export default function Home() {
           <div className="bh-fr">« Celui qui emprunte un chemin pour y chercher un savoir, Allah lui facilite un chemin vers
             le Paradis. »</div>
           <div className="bh-ref">Sahih Muslim · 2699 · Hadith du jour</div>
-        </div>
-      </div>
-      <div>
-        <div className="eyelet">
-          <div className="el-l"></div><span className="el-t">Ressources numériques</span>
-        </div>
-        <h2 className="s-title">La <em>Bibliothèque</em><br />Taysiroul Hassir</h2>
-        <p className="s-desc">1 428 ressources soigneusement sélectionnées — ouvrages islamiques classiques, manuels
-          techniques, références de hadith, tafsirs et supports pédagogiques. En arabe, français, anglais, wolof et
-          pulaar.</p>
-        <p className="s-desc">280 ressources en accès libre pour tous. L'intégralité du catalogue est accessible aux
-          inscrits Daara Taysiroul Hassir.</p>
-        <div>
-          <Link href="#" className="btn-gold">Parcourir la bibliothèque</Link>
-          <Link href="#" className="btn-out">Accès libre gratuit →</Link>
         </div>
       </div>
     </div>

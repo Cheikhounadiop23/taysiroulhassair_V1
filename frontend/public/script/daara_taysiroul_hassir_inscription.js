@@ -6,7 +6,7 @@ const state = {
   uploadedDocs: {},
   uploadedFiles: {}
 };
-const API_BASE = window.__API_BASE__ || 'https://taysiroul-hassir-backend.onrender.com';
+var API_BASE = window.__API_BASE__ || 'https://taysiroul-hassir-backend.onrender.com';
 
 const STEPS = 5;
 const uploadRules = {
@@ -21,91 +21,91 @@ const parcoursData = {
   daara: {
     color: '#c8a94b',
     glow: 'rgba(200,169,75,0.08)',
-    ico: '??',
+    ico: '🕌',
     name: 'Daara Taysiroul Hassir  Présentiel',
     desc: 'Formation sur campus alliant excellence coranique et expertise technologique. Un parcours unique en Afrique de l\'Ouest.',
-    quote_ar: '???? ?????? ???????? ????????? ????? ??????',
+    quote_ar: 'مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ',
     quote_fr: '« Celui qui emprunte un chemin pour y chercher un savoir, Allah lui facilite un chemin vers le Paradis »',
     quote_ref: 'Hadith · Muslim',
     stats: [{n:'8',l:'Campus'},{n:'35',l:'Années'},{n:'95%',l:'Emploi'}],
     test_quote: '« Sur ce campus, j\'ai mémorisé 30 juz et obtenu ma licence en développement. Impossible ailleurs. »',
     test_name: 'Ibrahima Sow',
     test_role: 'Lead Développeur · Al-Mubtakir · Promo 2021',
-    test_av: '??',
+    test_av: '👨‍💻',
     progs: [
-      {id:'hifz-info', label:'???? Licence Hifz & Informatique'},
-      {id:'sci-isl', label:'???? Licence Sciences Islamiques'},
-      {id:'bts-web', label:'??? BTS Développement Web & Mobile'},
-      {id:'geo', label:'??? Licence Géomatique & SIG'},
-      {id:'master-ia', label:'?? Master IA & Éthique Islamique'},
+      {id:'hifz-info', label:'🎓 Licence Hifz & Informatique'},
+      {id:'sci-isl', label:'📚 Licence Sciences Islamiques'},
+      {id:'bts-web', label:'💻 BTS Développement Web & Mobile'},
+      {id:'geo', label:'🌍 Licence Géomatique & SIG'},
+      {id:'master-ia', label:'🤖 Master IA & Éthique Islamique'},
     ]
   },
   elearning: {
     color: '#4ade80',
     glow: 'rgba(74,222,128,0.07)',
-    ico: '??',
+    ico: '💻',
     name: 'E-Learning Taysiroul Hassir',
     desc: 'Accédez à 320+ cours depuis n\'importe où dans le monde. Apprenez à votre rythme avec nos meilleurs instructeurs.',
-    quote_ar: '??????? ??????? ??????? ??????? ??????',
+    quote_ar: 'اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ',
     quote_fr: '« Lis, au nom de ton Seigneur qui a créé »',
     quote_ref: 'Surah Al-Alaq · 96:1',
     stats: [{n:'320+',l:'Cours'},{n:'12k',l:'Apprenants'},{n:'18',l:'Pays'}],
     test_quote: '« Depuis Lyon, j\'apprends l\'arabe classique avec des professeurs d\'Al-Azhar. Aucune frontière ne m\'arrête. »',
     test_name: 'Kenza Benali',
     test_role: 'Étudiante e-learning · Lyon, France',
-    test_av: '??',
+    test_av: '👩‍💻',
     progs: [
-      {id:'tajwid', label:'?? Cours de Tajwid  Débutant à Avancé'},
-      {id:'python', label:'?? Python pour l\'IslamTech'},
-      {id:'arabe', label:'?? Arabe Classique Intensif'},
-      {id:'fiqh-num', label:'?? Fiqh des Muamalat numériques'},
-      {id:'ia-eth', label:'?? IA & Éthique Islamique'},
-      {id:'parc-cert', label:'?? Parcours certifiant complet'},
+      {id:'tajwid', label:'📖 Cours de Tajwid — Débutant à Avancé'},
+      {id:'python', label:'🐍 Python pour l\'IslamTech'},
+      {id:'arabe', label:'🗣️ Arabe Classique Intensif'},
+      {id:'fiqh-num', label:'⚖️ Fiqh des Muamalat numériques'},
+      {id:'ia-eth', label:'🤖 IA & Éthique Islamique'},
+      {id:'parc-cert', label:'🎓 Parcours certifiant complet'},
     ]
   },
   asso: {
     color: '#60a5fa',
     glow: 'rgba(96,165,250,0.07)',
-    ico: '??',
+    ico: '🤝',
     name: 'Vie Associative',
     desc: 'Rejoignez l\'une de nos 6 associations étudiantes. Développez vos compétences et servez la communauté.',
-    quote_ar: '???????????? ??????? ??????? ????????',
+    quote_ar: 'وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا وَلَا تَفَرَّقُوا',
     quote_fr: '« Attachez-vous tous ensemble au câble d\'Allah »',
     quote_ref: 'Surah Al-Imran · 3:103',
     stats: [{n:'6',l:'Clubs'},{n:'480',l:'Membres'},{n:'12',l:'Prix'}],
     test_quote: '« Al-Mubtakir m\'a donné un réseau, des compétences et des frères pour la vie. La daara c\'est une famille. »',
     test_name: 'Mariama Keïta',
     test_role: 'VP Projets · Al-Mubtakir · 3ème année',
-    test_av: '??',
+    test_av: '🧕',
     progs: [
-      {id:'mubtakir', label:'?? Al-Mubtakir  Club Informatique'},
-      {id:'halqa', label:'?? Halqat Taysiroul Hassir  Cercle Coranique'},
-      {id:'nafaa', label:'?? Nafâa  Service Communautaire'},
-      {id:'fasaha', label:'?? Al-Fasaha  Débat & Éloquence'},
-      {id:'quwwa', label:'? Al-Quwwa  Sport & Bien-être'},
-      {id:'zakhraf', label:'?? Zakhraf  Arts Islamiques'},
+      {id:'mubtakir', label:'💻 Al-Mubtakir — Club Informatique'},
+      {id:'halqa', label:'📖 Halqat Taysiroul Hassir — Cercle Coranique'},
+      {id:'nafaa', label:'🤝 Nafâa — Service Communautaire'},
+      {id:'fasaha', label:'🗣️ Al-Fasaha — Débat & Éloquence'},
+      {id:'quwwa', label:'⚽ Al-Quwwa — Sport & Bien-être'},
+      {id:'zakhraf', label:'🎨 Zakhraf — Arts Islamiques'},
     ]
   },
   partner: {
     color: '#a78bfa',
     glow: 'rgba(167,139,250,0.07)',
-    ico: '???',
+    ico: '🏛️',
     name: 'Partenariat / Institution',
     desc: 'Vous souhaitez collaborer avec Daara Taysiroul Hassir ? Nous accueillons les mosquées, écoles, entreprises et ONG avec des projets communs.',
-    quote_ar: '????????????? ????? ??????? ???????????',
+    quote_ar: 'وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَى',
     quote_fr: '« Entraidez-vous dans la piété et la crainte d\'Allah »',
     quote_ref: 'Surah Al-Maida · 5:2',
     stats: [{n:'28',l:'Partenaires'},{n:'8',l:'Pays'},{n:'50+',l:'Accords'}],
     test_quote: '« Notre partenariat avec Daara Taysiroul Hassir a permis à 50 de nos étudiants d\'obtenir des bourses et des stages de qualité. »',
     test_name: 'Dir. Orange Fondation Sénégal',
     test_role: 'Partenaire institutionnel depuis 2022',
-    test_av: '???',
+    test_av: '🏢',
     progs: [
-      {id:'ecole', label:'?? École islamique partenaire'},
-      {id:'mosquee', label:'?? Mosquée / Association islamique'},
-      {id:'entreprise', label:'?? Entreprise  stages & emplois'},
-      {id:'ong', label:'?? ONG / Organisation humanitaire'},
-      {id:'media', label:'?? Média & Communication islamique'},
+      {id:'ecole', label:'🏫 École islamique partenaire'},
+      {id:'mosquee', label:'🕌 Mosquée / Association islamique'},
+      {id:'entreprise', label:'🏢 Entreprise — stages & emplois'},
+      {id:'ong', label:'🤝 ONG / Organisation humanitaire'},
+      {id:'media', label:'📺 Média & Communication islamique'},
     ]
   }
 };
@@ -334,9 +334,9 @@ function populateRecap() {
     const el = document.getElementById(id);
     if (el.textContent.includes('?')) return;
   });
-  document.getElementById('rc-doc1').textContent = state.uploadedDocs['piece-identite'] ? '? ' + state.uploadedDocs['piece-identite'] : 'Non fournie  à envoyer par email';
-  document.getElementById('rc-doc2').textContent = state.uploadedDocs['diplome-scolaire'] ? '? ' + state.uploadedDocs['diplome-scolaire'] : 'Non fourni  à envoyer par email';
-  document.getElementById('rc-doc3').textContent = state.uploadedDocs['photo-identite'] ? '? ' + state.uploadedDocs['photo-identite'] : 'Non fournie  à envoyer par email';
+  document.getElementById('rc-doc1').textContent = state.uploadedDocs['piece-identite'] ? '✓ ' + state.uploadedDocs['piece-identite'] : 'Non fournie  à envoyer par email';
+  document.getElementById('rc-doc2').textContent = state.uploadedDocs['diplome-scolaire'] ? '✓ ' + state.uploadedDocs['diplome-scolaire'] : 'Non fourni  à envoyer par email';
+  document.getElementById('rc-doc3').textContent = state.uploadedDocs['photo-identite'] ? '✓ ' + state.uploadedDocs['photo-identite'] : 'Non fournie  à envoyer par email';
 
   // Badge parcours
   if (state.parcours) {
@@ -524,7 +524,7 @@ async function submitForm() {
     const reference = data.reference || ('DAN-' + new Date().getFullYear() + '-0000');
 
     document.getElementById('success-desc').innerHTML =
-      `Mashallah <strong>${prenom}</strong> ! Votre candidature pour le parcours <strong>${parcours.name || ''}</strong> a été reçue. Un email de confirmation a été envoyé à <strong>${email}</strong>. Notre équipe vous contactera sur WhatsApp sous <strong>4872h</strong> pour la suite. ???? ???? ????`;
+      `Mashallah <strong>${prenom}</strong> ! Votre candidature pour le parcours <strong>${parcours.name || ''}</strong> a été reçue. Un email de confirmation a été envoyé à <strong>${email}</strong>. Notre ééquipe vous contactera sur WhatsApp sous <strong>4872h</strong> pour la suite. بارك الله فيكم`;
     document.getElementById('success-ref').textContent = 'Référence dossier : ' + reference;
     window.scrollTo({top:0,behavior:'smooth'});
   } catch (error) {
@@ -568,7 +568,7 @@ function simulUpload(containerId, docKey) {
       }
       if (rule.iconId) {
         const icon = document.getElementById(rule.iconId);
-        if (icon) icon.textContent = '?';
+        if (icon) icon.textContent = '✓';
       }
     });
     document.body.appendChild(input);

@@ -44,7 +44,7 @@ export default function Actualites() {
 </div>
 
 {/* HERO ÉDITORIAL */}
-<section className="hero">
+<section className="actualites-hero-section">
   <div className="hero-meta-bar">
     <div className="hero-meta-left">
       <span className="hero-date">Samedi 21 février 2026</span>
@@ -67,7 +67,7 @@ export default function Actualites() {
           <span className="hero-breaking">Breaking</span>
           <span className="cat-badge cat-tech">Tech &amp; Innovation</span>
         </div>
-        <h1 className="hero-h1">L'application <em>QuranCode</em><br />remporte le GOV'ATHON national 2025</h1>
+        <h1 className="actualites-hero-h1">L'application <em>QuranCode</em><br />remporte le GOV'ATHON national 2025</h1>
         <p className="hero-chapeau">Quatre étudiants de la Licence Hifz &amp; Informatique ont conçu en 48 heures une application d'aide à la mémorisation coranique basée sur l'intelligence artificielle. Leur victoire face à 87 équipes représente un tournant historique pour Daara Taysiroul Hassir et pour l'Afrique islamique numérique.</p>
         <div className="hero-byline">
           <div className="hero-author-avatar">✍</div>
@@ -837,3 +837,5 @@ export default function Actualites() {
     </main>
   );
 }
+
+// force reload

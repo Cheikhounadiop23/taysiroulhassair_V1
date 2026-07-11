@@ -1,10 +1,12 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
+import './modal.css';
 
 export default function Programmes() {
   const [activeFilter, setActiveFilter] = useState('tous');
   const [activeAcc, setActiveAcc] = useState(0);
+  const [activeModal, setActiveModal] = useState<number | null>(null);
 
   return (
     <main>
@@ -67,7 +69,7 @@ export default function Programmes() {
           <div className="featured-grid">
 
             {/* Card 1 — Grande (span 2 rows) */}
-            <div className="prog-featured" onClick={() => setActiveAcc(0)}>
+            <div className="prog-featured" onClick={() => setActiveModal(0)}>
               <div className="prog-num-big">I</div>
               <div className="prog-badge"><span className="prog-badge-dot"></span> Section Fondamentale</div>
               <span className="prog-arabic">قِسْمُ القُرْآنِ الكَرِيمِ</span>
@@ -88,7 +90,7 @@ export default function Programmes() {
             </div>
 
             {/* Card 2 */}
-            <div className="prog-featured" onClick={() => setActiveAcc(1)}>
+            <div className="prog-featured" onClick={() => setActiveModal(1)}>
               <div className="prog-num-big">II</div>
               <span className="prog-arabic">الابْتِدَائِيُّ المُسَرَّعُ</span>
               <h2 className="prog-title">Primaire Accéléré</h2>
@@ -100,7 +102,7 @@ export default function Programmes() {
             </div>
 
             {/* Card 3 */}
-            <div className="prog-featured" onClick={() => setActiveAcc(2)}>
+            <div className="prog-featured" onClick={() => setActiveModal(2)}>
               <div className="prog-num-big">III</div>
               <span className="prog-arabic">الابْتِدَائِيُّ النِّظَامِيُّ</span>
               <h2 className="prog-title">Primaire Classique</h2>
@@ -112,7 +114,7 @@ export default function Programmes() {
             </div>
 
             {/* Card 4 */}
-            <div className="prog-featured" onClick={() => setActiveAcc(3)}>
+            <div className="prog-featured" onClick={() => setActiveModal(3)}>
               <div className="prog-num-big">IV</div>
               <span className="prog-arabic">المَجَالِسُ</span>
               <h2 className="prog-title">Section Majaliss</h2>
@@ -127,132 +129,109 @@ export default function Programmes() {
         </div>
       </section>
 
-      {/* ═══ PROGRAMME DETAIL ACCORDION ═══ */}
-      <section className="section prog-accordion-section">
-        <div className="section-inner">
-          <div className="section-header">
-            <h2 className="section-title">Détails des <em>Sections</em></h2>
-          </div>
+      {/* ═══ MODAL DETAIL SECTIONS ═══ */}
+      {activeModal !== null && (
+        <div className="prog-modal-overlay" onClick={() => setActiveModal(null)}>
+          <div className="prog-modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="prog-modal-close" onClick={() => setActiveModal(null)}>×</button>
 
-          <div className="prog-accordion-grid">
-            {/* Sidebar */}
-            <div className="accordion-sidebar">
-              <div className={`acc-item ${activeAcc === 0 ? 'active' : ''}`} onClick={() => setActiveAcc(0)}>
-                <span className="acc-item-ar">قِسْمُ القُرْآنِ الكَرِيمِ</span>
-                <div className="acc-item-name">Section Coranique</div>
-                <div className="acc-item-level">Mémorisation & Tajwid</div>
-              </div>
-              <div className={`acc-item ${activeAcc === 1 ? 'active' : ''}`} onClick={() => setActiveAcc(1)}>
-                <span className="acc-item-ar">الابْتِدَائِيُّ المُسَرَّعُ</span>
-                <div className="acc-item-name">Primaire Accéléré</div>
-                <div className="acc-item-level">Programme intensif</div>
-              </div>
-              <div className={`acc-item ${activeAcc === 2 ? 'active' : ''}`} onClick={() => setActiveAcc(2)}>
-                <span className="acc-item-ar">الابْتِدَائِيُّ النِّظَامِيُّ</span>
-                <div className="acc-item-name">Primaire Classique</div>
-                <div className="acc-item-level">Cursus régulier</div>
-              </div>
-              <div className={`acc-item ${activeAcc === 3 ? 'active' : ''}`} onClick={() => setActiveAcc(3)}>
-                <span className="acc-item-ar">المَجَالِسُ</span>
-                <div className="acc-item-name">Section Majaliss</div>
-                <div className="acc-item-level">Sciences avancées & Fiqh</div>
-              </div>
-            </div>
-
-            {/* Panels */}
-            {/* Panel 0: Coranique */}
-            <div id="panel-0" className={`accordion-panel ${activeAcc === 0 ? 'visible' : ''}`}>
-              <div className="panel-header">
-                <span className="panel-ar">قِسْمُ القُرْآنِ الكَرِيمِ</span>
-                <h3 className="panel-title">Section Coranique</h3>
-                <span className="panel-sub">Apprentissage et Mémorisation</span>
-              </div>
-              <p className="panel-body-text">La section coranique est le cœur de Daara Taysiroul Hassir. Elle est consacrée à la mémorisation complète du Saint Coran (Hifz), accompagnée de l'apprentissage des règles de lecture (Tajwid). L'objectif est de former des porteurs du Coran imprégnés des valeurs morales et spirituelles de l'Islam.</p>
-              <div className="panel-modules">
-                <h4>Programme d'enseignement</h4>
-                <div className="modules-grid">
-                  <div className="module-item"><span className="module-dot"></span>Mémorisation du Coran (Hifz)</div>
-                  <div className="module-item"><span className="module-dot"></span>Règles de Tajwid</div>
-                  <div className="module-item"><span className="module-dot"></span>Éthique et comportement (Tarbiyyah)</div>
-                  <div className="module-item"><span className="module-dot"></span>Initiation à la lecture arabe</div>
+            {activeModal === 0 && (
+              <div className="accordion-panel visible">
+                <div className="panel-header">
+                  <span className="panel-ar">قِسْمُ القُرْآنِ الكَرِيمِ</span>
+                  <h3 className="panel-title">Section Coranique</h3>
+                  <span className="panel-sub">Apprentissage et Mémorisation</span>
+                </div>
+                <p className="panel-body-text">La section coranique est le cœur de Daara Taysiroul Hassir. Elle est consacrée à la mémorisation complète du Saint Coran (Hifz), accompagnée de l'apprentissage des règles de lecture (Tajwid). L'objectif est de former des porteurs du Coran imprégnés des valeurs morales et spirituelles de l'Islam.</p>
+                <div className="panel-modules">
+                  <h4>Programme d'enseignement</h4>
+                  <div className="modules-grid">
+                    <div className="module-item"><span className="module-dot"></span>Mémorisation du Coran (Hifz)</div>
+                    <div className="module-item"><span className="module-dot"></span>Règles de Tajwid</div>
+                    <div className="module-item"><span className="module-dot"></span>Éthique et comportement (Tarbiyyah)</div>
+                    <div className="module-item"><span className="module-dot"></span>Initiation à la lecture arabe</div>
+                  </div>
+                </div>
+                <div className="panel-actions">
+                  <Link href="/inscription" className="btn-prog btn-prog-fill">S'inscrire à cette section</Link>
                 </div>
               </div>
-              <div className="panel-actions">
-                <Link href="/inscription" className="btn-prog btn-prog-fill">S'inscrire à cette section</Link>
-              </div>
-            </div>
+            )}
 
-            {/* Panel 1: Primaire Accéléré */}
-            <div id="panel-1" className={`accordion-panel ${activeAcc === 1 ? 'visible' : ''}`}>
-              <div className="panel-header">
-                <span className="panel-ar">الابْتِدَائِيُّ المُسَرَّعُ</span>
-                <h3 className="panel-title">Primaire Accéléré</h3>
-                <span className="panel-sub">Cursus intensif de rattrapage</span>
-              </div>
-              <p className="panel-body-text">Conçu spécifiquement pour les élèves plus âgés ou ceux ayant consacré leurs premières années exclusivement à la mémorisation du Coran. Ce programme accéléré condense les apprentissages du cycle primaire pour leur permettre d'acquérir rapidement les compétences fondamentales (lecture, écriture, calcul) et de réintégrer le cursus normal ou secondaire.</p>
-              <div className="panel-modules">
-                <h4>Matières principales</h4>
-                <div className="modules-grid">
-                  <div className="module-item"><span className="module-dot"></span>Lecture et écriture intensives</div>
-                  <div className="module-item"><span className="module-dot"></span>Mathématiques de base</div>
-                  <div className="module-item"><span className="module-dot"></span>Langue arabe et française</div>
-                  <div className="module-item"><span className="module-dot"></span>Éducation religieuse de base</div>
+            {activeModal === 1 && (
+              <div className="accordion-panel visible">
+                <div className="panel-header">
+                  <span className="panel-ar">الابْتِدَائِيُّ المُسَرَّعُ</span>
+                  <h3 className="panel-title">Primaire Accéléré</h3>
+                  <span className="panel-sub">Cursus intensif de rattrapage</span>
+                </div>
+                <p className="panel-body-text">Conçu spécifiquement pour les élèves plus âgés ou ceux ayant consacré leurs premières années exclusivement à la mémorisation du Coran. Ce programme accéléré condense les apprentissages du cycle primaire pour leur permettre d'acquérir rapidement les compétences fondamentales (lecture, écriture, calcul) et de réintégrer le cursus normal ou secondaire.</p>
+                <div className="panel-modules">
+                  <h4>Matières principales</h4>
+                  <div className="modules-grid">
+                    <div className="module-item"><span className="module-dot"></span>Lecture et écriture intensives</div>
+                    <div className="module-item"><span className="module-dot"></span>Mathématiques de base</div>
+                    <div className="module-item"><span className="module-dot"></span>Langue arabe et française</div>
+                    <div className="module-item"><span className="module-dot"></span>Éducation religieuse de base</div>
+                  </div>
+                </div>
+                <div className="panel-actions">
+                  <Link href="/inscription" className="btn-prog btn-prog-fill">S'inscrire à cette section</Link>
                 </div>
               </div>
-              <div className="panel-actions">
-                <Link href="/inscription" className="btn-prog btn-prog-fill">S'inscrire à cette section</Link>
-              </div>
-            </div>
+            )}
 
-            {/* Panel 2: Primaire Classique */}
-            <div id="panel-2" className={`accordion-panel ${activeAcc === 2 ? 'visible' : ''}`}>
-              <div className="panel-header">
-                <span className="panel-ar">الابْتِدَائِيُّ النِّظَامِيُّ</span>
-                <h3 className="panel-title">Primaire Classique</h3>
-                <span className="panel-sub">Cursus académique et spirituel</span>
-              </div>
-              <p className="panel-body-text">Cette section offre un cursus complet correspondant à l'enseignement élémentaire officiel, tout en l'enrichissant d'un solide programme d'éducation islamique. Les élèves y développent leurs connaissances académiques et religieuses de manière équilibrée.</p>
-              <div className="panel-modules">
-                <h4>Matières enseignées</h4>
-                <div className="modules-grid">
-                  <div className="module-item"><span className="module-dot"></span>Enseignement général (Programme officiel)</div>
-                  <div className="module-item"><span className="module-dot"></span>Langue Arabe</div>
-                  <div className="module-item"><span className="module-dot"></span>Éducation Islamique (Tarbiya)</div>
-                  <div className="module-item"><span className="module-dot"></span>Histoire Islamique (Sira)</div>
+            {activeModal === 2 && (
+              <div className="accordion-panel visible">
+                <div className="panel-header">
+                  <span className="panel-ar">الابْتِدَائِيُّ النِّظَامِيُّ</span>
+                  <h3 className="panel-title">Primaire Classique</h3>
+                  <span className="panel-sub">Cursus académique et spirituel</span>
+                </div>
+                <p className="panel-body-text">Cette section offre un cursus complet correspondant à l'enseignement élémentaire officiel, tout en l'enrichissant d'un solide programme d'éducation islamique. Les élèves y développent leurs connaissances académiques et religieuses de manière équilibrée.</p>
+                <div className="panel-modules">
+                  <h4>Matières enseignées</h4>
+                  <div className="modules-grid">
+                    <div className="module-item"><span className="module-dot"></span>Enseignement général (Programme officiel)</div>
+                    <div className="module-item"><span className="module-dot"></span>Langue Arabe</div>
+                    <div className="module-item"><span className="module-dot"></span>Éducation Islamique (Tarbiya)</div>
+                    <div className="module-item"><span className="module-dot"></span>Histoire Islamique (Sira)</div>
+                  </div>
+                </div>
+                <div className="panel-actions">
+                  <Link href="/inscription" className="btn-prog btn-prog-fill">S'inscrire à cette section</Link>
                 </div>
               </div>
-              <div className="panel-actions">
-                <Link href="/inscription" className="btn-prog btn-prog-fill">S'inscrire à cette section</Link>
-              </div>
-            </div>
+            )}
 
-            {/* Panel 3: Majaliss */}
-            <div id="panel-3" className={`accordion-panel ${activeAcc === 3 ? 'visible' : ''}`}>
-              <div className="panel-header">
-                <span className="panel-ar">المَجَالِسُ</span>
-                <h3 className="panel-title">Section Majaliss</h3>
-                <span className="panel-sub">Études approfondies des sciences islamiques</span>
-              </div>
-              <p className="panel-body-text">Les "Majaliss" (cercles de savoir) représentent l'enseignement supérieur traditionnel du Daara. Cette section est destinée aux adultes et aux étudiants avancés souhaitant approfondir leur compréhension de la religion à travers l'étude minutieuse des textes classiques (Mutun) de la jurisprudence (Fiqh), du dogme (Aqida) et de la langue arabe.</p>
-              <div className="panel-modules">
-                <h4>Sciences étudiées</h4>
-                <div className="modules-grid">
-                  <div className="module-item"><span className="module-dot"></span>Fiqh Malékite (Jurisprudence)</div>
-                  <div className="module-item"><span className="module-dot"></span>Aqida (Dogme islamique)</div>
-                  <div className="module-item"><span className="module-dot"></span>Tafsir et Hadith</div>
-                  <div className="module-item"><span className="module-dot"></span>Nahw et Sarf (Grammaire arabe)</div>
-                  <div className="module-item"><span className="module-dot"></span>Tassawouf (Spiritualité)</div>
-                  <div className="module-item"><span className="module-dot"></span>Sira (Biographie du Prophète)</div>
+            {activeModal === 3 && (
+              <div className="accordion-panel visible">
+                <div className="panel-header">
+                  <span className="panel-ar">المَجَالِسُ</span>
+                  <h3 className="panel-title">Section Majaliss</h3>
+                  <span className="panel-sub">Études approfondies des sciences islamiques</span>
+                </div>
+                <p className="panel-body-text">Les "Majaliss" (cercles de savoir) représentent l'enseignement supérieur traditionnel du Daara. Cette section est destinée aux adultes et aux étudiants avancés souhaitant approfondir leur compréhension de la religion à travers l'étude minutieuse des textes classiques (Mutun) de la jurisprudence (Fiqh), du dogme (Aqida) et de la langue arabe.</p>
+                <div className="panel-modules">
+                  <h4>Sciences étudiées</h4>
+                  <div className="modules-grid">
+                    <div className="module-item"><span className="module-dot"></span>Fiqh Malékite (Jurisprudence)</div>
+                    <div className="module-item"><span className="module-dot"></span>Aqida (Dogme islamique)</div>
+                    <div className="module-item"><span className="module-dot"></span>Tafsir et Hadith</div>
+                    <div className="module-item"><span className="module-dot"></span>Nahw et Sarf (Grammaire arabe)</div>
+                    <div className="module-item"><span className="module-dot"></span>Tassawouf (Spiritualité)</div>
+                    <div className="module-item"><span className="module-dot"></span>Sira (Biographie du Prophète)</div>
+                  </div>
+                </div>
+                <div className="panel-actions">
+                  <Link href="/inscription" className="btn-prog btn-prog-fill">S'inscrire à cette section</Link>
                 </div>
               </div>
-              <div className="panel-actions">
-                <Link href="/inscription" className="btn-prog btn-prog-fill">S'inscrire à cette section</Link>
-              </div>
-            </div>
-            
+            )}
+
           </div>
         </div>
-      </section>
+      )}
 
       {/* ═══ CTA FINAL ═══ */}
       <section className="cta-section">
