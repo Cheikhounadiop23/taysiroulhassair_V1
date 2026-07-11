@@ -1,4 +1,3 @@
-// /* eslint-disable @typescript-eslint/ban-ts-comment */\n// @ts-nocheck
 "use client";
 
 import Link from 'next/link';

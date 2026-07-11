@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 // --- État global ---------------------------------------
 const state = {
   currentStep: 0,
@@ -128,7 +127,7 @@ function goToStep(n) {
   const nextStep = document.getElementById('step-' + n);
   nextStep.classList.add('active');
   nextStep.style.animation = 'none';
-  nextStep.offsetHeight; // reflow
+  const _reflow = nextStep.offsetHeight; // reflow
   nextStep.style.animation = '';
   updateProgress();
   updateNavTxt();
