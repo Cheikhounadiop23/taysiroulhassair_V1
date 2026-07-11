@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-expressions */
 // --- État global ---------------------------------------
 const state = {
   currentStep: 0,
