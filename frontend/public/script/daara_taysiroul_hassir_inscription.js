@@ -127,7 +127,7 @@ function goToStep(n) {
   const nextStep = document.getElementById('step-' + n);
   nextStep.classList.add('active');
   nextStep.style.animation = 'none';
-  const _reflow = nextStep.offsetHeight; // reflow
+  if (nextStep.offsetHeight) { /* force reflow */ }
   nextStep.style.animation = '';
   updateProgress();
   updateNavTxt();
