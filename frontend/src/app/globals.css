@@ -3175,7 +3175,6 @@ footer {
 .prog-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  padding: 32px 28px;
   cursor: pointer;
   transition:
     border-color 0.3s,
