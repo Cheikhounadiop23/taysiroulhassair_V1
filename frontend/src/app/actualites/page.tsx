@@ -1,6 +1,9 @@
+"use client";
 import Link from 'next/link';
+import { useState } from 'react';
 
 export default function Actualites() {
+  const [activeFilter, setActiveFilter] = useState('all');
   return (
     <main className="page-actualites">
       {/* BREAKING NEWS TICKER */}
@@ -131,12 +134,12 @@ export default function Actualites() {
 
 {/* FILTRES */}
 <div className="filters-bar">
-  <button className="filter-btn active" data-action="invoke" data-fn="filterArticles" data-args="&#x27;all&#x27;,this">Tout <span className="filter-count">42</span></button>
-  <button className="filter-btn" data-action="invoke" data-fn="filterArticles" data-args="&#x27;coran&#x27;,this">Coran &amp; Spiritualité <span className="filter-count">11</span></button>
-  <button className="filter-btn" data-action="invoke" data-fn="filterArticles" data-args="&#x27;tech&#x27;,this">Tech &amp; Innovation <span className="filter-count">14</span></button>
-  <button className="filter-btn" data-action="invoke" data-fn="filterArticles" data-args="&#x27;event&#x27;,this">Événements <span className="filter-count">8</span></button>
-  <button className="filter-btn" data-action="invoke" data-fn="filterArticles" data-args="&#x27;alumni&#x27;,this">Alumni <span className="filter-count">6</span></button>
-  <button className="filter-btn" data-action="invoke" data-fn="filterArticles" data-args="&#x27;partenariat&#x27;,this">Partenariats <span className="filter-count">3</span></button>
+  <button className={`filter-btn ${activeFilter === 'all' ? 'active' : ''}`} onClick={() => setActiveFilter('all')}>Tout <span className="filter-count">42</span></button>
+  <button className={`filter-btn ${activeFilter === 'coran' ? 'active' : ''}`} onClick={() => setActiveFilter('coran')}>Coran &amp; Spiritualité <span className="filter-count">11</span></button>
+  <button className={`filter-btn ${activeFilter === 'tech' ? 'active' : ''}`} onClick={() => setActiveFilter('tech')}>Tech &amp; Innovation <span className="filter-count">14</span></button>
+  <button className={`filter-btn ${activeFilter === 'event' ? 'active' : ''}`} onClick={() => setActiveFilter('event')}>Événements <span className="filter-count">8</span></button>
+  <button className={`filter-btn ${activeFilter === 'alumni' ? 'active' : ''}`} onClick={() => setActiveFilter('alumni')}>Alumni <span className="filter-count">6</span></button>
+  <button className={`filter-btn ${activeFilter === 'partenariat' ? 'active' : ''}`} onClick={() => setActiveFilter('partenariat')}>Partenariats <span className="filter-count">3</span></button>
   <div className="filters-search">
     <input type="text" className="search-input" placeholder="🔍 Rechercher un article…" />
   </div>
@@ -152,7 +155,7 @@ export default function Actualites() {
       <div className="articles-mosaic">
 
         {/* Article large */}
-        <Link href="/actualites" className="art-card large" data-cat="tech">
+        <Link href="/actualites" className="art-card large" data-cat="tech" style={{ display: activeFilter === 'all' || activeFilter === 'tech' ? undefined : 'none' }}>
           <div className="art-visual">
             <div className="art-visual-glow"></div>
             <span className="art-visual-icon">🤖</span>
@@ -173,8 +176,8 @@ export default function Actualites() {
         </Link>
 
         {/* Deux articles medium côte à côte */}
-        <div className="art-mosaic-row">
-          <Link href="/actualites" className="art-card medium" data-cat="event">
+        <div className="art-mosaic-row" style={{ display: (activeFilter === 'all' || activeFilter === 'event' || activeFilter === 'coran') ? undefined : 'none' }}>
+          <Link href="/actualites" className="art-card medium" data-cat="event" style={{ display: activeFilter === 'all' || activeFilter === 'event' ? undefined : 'none' }}>
             <div className="art-label">
               <span className="cat-badge cat-event">Événement</span>
               <span className="art-date">15 jan. 2025</span>
@@ -186,7 +189,7 @@ export default function Actualites() {
               <div className="art-views">👁 1 203</div>
             </div>
           </Link>
-          <Link href="/actualites" className="art-card medium" data-cat="coran">
+          <Link href="/actualites" className="art-card medium" data-cat="coran" style={{ display: activeFilter === 'all' || activeFilter === 'coran' ? undefined : 'none' }}>
             <div className="art-label">
               <span className="cat-badge cat-coran">Coran</span>
               <span className="art-date">10 jan. 2025</span>
@@ -201,7 +204,7 @@ export default function Actualites() {
         </div>
 
         {/* Article large */}
-        <Link href="/actualites" className="art-card large" data-cat="partenariat">
+        <Link href="/actualites" className="art-card large" data-cat="partenariat" style={{ display: activeFilter === 'all' || activeFilter === 'partenariat' ? undefined : 'none' }}>
           <div className="art-visual">
             <div className="art-visual-glow daara-taysiroul-hassir-actualites-inl-001"></div>
             <span className="art-visual-icon">🌍</span>
@@ -222,8 +225,8 @@ export default function Actualites() {
         </Link>
 
         {/* Trois articles medium */}
-        <div className="art-mosaic-row">
-          <Link href="/actualites" className="art-card medium" data-cat="alumni">
+        <div className="art-mosaic-row" style={{ display: (activeFilter === 'all' || activeFilter === 'alumni' || activeFilter === 'tech') ? undefined : 'none' }}>
+          <Link href="/actualites" className="art-card medium" data-cat="alumni" style={{ display: activeFilter === 'all' || activeFilter === 'alumni' ? undefined : 'none' }}>
             <div className="art-label">
               <span className="cat-badge cat-alumni">Alumni</span>
               <span className="art-date">3 jan. 2025</span>
@@ -235,7 +238,7 @@ export default function Actualites() {
               <div className="art-views">👁 982</div>
             </div>
           </Link>
-          <Link href="/actualites" className="art-card medium" data-cat="tech">
+          <Link href="/actualites" className="art-card medium" data-cat="tech" style={{ display: activeFilter === 'all' || activeFilter === 'tech' ? undefined : 'none' }}>
             <div className="art-label">
               <span className="cat-badge cat-tech">Innovation</span>
               <span className="art-date">28 déc. 2024</span>
@@ -250,7 +253,7 @@ export default function Actualites() {
         </div>
 
         {/* Article large */}
-        <Link href="/actualites" className="art-card large" data-cat="coran">
+        <Link href="/actualites" className="art-card large" data-cat="coran" style={{ display: activeFilter === 'all' || activeFilter === 'coran' ? undefined : 'none' }}>
           <div className="art-visual">
             <div className="art-visual-glow daara-taysiroul-hassir-actualites-inl-002"></div>
             <span className="art-visual-icon">📖</span>

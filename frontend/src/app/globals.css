@@ -6161,13 +6161,16 @@ footer {
 /* Stats horizontales en bas du motif */
 .hero-vstats {
   position: absolute;
-  left: 50%;
-  bottom: 60px;
-  transform: translateX(-50%);
+  left: 0;
+  bottom: 40px;
+  width: 100%;
   display: flex;
   flex-direction: row;
-  gap: 60px;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
   animation: fadeUp 0.9s ease 0.35s both;
+  z-index: 10;
 }
 
 .vstat-item {
@@ -14437,6 +14440,10 @@ footer {
   z-index: 1;
   overflow: hidden;
   background: var(--bg-d);
+  max-width: 1200px;
+  margin: 0 auto;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
 }
 
 .hero-meta-bar {
@@ -14491,9 +14498,10 @@ footer {
 }
 
 /* Visuel gauche */
-.hero-visual {
+.actualites-hero-section .hero-visual {
   position: relative;
   overflow: hidden;
+  max-width: none;
   background: linear-gradient(135deg,
       #0d2010 0%,
       #0a1c0c 30%,
@@ -14918,8 +14926,12 @@ footer {
       transparent 70%);
 }
 
-.art-card.large .art-
-
+.art-card.large .art-body {
+  padding: 32px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 /* Article MEDIUM */
 .art-card.medium {
   min-height: 180px;
@@ -21246,5 +21258,29 @@ body,
     font-size: 1rem !important;
     text-align: left !important;
     width: 100% !important;
+  }
+}
+
+/* Fix actualites hero-main for Mobile and Tablet */
+@media (max-width: 900px) {
+  .hero-main {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: auto !important;
+  }
+  
+  .actualites-hero-section .hero-visual {
+    min-height: 480px !important;
+  }
+  
+  .hero-sidebar {
+    display: flex !important;
+    border-left: none !important;
+    border-top: 1px solid var(--border);
+    width: 100% !important;
+  }
+
+  .articles-layout {
+    grid-template-columns: 1fr !important;
   }
 }
