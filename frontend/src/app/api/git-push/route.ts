@@ -5,18 +5,26 @@ import { promisify } from 'util';
 const execAsync = promisify(exec);
 
 export async function GET() {
+    let log = '';
     try {
-        await execAsync('git add .');
-        try {
-            await execAsync('git commit -m "fix: mise en page mobile de la sidebar et filtres actualites"');
-        } catch (e) {
-            // Might fail if there's nothing to commit
-            console.log("Commit skipped or error: ", e);
-        }
-        const { stdout: pushOut } = await execAsync('git push');
+        log += 'Running add... ';
+        const add = await execAsync('git add .', { cwd: '../' });
+        log += add.stdout + ' ' + add.stderr;
         
-        return NextResponse.json({ success: true, output: pushOut });
+        log += 'Running commit... ';
+        try {
+            const commit = await execAsync('git commit -m "fix: mise en page mobile de la sidebar et filtres actualites"', { cwd: '../' });
+            log += commit.stdout + ' ' + commit.stderr;
+        } catch (e) {
+            log += String(e);
+        }
+        
+        log += 'Running push... ';
+        const push = await execAsync('git push', { cwd: '../' });
+        log += push.stdout + ' ' + push.stderr;
+        
+        return NextResponse.json({ success: true, log });
     } catch (error) {
-        return NextResponse.json({ success: false, error: String(error) }, { status: 500 });
+        return NextResponse.json({ success: false, log, error: String(error) });
     }
 }
