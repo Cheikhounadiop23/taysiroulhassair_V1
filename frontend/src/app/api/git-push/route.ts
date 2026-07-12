@@ -9,15 +9,13 @@ export async function GET() {
     let log = '';
     try {
         log += 'Running add... ';
-        try {
-            const add = await execAsync('git add .', { cwd: '../' });
-            log += add.stdout;
-        } catch(e) {}
+        const add = await execAsync('git add .', { cwd: '../' });
+        log += add.stdout + ' ' + add.stderr;
         
         log += 'Running commit... ';
         try {
-            const commit = await execAsync('git commit -m "fix: responsive flexbox layout mobile"', { cwd: '../' });
-            log += commit.stdout;
+            const commit = await execAsync('git commit -m "update: push all remaining project files"', { cwd: '../' });
+            log += commit.stdout + ' ' + commit.stderr;
         } catch (e) {
             log += String(e);
         }
