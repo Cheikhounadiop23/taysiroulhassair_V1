@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { NextResponse } from 'next/server';
 import { exec } from 'child_process';
 import { promisify } from 'util';
@@ -8,19 +9,21 @@ export async function GET() {
     let log = '';
     try {
         log += 'Running add... ';
-        const add = await execAsync('git add .', { cwd: '../' });
-        log += add.stdout + ' ' + add.stderr;
+        try {
+            const add = await execAsync('git add .', { cwd: '../' });
+            log += add.stdout;
+        } catch(e) {}
         
         log += 'Running commit... ';
         try {
-            const commit = await execAsync('git commit -m "fix: mise en page mobile de la sidebar et filtres actualites"', { cwd: '../' });
-            log += commit.stdout + ' ' + commit.stderr;
+            const commit = await execAsync('git commit -m "fix: responsive flexbox layout mobile"', { cwd: '../' });
+            log += commit.stdout;
         } catch (e) {
             log += String(e);
         }
         
         log += 'Running push... ';
-        const push = await execAsync('git push', { cwd: '../' });
+        const push = await execAsync('git push origin HEAD', { cwd: '../' });
         log += push.stdout + ' ' + push.stderr;
         
         return NextResponse.json({ success: true, log });
