@@ -1,4 +1,5 @@
 "use client";
+import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 
@@ -61,7 +62,7 @@ export default function Actualites() {
   <div className="hero-main">
     {/* Article principal */}
     <div className="hero-visual">
-      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=1200" alt="Govathon" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.5, mixBlendMode: 'overlay' }} />
+      <Image src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=1200" alt="Govathon" fill style={{ objectFit: 'cover', opacity: 0.5, mixBlendMode: 'overlay' }} />
       <div className="hero-visual-glow"></div>
       <div className="hero-art-num">01</div>
       <div className="hero-visual-content">
@@ -732,37 +733,37 @@ export default function Actualites() {
 
     <div className="reportage-mosaic">
       <div className="rep-item rbg-1">
-        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800" alt="Le podium — la victoire" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.6 }} />
+        <Image src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800" alt="Le podium — la victoire" fill style={{ objectFit: 'cover', opacity: 0.6 }} />
         <div className="rep-corner"></div>
         <div className="rep-overlay"></div>
         <div className="rep-label">Le podium — la victoire</div>
       </div>
       <div className="rep-item rbg-2">
-        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee57d5?auto=format&fit=crop&q=80&w=800" alt="Nuit de codage — 3h du matin" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.6 }} />
+        <Image src="https://images.unsplash.com/photo-1555949963-aa79dcee57d5?auto=format&fit=crop&q=80&w=800" alt="Nuit de codage — 3h du matin" fill style={{ objectFit: 'cover', opacity: 0.6 }} />
         <div className="rep-corner"></div>
         <div className="rep-overlay"></div>
         <div className="rep-label">Nuit de codage — 3h du matin</div>
       </div>
       <div className="rep-item rbg-3">
-        <img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?auto=format&fit=crop&q=80&w=800" alt="Salat Al-Fajr entre deux sprints" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.6 }} />
+        <Image src="https://images.unsplash.com/photo-1585036156171-384164a8c675?auto=format&fit=crop&q=80&w=800" alt="Salat Al-Fajr entre deux sprints" fill style={{ objectFit: 'cover', opacity: 0.6 }} />
         <div className="rep-corner"></div>
         <div className="rep-overlay"></div>
         <div className="rep-label">Salat Al-Fajr entre deux sprints</div>
       </div>
       <div className="rep-item rbg-4">
-        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800" alt="Présentation devant le jury" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.6 }} />
+        <Image src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800" alt="Présentation devant le jury" fill style={{ objectFit: 'cover', opacity: 0.6 }} />
         <div className="rep-corner"></div>
         <div className="rep-overlay"></div>
         <div className="rep-label">Présentation devant le jury</div>
       </div>
       <div className="rep-item rbg-5">
-        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800" alt="Remise du chèque au Ministère" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.6 }} />
+        <Image src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800" alt="Remise du chèque au Ministère" fill style={{ objectFit: 'cover', opacity: 0.6 }} />
         <div className="rep-corner"></div>
         <div className="rep-overlay"></div>
         <div className="rep-label">Remise du chèque au Ministère</div>
       </div>
       <div className="rep-item rbg-6">
-        <img src="https://images.unsplash.com/photo-1523580494112-071dcb85170d?auto=format&fit=crop&q=80&w=800" alt="Célébration au campus" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.6 }} />
+        <Image src="https://images.unsplash.com/photo-1523580494112-071dcb85170d?auto=format&fit=crop&q=80&w=800" alt="Célébration au campus" fill style={{ objectFit: 'cover', opacity: 0.6 }} />
         <div className="rep-corner"></div>
         <div className="rep-overlay"></div>
         <div className="rep-label">Célébration au campus</div>

@@ -27,6 +27,28 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.png",
   },
+  openGraph: {
+    title: "Daara Taysiroul Hassir — Ecole islamique a Dakar",
+    description: "Formation en sciences islamiques, informatique, IA et géomatique depuis 2004. 8 campus, 3 200 étudiants.",
+    url: "https://daara-taysiroul-hassir.sn",
+    siteName: "Daara Taysiroul Hassir",
+    images: [
+      {
+        url: "https://daara-taysiroul-hassir.sn/Fichier 5.svg",
+        width: 1200,
+        height: 630,
+        alt: "Daara Taysiroul Hassir Logo",
+      },
+    ],
+    locale: "fr_FR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Daara Taysiroul Hassir",
+    description: "Formation en sciences islamiques, informatique, IA et géomatique depuis 2004.",
+    images: ["https://daara-taysiroul-hassir.sn/Fichier 5.svg"],
+  },
 };
 
 import Navbar from "@/components/Navbar";
@@ -38,11 +60,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${jost.variable} ${amiri.variable} ${cormorant.variable}`}>
-      <head>
-        <link rel="stylesheet" href="/common.css" />
-      </head>
-      <body>
+    <html lang="fr">
+      <body className={`${jost.variable} ${cormorant.variable} ${amiri.variable} antialiased`}>
         <Navbar />
         {children}
         <Footer />

@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 
@@ -771,7 +772,7 @@ export default function VieAssociative() {
         <span className="temoignage-assoc-badge daara-taysiroul-hassir-vie-associative-inl-082">Al-Mubtakir</span>
         <blockquote className="temoignage-quote daara-taysiroul-hassir-vie-associative-inl-004">« Je suis arrivée à Daara Taysiroul Hassir sans savoir programmer. Deux ans plus tard, j'ai co-conçu QuranCode qui aide 5 000 personnes à mémoriser le Coran. Al-Mubtakir m'a donné les outils — l'Islam m'a donné la direction. »</blockquote>
         <div className="temoignage-author">
-          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Mariama Keïta" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-083" style={{ objectFit: 'cover', padding: 0 }} />
+          <Image src="https://randomuser.me/api/portraits/women/44.jpg" alt="Mariama Keïta" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-083" width={100} height={100} style={{ objectFit: 'cover', padding: 0 }} />
           <div>
             <div className="temoignage-name">Mariama Keïta</div>
             <div className="temoignage-role">VP Projets Al-Mubtakir · 3ème année Licence</div>
@@ -784,7 +785,7 @@ export default function VieAssociative() {
         <span className="temoignage-assoc-badge daara-taysiroul-hassir-vie-associative-inl-024">Halqat Taysiroul Hassir</span>
         <blockquote className="temoignage-quote daara-taysiroul-hassir-vie-associative-inl-021">« Les sessions Fajr du cercle ont structuré toute ma vie d'étudiant. Se lever à l'aube pour réciter ensemble, c'est la discipline la plus douce qui soit. »</blockquote>
         <div className="temoignage-author">
-          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Cheikh Alioune Traoré" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-084" style={{ objectFit: 'cover', padding: 0 }} />
+          <Image src="https://randomuser.me/api/portraits/men/32.jpg" alt="Cheikh Alioune Traoré" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-084" width={100} height={100} style={{ objectFit: 'cover', padding: 0 }} />
           <div>
             <div className="temoignage-name">Cheikh Alioune Traoré</div>
             <div className="temoignage-role">Président Halqat Taysiroul Hassir · Hafiz complet</div>
@@ -797,7 +798,7 @@ export default function VieAssociative() {
         <span className="temoignage-assoc-badge daara-taysiroul-hassir-vie-associative-inl-035">Nafâa</span>
         <blockquote className="temoignage-quote daara-taysiroul-hassir-vie-associative-inl-032">« Servir 600 personnes chaque soir du Ramadan — voir leurs sourires en rompant le jeûne — aucun diplôme ne m'a autant appris sur le sens de la vie. »</blockquote>
         <div className="temoignage-author">
-          <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Adja Sylla" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-085" style={{ objectFit: 'cover', padding: 0 }} />
+          <Image src="https://randomuser.me/api/portraits/women/65.jpg" alt="Adja Sylla" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-085" width={100} height={100} style={{ objectFit: 'cover', padding: 0 }} />
           <div>
             <div className="temoignage-name">Adja Sylla</div>
             <div className="temoignage-role">Présidente Nafâa · 3ème année</div>
@@ -810,7 +811,7 @@ export default function VieAssociative() {
         <span className="temoignage-assoc-badge daara-taysiroul-hassir-vie-associative-inl-068">Zakhraf</span>
         <blockquote className="temoignage-quote daara-taysiroul-hassir-vie-associative-inl-065">« On m'a toujours dit que la calligraphie et l'informatique n'avaient rien à voir. À Daara Taysiroul Hassir, je conçois des interfaces en m'inspirant de la géométrie islamique. La beauté n'a pas de frontières — et Allah est Al-Jamîl, le Beau. »</blockquote>
         <div className="temoignage-author">
-          <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Rokhaya Dème" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-086" style={{ objectFit: 'cover', padding: 0 }} />
+          <Image src="https://randomuser.me/api/portraits/women/68.jpg" alt="Rokhaya Dème" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-086" width={100} height={100} style={{ objectFit: 'cover', padding: 0 }} />
           <div>
             <div className="temoignage-name">Rokhaya Dème</div>
             <div className="temoignage-role">Présidente Zakhraf · Designer UI islamique</div>
@@ -823,7 +824,7 @@ export default function VieAssociative() {
         <span className="temoignage-assoc-badge daara-taysiroul-hassir-vie-associative-inl-046">Al-Fasaha</span>
         <blockquote className="temoignage-quote daara-taysiroul-hassir-vie-associative-inl-043">« Débattre en arabe classique sur des questions de bioéthique islamique contemporaine — Al-Fasaha m'a donné un niveau d'expression que je n'aurais jamais imaginé. »</blockquote>
         <div className="temoignage-author">
-          <img src="https://randomuser.me/api/portraits/women/8.jpg" alt="Aminata Diop" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-087" style={{ objectFit: 'cover', padding: 0 }} />
+          <Image src="https://randomuser.me/api/portraits/women/8.jpg" alt="Aminata Diop" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-087" width={100} height={100} style={{ objectFit: 'cover', padding: 0 }} />
           <div>
             <div className="temoignage-name">Aminata Diop</div>
             <div className="temoignage-role">Présidente Al-Fasaha · Finaliste tournoi national</div>
@@ -836,7 +837,7 @@ export default function VieAssociative() {
         <span className="temoignage-assoc-badge daara-taysiroul-hassir-vie-associative-inl-057">Al-Quwwa</span>
         <blockquote className="temoignage-quote daara-taysiroul-hassir-vie-associative-inl-054">« Courir 5km après Fajr avec 20 frères, c'est une expérience spirituelle autant que sportive. Le sport halal dans un cadre islamique, c'est possible et c'est magnifique. »</blockquote>
         <div className="temoignage-author">
-          <img src="https://randomuser.me/api/portraits/men/46.jpg" alt="Abdou Guèye" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-088" style={{ objectFit: 'cover', padding: 0 }} />
+          <Image src="https://randomuser.me/api/portraits/men/46.jpg" alt="Abdou Guèye" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-088" width={100} height={100} style={{ objectFit: 'cover', padding: 0 }} />
           <div>
             <div className="temoignage-name">Abdou Guèye</div>
             <div className="temoignage-role">Président Al-Quwwa · Capitaine de l'équipe</div>
@@ -1070,49 +1071,49 @@ export default function VieAssociative() {
 
     <div className="galerie-mosaic">
       <div className="gal-item gb-1">
-        <img className="gal-bg" src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=800" alt="Tech" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        <Image src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=800" alt="Tech" className="gal-bg" fill style={{ objectFit: 'cover' }} />
         <div className="gal-corner"></div>
         <div className="gal-overlay"></div>
         <div className="gal-label">GOV'ATHON 2025 — La victoire Al-Mubtakir</div>
       </div>
       <div className="gal-item gb-2">
-        <img className="gal-bg" src="https://images.unsplash.com/photo-1603349136288-95d87bd0a268?auto=format&fit=crop&q=80&w=800" alt="Quran" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        <Image src="https://images.unsplash.com/photo-1603349136288-95d87bd0a268?auto=format&fit=crop&q=80&w=800" alt="Quran" className="gal-bg" fill style={{ objectFit: 'cover' }} />
         <div className="gal-corner"></div>
         <div className="gal-overlay"></div>
         <div className="gal-label">Session Fajr — Halqat Taysiroul Hassir</div>
       </div>
       <div className="gal-item gb-3">
-        <img className="gal-bg" src="https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&q=80&w=800" alt="Mosque" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        <Image src="https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&q=80&w=800" alt="Mosque" className="gal-bg" fill style={{ objectFit: 'cover' }} />
         <div className="gal-corner"></div>
         <div className="gal-overlay"></div>
         <div className="gal-label">Laylat Al-Qadr 2024 — 800 présents</div>
       </div>
       <div className="gal-item gb-4">
-        <img className="gal-bg" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=800" alt="Food" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        <Image src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=800" alt="Food" className="gal-bg" fill style={{ objectFit: 'cover' }} />
         <div className="gal-corner"></div>
         <div className="gal-overlay"></div>
         <div className="gal-label">Iftâr Nafâa — 600 sourires</div>
       </div>
       <div className="gal-item gb-5">
-        <img className="gal-bg" src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&q=80&w=800" alt="Soccer" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        <Image src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&q=80&w=800" alt="Soccer" className="gal-bg" fill style={{ objectFit: 'cover' }} />
         <div className="gal-corner"></div>
         <div className="gal-overlay"></div>
         <div className="gal-label">Coupe Al-Quwwa 2024</div>
       </div>
       <div className="gal-item gb-6">
-        <img className="gal-bg" src="https://images.unsplash.com/photo-1475721028314-3905c1926639?auto=format&fit=crop&q=80&w=800" alt="Speaking" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        <Image src="https://images.unsplash.com/photo-1475721028314-3905c1926639?auto=format&fit=crop&q=80&w=800" alt="Speaking" className="gal-bg" fill style={{ objectFit: 'cover' }} />
         <div className="gal-corner"></div>
         <div className="gal-overlay"></div>
         <div className="gal-label">Tournoi éloquence — Al-Fasaha</div>
       </div>
       <div className="gal-item gb-7">
-        <img className="gal-bg" src="https://images.unsplash.com/photo-1579783901586-d88db74b4fe4?auto=format&fit=crop&q=80&w=800" alt="Art" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        <Image src="https://images.unsplash.com/photo-1579783901586-d88db74b4fe4?auto=format&fit=crop&q=80&w=800" alt="Art" className="gal-bg" fill style={{ objectFit: 'cover' }} />
         <div className="gal-corner"></div>
         <div className="gal-overlay"></div>
         <div className="gal-label">Expo Basmala 2024 — Zakhraf</div>
       </div>
       <div className="gal-item gb-8">
-        <img className="gal-bg" src="https://images.unsplash.com/photo-1530549387722-4c2813583594?auto=format&fit=crop&q=80&w=800" alt="Running" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        <Image src="https://images.unsplash.com/photo-1530549387722-4c2813583594?auto=format&fit=crop&q=80&w=800" alt="Running" className="gal-bg" fill style={{ objectFit: 'cover' }} />
         <div className="gal-corner"></div>
         <div className="gal-overlay"></div>
         <div className="gal-label">Running du Fajr — Campus Plateau</div>

@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     # Environment logic
     DEBUG: bool = True
     ENVIRONMENT: str = "development"
-    USE_SQLITE: bool = True  # Switch ORM temporaire
+    USE_SQLITE: bool = False  # Bascule sur PostgreSQL
     
     # Database URL format for future Phase 2 (PostgreSQL)
     # Ex: postgresql://user:password@localhost:5432/taysir
@@ -45,7 +45,7 @@ class Settings(BaseSettings):
     EMAIL_FROM_NAME: str = "Daara Taysiroul Hassir"
 
     # Ancien système (à retirer progressivement)
-    ADMIN_TOKEN: str = "taysir-admin"
+    ADMIN_TOKEN: str | None = None
     
     # CORS Security
     ALLOWED_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:5500"
