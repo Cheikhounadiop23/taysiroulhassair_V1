@@ -107,3 +107,34 @@ def send_admin_notification(application_data: dict):
     # Send to the configured admin email (which is technically EMAIL_FROM in this context)
     admin_email = settings.EMAIL_FROM
     _send_brevo_email(admin_email, "Admin Daara", subject, html_content)
+
+def send_contact_notification(contact_data: dict):
+    """Envoie une alerte automatique à l'administration lorsqu'un message de contact est reçu."""
+    reference = contact_data.get("reference", "N/A")
+    prenom = contact_data.get("prenom", "")
+    nom = contact_data.get("nom", "")
+    email = contact_data.get("email", "")
+    objet = contact_data.get("objet", "")
+    message = contact_data.get("message", "")
+    
+    subject = f"Nouveau Message de Contact : {objet}"
+    
+    html_content = f"""
+    <html>
+      <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+        <h3 style="color: #d32f2f;">Nouveau Message Reçu</h3>
+        <p>Un utilisateur a rempli le formulaire de contact sur le site web.</p>
+        <ul>
+            <li><strong>Référence :</strong> {reference}</li>
+            <li><strong>Expéditeur :</strong> {prenom} {nom} ({email})</li>
+            <li><strong>Sujet :</strong> {objet}</li>
+        </ul>
+        <div style="background-color: #f9f9f9; padding: 15px; border-left: 4px solid #c8a94b; margin-top: 15px;">
+            <p style="margin: 0;"><strong>Message :</strong><br/>{message}</p>
+        </div>
+      </body>
+    </html>
+    """
+    
+    admin_email = settings.EMAIL_FROM
+    _send_brevo_email(admin_email, "Admin Daara", subject, html_content)

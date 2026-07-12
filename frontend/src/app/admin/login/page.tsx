@@ -16,10 +16,20 @@ export default function AdminLogin() {
     setError('');
 
     try {
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      const res = await fetch('http://localhost:8000/api/v1/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: new URLSearchParams({
+          username: email,
+          password: password,
+        }),
+      });
       
-      if (email === 'admin@taysiroulhassir.sn' && password === 'admin123') {
-        localStorage.setItem('taysir_session', 'simulated_jwt_token_secure');
+      if (res.ok) {
+        const data = await res.json();
+        localStorage.setItem('taysir_session', data.access_token);
         router.push('/admin/dashboard');
       } else {
         setError('Identifiants incorrects');

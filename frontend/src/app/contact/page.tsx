@@ -1,6 +1,7 @@
 "use client";
 
 import Link from 'next/link';
+import ContactForm from '../../components/ContactForm';
 import Script from 'next/script';
 import { Phone, MessageCircle, Mail, GraduationCap, Handshake, Users, Newspaper, Check, ClipboardList, Landmark, Coins, BookOpen, Monitor, Bot, Map as MapIcon, Moon, Sparkles, MapPin, Globe, Star, Bus, Laptop, Award, HelpCircle, Trophy } from 'lucide-react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -118,243 +119,17 @@ export default function Contact() {
 <div className="divider"></div>
 
 {/* FORMULAIRE MULTI-ÉTAPES */}
+
 <section className="section form-section" id="formulaire">
   <div className="s-inner">
     <div className="daara-taysiroul-hassir-contact-inl-004">
       <div className="eyelet"><div className="el-line"></div><span className="el-txt">Formulaire de contact</span></div>
       <h2 className="s-title">Envoyez-nous<br />votre <em>message</em></h2>
     </div>
-    <div className="form-layout">
-      {/* Sidebar */}
-      <div className="form-steps-sidebar">
-        <div className="form-sidebar-top">
-          <span className="form-sidebar-ar">تَوَاصَل مَعَنَا</span>
-          <span className="form-sidebar-fr">Formulaire de contact</span>
-        </div>
-        <div className="step-nav">
-          <button className="step-btn active" data-action="invoke" data-fn="goStep" data-args="1">
-            <div className="step-circle"><span className="step-num">1</span><span className="step-check"><Check className="w-5 h-5" /></span></div>
-            <div><span className="step-label">Vous identifier</span><span className="step-sublabel">Profil &amp; coordonnées</span></div>
-          </button>
-          <button className="step-btn" data-action="invoke" data-fn="goStep" data-args="2">
-            <div className="step-circle"><span className="step-num">2</span><span className="step-check"><Check className="w-5 h-5" /></span></div>
-            <div><span className="step-label">Votre demande</span><span className="step-sublabel">Objet &amp; détails</span></div>
-          </button>
-          <button className="step-btn" data-action="invoke" data-fn="goStep" data-args="3">
-            <div className="step-circle"><span className="step-num">3</span><span className="step-check"><Check className="w-5 h-5" /></span></div>
-            <div><span className="step-label">Programme souhaité</span><span className="step-sublabel">Optionnel</span></div>
-          </button>
-          <button className="step-btn" data-action="invoke" data-fn="goStep" data-args="4">
-            <div className="step-circle"><span className="step-num">4</span><span className="step-check"><Check className="w-5 h-5" /></span></div>
-            <div><span className="step-label">Confirmer &amp; envoyer</span><span className="step-sublabel">Récapitulatif</span></div>
-          </button>
-        </div>
-        <div className="form-sidebar-bottom">
-          <div className="form-progress-label">Progression</div>
-          <div className="form-progress-bar"><div className="form-progress-fill daara-taysiroul-hassir-contact-inl-005" id="progressFill"></div></div>
-          <div className="form-progress-pct" id="progressPct">25%</div>
-        </div>
-      </div>
-
-      {/* Panels */}
-      <div className="form-panel-wrap">
-        {/* Header panel 1 */}
-        <div id="step-header-1" className="form-panel-header">
-          <h3 className="form-panel-title">Dites-nous qui vous êtes</h3>
-          <span className="form-panel-step">Étape 1 sur 4</span>
-        </div>
-        {/* Panel 1 */}
-        <div id="panel-1" className="form-panel active">
-          <div className="choice-grid cols-3 daara-taysiroul-hassir-contact-inl-006">
-            <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;profile&#x27;,&#x27;etudiant&#x27;"><span className="choice-icon"><GraduationCap className="w-5 h-5" /></span><div className="choice-label"><strong>Futur étudiant</strong>Candidature &amp; infos</div></div>
-            <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;profile&#x27;,&#x27;parent&#x27;"><span className="choice-icon"><Users className="w-5 h-5" /></span><div className="choice-label"><strong>Parent / Tuteur</strong>Accompagnement</div></div>
-            <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,'profile','alumni'"><span className="choice-icon"><Award className="w-5 h-5" /></span><div className="choice-label"><strong>Alumni</strong>Ancien étudiant</div></div>
-            <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;profile&#x27;,&#x27;partenaire&#x27;"><span className="choice-icon"><Handshake className="w-5 h-5" /></span><div className="choice-label"><strong>Partenaire</strong>Institution / Entreprise</div></div>
-            <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;profile&#x27;,&#x27;presse&#x27;"><span className="choice-icon"><Newspaper className="w-5 h-5" /></span><div className="choice-label"><strong>Presse / Chercheur</strong>Médias &amp; recherche</div></div>
-            <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;profile&#x27;,&#x27;autre&#x27;"><span className="choice-icon"><MessageCircle className="w-5 h-5" /></span><div className="choice-label"><strong>Autre</strong>Question générale</div></div>
-          </div>
-          <div className="frow cols-2">
-            <div className="fg"><label>Prénom *</label><input type="text" id="f-prenom" placeholder="Mamadou" /></div>
-            <div className="fg"><label>Nom *</label><input type="text" id="f-nom" placeholder="Diallo" /></div>
-          </div>
-          <div className="frow cols-2">
-            <div className="fg"><label>Email *</label><input type="email" id="f-email" placeholder="mamadou@example.com" /></div>
-            <div className="fg"><label>Téléphone (WhatsApp)</label><input type="tel" id="f-tel" placeholder="+221 77 000 00 00" /></div>
-          </div>
-          <div className="frow cols-2">
-            <div className="fg"><label>Ville / Pays</label><input type="text" id="f-ville" placeholder="Dakar, Sénégal" /></div>
-            <div className="fg">
-              <label>Comment nous avez-vous connus ?</label>
-              <select id="f-source">
-                <option value="">— Sélectionner —</option>
-                <option>Bouche-à-oreille / famille</option>
-                <option>Réseaux sociaux</option>
-                <option>Google / Internet</option>
-                <option>Événement / salon</option>
-                <option>Imam / mosquée</option>
-                <option>Ancien étudiant</option>
-                <option>Presse / médias</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        {/* Header panel 2 */}
-        <div id="step-header-2" className="form-panel-header daara-taysiroul-hassir-contact-inl-007">
-          <h3 className="form-panel-title">Quel est l'objet de votre message ?</h3>
-          <span className="form-panel-step">Étape 2 sur 4</span>
-        </div>
-        {/* Panel 2 */}
-        <div id="panel-2" className="form-panel">
-          <div className="daara-taysiroul-hassir-contact-inl-008">
-            <label className="daara-taysiroul-hassir-contact-inl-009">Sujet de votre demande *</label>
-            <div className="choice-grid">
-              <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;sujet&#x27;,&#x27;inscription&#x27;"><span className="choice-icon"><ClipboardList className="w-5 h-5" /></span><div className="choice-label"><strong>Inscription &amp; Admission</strong>Dossier, tests, rentrée</div></div>
-              <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,'sujet','programmes'"><span className="choice-icon"><BookOpen className="w-5 h-5" /></span><div className="choice-label"><strong>Programmes &amp; Cursus</strong>Contenu, durée, niveau</div></div>
-              <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;sujet&#x27;,&#x27;campus&#x27;"><span className="choice-icon"><Landmark className="w-5 h-5" /></span><div className="choice-label"><strong>Campus &amp; Internat</strong>Logement, vie quotidienne</div></div>
-              <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;sujet&#x27;,&#x27;bourses&#x27;"><span className="choice-icon"><Coins className="w-5 h-5" /></span><div className="choice-label"><strong>Bourses &amp; Financement</strong>Aides, tarifs, facilités</div></div>
-              <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;sujet&#x27;,&#x27;partenariat&#x27;"><span className="choice-icon"><Handshake className="w-5 h-5" /></span><div className="choice-label"><strong>Partenariat</strong>Convention, stage, don</div></div>
-              <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;sujet&#x27;,&#x27;autre&#x27;"><span className="choice-icon"><MessageCircle className="w-5 h-5" /></span><div className="choice-label"><strong>Autre question</strong>Renseignement général</div></div>
-            </div>
-          </div>
-          <div className="frow"><div className="fg"><label>Objet du message *</label><input type="text" id="f-objet" placeholder="Résumez votre demande en quelques mots" /></div></div>
-          <div className="frow"><div className="fg"><label>Votre message *</label><textarea id="f-message" rows={5} placeholder="Décrivez votre demande avec le plus de détails possible…" defaultValue=""></textarea><span className="fg-hint">Minimum 30 caractères · Réponse personnalisée sous 72h</span></div></div>
-          <div className="frow cols-2">
-            <div className="fg">
-              <label>Urgence</label>
-              <select id="f-urgence">
-                <option>Pas urgente — je me renseigne</option>
-                <option>Normale — réponse sous une semaine</option>
-                <option>Urgente — réponse sous 48h souhaitée</option>
-                <option>Très urgente — rentrée imminente</option>
-              </select>
-            </div>
-            <div className="fg">
-              <label>Contact préféré</label>
-              <select id="f-contact-pref">
-                <option>Email</option>
-                <option>Téléphone</option>
-                <option>WhatsApp</option>
-                <option>Rendez-vous en personne</option>
-                <option>Visio / Zoom</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        {/* Header panel 3 */}
-        <div id="step-header-3" className="form-panel-header daara-taysiroul-hassir-contact-inl-007">
-          <h3 className="form-panel-title">Programme &amp; Campus souhaités</h3>
-          <span className="form-panel-step">Étape 3 sur 4 — Optionnel</span>
-        </div>
-        {/* Panel 3 */}
-        <div id="panel-3" className="form-panel">
-          <p className="daara-taysiroul-hassir-contact-inl-010">Ces informations nous aident à vous orienter vers le bon responsable. Vous pouvez passer cette étape si elle ne vous concerne pas.</p>
-          <div className="daara-taysiroul-hassir-contact-inl-008">
-            <label className="daara-taysiroul-hassir-contact-inl-009">Programme d'intérêt</label>
-            <div className="choice-grid">
-              <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;prog&#x27;,&#x27;hifz&#x27;"><span className="choice-icon"><BookOpen className="w-5 h-5 inline-block mr-1" /></span><div className="choice-label"><strong>Licence Hifz &amp; Informatique</strong>Programme phare · 3 ans</div></div>
-              <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;prog&#x27;,&#x27;bts-web&#x27;"><span className="choice-icon"><Monitor className="w-5 h-5" /></span><div className="choice-label"><strong>BTS Dev Web &amp; Mobile</strong>2 ans · BTS+</div></div>
-              <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;prog&#x27;,&#x27;master-ia&#x27;"><span className="choice-icon"><Bot className="w-5 h-5" /></span><div className="choice-label"><strong>Master IA &amp; Éthique</strong>Nouveau 2025</div></div>
-              <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,'prog','islamique'"><span className="choice-icon"><Moon className="w-5 h-5" /></span><div className="choice-label"><strong>Licence Sciences Islamiques</strong>3 ans</div></div>
-              <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,&#x27;prog&#x27;,&#x27;geomatique&#x27;"><span className="choice-icon"><MapIcon className="w-5 h-5" /></span><div className="choice-label"><strong>Licence Géomatique &amp; SIG</strong>3 ans</div></div>
-              <div className="choice-item" data-action="invoke" data-fn="selectChoice" data-args="this,'prog','incertain'"><span className="choice-icon"><HelpCircle className="w-5 h-5" /></span><div className="choice-label"><strong>Pas encore décidé</strong>Besoin de conseils</div></div>
-            </div>
-          </div>
-          <div className="frow cols-2">
-            <div className="fg">
-              <label>Campus préféré</label>
-              <select id="f-campus">
-                <option value="">— Pas de préférence —</option>
-                <option>Plateau — Campus Principal</option>
-                <option>Ouakam — Pôle Tech</option>
-                <option>Almadies — Multimédia</option>
-                <option>Hann — Géomatique</option>
-                <option>Parcelles Assainies</option>
-                <option>Pikine</option>
-                <option>Guédiawaye</option>
-                <option>Rufisque</option>
-              </select>
-            </div>
-            <div className="fg">
-              <label>Rentrée souhaitée</label>
-              <select id="f-rentree">
-                <option>Octobre 2025</option>
-                <option>Octobre 2026</option>
-                <option>Je me renseigne seulement</option>
-              </select>
-            </div>
-          </div>
-          <div className="frow cols-2">
-            <div className="fg">
-              <label>Niveau d'études actuel</label>
-              <select id="f-niveau">
-                <option value="">— Sélectionner —</option>
-                <option>Brevet / 3ème</option>
-                <option>Baccalauréat en cours</option>
-                <option>Baccalauréat obtenu</option>
-                <option>BTS / DUT</option>
-                <option>Licence</option>
-                <option>Master ou plus</option>
-              </select>
-            </div>
-            <div className="fg">
-              <label>Internat souhaité</label>
-              <select id="f-internat">
-                <option>Oui, si disponible</option>
-                <option>Oui, indispensable</option>
-                <option>Non, externe</option>
-                <option>À déterminer</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        {/* Header panel 4 */}
-        <div id="step-header-4" className="form-panel-header daara-taysiroul-hassir-contact-inl-007">
-          <h3 className="form-panel-title">Vérifier &amp; envoyer</h3>
-          <span className="form-panel-step">Étape 4 sur 4 — Récapitulatif</span>
-        </div>
-        {/* Panel 4 */}
-        <div id="panel-4" className="form-panel">
-          <p className="daara-taysiroul-hassir-contact-inl-011">Vérifiez vos informations avant l'envoi. Vous pouvez revenir en arrière pour modifier.</p>
-          <div className="recap-grid">
-            <div className="recap-item"><div className="recap-label">Identité</div><div className="recap-value" id="recap-nom">—</div></div>
-            <div className="recap-item"><div className="recap-label">Email</div><div className="recap-value" id="recap-email">—</div></div>
-            <div className="recap-item"><div className="recap-label">Téléphone</div><div className="recap-value" id="recap-tel">—</div></div>
-            <div className="recap-item"><div className="recap-label">Profil</div><div className="recap-value" id="recap-profil">—</div></div>
-            <div className="recap-item"><div className="recap-label">Sujet</div><div className="recap-value" id="recap-sujet">—</div></div>
-            <div className="recap-item"><div className="recap-label">Programme</div><div className="recap-value" id="recap-prog">—</div></div>
-            <div className="recap-item daara-taysiroul-hassir-contact-inl-012"><div className="recap-label">Message</div><div className="recap-value daara-taysiroul-hassir-contact-inl-013" id="recap-msg">—</div></div>
-          </div>
-          <div className="daara-taysiroul-hassir-contact-inl-014">
-            <input className="daara-taysiroul-hassir-contact-inl-015" type="checkbox" id="consent" />
-            <label className="daara-taysiroul-hassir-contact-inl-016" htmlFor="consent">J'accepte que mes informations soient utilisées pour répondre à ma demande. Aucune donnée ne sera partagée avec des tiers.</label>
-          </div>
-          <div className="daara-taysiroul-hassir-contact-inl-017">
-            <span><Moon className="w-5 h-5" /></span>
-            <span className="daara-taysiroul-hassir-contact-inl-018">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ — Nous traitons chaque message avec soin et respect.</span>
-          </div>
-        </div>
-
-        {/* SUCCESS */}
-        <div className="form-success" id="form-success">
-          <div className="success-icon"><Sparkles className="w-8 h-8" /></div>
-          <span className="success-ar">جَزَاكُمُ اللَّهُ خَيرًا</span>
-          <h3 className="success-title">Message envoyé avec succès !</h3>
-          <p className="success-desc">Que Dieu vous bénisse. Votre message a bien été reçu. Notre équipe vous répondra dans les <strong>72 heures</strong>. Pour toute urgence, contactez-nous par WhatsApp.</p>
-        </div>
-
-        {/* Footer nav */}
-        <div className="form-panel-footer" id="form-nav">
-          <button className="btn-prev" id="btnPrev" disabled data-action="invoke" data-fn="prevStep">← Précédent</button>
-          <span className="form-step-indicator" id="stepIndicator">Étape 1 / 4</span>
-          <button className="btn-next" id="btnNext" data-action="invoke" data-fn="nextStep">Suivant →</button>
-        </div>
-      </div>
-    </div>
+    <ContactForm />
   </div>
 </section>
+
 
 <div className="divider"></div>
 
@@ -640,8 +415,8 @@ export default function Contact() {
 </section>
 
 {/* FOOTER */}
-      <Script src="/common.js" strategy="lazyOnload" />
-      <Script src="/script/daara_taysiroul_hassir_contact.js" strategy="lazyOnload" />
+      
+      
     </main>
   );
 }

@@ -1,17 +1,19 @@
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr, Field, ConfigDict
 from typing import Optional, List, Any
 
 class PreRegistrationCreate(BaseModel):
-    sourcePage: str = Field(..., pattern="^(daara|programmes)$")
-    fullName: str | None = Field(default=None, max_length=100)
-    prenom: str | None = Field(default=None, max_length=50)
-    nom: str | None = Field(default=None, max_length=50)
+    model_config = ConfigDict(extra="allow")
+
+    sourcePage: str = Field(default="inscription", max_length=50)
+    fullName: Optional[str] = Field(default=None, max_length=100)
+    prenom: Optional[str] = Field(default=None, max_length=50)
+    nom: Optional[str] = Field(default=None, max_length=50)
     email: EmailStr
-    telephone: str = Field(..., min_length=5, max_length=20)
-    programme: str = Field(..., max_length=100)
-    campus: str | None = Field(default=None, max_length=50)
-    internat: str | None = Field(default=None, max_length=5)
-    niveauEtudes: str | None = Field(default=None, max_length=50)
+    telephone: Optional[str] = Field(default=None, max_length=20)
+    programme: Optional[str] = Field(default=None, max_length=100)
+    campus: Optional[str] = Field(default=None, max_length=50)
+    internat: Optional[str] = Field(default=None, max_length=50)
+    niveauEtudes: Optional[str] = Field(default=None, max_length=50)
 
 class PreRegistrationResponse(BaseModel):
     id: int
