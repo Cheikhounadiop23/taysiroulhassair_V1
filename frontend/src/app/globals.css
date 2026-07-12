@@ -3102,9 +3102,7 @@ footer {
   background: var(--bg-card2);
 }
 
-.prog-featured:nth-child(1) {
-  grid-row: span 2;
-}
+
 
 /* Coin déco */
 .prog-featured::before {
@@ -6160,19 +6158,20 @@ footer {
   pointer-events: none;
 }
 
-/* Stats verticales sur le côté droit */
+/* Stats horizontales en bas du motif */
 .hero-vstats {
   position: absolute;
-  right: 40px;
+  left: 50%;
   bottom: 60px;
+  transform: translateX(-50%);
   display: flex;
-  flex-direction: column;
-  gap: 24px;
+  flex-direction: row;
+  gap: 60px;
   animation: fadeUp 0.9s ease 0.35s both;
 }
 
 .vstat-item {
-  text-align: right;
+  text-align: center;
 }
 
 .vstat-num {
