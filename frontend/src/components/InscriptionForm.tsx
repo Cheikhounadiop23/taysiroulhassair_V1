@@ -26,7 +26,8 @@ export default function InscriptionForm() {
     }
     setIsSubmitting(true);
     try {
-      const res = await fetch('http://localhost:8000/api/v1/pre-registrations', {
+      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/v1';
+      const res = await fetch(`${API_URL}/pre-registrations`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
