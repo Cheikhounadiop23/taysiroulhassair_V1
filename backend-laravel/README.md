@@ -122,3 +122,12 @@ Définir `NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1` dans `frontend/.env.
 - La purge des documents expirés est planifiée quotidiennement par Laravel. Sans processus permanent, une autre tâche cron peut traiter la queue avec `php artisan queue:work --stop-when-empty`. Les emails nécessitent les identifiants SMTP Brevo; sans identifiants, les notifications sont ignorées avec un journal sans donnée personnelle.
 
 L’hébergeur réel, les versions PHP/MySQL, l’accès SSH et les possibilités cron/worker restent à confirmer. La conservation proposée de 12 mois pour les pièces jointes attend la validation du responsable des données.
+
+### Contrôles avant mise en ligne
+
+- Exécuter `php artisan app:check-environment` avec le PHP CLI destiné aux tâches cron et vérifier `PHP_VERSION`, les extensions, `upload_max_filesize` (au moins 5M), `post_max_size` (au moins 25M), `max_file_uploads` (au moins 5) et `memory_limit`. Cette commande décrit le SAPI qui l’exécute; elle ne lit pas la configuration Apache. Comparer ces limites à celles du SAPI web dans l’interface PHP/cPanel ou auprès de l’hébergeur.
+- En production, fournir uniquement les origines frontend HTTPS dans `ALLOWED_ORIGINS`. Le contrôle échoue si une origine locale est présente. Il n’affiche pas les valeurs configurées.
+- Si Apache/cPanel ou un CDN relaie les requêtes, confirmer avec l’hébergeur les proxys et en-têtes transmis avant de configurer une confiance proxy Laravel. Le contrôle indique seulement si une liste `trustedproxy.proxies` est explicitement présente.
+- Vérifier que `storage/app/private` et `bootstrap/cache` sont accessibles en écriture par PHP, sans publier le disque privé ni créer de lien public vers les documents.
+- Pour les courriels de production, renseigner `MAIL_HOST`, `MAIL_USERNAME` et `MAIL_PASSWORD` pour le relais SMTP choisi. `app:check-environment` vérifie seulement leur présence (sans afficher les valeurs, tester l’authentification ou envoyer de message). Confirmer séparément le destinataire administratif retenu; le contrôle n’en affiche que l’état de présence.
+- Si la file d’attente n’est pas synchrone, configurer le worker correspondant et surveiller ses échecs; la tâche cron Laravel doit aussi exécuter `schedule:run` chaque minute afin de lancer la purge planifiée.

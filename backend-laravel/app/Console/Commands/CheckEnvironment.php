@@ -25,6 +25,7 @@ final class CheckEnvironment extends Command
         $this->checkDatabase();
         $this->checkStorage();
         $this->checkUploadLimits();
+        $this->checkDeploymentConfiguration();
 
         if ($this->failures !== []) {
             $this->newLine();
@@ -101,12 +102,61 @@ final class CheckEnvironment extends Command
         $maxFiles = (int) ini_get('max_file_uploads');
         $requiredFiles = (int) config('daara.upload_max_files');
         $requiredFileBytes = 5 * 1024 * 1024;
-        $requiredPostBytes = ((int) config('daara.upload_max_total_mb') + 5) * 1024 * 1024;
+        $requiredPostMb = (int) config('daara.upload_max_total_mb') + 5;
+        $requiredPostBytes = $requiredPostMb * 1024 * 1024;
 
         $this->report($maxFileBytes >= $requiredFileBytes, 'upload_max_filesize >= 5M (valeur courante : '.ini_get('upload_max_filesize').')');
-        $this->report($postBytes >= $requiredPostBytes, 'post_max_size >= '.((int) config('daara.upload_max_total_mb') + 5).'M (20M utiles + marge multipart; valeur courante : '.ini_get('post_max_size').')');
+        $this->report($postBytes >= $requiredPostBytes, 'post_max_size >= '.$requiredPostMb.'M (limite totale + marge multipart; valeur courante : '.ini_get('post_max_size').')');
         $this->report($maxFiles >= $requiredFiles, "max_file_uploads >= {$requiredFiles} (valeur courante : {$maxFiles})");
         $this->line('<fg=gray>INFO</> memory_limit : '.ini_get('memory_limit'));
+        $this->line('<fg=gray>INFO</> SAPI PHP : '.PHP_SAPI);
+    }
+
+    private function checkDeploymentConfiguration(): void
+    {
+        $origins = array_values(array_filter((array) config('cors.allowed_origins'), 'is_string'));
+        $hasLocalOrigin = collect($origins)->contains(fn (string $origin): bool => preg_match(
+            '~^https?://(?:localhost|127(?:\.\d{1,3}){3}|\[::1\])(?::\d+)?$~i',
+            trim($origin),
+        ) === 1);
+        $hasWildcardOrigin = in_array('*', $origins, true);
+
+        if (app()->environment('production')) {
+            $this->report(
+                $origins !== [] && ! $hasLocalOrigin && ! $hasWildcardOrigin,
+                'Origines CORS de production définies sans origine locale ni joker',
+            );
+        } else {
+            $this->line('<fg=gray>INFO</> Origines CORS configurées : '.count($origins));
+        }
+
+        $trustedProxies = config('trustedproxy.proxies');
+        $proxyConfigured = is_array($trustedProxies)
+            ? $trustedProxies !== []
+            : is_string($trustedProxies) && trim($trustedProxies) !== '';
+        $this->line('<fg=gray>INFO</> Proxies de confiance explicitement configurés : '.($proxyConfigured ? 'oui' : 'non; à confirmer selon l’hébergeur'));
+
+        $recipient = trim((string) config('daara.admin_notification_email'));
+        $this->line('<fg=gray>INFO</> Destinataire administratif configuré : '.(filter_var($recipient, FILTER_VALIDATE_EMAIL) ? 'oui (adresse masquée)' : 'non'));
+
+        if (config('mail.default') !== 'smtp') {
+            $this->line('<fg=gray>INFO</> SMTP non sélectionné; mailer actif : '.(string) config('mail.default'));
+
+            return;
+        }
+
+        $smtpValues = [
+            config('mail.mailers.smtp.host'),
+            config('mail.mailers.smtp.username'),
+            config('mail.mailers.smtp.password'),
+        ];
+        $smtpConfigured = collect($smtpValues)->every(fn (mixed $value): bool => is_string($value)
+            && trim($value) !== ''
+            && ! str_starts_with(trim($value), '__'));
+        $this->report(
+            $smtpConfigured,
+            $smtpConfigured ? 'Paramètres SMTP présents (valeurs masquées)' : 'Paramètres SMTP manquants ou incomplets (valeurs masquées)',
+        );
     }
 
     private function iniToBytes(string $value): int
