@@ -119,7 +119,7 @@ Définir `NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1` dans `frontend/.env.
 * * * * * cd /home/COMPTE/api && /usr/local/bin/php artisan schedule:run >> /dev/null 2>&1
 ```
 
-- La purge des documents expirés est planifiée quotidiennement par Laravel. Sans processus permanent, une autre tâche cron peut traiter la queue avec `php artisan queue:work --stop-when-empty`. Les courriels utilisent Brevo SMTP; des paramètres absents ou invalides font échouer le job, qui est tenté trois fois avec des délais de 60 puis 300 secondes. L’échec final est conservé dans `failed_jobs` et journalisé avec la référence et la classe d’exception, sans donnée personnelle.
+- La purge des documents expirés et des entrées `failed_jobs` est planifiée quotidiennement par Laravel. La rétention des échecs est configurable en jours avec `FAILED_JOB_RETENTION_DAYS` (30 par défaut). Sans processus permanent, une autre tâche cron peut traiter la queue avec `php artisan queue:work --stop-when-empty`. Les courriels utilisent Brevo SMTP; des paramètres absents ou invalides font échouer le job, qui est tenté trois fois avec des délais de 60 puis 300 secondes. L’échec final est conservé dans `failed_jobs` et journalisé avec la référence et la classe d’exception, sans donnée personnelle.
 
 L’hébergeur réel, les versions PHP/MySQL, l’accès SSH et les possibilités cron/worker restent à confirmer. La conservation proposée de 12 mois pour les pièces jointes attend la validation du responsable des données.
 

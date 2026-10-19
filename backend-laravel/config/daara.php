@@ -49,6 +49,7 @@ return [
     ],
     // Proposition de conservation de 12 mois, à valider avec le responsable des données.
     'document_retention_months' => (int) env('DOCUMENT_RETENTION_MONTHS', 12),
+    'failed_job_retention_days' => max(1, (int) env('FAILED_JOB_RETENTION_DAYS', 30)),
     'cloudinary' => [
         'cloud_name' => env('CLOUDINARY_CLOUD_NAME'),
         'api_key' => env('CLOUDINARY_API_KEY'),

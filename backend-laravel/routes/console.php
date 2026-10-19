@@ -9,3 +9,4 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('app:purge-expired-documents')->daily();
+Schedule::command('queue:prune-failed --hours='.(config('daara.failed_job_retention_days') * 24))->daily();
