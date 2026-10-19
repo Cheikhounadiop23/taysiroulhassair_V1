@@ -13,6 +13,12 @@ trait RequiresTrueConsent
             'required',
             'boolean',
             function (string $attribute, mixed $value, Closure $fail): void {
+                if ($this->isJson() && ! is_bool($value)) {
+                    $fail('Le consentement JSON doit être un booléen.');
+
+                    return;
+                }
+
                 if (! in_array($value, [true, 1, '1', 'true'], true)) {
                     $fail('Vous devez accepter le traitement de vos données personnelles.');
                 }
