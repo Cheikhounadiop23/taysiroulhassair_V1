@@ -3,11 +3,13 @@
 namespace App\Http\Requests;
 
 use App\Http\Requests\Concerns\RequiresTrueConsent;
+use App\Http\Requests\Concerns\UsesConfiguredInputLimits;
 use Illuminate\Foundation\Http\FormRequest;
 
 class ClubJoinStoreRequest extends FormRequest
 {
     use RequiresTrueConsent;
+    use UsesConfiguredInputLimits;
 
     public function authorize(): bool
     {
@@ -17,16 +19,16 @@ class ClubJoinStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'club' => ['required', 'string', 'min:2', 'max:50'],
-            'prenom' => ['required', 'string', 'min:2', 'max:50'],
-            'nom' => ['required', 'string', 'min:2', 'max:50'],
-            'email' => ['required', 'email', 'max:191'],
-            'whatsapp' => ['sometimes', 'nullable', 'string', 'max:20'],
-            'anneeEtudes' => ['required', 'string', 'min:2', 'max:50'],
-            'campus' => ['sometimes', 'nullable', 'string', 'max:50'],
-            'motivations' => ['required', 'array', 'min:1'],
-            'motivations.*' => ['string'],
-            'competences' => ['sometimes', 'nullable', 'string', 'max:500'],
+            'club' => ['required', 'string', 'min:2', $this->textMax('club_join', 'club')],
+            'prenom' => ['required', 'string', 'min:2', $this->textMax('club_join', 'prenom')],
+            'nom' => ['required', 'string', 'min:2', $this->textMax('club_join', 'nom')],
+            'email' => ['required', 'email', $this->textMax('club_join', 'email')],
+            'whatsapp' => ['sometimes', 'nullable', 'string', $this->textMax('club_join', 'whatsapp')],
+            'anneeEtudes' => ['required', 'string', 'min:2', $this->textMax('club_join', 'anneeEtudes')],
+            'campus' => ['sometimes', 'nullable', 'string', $this->textMax('club_join', 'campus')],
+            'motivations' => ['required', 'array', 'min:1', 'max:'.(int) config('daara.input_limits.arrays.club_motivations.max_items')],
+            'motivations.*' => ['string', 'max:'.(int) config('daara.input_limits.arrays.club_motivations.max_item_length')],
+            'competences' => ['sometimes', 'nullable', 'string', $this->textMax('club_join', 'competences')],
             'consent' => $this->trueConsentRules(),
         ];
     }

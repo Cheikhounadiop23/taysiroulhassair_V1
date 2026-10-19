@@ -10,37 +10,63 @@ class RejectOversizedPost
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if ($request->isMethod('POST') && $request->is('api/v1/applications')) {
-            $contentLength = (int) $request->server('CONTENT_LENGTH', 0);
-            $maximum = $this->bytes((string) ini_get('post_max_size'));
+        $maximum = $this->maximumFor($request);
+        if ($maximum === null) {
+            return $next($request);
+        }
 
-            if ($maximum > 0 && $contentLength > $maximum) {
-                return response()->json([
-                    'success' => false,
-                    'error' => 'Requête trop volumineuse. Réduisez la taille totale des pièces jointes.',
-                    'details' => (object) [],
-                ], 413);
-            }
+        $contentLength = max(0, (int) $request->server('CONTENT_LENGTH', 0));
+        if ($contentLength > $maximum || $this->measuredBodyBytes($request) > $maximum) {
+            return response()->json([
+                'success' => false,
+                'error' => 'Requête trop volumineuse. Réduisez la taille des données envoyées.',
+                'details' => (object) [],
+            ], 413);
         }
 
         return $next($request);
     }
 
-    private function bytes(string $value): int
+    private function maximumFor(Request $request): ?int
     {
-        $value = trim($value);
-        if ($value === '' || $value === '0') {
-            return 0;
+        if (! $request->isMethod('POST')) {
+            return null;
         }
 
-        $number = (float) $value;
-        $unit = strtolower(substr($value, -1));
+        $isContact = $request->is('api/v1/contacts');
+        $isPreRegistration = $request->is('api/v1/pre-registrations');
+        $isClubJoin = $request->is('api/v1/club-joins');
+        $isApplication = $request->is('api/v1/applications');
+        if (! $isContact && ! $isPreRegistration && ! $isClubJoin && ! $isApplication) {
+            return null;
+        }
 
-        return (int) ($number * match ($unit) {
-            'g' => 1024 ** 3,
-            'm' => 1024 ** 2,
-            'k' => 1024,
-            default => 1,
-        });
+        $isApplicationMultipart = $isApplication
+            && str_contains(strtolower((string) $request->header('Content-Type')), 'multipart/form-data');
+
+        return (int) config($isApplicationMultipart
+            ? 'daara.input_limits.multipart_body_bytes'
+            : 'daara.input_limits.json_body_bytes');
+    }
+
+    private function measuredBodyBytes(Request $request): int
+    {
+        $contentType = strtolower((string) $request->header('Content-Type'));
+        if (! str_contains($contentType, 'multipart/form-data')) {
+            return strlen($request->getContent());
+        }
+
+        $parsedInputBytes = strlen(http_build_query($request->request->all()));
+        $uploadedBytes = 0;
+        foreach ($request->allFiles() as $fileOrFiles) {
+            foreach (is_array($fileOrFiles) ? $fileOrFiles : [$fileOrFiles] as $file) {
+                $uploadedBytes += max(0, (int) $file->getSize());
+                $parsedInputBytes += strlen($file->getClientOriginalName()) + 1024;
+            }
+        }
+
+        $rawBytes = strlen($request->getContent());
+
+        return max($rawBytes, $parsedInputBytes + $uploadedBytes);
     }
 }

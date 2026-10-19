@@ -102,6 +102,8 @@ Les soumissions sont disponibles sous `/api/v1` : `POST /contacts`, `POST /pre-r
 
 ## Configuration frontend
 
+Les quatre endpoints acceptent au maximum 256 Kio de corps JSON. Le multipart de candidature est plafonné à 25 Mio au niveau HTTP, avec les limites de fichiers précisées ci-dessus. Les champs texte sont bornés dans `config/daara.php` : contact (message 2 000 caractères et champs de contexte 20 à 150), préinscription (nom complet 100, motivation 2 000, sources 1 000, autres champs de profil 20 à 50), adhésion (20 motivations de 200 caractères au plus), candidature (programmes et sources : 20 éléments de 100 caractères au plus). Les noms de champs multipart acceptés pour les fichiers sont `files`, `fichier_cv` et `fichier_photo`. Le formulaire frontend actuel reste dans les limites existantes ; vérifier toute future saisie libre contre ces plafonds.
+
 Définir `NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1` dans `frontend/.env.local`. Le formulaire de contact et celui de préinscription utilisent ce préfixe; le formulaire d’adhésion club n’est pas encore raccordé à l’API. Aucun appel à l’ancien `/api/` backend n’a été trouvé.
 
 ## Déploiement mutualisé Apache / cPanel — guide provisoire

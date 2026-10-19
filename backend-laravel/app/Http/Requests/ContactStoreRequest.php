@@ -3,11 +3,13 @@
 namespace App\Http\Requests;
 
 use App\Http\Requests\Concerns\RequiresTrueConsent;
+use App\Http\Requests\Concerns\UsesConfiguredInputLimits;
 use Illuminate\Foundation\Http\FormRequest;
 
 class ContactStoreRequest extends FormRequest
 {
     use RequiresTrueConsent;
+    use UsesConfiguredInputLimits;
 
     public function authorize(): bool
     {
@@ -27,25 +29,25 @@ class ContactStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'prenom' => ['string', 'max:50'],
-            'nom' => ['string', 'max:50'],
-            'email' => ['required', 'email', 'max:191'],
-            'telephone' => ['sometimes', 'nullable', 'string', 'max:20'],
-            'tel' => ['sometimes', 'nullable', 'string', 'max:20'],
-            'objet' => ['string', 'max:150'],
-            'message' => ['string', 'max:2000'],
+            'prenom' => ['string', $this->textMax('contact', 'prenom')],
+            'nom' => ['string', $this->textMax('contact', 'nom')],
+            'email' => ['required', 'email', $this->textMax('contact', 'email')],
+            'telephone' => ['sometimes', 'nullable', 'string', $this->textMax('contact', 'telephone')],
+            'tel' => ['sometimes', 'nullable', 'string', $this->textMax('contact', 'tel')],
+            'objet' => ['string', $this->textMax('contact', 'objet')],
+            'message' => ['string', $this->textMax('contact', 'message')],
             'consent' => $this->trueConsentRules(),
-            'profile' => ['sometimes', 'nullable', 'string'],
-            'ville' => ['sometimes', 'nullable', 'string'],
-            'source' => ['sometimes', 'nullable', 'string'],
-            'sujet' => ['sometimes', 'nullable', 'string'],
-            'urgence' => ['sometimes', 'nullable', 'string'],
-            'contact_pref' => ['sometimes', 'nullable', 'string'],
-            'prog' => ['sometimes', 'nullable', 'string'],
-            'campus' => ['sometimes', 'nullable', 'string'],
-            'rentree' => ['sometimes', 'nullable', 'string'],
-            'niveau' => ['sometimes', 'nullable', 'string'],
-            'internat' => ['sometimes', 'nullable', 'string'],
+            'profile' => ['sometimes', 'nullable', 'string', $this->textMax('contact', 'profile')],
+            'ville' => ['sometimes', 'nullable', 'string', $this->textMax('contact', 'ville')],
+            'source' => ['sometimes', 'nullable', 'string', $this->textMax('contact', 'source')],
+            'sujet' => ['sometimes', 'nullable', 'string', $this->textMax('contact', 'sujet')],
+            'urgence' => ['sometimes', 'nullable', 'string', $this->textMax('contact', 'urgence')],
+            'contact_pref' => ['sometimes', 'nullable', 'string', $this->textMax('contact', 'contact_pref')],
+            'prog' => ['sometimes', 'nullable', 'string', $this->textMax('contact', 'prog')],
+            'campus' => ['sometimes', 'nullable', 'string', $this->textMax('contact', 'campus')],
+            'rentree' => ['sometimes', 'nullable', 'string', $this->textMax('contact', 'rentree')],
+            'niveau' => ['sometimes', 'nullable', 'string', $this->textMax('contact', 'niveau')],
+            'internat' => ['sometimes', 'nullable', 'string', $this->textMax('contact', 'internat')],
         ];
     }
 

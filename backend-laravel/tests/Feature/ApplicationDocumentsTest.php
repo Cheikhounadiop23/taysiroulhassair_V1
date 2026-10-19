@@ -47,6 +47,16 @@ class ApplicationDocumentsTest extends TestCase
         $this->assertDatabaseHas('applications', ['reference' => $response->json('reference')]);
     }
 
+    public function test_documented_legacy_file_field_is_accepted(): void
+    {
+        $response = $this->post('/api/v1/applications', $this->payload([
+            'fichier_cv' => [$this->pdf('cv.pdf')],
+        ]), $this->multipartHeaders());
+
+        $response->assertOk()->assertJsonCount(1, 'files');
+        $this->assertDatabaseCount('application_files', 1);
+    }
+
     public function test_rejects_forbidden_type_spoofed_content_empty_files_and_double_extensions(): void
     {
         $this->post('/api/v1/applications', $this->payload(['files' => [$this->file('payload.txt', 'not a document')]]), $this->multipartHeaders())

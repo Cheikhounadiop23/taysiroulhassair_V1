@@ -3,11 +3,13 @@
 namespace App\Http\Requests;
 
 use App\Http\Requests\Concerns\RequiresTrueConsent;
+use App\Http\Requests\Concerns\UsesConfiguredInputLimits;
 use Illuminate\Foundation\Http\FormRequest;
 
 class PreRegistrationStoreRequest extends FormRequest
 {
     use RequiresTrueConsent;
+    use UsesConfiguredInputLimits;
 
     public function authorize(): bool
     {
@@ -22,21 +24,21 @@ class PreRegistrationStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'sourcePage' => ['string', 'max:50'],
-            'fullName' => ['sometimes', 'nullable', 'string', 'max:100'],
-            'prenom' => ['sometimes', 'nullable', 'string', 'max:50'],
-            'nom' => ['sometimes', 'nullable', 'string', 'max:50'],
-            'email' => ['required', 'email', 'max:191'],
-            'telephone' => ['sometimes', 'nullable', 'string', 'max:20'],
-            'programme' => ['sometimes', 'nullable', 'string', 'max:100'],
-            'campus' => ['sometimes', 'nullable', 'string', 'max:50'],
-            'internat' => ['sometimes', 'nullable', 'string', 'max:50'],
-            'niveauEtudes' => ['sometimes', 'nullable', 'string', 'max:50'],
-            'nationalite' => ['sometimes', 'nullable', 'string'],
-            'pays' => ['sometimes', 'nullable', 'string'],
-            'dateNaissance' => ['sometimes', 'nullable', 'string'],
-            'motivation' => ['sometimes', 'nullable', 'string'],
-            'sources' => ['sometimes', 'nullable', 'string'],
+            'sourcePage' => ['string', $this->textMax('pre_registration', 'sourcePage')],
+            'fullName' => ['sometimes', 'nullable', 'string', $this->textMax('pre_registration', 'fullName')],
+            'prenom' => ['sometimes', 'nullable', 'string', $this->textMax('pre_registration', 'prenom')],
+            'nom' => ['sometimes', 'nullable', 'string', $this->textMax('pre_registration', 'nom')],
+            'email' => ['required', 'email', $this->textMax('pre_registration', 'email')],
+            'telephone' => ['sometimes', 'nullable', 'string', $this->textMax('pre_registration', 'telephone')],
+            'programme' => ['sometimes', 'nullable', 'string', $this->textMax('pre_registration', 'programme')],
+            'campus' => ['sometimes', 'nullable', 'string', $this->textMax('pre_registration', 'campus')],
+            'internat' => ['sometimes', 'nullable', 'string', $this->textMax('pre_registration', 'internat')],
+            'niveauEtudes' => ['sometimes', 'nullable', 'string', $this->textMax('pre_registration', 'niveauEtudes')],
+            'nationalite' => ['sometimes', 'nullable', 'string', $this->textMax('pre_registration', 'nationalite')],
+            'pays' => ['sometimes', 'nullable', 'string', $this->textMax('pre_registration', 'pays')],
+            'dateNaissance' => ['sometimes', 'nullable', 'string', $this->textMax('pre_registration', 'dateNaissance')],
+            'motivation' => ['sometimes', 'nullable', 'string', $this->textMax('pre_registration', 'motivation')],
+            'sources' => ['sometimes', 'nullable', 'string', $this->textMax('pre_registration', 'sources')],
             'consent' => $this->trueConsentRules(),
         ];
     }

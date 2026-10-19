@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Http\Requests\Concerns\RequiresTrueConsent;
+use App\Http\Requests\Concerns\UsesConfiguredInputLimits;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Validation\ValidationException;
@@ -11,6 +12,7 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 class ApplicationStoreRequest extends FormRequest
 {
     use RequiresTrueConsent;
+    use UsesConfiguredInputLimits;
 
     public function authorize(): bool
     {
@@ -61,40 +63,46 @@ class ApplicationStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'parcours' => ['required', 'string', 'min:2', 'max:100'],
-            'prenom' => ['required', 'string', 'min:2', 'max:50'],
-            'nom' => ['required', 'string', 'min:2', 'max:50'],
-            'email' => ['required', 'email', 'max:191'],
-            'telephone' => ['required', 'string', 'min:5', 'max:20'],
-            'motivation' => ['required', 'string', 'min:20', 'max:2000'],
+            'parcours' => ['required', 'string', 'min:2', $this->textMax('application', 'parcours')],
+            'prenom' => ['required', 'string', 'min:2', $this->textMax('application', 'prenom')],
+            'nom' => ['required', 'string', 'min:2', $this->textMax('application', 'nom')],
+            'email' => ['required', 'email', $this->textMax('application', 'email')],
+            'telephone' => ['required', 'string', 'min:5', $this->textMax('application', 'telephone')],
+            'motivation' => ['required', 'string', 'min:20', $this->textMax('application', 'motivation')],
             'rgpdChecked' => $this->trueConsentRules(),
-            'dateNaissance' => ['sometimes', 'nullable', 'string', 'max:20'],
-            'genre' => ['sometimes', 'nullable', 'string', 'max:10'],
-            'nationalite' => ['sometimes', 'nullable', 'string', 'max:50'],
-            'paysResidence' => ['sometimes', 'nullable', 'string', 'max:50'],
-            'telephoneParent' => ['sometimes', 'nullable', 'string', 'max:20'],
-            'campus' => ['sometimes', 'nullable', 'string', 'max:50'],
-            'diplome' => ['sometimes', 'nullable', 'string', 'max:100'],
-            'anneeDiplome' => ['sometimes', 'nullable', 'string', 'max:20'],
-            'programmesSelectionnes' => ['sometimes', 'nullable', 'array'],
-            'programmesSelectionnes.*' => ['string'],
-            'niveauxSelectionnes' => ['sometimes', 'nullable', 'array'],
-            'sources' => ['sometimes', 'nullable', 'array'],
-            'sources.*' => ['string'],
-            'uploadedDocs' => ['sometimes', 'nullable', 'array'],
-            'submittedAtClient' => ['sometimes', 'nullable', 'string', 'max:50'],
+            'dateNaissance' => ['sometimes', 'nullable', 'string', $this->textMax('application', 'dateNaissance')],
+            'genre' => ['sometimes', 'nullable', 'string', $this->textMax('application', 'genre')],
+            'nationalite' => ['sometimes', 'nullable', 'string', $this->textMax('application', 'nationalite')],
+            'paysResidence' => ['sometimes', 'nullable', 'string', $this->textMax('application', 'paysResidence')],
+            'telephoneParent' => ['sometimes', 'nullable', 'string', $this->textMax('application', 'telephoneParent')],
+            'campus' => ['sometimes', 'nullable', 'string', $this->textMax('application', 'campus')],
+            'diplome' => ['sometimes', 'nullable', 'string', $this->textMax('application', 'diplome')],
+            'anneeDiplome' => ['sometimes', 'nullable', 'string', $this->textMax('application', 'anneeDiplome')],
+            'programmesSelectionnes' => ['sometimes', 'nullable', 'array', 'max:'.(int) config('daara.input_limits.arrays.application_programmes.max_items')],
+            'programmesSelectionnes.*' => ['string', 'max:'.(int) config('daara.input_limits.arrays.application_programmes.max_item_length')],
+            'niveauxSelectionnes' => ['sometimes', 'nullable', 'array', 'max:'.(int) config('daara.input_limits.arrays.application_levels.max_items'), $this->boundedTree('application_levels')],
+            'sources' => ['sometimes', 'nullable', 'array', 'max:'.(int) config('daara.input_limits.arrays.application_sources.max_items')],
+            'sources.*' => ['string', 'max:'.(int) config('daara.input_limits.arrays.application_sources.max_item_length')],
+            'uploadedDocs' => ['sometimes', 'nullable', 'array', 'max:'.(int) config('daara.input_limits.arrays.application_uploaded_docs.max_items'), $this->boundedTree('application_uploaded_docs')],
+            'submittedAtClient' => ['sometimes', 'nullable', 'string', $this->textMax('application', 'submittedAtClient')],
         ];
     }
 
     protected function passedValidation(): void
     {
+        $allowedFileFields = (array) config('daara.input_limits.file_fields', ['files']);
+        $unexpectedFileFields = array_diff(array_keys($this->allFiles()), $allowedFileFields);
+        if ($unexpectedFileFields !== []) {
+            throw ValidationException::withMessages(['files' => 'La requête contient un champ de fichier non autorisé.']);
+        }
+
         $files = collect($this->allFiles())
             ->flatten()
             ->filter(fn (mixed $file): bool => $file instanceof UploadedFile)
             ->values();
         $maxFiles = (int) config('daara.upload_max_files', 5);
         $maxTotal = (int) config('daara.upload_max_total_mb', 20) * 1024 * 1024;
-        $maxFile = 5 * 1024 * 1024;
+        $maxFile = (int) config('daara.input_limits.upload_max_file_bytes', 5 * 1024 * 1024);
 
         if ($files->count() > $maxFiles) {
             throw ValidationException::withMessages(['files' => "Le dossier ne peut pas contenir plus de {$maxFiles} fichiers."]);
@@ -120,7 +128,7 @@ class ApplicationStoreRequest extends FormRequest
 
             $name = $file->getClientOriginalName();
             $extension = strtolower($file->getClientOriginalExtension());
-            if (mb_strlen($name) > 255) {
+            if (mb_strlen($name) > (int) config('daara.input_limits.original_file_name_max', 255)) {
                 throw ValidationException::withMessages(['files' => 'Le nom d’origine dépasse 255 caractères.']);
             }
             $allowedTypeThenSuffix = preg_match('/\.(pdf|jpe?g|png)\.[a-z0-9]{1,10}$/i', $name) === 1;
