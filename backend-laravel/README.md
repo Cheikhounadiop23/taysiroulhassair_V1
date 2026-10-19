@@ -46,7 +46,11 @@ php artisan migrate --seed
 php artisan app:check-environment
 ```
 
-La commande de création admin sera ajoutée à la phase 2. Aucun compte ni mot de passe par défaut ne doit être semé. Le disque de documents est privé; `storage:link` n’est pas nécessaire.
+Créez le premier compte administrateur de manière interactive; aucun compte ni mot de passe par défaut n’est semé. Le mot de passe doit faire au moins 12 caractères. Le disque de documents est privé; `storage:link` n’est pas nécessaire.
+
+```powershell
+php artisan app:create-admin
+```
 
 ## Démarrer en local
 
