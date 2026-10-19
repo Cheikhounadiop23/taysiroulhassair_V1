@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Check, GraduationCap, Users, Award, Handshake, Newspaper, MessageCircle, ClipboardList, BookOpen, Landmark, Coins, Monitor, Bot, Moon, Map as MapIcon, HelpCircle, Sparkles } from 'lucide-react';
+import { createIdempotencyKey } from '@/lib/idempotency';
 
 export default function ContactForm() {
   const [step, setStep] = useState(1);
@@ -13,31 +14,40 @@ export default function ContactForm() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const submissionKey = useRef<string | null>(null);
+  const submissionInProgress = useRef(false);
 
   const updateForm = (key: string, value: any) => setFormData(prev => ({ ...prev, [key]: value }));
 
   const handleSubmit = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
+    if (submissionInProgress.current) return;
     if (!formData.consent) {
       alert("Veuillez accepter les conditions.");
       return;
     }
+    submissionInProgress.current = true;
     setIsSubmitting(true);
     try {
+      const idempotencyKey = submissionKey.current ?? createIdempotencyKey();
+      submissionKey.current = idempotencyKey;
       const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/v1';
       const res = await fetch(`${API_URL}/contacts`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey },
         body: JSON.stringify(formData)
       });
       if (res.ok) {
+        submissionKey.current = null;
         setIsSuccess(true);
       } else {
+        if (res.status === 409 || res.status === 422) submissionKey.current = null;
         alert("Erreur lors de l'envoi.");
       }
     } catch (err) {
       alert("Erreur de connexion au serveur.");
     } finally {
+      submissionInProgress.current = false;
       setIsSubmitting(false);
     }
   };

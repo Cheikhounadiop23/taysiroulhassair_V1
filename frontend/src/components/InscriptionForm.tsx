@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { createIdempotencyKey } from '@/lib/idempotency';
 
 const PROJECT_TYPES = [
   {
@@ -61,6 +62,8 @@ export default function InscriptionForm() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const submissionKey = useRef<string | null>(null);
+  const submissionInProgress = useRef(false);
 
   const updateForm = (key: string, value: any) => setFormData(prev => ({ ...prev, [key]: value }));
 
@@ -78,16 +81,20 @@ export default function InscriptionForm() {
 
   const handleSubmit = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
+    if (submissionInProgress.current) return;
     if (!formData.consent) {
       alert("Veuillez accepter la politique de confidentialité.");
       return;
     }
+    submissionInProgress.current = true;
     setIsSubmitting(true);
     try {
+      const idempotencyKey = submissionKey.current ?? createIdempotencyKey();
+      submissionKey.current = idempotencyKey;
       const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/v1';
       const res = await fetch(`${API_URL}/pre-registrations`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey },
         body: JSON.stringify({
           sourcePage: "inscription_v2",
           fullName: formData.nom_complet,
@@ -104,13 +111,16 @@ export default function InscriptionForm() {
         })
       });
       if (res.ok) {
+        submissionKey.current = null;
         setIsSuccess(true);
       } else {
+        if (res.status === 409 || res.status === 422) submissionKey.current = null;
         alert("Erreur lors de l'inscription.");
       }
     } catch (err) {
       alert("Erreur de connexion au serveur.");
     } finally {
+      submissionInProgress.current = false;
       setIsSubmitting(false);
     }
   };
