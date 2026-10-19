@@ -7,13 +7,20 @@ use App\Models\Application;
 use App\Models\ClubJoin;
 use App\Models\Contact;
 use App\Models\PreRegistration;
+use App\Services\Documents\DocumentStorage;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\QueryException;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use RuntimeException;
+use Throwable;
 
 class SubmissionService
 {
+    public function __construct(private DocumentStorage $documentStorage) {}
+
     /** @param array<string, mixed> $data */
     public function createContact(array $data): Contact
     {
@@ -93,22 +100,93 @@ class SubmissionService
     {
         $version = $this->consentVersion();
 
-        return $this->createWithReference('APP', now()->utc()->format('Y'), function (string $reference) use ($data, $version): Application {
-            return Application::query()->create([
-                'reference' => $reference,
-                'parcours' => $data['parcours'],
-                'prenom' => $data['prenom'],
-                'nom' => $data['nom'],
-                'email' => $data['email'],
-                'telephone' => $data['telephone'],
-                'rgpd_checked' => true,
-                'consent_at' => now(),
-                'consent_version' => $version,
-                'status' => ApplicationStatus::New,
-                'admin_note' => null,
-                'payload' => $data,
-            ]);
-        });
+        return $this->createWithReference(
+            'APP',
+            now()->utc()->format('Y'),
+            fn (string $reference): Application => $this->newApplication($reference, $data, $version),
+        );
+    }
+
+    /** @param array<string, mixed> $data
+     * @param  list<array{field: string, file: UploadedFile}>  $uploads
+     */
+    public function createApplicationWithFiles(array $data, array $uploads): Application
+    {
+        if ($uploads === []) {
+            return $this->createApplication($data);
+        }
+
+        $version = $this->consentVersion();
+        $storedPaths = [];
+        $activeReference = null;
+
+        try {
+            return $this->createWithReference('APP', now()->utc()->format('Y'), function (string $reference) use ($data, $uploads, $version, &$storedPaths, &$activeReference): Application {
+                $activeReference = $reference;
+                $application = $this->newApplication($reference, $data, $version);
+
+                foreach ($uploads as $upload) {
+                    $file = $upload['file'];
+                    $originalName = $file->getClientOriginalName();
+                    $extension = strtolower($file->getClientOriginalExtension());
+                    $path = 'applications/'.$reference.'/'.Str::uuid().'.'.$extension;
+                    $storedPaths[] = $path;
+                    if (! $this->documentStorage->store($file, $path)) {
+                        throw new RuntimeException('Échec du stockage privé d’une pièce jointe.');
+                    }
+
+                    $realPath = $file->getRealPath();
+                    $sha256 = $realPath === false ? false : hash_file('sha256', $realPath);
+                    $mime = $file->getMimeType();
+                    if (! is_string($sha256) || ! is_string($mime)) {
+                        throw new RuntimeException('Métadonnées de pièce jointe indisponibles.');
+                    }
+
+                    $stem = pathinfo($originalName, PATHINFO_FILENAME);
+                    $docKey = Str::before($stem, '.');
+                    $docKey = mb_substr(preg_replace('/[^a-zA-Z0-9_-]/', '_', $docKey) ?: 'document', 0, 80);
+
+                    $application->files()->create([
+                        'doc_key' => $docKey,
+                        'storage_path' => $path,
+                        'original_name' => $originalName,
+                        'mime_type' => $mime,
+                        'size' => (int) $file->getSize(),
+                        'sha256' => $sha256,
+                        'expires_at' => now()->addMonths((int) config('daara.document_retention_months', 12)),
+                    ]);
+                }
+
+                return $application->load('files');
+            });
+        } catch (Throwable $exception) {
+            foreach ($storedPaths as $path) {
+                if (! $this->documentStorage->delete($path) && $this->documentStorage->exists($path)) {
+                    Log::warning('documents.rollback_cleanup_failed', ['reference' => $activeReference]);
+                }
+            }
+
+            throw $exception;
+        }
+    }
+
+    /** @param array<string, mixed> $data */
+    private function newApplication(string $reference, array $data, string $version): Application
+    {
+        return Application::query()->create([
+            'reference' => $reference,
+            'parcours' => $data['parcours'],
+            'prenom' => $data['prenom'],
+            'nom' => $data['nom'],
+            'email' => $data['email'],
+            'telephone' => $data['telephone'],
+            'rgpd_checked' => true,
+            'consent_at' => now(),
+            'consent_version' => $version,
+            'status' => ApplicationStatus::New,
+            'admin_note' => null,
+            'payload' => $data,
+        ]);
     }
 
     private function consentVersion(): string
@@ -119,7 +197,7 @@ class SubmissionService
         return $version;
     }
 
-    /** @template TModel of \Illuminate\Database\Eloquent\Model
+    /** @template TModel of Model
      * @param  callable(string): TModel  $create
      * @return TModel
      */

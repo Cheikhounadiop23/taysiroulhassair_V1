@@ -27,13 +27,13 @@ Les bases locales `daara` et `daara_test` ont été créées en `utf8mb4` / `utf
 Vérifications réalisées :
 
 - `php artisan migrate:fresh --seed`, `php artisan migrate:rollback`, puis `php artisan migrate` sur `daara` : réussis après configuration explicite d’InnoDB.
-- Suite de tests sur `daara_test` : **11 tests, 95 assertions, réussite** (état de la phase 3; la phase 4 ajoutera ses propres tests).
+- `composer qa` sur SQLite en mémoire et sur `daara_test` : **17 tests, 161 assertions, réussite** sur chaque moteur; Pint passe et Larastan ne signale aucune erreur.
 - `GET /api/v1/health` avec MySQL démarré : `200`, `{"status":"ok","database":"up"}`.
-- Le contrôle MySQL arrêté est à faire après les tests finaux pour ne pas interrompre les opérations intermédiaires.
+- Le contrôle réel avec MySQL arrêté n’a pas pu être fait : Windows a refusé `Stop-Service wampmysqld64` (« Cannot open service »). Le test Feature simule toutefois une panne DB et vérifie la réponse `503` sans détail de connexion.
 
 ## Vérification de l’environnement WAMP
 
-`php artisan app:check-environment` confirme PHP, extensions, clé Laravel, configuration MySQL, connexion MySQL et écriture dans `storage/app/private`. Il signale encore :
+`php artisan app:check-environment` confirme PHP, extensions, clé Laravel, configuration MySQL, connexion MySQL et écriture dans `storage/app/private`. Son dernier résultat comporte trois échecs :
 
 - `CONSENT_VERSION` n’est pas défini; la version validée de l’avis de confidentialité doit être fournie avant d’accepter de vrais consentements.
 - Les limites CLI sont trop faibles pour les pièces jointes. Régler le `php.ini` WAMP à `upload_max_filesize=5M`, `post_max_size=25M` (marge multipart au-dessus des 20 Mio autorisés), `max_file_uploads=5` ou davantage, et conserver une mémoire suffisante, par exemple `128M`. Redémarrer Apache et rouvrir le terminal après modification; contrôler séparément le PHP CLI et le PHP Apache.

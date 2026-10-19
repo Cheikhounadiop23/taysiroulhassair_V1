@@ -98,9 +98,11 @@ Cette commande exécute les tests PHPUnit, Laravel Pint en vérification et Lara
 
 Les soumissions sont disponibles sous `/api/v1` : `POST /contacts`, `POST /pre-registrations`, `POST /club-joins` et `POST /applications`. Les limites sont de 3 requêtes/minute/IP pour contact et de 5/minute/IP pour les autres. Chaque formulaire doit envoyer son consentement à `true`; `CONSENT_VERSION` doit correspondre à la version approuvée de la notice. Les notifications de contact, préinscription et candidature sont placées dans la file `database`; aucune notification n’est envoyée pour l’adhésion au club.
 
+`POST /applications` accepte JSON ou multipart; les champs JSON `programmesSelectionnes`, `niveauxSelectionnes`, `sources` et `uploadedDocs` sont des chaînes JSON en multipart. Les pièces jointes PDF/JPG/PNG sont limitées à 5 MiB chacune, 5 fichiers et 20 MiB cumulés. Les contenus sont vérifiés par `finfo`, stockés avec un nom UUID sous `storage/app/private` et ne reçoivent pas d’URL publique. La purge planifiée retire les fichiers après la durée configurée, actuellement proposée à 12 mois en attente d’approbation. Voir [le registre des données personnelles](../docs/donnees-personnelles.md).
+
 ## Configuration frontend
 
-Le frontend n’a pas encore été modifié dans les phases 1 et 2. Pour les phases d’intégration, définir `NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1` dans `frontend/.env.local`. Les appels existants utilisent déjà le chemin `/api/v1`; aucun appel à l’ancien `/api/` backend n’a été trouvé.
+Définir `NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1` dans `frontend/.env.local`. Le formulaire de contact et celui de préinscription utilisent ce préfixe; le formulaire d’adhésion club n’est pas encore raccordé à l’API. Aucun appel à l’ancien `/api/` backend n’a été trouvé.
 
 ## Déploiement mutualisé Apache / cPanel — guide provisoire
 
@@ -109,6 +111,12 @@ Le frontend n’a pas encore été modifié dans les phases 1 et 2. Pour les pha
 - Déployer les sources sans `vendor/` ni `.env`, puis lancer `composer install --no-dev --optimize-autoloader` via SSH si disponible.
 - Créer `.env` à partir de `.env.example`, renseigner des secrets propres à la production, puis exécuter `php artisan key:generate` une seule fois et `php artisan migrate --force`.
 - Mettre `APP_ENV=production`, `APP_DEBUG=false`, HTTPS, origines CORS explicites et permissions d’écriture strictes sur `storage/` et `bootstrap/cache/`.
-- Une tâche cron peut lancer `php artisan schedule:run` chaque minute. Sans processus permanent, une tâche cron peut traiter la queue avec `php artisan queue:work --stop-when-empty`; les emails nécessitent la configuration SMTP Brevo.
+- Une tâche cron doit lancer `php artisan schedule:run` chaque minute. Exemple cPanel :
+
+```cron
+* * * * * cd /home/COMPTE/api && /usr/local/bin/php artisan schedule:run >> /dev/null 2>&1
+```
+
+- La purge des documents expirés est planifiée quotidiennement par Laravel. Sans processus permanent, une autre tâche cron peut traiter la queue avec `php artisan queue:work --stop-when-empty`. Les emails nécessitent les identifiants SMTP Brevo; sans identifiants, les notifications sont ignorées avec un journal sans donnée personnelle.
 
 L’hébergeur réel, les versions PHP/MySQL, l’accès SSH et les possibilités cron/worker restent à confirmer. La conservation proposée de 12 mois pour les pièces jointes attend la validation du responsable des données.

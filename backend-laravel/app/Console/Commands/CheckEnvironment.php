@@ -101,10 +101,10 @@ final class CheckEnvironment extends Command
         $maxFiles = (int) ini_get('max_file_uploads');
         $requiredFiles = (int) config('daara.upload_max_files');
         $requiredFileBytes = 5 * 1024 * 1024;
-        $requiredPostBytes = (int) config('daara.upload_max_total_mb') * 1024 * 1024;
+        $requiredPostBytes = ((int) config('daara.upload_max_total_mb') + 5) * 1024 * 1024;
 
         $this->report($maxFileBytes >= $requiredFileBytes, 'upload_max_filesize >= 5M (valeur courante : '.ini_get('upload_max_filesize').')');
-        $this->report($postBytes >= $requiredPostBytes, 'post_max_size >= '.config('daara.upload_max_total_mb').'M (valeur courante : '.ini_get('post_max_size').')');
+        $this->report($postBytes >= $requiredPostBytes, 'post_max_size >= '.((int) config('daara.upload_max_total_mb') + 5).'M (20M utiles + marge multipart; valeur courante : '.ini_get('post_max_size').')');
         $this->report($maxFiles >= $requiredFiles, "max_file_uploads >= {$requiredFiles} (valeur courante : {$maxFiles})");
         $this->line('<fg=gray>INFO</> memory_limit : '.ini_get('memory_limit'));
     }
