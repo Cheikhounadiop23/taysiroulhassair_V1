@@ -26,8 +26,10 @@ Dans la console MySQL WAMP, créer une base et un compte applicatif dédié. Rem
 
 ```sql
 CREATE DATABASE daara CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'daara_app'@'localhost' IDENTIFIED BY 'REMPLACER_PAR_UN_SECRET_LOCAL';
-GRANT ALL PRIVILEGES ON daara.* TO 'daara_app'@'localhost';
+CREATE DATABASE daara_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'daara_app'@'127.0.0.1' IDENTIFIED BY 'REMPLACER_PAR_UN_SECRET_LOCAL';
+GRANT ALL PRIVILEGES ON daara.* TO 'daara_app'@'127.0.0.1';
+GRANT ALL PRIVILEGES ON daara_test.* TO 'daara_app'@'127.0.0.1';
 FLUSH PRIVILEGES;
 ```
 
@@ -38,7 +40,7 @@ composer install
 Copy-Item .env.example .env
 ```
 
-Complétez dans `.env` le mot de passe MySQL dédié, les origines frontend et les paramètres SMTP si les emails sont activés. Générez la clé Laravel et exécutez les migrations :
+Complétez dans `.env` le mot de passe MySQL dédié, la version approuvée de la notice dans `CONSENT_VERSION`, les origines frontend et les paramètres SMTP si les emails sont activés. Configurez le `php.ini` WAMP avec `upload_max_filesize=5M`, `post_max_size=25M`, `max_file_uploads=5` (ou plus) et `memory_limit=128M`, puis redémarrez Apache et le terminal. Générez la clé Laravel et exécutez les migrations :
 
 ```powershell
 php artisan key:generate
@@ -79,13 +81,22 @@ Ajouter `127.0.0.1 daara-api.local` dans `C:\Windows\System32\drivers\etc\hosts`
 
 ## Tests et qualité
 
-Les tests automatisés utilisent SQLite en mémoire uniquement. MySQL reste la base d’exécution locale et cible. Lancer :
+Par défaut, PHPUnit utilise SQLite en mémoire. Pour exécuter aussi les tests contre la base dédiée `daara_test`, depuis PowerShell :
 
 ```powershell
 composer qa
+$env:DB_CONNECTION = 'mysql'
+$env:DB_DATABASE = 'daara_test'
+composer qa
+$env:DB_DATABASE = 'daara'
+$env:DB_CONNECTION = 'mysql'
 ```
 
 Cette commande exécute les tests PHPUnit, Laravel Pint en vérification et Larastan niveau 5.
+
+## Endpoints publics
+
+Les soumissions sont disponibles sous `/api/v1` : `POST /contacts`, `POST /pre-registrations`, `POST /club-joins` et `POST /applications`. Les limites sont de 3 requêtes/minute/IP pour contact et de 5/minute/IP pour les autres. Chaque formulaire doit envoyer son consentement à `true`; `CONSENT_VERSION` doit correspondre à la version approuvée de la notice. Les notifications de contact, préinscription et candidature sont placées dans la file `database`; aucune notification n’est envoyée pour l’adhésion au club.
 
 ## Configuration frontend
 

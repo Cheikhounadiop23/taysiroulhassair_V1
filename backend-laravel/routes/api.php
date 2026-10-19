@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\Api\V1\ApplicationController;
+use App\Http\Controllers\Api\V1\ClubJoinController;
+use App\Http\Controllers\Api\V1\ContactController;
+use App\Http\Controllers\Api\V1\PreRegistrationController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
@@ -23,4 +27,9 @@ Route::prefix('v1')->group(function (): void {
             ], 503);
         }
     })->name('api.v1.health');
+
+    Route::post('/contacts', [ContactController::class, 'store'])->middleware('throttle:3,1')->name('api.v1.contacts.store');
+    Route::post('/pre-registrations', [PreRegistrationController::class, 'store'])->middleware('throttle:5,1')->name('api.v1.pre-registrations.store');
+    Route::post('/club-joins', [ClubJoinController::class, 'store'])->middleware('throttle:5,1')->name('api.v1.club-joins.store');
+    Route::post('/applications', [ApplicationController::class, 'store'])->middleware('throttle:5,1')->name('api.v1.applications.store');
 });

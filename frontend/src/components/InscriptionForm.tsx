@@ -99,7 +99,8 @@ export default function InscriptionForm() {
           pays: formData.pays_residence,
           dateNaissance: formData.date_naissance,
           motivation: formData.motivation,
-          sources: formData.sources.join(', ')
+          sources: formData.sources.join(', '),
+          consent: formData.consent
         })
       });
       if (res.ok) {

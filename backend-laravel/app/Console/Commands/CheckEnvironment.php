@@ -60,6 +60,7 @@ final class CheckEnvironment extends Command
             'DB_DATABASE' => (string) config('database.connections.mysql.database'),
             'DB_USERNAME' => (string) config('database.connections.mysql.username'),
             'DB_PASSWORD' => (string) config('database.connections.mysql.password'),
+            'CONSENT_VERSION' => (string) config('daara.consent_version'),
         ] as $name => $value) {
             $this->report($value !== '', "Variable {$name} définie");
         }
