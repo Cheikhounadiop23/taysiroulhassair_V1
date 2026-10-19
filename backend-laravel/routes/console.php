@@ -10,3 +10,4 @@ Artisan::command('inspire', function () {
 
 Schedule::command('app:purge-expired-documents')->daily();
 Schedule::command('queue:prune-failed --hours='.(config('daara.failed_job_retention_days') * 24))->daily();
+Schedule::command('app:prune-idempotency-keys')->hourly();
