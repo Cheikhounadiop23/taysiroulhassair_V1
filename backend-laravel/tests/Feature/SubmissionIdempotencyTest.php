@@ -31,11 +31,43 @@ class SubmissionIdempotencyTest extends TestCase
         $replay = $this->postJson('/api/v1/contacts', $payload, ['Idempotency-Key' => $key]);
 
         $first->assertOk();
-        $replay->assertOk()->assertExactJson($first->json());
+        $replay->assertOk()->assertExactJson(['reference' => $first->json('reference')]);
         $this->assertDatabaseCount('contacts', 1);
         $this->assertDatabaseCount('submission_idempotency_keys', 1);
-        $expiration = DB::table('submission_idempotency_keys')->where('idempotency_key', strtolower($key))->value('expires_at');
+        $stored = DB::table('submission_idempotency_keys')->where('idempotency_key', strtolower($key))->first();
+        $this->assertNotNull($stored);
+        $this->assertMatchesRegularExpression('/^[a-f0-9]{64}$/', $stored->request_hash);
+        $this->assertSame('api/v1/contacts', $stored->route);
+        $this->assertSame(['reference' => $first->json('reference')], json_decode($stored->response_body, true, 512, JSON_THROW_ON_ERROR));
+        $this->assertStringNotContainsString('idempotency@example.test', $stored->request_hash.$stored->response_body);
+        $this->assertStringNotContainsString('Question de test', $stored->request_hash.$stored->response_body);
+        $expiration = $stored->expires_at;
         $this->assertEqualsWithDelta(now()->addHours(24)->timestamp, strtotime((string) $expiration), 2);
+    }
+
+    public function test_same_key_can_be_used_once_per_route(): void
+    {
+        $key = (string) Str::uuid();
+
+        $this->postJson('/api/v1/contacts', $this->contactPayload(), ['Idempotency-Key' => $key])->assertOk();
+        $this->postJson('/api/v1/pre-registrations', [
+            'email' => 'route-scope@example.test',
+            'consent' => true,
+        ], ['Idempotency-Key' => $key])->assertOk();
+
+        $this->assertDatabaseCount('contacts', 1);
+        $this->assertDatabaseCount('pre_registrations', 1);
+        $this->assertDatabaseCount('submission_idempotency_keys', 2);
+        $this->assertSame(
+            ['api/v1/contacts', 'api/v1/pre-registrations'],
+            DB::table('submission_idempotency_keys')->where('idempotency_key', strtolower($key))->orderBy('route')->pluck('route')->all(),
+        );
+        $scopedUniqueColumns = collect(DB::select('SHOW INDEX FROM submission_idempotency_keys'))
+            ->where('Key_name', 'submission_idempotency_route_key_unique')
+            ->sortBy('Seq_in_index')
+            ->pluck('Column_name')
+            ->all();
+        $this->assertSame(['route', 'idempotency_key'], $scopedUniqueColumns);
     }
 
     public function test_same_key_with_different_content_is_rejected_without_creating_a_second_submission(): void
@@ -112,7 +144,12 @@ class SubmissionIdempotencyTest extends TestCase
     public function test_non_uuid_idempotency_key_is_rejected(): void
     {
         $this->postJson('/api/v1/contacts', $this->contactPayload(), ['Idempotency-Key' => 'not-an-uuid'])
-            ->assertBadRequest();
+            ->assertUnprocessable()
+            ->assertJsonStructure(['error']);
+
+        $this->postJson('/api/v1/contacts', $this->contactPayload(), ['Idempotency-Key' => str_repeat('a', 37)])
+            ->assertUnprocessable()
+            ->assertJsonStructure(['error']);
 
         $this->assertDatabaseCount('contacts', 0);
         $this->assertDatabaseCount('submission_idempotency_keys', 0);

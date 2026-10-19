@@ -24,9 +24,11 @@ class RequireSubmissionIdempotencyKey
         }
 
         $key = strtolower($rawKey);
-        if (! Str::isUuid($key)) {
-            return $this->errorResponse('Un en-tête Idempotency-Key UUID est obligatoire.', 400);
+        if (strlen($rawKey) !== 36 || ! Str::isUuid($key)) {
+            return $this->errorResponse('Invalid Idempotency-Key UUID.', 422);
         }
+
+        $route = $request->route()?->uri() ?? $request->path();
 
         try {
             $requestHash = $this->requestHash($request);
@@ -34,11 +36,12 @@ class RequireSubmissionIdempotencyKey
             return $this->errorResponse('La requête ne peut pas être identifiée de façon sûre.', 400);
         }
 
-        return DB::transaction(function () use ($request, $next, $key, $requestHash): Response {
+        return DB::transaction(function () use ($request, $next, $key, $requestHash, $route): Response {
             $claimed = false;
             for ($attempt = 0; $attempt < 3; $attempt++) {
                 $existing = DB::table(self::TABLE)
                     ->where('idempotency_key', $key)
+                    ->where('route', $route)
                     ->lockForUpdate()
                     ->first();
 
@@ -55,6 +58,7 @@ class RequireSubmissionIdempotencyKey
                 $now = now();
                 $claimed = DB::table(self::TABLE)->insertOrIgnore([
                     'idempotency_key' => $key,
+                    'route' => $route,
                     'request_hash' => $requestHash,
                     'response_status' => null,
                     'response_body' => null,
@@ -74,7 +78,7 @@ class RequireSubmissionIdempotencyKey
 
             $response = $next($request);
             if ($response->getStatusCode() < 200 || $response->getStatusCode() >= 300) {
-                DB::table(self::TABLE)->where('idempotency_key', $key)->delete();
+                DB::table(self::TABLE)->where('idempotency_key', $key)->where('route', $route)->delete();
 
                 return $response;
             }
@@ -83,20 +87,21 @@ class RequireSubmissionIdempotencyKey
             try {
                 $decoded = json_decode($body, true, 512, JSON_THROW_ON_ERROR);
             } catch (JsonException) {
-                DB::table(self::TABLE)->where('idempotency_key', $key)->delete();
+                DB::table(self::TABLE)->where('idempotency_key', $key)->where('route', $route)->delete();
 
                 return $this->errorResponse('La réponse de soumission ne peut pas être rejouée.', 500);
             }
 
-            if (! is_array($decoded)) {
-                DB::table(self::TABLE)->where('idempotency_key', $key)->delete();
+            if (! is_array($decoded) || ! is_string($decoded['reference'] ?? null)) {
+                DB::table(self::TABLE)->where('idempotency_key', $key)->where('route', $route)->delete();
 
                 return $this->errorResponse('La réponse de soumission ne peut pas être rejouée.', 500);
             }
 
-            DB::table(self::TABLE)->where('idempotency_key', $key)->update([
+            $replayBody = json_encode(['reference' => $decoded['reference']], JSON_THROW_ON_ERROR);
+            DB::table(self::TABLE)->where('idempotency_key', $key)->where('route', $route)->update([
                 'response_status' => $response->getStatusCode(),
-                'response_body' => $body,
+                'response_body' => $replayBody,
                 'updated_at' => now(),
             ]);
 
