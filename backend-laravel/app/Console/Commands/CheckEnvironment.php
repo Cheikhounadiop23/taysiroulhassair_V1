@@ -1,0 +1,145 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Console\Commands;
+
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
+use Throwable;
+
+final class CheckEnvironment extends Command
+{
+    protected $signature = 'app:check-environment';
+
+    protected $description = 'Vérifie PHP, MySQL, les variables requises, le stockage et les limites de téléversement.';
+
+    /** @var list<string> */
+    private array $failures = [];
+
+    public function handle(): int
+    {
+        $this->checkPhpVersion();
+        $this->checkExtensions();
+        $this->checkRequiredConfiguration();
+        $this->checkDatabase();
+        $this->checkStorage();
+        $this->checkUploadLimits();
+
+        if ($this->failures !== []) {
+            $this->newLine();
+            $this->error('Environnement incomplet : '.count($this->failures).' vérification(s) en échec.');
+
+            return self::FAILURE;
+        }
+
+        $this->newLine();
+        $this->info('Toutes les vérifications bloquantes sont réussies.');
+
+        return self::SUCCESS;
+    }
+
+    private function checkPhpVersion(): void
+    {
+        $version = PHP_VERSION;
+        $valid = version_compare($version, '8.3.0', '>=');
+        $this->report($valid, "PHP {$version} (minimum 8.3)");
+    }
+
+    private function checkExtensions(): void
+    {
+        foreach (['pdo_mysql', 'mbstring', 'openssl', 'fileinfo', 'curl', 'zip', 'gd', 'ctype', 'dom', 'filter', 'hash', 'json', 'pcre', 'session', 'tokenizer', 'xml'] as $extension) {
+            $this->report(extension_loaded($extension), "Extension PHP {$extension}");
+        }
+    }
+
+    private function checkRequiredConfiguration(): void
+    {
+        foreach ([
+            'APP_KEY' => (string) config('app.key'),
+            'DB_DATABASE' => (string) config('database.connections.mysql.database'),
+            'DB_USERNAME' => (string) config('database.connections.mysql.username'),
+            'DB_PASSWORD' => (string) config('database.connections.mysql.password'),
+        ] as $name => $value) {
+            $this->report($value !== '', "Variable {$name} définie");
+        }
+
+        $this->report(config('database.default') === 'mysql', 'DB_CONNECTION=mysql (MySQL est la base locale requise)');
+    }
+
+    private function checkDatabase(): void
+    {
+        try {
+            DB::connection('mysql')->select('select 1');
+            $this->report(true, 'Connexion MySQL');
+        } catch (Throwable $exception) {
+            $this->report(false, 'Connexion MySQL ('.class_basename($exception).')');
+        }
+    }
+
+    private function checkStorage(): void
+    {
+        $directory = storage_path('app/private');
+
+        if (! is_dir($directory) && ! mkdir($directory, 0770, true) && ! is_dir($directory)) {
+            $this->report(false, 'Création du stockage privé');
+
+            return;
+        }
+
+        $probe = $directory.DIRECTORY_SEPARATOR.'.write-check-'.bin2hex(random_bytes(8));
+        $written = @file_put_contents($probe, 'ok');
+        $removed = $written !== false && @unlink($probe);
+        $this->report($removed, 'Écriture dans storage/app/private');
+    }
+
+    private function checkUploadLimits(): void
+    {
+        $maxFileBytes = $this->iniToBytes((string) ini_get('upload_max_filesize'));
+        $postBytes = $this->iniToBytes((string) ini_get('post_max_size'));
+        $maxFiles = (int) ini_get('max_file_uploads');
+        $requiredFiles = (int) config('daara.upload_max_files');
+        $requiredFileBytes = 5 * 1024 * 1024;
+        $requiredPostBytes = (int) config('daara.upload_max_total_mb') * 1024 * 1024;
+
+        $this->report($maxFileBytes >= $requiredFileBytes, 'upload_max_filesize >= 5M (valeur courante : '.ini_get('upload_max_filesize').')');
+        $this->report($postBytes >= $requiredPostBytes, 'post_max_size >= '.config('daara.upload_max_total_mb').'M (valeur courante : '.ini_get('post_max_size').')');
+        $this->report($maxFiles >= $requiredFiles, "max_file_uploads >= {$requiredFiles} (valeur courante : {$maxFiles})");
+        $this->line('<fg=gray>INFO</> memory_limit : '.ini_get('memory_limit'));
+    }
+
+    private function iniToBytes(string $value): int
+    {
+        $value = trim($value);
+
+        if ($value === '-1') {
+            return PHP_INT_MAX;
+        }
+
+        if (! preg_match('/^(\d+(?:\.\d+)?)\s*([KMG]?)$/i', $value, $matches)) {
+            return 0;
+        }
+
+        $bytes = (float) $matches[1];
+        $power = match (strtoupper($matches[2])) {
+            'G' => 3,
+            'M' => 2,
+            'K' => 1,
+            default => 0,
+        };
+
+        return (int) ($bytes * (1024 ** $power));
+    }
+
+    private function report(bool $passed, string $message): void
+    {
+        if ($passed) {
+            $this->components->info($message);
+
+            return;
+        }
+
+        $this->components->error($message);
+        $this->failures[] = $message;
+    }
+}

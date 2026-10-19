@@ -1,0 +1,99 @@
+# Backend Laravel — Daara Taysiroul Hassir
+
+Nouvelle API PHP indépendante de l’ancien backend `backend/`. La cible est Laravel 13, PHP 8.3+, MySQL/MariaDB, JSON sous `/api/v1` et Apache avec `public/` comme racine web. Le préfixe historique `/api` sans version est retiré.
+
+## Prérequis WAMP
+
+- PHP CLI 8.3 ou plus récent, Composer 2, MySQL 8 ou MariaDB.
+- Extensions PHP : `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `curl`, `zip`, `gd`, `ctype`, `dom`, `filter`, `hash`, `json`, `pcre`, `session`, `tokenizer`, `xml`.
+- Node.js uniquement pour le frontend Next.js conservé dans `../frontend`.
+
+Vérifier que le terminal utilise le PHP WAMP attendu :
+
+```powershell
+where.exe php
+php -v
+composer -V
+mysql --version
+node -v
+```
+
+Si `php`/`mysql` ne sont pas trouvés, ajoutez les dossiers WAMP correspondants au `PATH` Windows, ouvrez un nouveau terminal, puis répétez ces vérifications. Les versions détectées dans l’environnement de développement sont consignées dans `../docs/environnement-local.md`.
+
+## Installation MySQL locale
+
+Dans la console MySQL WAMP, créer une base et un compte applicatif dédié. Remplacez le mot de passe de l’exemple par une valeur locale générée et ne la commitez pas :
+
+```sql
+CREATE DATABASE daara CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'daara_app'@'localhost' IDENTIFIED BY 'REMPLACER_PAR_UN_SECRET_LOCAL';
+GRANT ALL PRIVILEGES ON daara.* TO 'daara_app'@'localhost';
+FLUSH PRIVILEGES;
+```
+
+Depuis `backend-laravel/` :
+
+```powershell
+composer install
+Copy-Item .env.example .env
+```
+
+Complétez dans `.env` le mot de passe MySQL dédié, les origines frontend et les paramètres SMTP si les emails sont activés. Générez la clé Laravel et exécutez les migrations :
+
+```powershell
+php artisan key:generate
+php artisan migrate --seed
+php artisan app:check-environment
+```
+
+La commande de création admin sera ajoutée à la phase 2. Aucun compte ni mot de passe par défaut ne doit être semé. Le disque de documents est privé; `storage:link` n’est pas nécessaire.
+
+## Démarrer en local
+
+```powershell
+php artisan serve --host=127.0.0.1 --port=8000
+```
+
+Vérifier `http://127.0.0.1:8000/api/v1/health`. La réponse `200` confirme la connexion MySQL. Une base indisponible doit produire `503` sans exposer le détail SQL.
+
+## VirtualHost Apache WAMP (optionnel)
+
+Activer `mod_rewrite`, autoriser les `.htaccess`, puis ajouter dans le fichier `httpd-vhosts.conf` de WAMP, en ajustant le chemin absolu :
+
+```apache
+<VirtualHost *:80>
+    ServerName daara-api.local
+    DocumentRoot "C:/Users/cheix/Downloads/taysiroulhassair-dev/backend-laravel/public"
+    <Directory "C:/Users/cheix/Downloads/taysiroulhassair-dev/backend-laravel/public">
+        AllowOverride All
+        Require local
+    </Directory>
+</VirtualHost>
+```
+
+Ajouter `127.0.0.1 daara-api.local` dans `C:\Windows\System32\drivers\etc\hosts`, redémarrer Apache, puis définir `APP_URL=http://daara-api.local` et ajouter l’origine frontend dans `ALLOWED_ORIGINS`.
+
+## Tests et qualité
+
+Les tests automatisés utilisent SQLite en mémoire uniquement. MySQL reste la base d’exécution locale et cible. Lancer :
+
+```powershell
+composer qa
+```
+
+Cette commande exécute les tests PHPUnit, Laravel Pint en vérification et Larastan niveau 5.
+
+## Configuration frontend
+
+Le frontend n’a pas encore été modifié dans les phases 1 et 2. Pour les phases d’intégration, définir `NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1` dans `frontend/.env.local`. Les appels existants utilisent déjà le chemin `/api/v1`; aucun appel à l’ancien `/api/` backend n’a été trouvé.
+
+## Déploiement mutualisé Apache / cPanel — guide provisoire
+
+- Configurer le document root du sous-domaine API sur `backend-laravel/public/` et sélectionner PHP 8.3+ avec les extensions requises.
+- Créer une base MySQL et un utilisateur dédiés; ne pas utiliser `root`.
+- Déployer les sources sans `vendor/` ni `.env`, puis lancer `composer install --no-dev --optimize-autoloader` via SSH si disponible.
+- Créer `.env` à partir de `.env.example`, renseigner des secrets propres à la production, puis exécuter `php artisan key:generate` une seule fois et `php artisan migrate --force`.
+- Mettre `APP_ENV=production`, `APP_DEBUG=false`, HTTPS, origines CORS explicites et permissions d’écriture strictes sur `storage/` et `bootstrap/cache/`.
+- Une tâche cron peut lancer `php artisan schedule:run` chaque minute. Sans processus permanent, une tâche cron peut traiter la queue avec `php artisan queue:work --stop-when-empty`; les emails nécessitent la configuration SMTP Brevo.
+
+L’hébergeur réel, les versions PHP/MySQL, l’accès SSH et les possibilités cron/worker restent à confirmer. La conservation proposée de 12 mois pour les pièces jointes attend la validation du responsable des données.
