@@ -174,6 +174,41 @@ class SendSubmissionEmailTest extends TestCase
         }
     }
 
+    public function test_failed_jobs_exception_and_payload_do_not_contain_personal_data(): void
+    {
+        $email = 'EMAIL-PRIVATE-SENTINEL@example.test';
+        $phone = 'PHONE-PRIVATE-SENTINEL';
+        $motivation = 'MOTIVATION-PRIVATE-SENTINEL';
+        $application = Application::factory()->create([
+            'email' => $email,
+            'telephone' => $phone,
+            'payload' => ['motivation' => $motivation],
+        ]);
+        $job = new SendSubmissionEmail('application-admin', $application->id);
+        $job->tries = 1;
+
+        Mail::shouldReceive('send')
+            ->once()
+            ->andThrow(new RuntimeException("SMTP-ERROR-SENTINEL {$email} {$phone} {$motivation}"));
+
+        Queue::connection('database')->push($job);
+        $this->artisan('queue:work', [
+            'connection' => 'database',
+            '--once' => true,
+            '--tries' => 1,
+            '--stop-when-empty' => true,
+        ])->assertExitCode(0);
+
+        $this->assertDatabaseCount('jobs', 0);
+        $failedJob = DB::table('failed_jobs')->sole();
+        $this->assertStringContainsString('Échec de livraison du courriel via SMTP.', $failedJob->exception);
+
+        foreach ([$email, $phone, $motivation, 'SMTP-ERROR-SENTINEL'] as $privateValue) {
+            $this->assertStringNotContainsString($privateValue, $failedJob->exception);
+            $this->assertStringNotContainsString($privateValue, $failedJob->payload);
+        }
+    }
+
     public function test_missing_submission_is_logged_and_not_retried(): void
     {
         Log::shouldReceive('warning')
