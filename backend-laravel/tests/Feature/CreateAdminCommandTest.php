@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
@@ -26,5 +27,20 @@ class CreateAdminCommandTest extends TestCase
         $this->assertTrue($admin->is_admin);
         $this->assertTrue($admin->is_active);
         $this->assertTrue(Hash::check('Example-Secure-Password-123!', $admin->hashed_password));
+    }
+
+    public function test_database_default_does_not_grant_admin_privileges(): void
+    {
+        DB::table('users')->insert([
+            'username' => 'ordinary-user',
+            'email' => 'ordinary@example.test',
+            'hashed_password' => Hash::make('Synthetic-Password-123!'),
+            'is_active' => true,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $this->assertFalse(User::query()->where('email', 'ordinary@example.test')->sole()->is_admin);
+        $this->assertFalse(User::factory()->create()->is_admin);
     }
 }
