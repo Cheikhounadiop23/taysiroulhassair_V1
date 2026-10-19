@@ -14,8 +14,8 @@ class PreRegistrationController extends Controller
     {
         $data = $request->validated();
         $record = $service->createPreRegistration($data);
-        SendSubmissionEmail::dispatch('pre-registration-confirmation', $record->reference, $data)->afterCommit();
-        SendSubmissionEmail::dispatch('pre-registration-admin', $record->reference, $data)->afterCommit();
+        SendSubmissionEmail::dispatch('pre-registration-confirmation', $record->id)->afterCommit();
+        SendSubmissionEmail::dispatch('pre-registration-admin', $record->id)->afterCommit();
 
         return response()->json([
             'id' => $record->id,

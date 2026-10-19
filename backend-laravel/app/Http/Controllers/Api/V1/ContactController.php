@@ -14,7 +14,7 @@ class ContactController extends Controller
     {
         $data = $request->validated();
         $contact = $service->createContact($data);
-        SendSubmissionEmail::dispatch('contact-admin', $contact->reference, $data)->afterCommit();
+        SendSubmissionEmail::dispatch('contact-admin', $contact->id)->afterCommit();
 
         return response()->json([
             'id' => $contact->id,

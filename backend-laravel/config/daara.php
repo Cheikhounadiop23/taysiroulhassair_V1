@@ -5,7 +5,7 @@ return [
     'project_version' => env('PROJECT_VERSION', '1.0.0'),
     'api_prefix' => env('API_V1_STR', '/api/v1'),
     'environment_name' => env('ENVIRONMENT', env('APP_ENV', 'local')),
-    'admin_notification_email' => env('ADMIN_NOTIFICATION_EMAIL') ?: (env('EMAIL_FROM') ?: env('MAIL_FROM_ADDRESS')),
+    'admin_notification_email' => env('ADMIN_NOTIFICATION_EMAIL'),
     'consent_version' => env('CONSENT_VERSION'),
     'upload_max_files' => (int) env('UPLOAD_MAX_FILES', 5),
     'upload_max_total_mb' => (int) env('UPLOAD_MAX_TOTAL_MB', 20),

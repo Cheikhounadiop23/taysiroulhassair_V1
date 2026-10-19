@@ -137,26 +137,50 @@ final class CheckEnvironment extends Command
         $this->line('<fg=gray>INFO</> Proxies de confiance explicitement configurés : '.($proxyConfigured ? 'oui' : 'non; à confirmer selon l’hébergeur'));
 
         $recipient = trim((string) config('daara.admin_notification_email'));
-        $this->line('<fg=gray>INFO</> Destinataire administratif configuré : '.(filter_var($recipient, FILTER_VALIDATE_EMAIL) ? 'oui (adresse masquée)' : 'non'));
+        $recipientConfigured = filter_var($recipient, FILTER_VALIDATE_EMAIL) !== false;
+        if (app()->environment('production')) {
+            $this->report($recipientConfigured, 'Destinataire administratif défini (adresse masquée)');
+        } else {
+            $this->line('<fg=gray>INFO</> Destinataire administratif configuré : '.($recipientConfigured ? 'oui (adresse masquée)' : 'non'));
+        }
 
         if (config('mail.default') !== 'smtp') {
-            $this->line('<fg=gray>INFO</> SMTP non sélectionné; mailer actif : '.(string) config('mail.default'));
+            if (app()->environment('production')) {
+                $this->report(false, 'Mailer SMTP requis en production');
+            } else {
+                $this->line('<fg=gray>INFO</> SMTP non sélectionné; mailer actif : '.(string) config('mail.default'));
+            }
 
             return;
         }
 
-        $smtpValues = [
-            config('mail.mailers.smtp.host'),
-            config('mail.mailers.smtp.username'),
-            config('mail.mailers.smtp.password'),
-        ];
-        $smtpConfigured = collect($smtpValues)->every(fn (mixed $value): bool => is_string($value)
-            && trim($value) !== ''
-            && ! str_starts_with(trim($value), '__'));
+        $smtp = (array) config('mail.mailers.smtp', []);
+        $smtpHost = trim((string) ($smtp['host'] ?? ''));
+        $smtpPort = filter_var($smtp['port'] ?? null, FILTER_VALIDATE_INT);
+        $smtpUsername = trim((string) ($smtp['username'] ?? ''));
+        $smtpPassword = trim((string) ($smtp['password'] ?? ''));
+        $smtpScheme = strtolower(trim((string) ($smtp['scheme'] ?? '')));
+        $smtpUrl = trim((string) ($smtp['url'] ?? ''));
+        $sender = trim((string) config('mail.from.address'));
+        $smtpConfigured = strtolower($smtpHost) === 'smtp-relay.brevo.com'
+            && is_int($smtpPort) && $smtpPort >= 1 && $smtpPort <= 65535
+            && (($smtpPort === 587 && $smtpScheme === 'smtp') || ($smtpPort === 465 && $smtpScheme === 'smtps'))
+            && $smtpUrl === ''
+            && $this->isConfiguredSecret($smtpUsername)
+            && $this->isConfiguredSecret($smtpPassword)
+            && filter_var($sender, FILTER_VALIDATE_EMAIL) !== false;
         $this->report(
             $smtpConfigured,
-            $smtpConfigured ? 'Paramètres SMTP présents (valeurs masquées)' : 'Paramètres SMTP manquants ou incomplets (valeurs masquées)',
+            $smtpConfigured ? 'Paramètres SMTP valides (valeurs masquées)' : 'Paramètres SMTP manquants ou invalides (valeurs masquées)',
         );
+    }
+
+    private function isConfiguredSecret(string $value): bool
+    {
+        return $value !== ''
+            && strtolower($value) !== 'null'
+            && ! str_starts_with($value, '__')
+            && ! str_ends_with($value, '__');
     }
 
     private function iniToBytes(string $value): int

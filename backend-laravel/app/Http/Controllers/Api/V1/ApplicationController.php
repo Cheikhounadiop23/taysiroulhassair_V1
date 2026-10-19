@@ -25,9 +25,8 @@ class ApplicationController extends Controller
 
         $data = $request->validated();
         $application = $service->createApplicationWithFiles($data, $uploads);
-        $fileCount = $application->files()->count();
-        SendSubmissionEmail::dispatch('application-confirmation', $application->reference, $data)->afterCommit();
-        SendSubmissionEmail::dispatch('application-admin', $application->reference, $data + ['file_count' => $fileCount])->afterCommit();
+        SendSubmissionEmail::dispatch('application-confirmation', $application->id)->afterCommit();
+        SendSubmissionEmail::dispatch('application-admin', $application->id)->afterCommit();
 
         return response()->json([
             'id' => $application->id,

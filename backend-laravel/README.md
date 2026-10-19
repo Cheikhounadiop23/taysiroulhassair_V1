@@ -119,7 +119,7 @@ Définir `NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1` dans `frontend/.env.
 * * * * * cd /home/COMPTE/api && /usr/local/bin/php artisan schedule:run >> /dev/null 2>&1
 ```
 
-- La purge des documents expirés est planifiée quotidiennement par Laravel. Sans processus permanent, une autre tâche cron peut traiter la queue avec `php artisan queue:work --stop-when-empty`. Les emails nécessitent les identifiants SMTP Brevo; sans identifiants, les notifications sont ignorées avec un journal sans donnée personnelle.
+- La purge des documents expirés est planifiée quotidiennement par Laravel. Sans processus permanent, une autre tâche cron peut traiter la queue avec `php artisan queue:work --stop-when-empty`. Les courriels utilisent Brevo SMTP; des paramètres absents ou invalides font échouer le job, qui est tenté trois fois avec des délais de 60 puis 300 secondes. L’échec final est conservé dans `failed_jobs` et journalisé avec la référence et la classe d’exception, sans donnée personnelle.
 
 L’hébergeur réel, les versions PHP/MySQL, l’accès SSH et les possibilités cron/worker restent à confirmer. La conservation proposée de 12 mois pour les pièces jointes attend la validation du responsable des données.
 
@@ -129,5 +129,7 @@ L’hébergeur réel, les versions PHP/MySQL, l’accès SSH et les possibilité
 - En production, fournir uniquement les origines frontend HTTPS dans `ALLOWED_ORIGINS`. Le contrôle échoue si une origine locale est présente. Il n’affiche pas les valeurs configurées.
 - Si Apache/cPanel ou un CDN relaie les requêtes, confirmer avec l’hébergeur les proxys et en-têtes transmis avant de configurer une confiance proxy Laravel. Le contrôle indique seulement si une liste `trustedproxy.proxies` est explicitement présente.
 - Vérifier que `storage/app/private` et `bootstrap/cache` sont accessibles en écriture par PHP, sans publier le disque privé ni créer de lien public vers les documents.
-- Pour les courriels de production, renseigner `MAIL_HOST`, `MAIL_USERNAME` et `MAIL_PASSWORD` pour le relais SMTP choisi. `app:check-environment` vérifie seulement leur présence (sans afficher les valeurs, tester l’authentification ou envoyer de message). Confirmer séparément le destinataire administratif retenu; le contrôle n’en affiche que l’état de présence.
+- Pour les courriels de production, renseigner `MAIL_HOST`, `MAIL_PORT`, `MAIL_SCHEME`, `MAIL_USERNAME`, `MAIL_PASSWORD` et `MAIL_FROM_ADDRESS` pour Brevo, puis définir obligatoirement `ADMIN_NOTIFICATION_EMAIL`. `app:check-environment` valide la présence et le format des paramètres sans afficher leurs valeurs, tester l’authentification SMTP ni envoyer de message.
 - Si la file d’attente n’est pas synchrone, configurer le worker correspondant et surveiller ses échecs; la tâche cron Laravel doit aussi exécuter `schedule:run` chaque minute afin de lancer la purge planifiée.
+
+Les jobs de courriel ne sérialisent que le type de notification et l’identifiant de la soumission; le worker recharge les champs nécessaires au moment de l’envoi. Leur format sérialisé est incompatible avec les anciens jobs. Avant le déploiement de cette version, arrêter les workers et vider intégralement `jobs` et `failed_jobs` dans la base ciblée, puis déployer le code et redémarrer les workers. La procédure détaillée est dans [docs/environnement-local.md](docs/environnement-local.md).
