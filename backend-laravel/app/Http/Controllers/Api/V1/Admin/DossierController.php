@@ -1,0 +1,200 @@
+<?php
+
+namespace App\Http\Controllers\Api\V1\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Http\Resources\Admin\SubmissionDetailResource;
+use App\Http\Resources\Admin\SubmissionSummaryResource;
+use App\Models\Application;
+use App\Models\ClubJoin;
+use App\Models\Contact;
+use App\Models\PreRegistration;
+use Illuminate\Database\Query\Builder;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
+use LogicException;
+
+class DossierController extends Controller
+{
+    private const TYPES = ['application', 'contact', 'pre_registration', 'club_join'];
+
+    public function index(Request $request): JsonResponse
+    {
+        $parameters = $request->validate([
+            'limit' => ['sometimes', 'integer', 'min:1'],
+            'offset' => ['sometimes', 'integer', 'min:0'],
+            'type' => ['sometimes', 'string', Rule::in(self::TYPES)],
+        ]);
+        $limit = min(
+            (int) ($parameters['limit'] ?? 50),
+            (int) config('daara.admin_submissions_page_size_max', 100),
+        );
+        $offset = (int) ($parameters['offset'] ?? 0);
+        $types = isset($parameters['type']) ? [$parameters['type']] : self::TYPES;
+        $queries = array_map(fn (string $type): Builder => $this->summaryQuery($type), $types);
+        $union = $queries[0];
+
+        foreach (array_slice($queries, 1) as $query) {
+            $union->unionAll($query);
+        }
+
+        $items = DB::query()
+            ->fromSub($union, 'submissions')
+            ->orderByDesc('created_at')
+            ->orderBy('reference')
+            ->limit($limit)
+            ->offset($offset)
+            ->get()
+            ->map(fn (object $item): array => SubmissionSummaryResource::make((array) $item)->resolve($request))
+            ->all();
+
+        return response()->json([
+            'ok' => true,
+            'count' => count($items),
+            'limit' => $limit,
+            'offset' => $offset,
+            'items' => $items,
+        ]);
+    }
+
+    public function show(string $reference, Request $request): JsonResponse
+    {
+        $item = $this->applicationDetail($reference)
+            ?? $this->contactDetail($reference)
+            ?? $this->preRegistrationDetail($reference)
+            ?? $this->clubJoinDetail($reference);
+
+        abort_if($item === null, 404);
+
+        return response()->json([
+            'ok' => true,
+            'item' => SubmissionDetailResource::make($item)->resolve($request),
+        ]);
+    }
+
+    private function summaryQuery(string $type): Builder
+    {
+        $typeLiteral = "'{$type}' as type";
+
+        return match ($type) {
+            'application' => DB::table('applications')->select('reference', DB::raw($typeLiteral), 'created_at', 'status', DB::raw('parcours as title')),
+            'contact' => DB::table('contacts')->select('reference', DB::raw($typeLiteral), 'created_at', DB::raw('null as status'), DB::raw('objet as title')),
+            'pre_registration' => DB::table('pre_registrations')->select('reference', DB::raw($typeLiteral), 'created_at', DB::raw('null as status'), DB::raw('programme as title')),
+            'club_join' => DB::table('club_joins')->select('reference', DB::raw($typeLiteral), 'created_at', DB::raw('null as status'), DB::raw('club as title')),
+            default => throw new LogicException('Type de dossier non pris en charge.'),
+        };
+    }
+
+    /** @return array<string, mixed>|null */
+    private function applicationDetail(string $reference): ?array
+    {
+        $application = Application::query()->with('files')->where('reference', $reference)->first();
+
+        if (! $application) {
+            return null;
+        }
+
+        $rawPayload = $application->getRawOriginal('payload');
+        $payload = is_string($rawPayload) ? json_decode($rawPayload, true, 512, JSON_THROW_ON_ERROR) : [];
+        $payload = is_array($payload) ? $payload : [];
+
+        return [
+            'reference' => $application->reference,
+            'type' => 'application',
+            'createdAt' => $application->created_at,
+            'status' => $application->getRawOriginal('status'),
+            'parcours' => $application->parcours,
+            'prenom' => $application->prenom,
+            'nom' => $application->nom,
+            'email' => $application->email,
+            'telephone' => $application->telephone,
+            'rgpdChecked' => $application->rgpd_checked,
+            'adminNote' => $application->admin_note,
+            'motivation' => $payload['motivation'] ?? null,
+            'dateNaissance' => $payload['dateNaissance'] ?? null,
+            'genre' => $payload['genre'] ?? null,
+            'nationalite' => $payload['nationalite'] ?? null,
+            'paysResidence' => $payload['paysResidence'] ?? null,
+            'telephoneParent' => $payload['telephoneParent'] ?? null,
+            'campus' => $payload['campus'] ?? null,
+            'diplome' => $payload['diplome'] ?? null,
+            'anneeDiplome' => $payload['anneeDiplome'] ?? null,
+            'programmesSelectionnes' => $payload['programmesSelectionnes'] ?? [],
+            'niveauxSelectionnes' => $payload['niveauxSelectionnes'] ?? [],
+            'sources' => $payload['sources'] ?? [],
+            'files' => $application->files->map(fn ($file): array => [
+                'id' => $file->id,
+                'docKey' => $file->doc_key,
+                'originalName' => $file->original_name,
+                'mimeType' => $file->mime_type,
+                'size' => $file->size,
+            ])->all(),
+        ];
+    }
+
+    /** @return array<string, mixed>|null */
+    private function contactDetail(string $reference): ?array
+    {
+        $contact = Contact::query()->where('reference', $reference)->first();
+
+        return $contact ? [
+            'reference' => $contact->reference,
+            'type' => 'contact',
+            'createdAt' => $contact->created_at,
+            'prenom' => $contact->prenom,
+            'nom' => $contact->nom,
+            'email' => $contact->email,
+            'telephone' => $contact->telephone,
+            'objet' => $contact->objet,
+            'message' => $contact->message,
+            'consent' => $contact->consent,
+        ] : null;
+    }
+
+    /** @return array<string, mixed>|null */
+    private function preRegistrationDetail(string $reference): ?array
+    {
+        $registration = PreRegistration::query()->where('reference', $reference)->first();
+
+        return $registration ? [
+            'reference' => $registration->reference,
+            'type' => 'pre_registration',
+            'createdAt' => $registration->created_at,
+            'sourcePage' => $registration->source_page,
+            'fullName' => $registration->full_name,
+            'prenom' => $registration->prenom,
+            'nom' => $registration->nom,
+            'email' => $registration->email,
+            'telephone' => $registration->telephone,
+            'programme' => $registration->programme,
+            'campus' => $registration->campus,
+            'internat' => $registration->internat,
+            'niveauEtudes' => $registration->niveau_etudes,
+            'consent' => $registration->consent,
+        ] : null;
+    }
+
+    /** @return array<string, mixed>|null */
+    private function clubJoinDetail(string $reference): ?array
+    {
+        $clubJoin = ClubJoin::query()->where('reference', $reference)->first();
+
+        return $clubJoin ? [
+            'reference' => $clubJoin->reference,
+            'type' => 'club_join',
+            'createdAt' => $clubJoin->created_at,
+            'club' => $clubJoin->club,
+            'prenom' => $clubJoin->prenom,
+            'nom' => $clubJoin->nom,
+            'email' => $clubJoin->email,
+            'whatsapp' => $clubJoin->whatsapp,
+            'anneeEtudes' => $clubJoin->annee_etudes,
+            'campus' => $clubJoin->campus,
+            'motivations' => $clubJoin->motivations,
+            'competences' => $clubJoin->competences,
+            'consent' => $clubJoin->consent,
+        ] : null;
+    }
+}

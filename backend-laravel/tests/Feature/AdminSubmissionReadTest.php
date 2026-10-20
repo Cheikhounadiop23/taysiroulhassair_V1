@@ -1,0 +1,130 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Application;
+use App\Models\ClubJoin;
+use App\Models\Contact;
+use App\Models\PreRegistration;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Tests\TestCase;
+
+class AdminSubmissionReadTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_submissions_are_unauthenticated_without_a_token_and_non_admins_are_forbidden(): void
+    {
+        $this->getJson('/api/v1/admin/dossiers')->assertUnauthorized();
+
+        $member = User::factory()->create();
+        $token = $member->createToken('test')->plainTextToken;
+
+        $this->withToken($token)->getJson('/api/v1/admin/dossiers')->assertForbidden();
+    }
+
+    public function test_list_is_paged_capped_filtered_and_contains_only_summary_fields(): void
+    {
+        $this->adminToken();
+        config()->set('daara.admin_submissions_page_size_max', 2);
+        Contact::factory()->count(2)->create();
+        Application::factory()->create(['reference' => 'APP-SUMMARY-1']);
+        PreRegistration::factory()->create();
+        ClubJoin::factory()->create();
+
+        $response = $this->withToken($this->token)->getJson('/api/v1/admin/dossiers?limit=20&offset=0');
+
+        $response->assertOk()
+            ->assertJsonPath('ok', true)
+            ->assertJsonPath('limit', 2)
+            ->assertJsonPath('offset', 0)
+            ->assertJsonPath('count', 2)
+            ->assertJsonStructure(['ok', 'count', 'limit', 'offset', 'items' => [['reference', 'type', 'createdAt', 'status', 'title']]])
+            ->assertJsonMissingPath('items.0.email')
+            ->assertJsonMissingPath('items.0.prenom');
+
+        $filtered = $this->withToken($this->token)->getJson('/api/v1/admin/dossiers?type=contact&limit=10');
+        $filtered->assertOk()->assertJsonPath('count', 2);
+        foreach ($filtered->json('items') as $item) {
+            $this->assertSame('contact', $item['type']);
+        }
+    }
+
+    public function test_detail_has_explicit_fields_and_never_exposes_storage_paths_or_raw_payload(): void
+    {
+        $this->adminToken();
+        $application = Application::factory()->create([
+            'reference' => 'APP-DETAIL-1',
+            'payload' => ['motivation' => 'Synthetic motivation', 'unapproved_field' => 'must not be returned'],
+        ]);
+        $application->files()->create([
+            'doc_key' => 'identity',
+            'storage_path' => 'applications/APP-DETAIL-1/private-file.pdf',
+            'original_name' => 'identity.pdf',
+            'mime_type' => 'application/pdf',
+            'size' => 123,
+            'sha256' => str_repeat('a', 64),
+        ]);
+
+        $response = $this->withToken($this->token)->getJson('/api/v1/admin/dossiers/APP-DETAIL-1');
+
+        $response->assertOk()
+            ->assertJsonPath('ok', true)
+            ->assertJsonPath('item.reference', 'APP-DETAIL-1')
+            ->assertJsonPath('item.type', 'application')
+            ->assertJsonPath('item.motivation', 'Synthetic motivation')
+            ->assertJsonPath('item.files.0.originalName', 'identity.pdf')
+            ->assertJsonPath('item.files.0.mimeType', 'application/pdf')
+            ->assertJsonPath('item.files.0.size', 123)
+            ->assertJsonMissingPath('item.files.0.storage_path')
+            ->assertJsonMissingPath('item.files.0.sha256')
+            ->assertJsonMissingPath('item.payload')
+            ->assertJsonMissingPath('item.unapproved_field');
+    }
+
+    public function test_detail_returns_a_generic_404_for_an_unknown_reference(): void
+    {
+        $this->adminToken();
+
+        $response = $this->withToken($this->token)->getJson('/api/v1/admin/dossiers/APP-DOES-NOT-EXIST');
+
+        $response->assertNotFound()->assertJsonPath('error', 'Ressource introuvable.');
+        $this->assertStringNotContainsString('APP-DOES-NOT-EXIST', $response->getContent());
+    }
+
+    public function test_list_uses_a_single_union_query_for_all_submission_types(): void
+    {
+        $this->adminToken();
+        Application::factory()->count(2)->create();
+        Contact::factory()->count(2)->create();
+        PreRegistration::factory()->create();
+        ClubJoin::factory()->create();
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+
+        $this->withToken($this->token)->getJson('/api/v1/admin/dossiers')->assertOk();
+
+        $submissionQueries = collect(DB::getQueryLog())->filter(function (array $query): bool {
+            return preg_match('/\b(applications|contacts|pre_registrations|club_joins)\b/i', $query['query']) === 1;
+        });
+        $this->assertCount(1, $submissionQueries);
+        DB::disableQueryLog();
+    }
+
+    public function test_unknown_submission_type_is_rejected(): void
+    {
+        $this->adminToken();
+
+        $this->withToken($this->token)->getJson('/api/v1/admin/dossiers?type=people')->assertUnprocessable();
+    }
+
+    private string $token = '';
+
+    private function adminToken(): void
+    {
+        $user = User::factory()->create(['is_admin' => true]);
+        $this->token = $user->createToken('test')->plainTextToken;
+    }
+}
