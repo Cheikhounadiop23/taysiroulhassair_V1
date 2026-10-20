@@ -14,6 +14,7 @@ class UserFactory extends Factory
         $email = fake()->unique()->safeEmail();
 
         return [
+            'name' => fake()->name(),
             'username' => fake()->unique()->userName(),
             'email' => $email,
             'hashed_password' => Hash::make('Synthetic-Test-Password-123!'),

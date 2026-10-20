@@ -16,6 +16,7 @@ class CreateAdminCommandTest extends TestCase
     {
         $this->artisan('app:create-admin')
             ->expectsQuestion('Adresse e-mail administrateur', 'ADMIN@example.test')
+            ->expectsQuestion('Nom complet administrateur', 'Synthetic Admin')
             ->expectsQuestion('Mot de passe administrateur (12 caractères minimum)', 'Example-Secure-Password-123!')
             ->expectsQuestion('Confirmer le mot de passe', 'Example-Secure-Password-123!')
             ->expectsConfirmation('Accorder le téléchargement des pièces jointes ?', 'no')
@@ -23,6 +24,7 @@ class CreateAdminCommandTest extends TestCase
             ->assertExitCode(0);
 
         $admin = User::query()->sole();
+        $this->assertSame('Synthetic Admin', $admin->name);
         $this->assertSame('admin@example.test', $admin->email);
         $this->assertSame('admin', $admin->username);
         $this->assertTrue($admin->is_admin);
@@ -35,6 +37,7 @@ class CreateAdminCommandTest extends TestCase
     {
         $this->artisan('app:create-admin')
             ->expectsQuestion('Adresse e-mail administrateur', 'DOWNLOAD@example.test')
+            ->expectsQuestion('Nom complet administrateur', 'Synthetic Download Admin')
             ->expectsQuestion('Mot de passe administrateur (12 caractères minimum)', 'Example-Secure-Password-123!')
             ->expectsQuestion('Confirmer le mot de passe', 'Example-Secure-Password-123!')
             ->expectsConfirmation('Accorder le téléchargement des pièces jointes ?', 'yes')

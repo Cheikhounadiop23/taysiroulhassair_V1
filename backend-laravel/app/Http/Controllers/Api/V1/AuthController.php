@@ -59,6 +59,7 @@ class AuthController extends Controller
 
         return response()->json([
             'id' => $user->id,
+            'nom' => $user->name,
             'username' => $user->username,
             'email' => $user->email,
             'is_admin' => $user->is_admin,

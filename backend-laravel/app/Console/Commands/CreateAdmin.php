@@ -27,6 +27,16 @@ class CreateAdmin extends Command
         } while ($validator->fails());
 
         do {
+            $name = trim((string) $this->ask('Nom complet administrateur'));
+            $validator = Validator::make(['name' => $name], [
+                'name' => ['required', 'string', 'max:191'],
+            ]);
+            if ($validator->fails()) {
+                $this->error('Le nom est obligatoire et ne doit pas dépasser 191 caractères.');
+            }
+        } while ($validator->fails());
+
+        do {
             $password = (string) $this->secret('Mot de passe administrateur (12 caractères minimum)');
             $confirmation = (string) $this->secret('Confirmer le mot de passe');
             if (mb_strlen($password) < 12 || ! hash_equals($password, $confirmation)) {
@@ -44,6 +54,7 @@ class CreateAdmin extends Command
         $canDownloadDocuments = $this->confirm('Accorder le téléchargement des pièces jointes ?', false);
 
         User::query()->create([
+            'name' => $name,
             'username' => $username,
             'email' => $email,
             'hashed_password' => Hash::make($password),

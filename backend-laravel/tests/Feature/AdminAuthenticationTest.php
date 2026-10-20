@@ -95,6 +95,7 @@ class AdminAuthenticationTest extends TestCase
 
         $this->withToken($token)->getJson('/api/v1/auth/me')->assertOk()->assertExactJson([
             'id' => $user->id,
+            'nom' => $user->name,
             'username' => $user->username,
             'email' => $user->email,
             'is_admin' => true,
@@ -108,9 +109,15 @@ class AdminAuthenticationTest extends TestCase
 
         $this->login('no-such-user', 'Password-that-must-not-be-logged')->assertUnauthorized();
 
+        Log::shouldNotHaveReceived('debug');
         Log::shouldNotHaveReceived('info');
+        Log::shouldNotHaveReceived('notice');
         Log::shouldNotHaveReceived('warning');
         Log::shouldNotHaveReceived('error');
+        Log::shouldNotHaveReceived('critical');
+        Log::shouldNotHaveReceived('alert');
+        Log::shouldNotHaveReceived('emergency');
+        Log::shouldNotHaveReceived('log');
     }
 
     public function test_cors_preflight_allows_the_authorization_header(): void
