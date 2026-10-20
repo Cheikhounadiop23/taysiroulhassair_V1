@@ -62,6 +62,23 @@ class AdminDocumentDownloadTest extends TestCase
         $this->assertStringNotContainsString('person@example.test.pdf', AdminAuditLog::query()->sole()->toJson());
     }
 
+    public function test_download_exposes_content_disposition_to_cross_origin_frontends(): void
+    {
+        Storage::fake('private');
+        $content = 'synthetic PDF test file';
+        $path = 'applications/APP-CORS-DOWNLOAD/document.pdf';
+        Storage::disk('private')->put($path, $content);
+        $file = $this->createFile($path, 'synthetic.pdf', $content);
+        $admin = User::factory()->create(['is_admin' => true, 'can_download_documents' => true]);
+
+        $this->withHeaders(['Origin' => 'http://localhost:3000'])
+            ->withToken($admin->createToken('test')->plainTextToken)
+            ->get($this->downloadUrl($file))
+            ->assertOk()
+            ->assertHeader('Access-Control-Allow-Origin', 'http://localhost:3000')
+            ->assertHeader('Access-Control-Expose-Headers', 'Content-Disposition');
+    }
+
     public function test_download_rejects_a_storage_path_that_traverses_outside_the_private_disk(): void
     {
         Storage::fake('private');
