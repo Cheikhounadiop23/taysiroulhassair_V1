@@ -1,14 +1,21 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Reveal from '@/components/Reveal';
+import { getAdminApiErrorMessage, login } from '@/lib/adminApi';
+import { getAdminToken, setAdminToken } from '@/lib/adminSession';
 
 export default function AdminLogin() {
-  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+
+  useEffect(() => {
+    getAdminToken();
+  }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -16,27 +23,15 @@ export default function AdminLogin() {
     setError('');
 
     try {
-      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/v1';
-      const res = await fetch(`${API_URL}/auth/login`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-        body: new URLSearchParams({
-          username: email,
-          password: password,
-        }),
-      });
-      
-      if (res.ok) {
-        const data = await res.json();
-        localStorage.setItem('taysir_session', data.access_token);
-        router.push('/admin/dashboard');
-      } else {
-        setError('Identifiants incorrects');
+      const response = await login(username, password);
+      if (!setAdminToken(response.access_token)) {
+        setError('La session ne peut pas être enregistrée dans ce navigateur.');
+        return;
       }
-    } catch (err) {
-      setError('Erreur de connexion au serveur');
+
+      router.push('/admin/dashboard');
+    } catch (requestError) {
+      setError(getAdminApiErrorMessage(requestError));
     } finally {
       setIsLoading(false);
     }
@@ -125,7 +120,7 @@ export default function AdminLogin() {
 
           <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             <div>
-              <label style={{ 
+              <label htmlFor="admin-username" style={{
                 display: 'block', 
                 fontSize: '0.85rem', 
                 color: 'rgba(255, 255, 255, 0.7)', 
@@ -134,13 +129,15 @@ export default function AdminLogin() {
                 letterSpacing: '0.05em',
                 fontWeight: 600
               }}>
-                Adresse Email
+                Identifiant ou adresse e-mail
               </label>
               <input 
-                type="email" 
+                id="admin-username"
+                type="text"
                 required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                autoComplete="username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
                 style={{
                   width: '100%',
                   background: 'rgba(0, 0, 0, 0.3)',
@@ -159,7 +156,7 @@ export default function AdminLogin() {
             </div>
             
             <div>
-              <label style={{ 
+              <label htmlFor="admin-password" style={{
                 display: 'block', 
                 fontSize: '0.85rem', 
                 color: 'rgba(255, 255, 255, 0.7)', 
@@ -171,6 +168,7 @@ export default function AdminLogin() {
                 Mot de passe
               </label>
               <input 
+                id="admin-password"
                 type="password" 
                 required
                 value={password}
@@ -209,7 +207,7 @@ export default function AdminLogin() {
           </form>
 
           <div style={{ marginTop: '2.5rem', textAlign: 'center' }}>
-            <a href="/" style={{ 
+            <Link href="/" style={{
               color: 'rgba(255, 255, 255, 0.4)', 
               fontSize: '0.9rem', 
               textDecoration: 'none',
@@ -219,7 +217,7 @@ export default function AdminLogin() {
             onMouseOut={(e) => e.currentTarget.style.color = 'rgba(255, 255, 255, 0.4)'}
             >
               ← Retour au site public
-            </a>
+            </Link>
           </div>
         </div>
       </Reveal>
