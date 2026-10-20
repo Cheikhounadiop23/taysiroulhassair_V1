@@ -1,0 +1,69 @@
+# API d’administration Laravel
+
+L’API d’administration Laravel est disponible sous `/api/v1`. FastAPI reste actif et n’est pas basculé par cette phase. Les routes d’administration nécessitent un jeton valide, un compte actif et `is_admin=true`.
+
+## Authentification et profil
+
+| Méthode et route | Réponse |
+|---|---|
+| `POST /api/v1/auth/login` | Accepte `username` et `password` en formulaire. Renvoie `access_token` et `token_type: bearer`. |
+| `GET /api/v1/auth/me` | Renvoie `id`, `nom`, `username`, `email`, `is_admin` et `can_download_documents`. |
+| `POST /api/v1/auth/logout` | Révoque le jeton courant et renvoie `{"ok": true}`. |
+
+`nom` est le nom complet saisi à la création de l’administrateur. Les comptes déjà présents sont initialisés depuis leur `username` par la migration additive de nom ; le propriétaire peut corriger ce nom dans sa base. `username` reste exposé pour ne pas casser le contrat de connexion existant.
+
+Les échecs de connexion pour identifiant inconnu, mot de passe erroné, compte inactif ou non-administrateur ont la même réponse `401`. Le login est limité à cinq tentatives par minute et par IP, ainsi qu’à cinq par minute et par identifiant. Les prévols CORS autorisent `Authorization`. Les jetons expirent après huit heures par défaut ; la durée est pilotée par `access_token_lifetime_hours` dans `config/daara.php`.
+
+## Lecture des dossiers
+
+| Méthode et route | Contrat |
+|---|---|
+| `GET /api/v1/admin/dossiers?limit=50&offset=0&type=application` | Renvoie `ok`, `count`, `limit`, `offset` et une page d’éléments. |
+| `GET /api/v1/admin/dossiers/{reference}` | Renvoie `ok` et `item` avec les champs explicitement autorisés du dossier. |
+| `GET /api/v1/admin/dossiers/{reference}/files/{fileId}` | Télécharge une pièce jointe, si les deux permissions requises sont présentes. |
+
+Les types acceptés par le filtre sont `application`, `contact`, `pre_registration` et `club_join`. `limit` est au minimum 1 et plafonné par `admin_submissions_page_size_max` dans `config/daara.php` (100 par défaut). `offset` est un entier positif ou nul. La liste est triée par date décroissante, puis par référence ; elle ne propose aucune recherche libre sur les données personnelles. `count` représente le nombre d’éléments de la page renvoyée.
+
+Les éléments de liste contiennent uniquement la référence, le type, la date, le statut éventuel et un intitulé tronqué. Le détail utilise une liste blanche de champs ; les pièces jointes incluent leur identifiant, clé documentaire, nom d’origine, type MIME et taille, mais jamais leur chemin de stockage ou leur empreinte SHA-256.
+
+Une requête sans jeton reçoit `401`, un compte non administrateur `403` et une référence inconnue une réponse générique `404`. Les réponses d’erreur ne révèlent pas le chemin de stockage.
+
+## Permissions et création des comptes
+
+- `is_admin=true` et `is_active=true` autorisent la lecture des dossiers.
+- Le téléchargement exige en plus `can_download_documents=true`.
+- `can_download_documents` vaut `false` par défaut. La commande interactive `php artisan app:create-admin` demande le nom complet et propose explicitement d’accorder cette permission ; répondre non la laisse désactivée.
+- Il n’existe pas de création de comptes administrateurs par API. Les changements de statut, notes internes, exports et suppressions ne sont pas inclus dans ce périmètre.
+
+Les téléchargements utilisent le chemin stocké en base et le disque privé local. Le serveur vérifie le SHA-256 enregistré avant de transmettre le flux. Le nom d’origine est assaini, le MIME provient des métadonnées enregistrées et `X-Content-Type-Options: nosniff` est envoyé. Un fichier manquant, un chemin hors du stockage privé ou une empreinte différente reçoit une erreur générique sans chemin local.
+
+## Journal d’audit
+
+La table `admin_audit_logs` conserve l’identifiant de l’administrateur, l’action, le type et l’identifiant de la ressource, l’adresse IP et la date. Les consultations réussies de détail, téléchargements, refus de téléchargement par permission et erreurs de fichier sont journalisés. Aucun nom, e-mail, contenu de dossier, nom de pièce jointe ou chemin n’est ajouté à ces événements.
+
+Il n’y a pas de purge automatique des journaux d’audit. La durée de conservation reste en attente d’une décision du responsable des données.
+
+## Déploiement des migrations
+
+Les migrations de `personal_access_tokens`, `users.can_download_documents`, `users.name` et `admin_audit_logs` sont additives et réversibles. **Le propriétaire du déploiement** doit examiner et appliquer les migrations sur les bases de développement ou de production via la procédure de déploiement approuvée, par exemple `php artisan migrate --force` après sauvegarde. Aucun agent ne doit exécuter ces migrations hors de la base de test dédiée.
+
+## Risques connus
+
+- Le frontend peut conserver le jeton dans `localStorage` ; un script exécuté dans son origine pourrait alors le lire. Évaluer un stockage adapté au modèle de menace avant la mise en production.
+- Les fichiers téléchargeables ne sont pas analysés par un antivirus faute de service de scan configuré.
+- Le journal d’audit n’a pas de purge ; sa rétention doit être décidée et documentée avant toute purge.
+
+## Écarts avec le contrat FastAPI
+
+FastAPI demeure actif. Dans l’implémentation consultée, sa liste d’administration porte sur les candidatures et renvoie davantage de champs personnels ; Laravel agrège quatre types (`application`, `contact`, `pre_registration`, `club_join`) avec une liste minimale, un filtre par type, une limite maximale et des ressources explicites. Le détail Laravel expose aussi une liste blanche et des métadonnées de pièces, sans chemin ni payload brut.
+
+Le contrat FastAPI ne fournit pas `logout` ni `me`. Son login prend l’e-mail comme valeur du champ de formulaire `username`, renvoie un JWT et traite différemment certains refus, notamment le compte inactif ; Laravel utilise le nom d’utilisateur, des jetons opaques Sanctum expirant après huit heures par défaut et un refus générique `401`. Le frontend doit traiter le jeton Laravel comme opaque.
+
+FastAPI expose aussi des opérations de changement de statut et de suppression qui ne sont volontairement pas portées dans cette phase. Le filtre `type`, le téléchargement contrôlé par `can_download_documents` et le journal d’audit sont des fonctionnalités Laravel supplémentaires. Aucune bascule du trafic ni modification FastAPI n’est incluse.
+
+## Adaptations frontend à prévoir (non réalisées)
+
+- Le formulaire d’administration actuel demande une adresse e-mail et l’envoie comme `username`. Laravel authentifie par nom d’utilisateur ; adapter le libellé et la valeur envoyée.
+- Envoyer le jeton dans `Authorization` pour `/auth/me`, les routes des dossiers et les téléchargements. Gérer l’expiration et les réponses `401`, `403` et `429`.
+- Le tableau de bord actuel ne consomme pas encore les routes de dossiers et son bouton de déconnexion ne supprime que le jeton local. Ajouter l’appel à `POST /auth/logout`, puis consommer les réponses liste/détail et le flux de téléchargement.
+- Ne pas considérer la présence du jeton dans `localStorage` comme une preuve d’autorisation ; le serveur reste l’autorité et l’exposition XSS de ce stockage demeure un risque connu.

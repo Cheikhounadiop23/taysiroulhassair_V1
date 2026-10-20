@@ -81,18 +81,17 @@ Ajouter `127.0.0.1 daara-api.local` dans `C:\Windows\System32\drivers\etc\hosts`
 
 ## Tests et qualité
 
-Par défaut, PHPUnit utilise SQLite en mémoire. Pour exécuter aussi les tests contre la base dédiée `daara_test`, depuis PowerShell :
+Les tests Laravel sont verrouillés sur la base dédiée `daara_test_phase6` configurée dans `.env.testing`. Le garde de test refuse toute surcharge de connexion différente. Ne remplacez pas ces paramètres par ceux d’une base de développement ou de production. Depuis PowerShell, exécuter :
 
 ```powershell
 composer qa
-$env:DB_CONNECTION = 'mysql'
-$env:DB_DATABASE = 'daara_test'
-composer qa
-$env:DB_DATABASE = 'daara'
-$env:DB_CONNECTION = 'mysql'
 ```
 
 Cette commande exécute les tests PHPUnit, Laravel Pint en vérification et Larastan niveau 5.
+
+## Administration API Laravel
+
+Le contrat complet, les permissions, les codes de réponse, les différences avec FastAPI et les consignes de déploiement des migrations sont décrits dans [la documentation de l’API d’administration](docs/api-administration.md). Les fonctions d’administration restent indépendantes de l’API FastAPI active.
 
 ## Endpoints publics
 
