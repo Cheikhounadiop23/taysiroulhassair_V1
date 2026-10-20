@@ -33,6 +33,21 @@ class AdminAuthenticationTest extends TestCase
         ]);
     }
 
+    public function test_admin_can_login_with_a_case_insensitive_email_address(): void
+    {
+        $user = User::factory()->create([
+            'username' => 'email-login',
+            'email' => 'admin.login@example.test',
+            'is_admin' => true,
+        ]);
+
+        $this->login('  ADMIN.LOGIN@EXAMPLE.TEST  ', 'Synthetic-Test-Password-123!')
+            ->assertOk()
+            ->assertJsonStructure(['access_token', 'token_type']);
+
+        $this->assertSame(1, $user->tokens()->count());
+    }
+
     public function test_login_returns_the_same_generic_refusal_for_invalid_non_admin_and_inactive_accounts(): void
     {
         User::factory()->create(['username' => 'member-login', 'is_admin' => false]);
@@ -60,6 +75,27 @@ class AdminAuthenticationTest extends TestCase
             $this->login('same-identifier', 'wrong', '198.51.100.'.(20 + $attempt))->assertUnauthorized();
         }
         $this->login('same-identifier', 'wrong', '198.51.100.29')->assertTooManyRequests();
+    }
+
+    public function test_login_rate_limit_is_shared_by_normalized_email_and_username_aliases(): void
+    {
+        User::factory()->create([
+            'username' => 'shared-login',
+            'email' => 'shared.login@example.test',
+            'is_admin' => true,
+        ]);
+
+        foreach ([
+            ' SHARED.LOGIN@EXAMPLE.TEST ',
+            'shared-login',
+            'Shared.Login@Example.Test',
+            ' shared-login ',
+            'SHARED.LOGIN@EXAMPLE.TEST',
+        ] as $index => $identifier) {
+            $this->login($identifier, 'incorrect', '198.51.100.'.(30 + $index))->assertUnauthorized();
+        }
+
+        $this->login('shared-login', 'incorrect', '198.51.100.40')->assertTooManyRequests();
     }
 
     public function test_expired_token_is_rejected_after_eight_hours(): void
@@ -107,7 +143,7 @@ class AdminAuthenticationTest extends TestCase
     {
         Log::spy();
 
-        $this->login('no-such-user', 'Password-that-must-not-be-logged')->assertUnauthorized();
+        $this->login('Secret.Identifier@example.test', 'Password-that-must-not-be-logged')->assertUnauthorized();
 
         Log::shouldNotHaveReceived('debug');
         Log::shouldNotHaveReceived('info');
@@ -122,16 +158,23 @@ class AdminAuthenticationTest extends TestCase
 
     public function test_cors_preflight_allows_the_authorization_header(): void
     {
-        $origin = config('cors.allowed_origins.0');
-        $response = $this->call('OPTIONS', '/api/v1/auth/login', [], [], [], [
-            'HTTP_ORIGIN' => $origin,
-            'HTTP_ACCESS_CONTROL_REQUEST_METHOD' => 'POST',
-            'HTTP_ACCESS_CONTROL_REQUEST_HEADERS' => 'authorization,content-type',
-        ]);
+        $origin = 'http://localhost:3000';
+        $this->assertContains($origin, config('cors.allowed_origins'));
 
-        $response->assertNoContent();
-        $response->assertHeader('Access-Control-Allow-Origin', $origin);
-        $this->assertStringContainsString('authorization', strtolower((string) $response->headers->get('Access-Control-Allow-Headers')));
+        foreach ([
+            ['/api/v1/auth/login', 'POST'],
+            ['/api/v1/admin/dossiers', 'GET'],
+        ] as [$path, $method]) {
+            $response = $this->call('OPTIONS', $path, [], [], [], [
+                'HTTP_ORIGIN' => $origin,
+                'HTTP_ACCESS_CONTROL_REQUEST_METHOD' => $method,
+                'HTTP_ACCESS_CONTROL_REQUEST_HEADERS' => 'authorization,content-type',
+            ]);
+
+            $response->assertNoContent();
+            $response->assertHeader('Access-Control-Allow-Origin', $origin);
+            $this->assertStringContainsString('authorization', strtolower((string) $response->headers->get('Access-Control-Allow-Headers')));
+        }
     }
 
     private function login(string $username, string $password, string $ip = '203.0.113.50')

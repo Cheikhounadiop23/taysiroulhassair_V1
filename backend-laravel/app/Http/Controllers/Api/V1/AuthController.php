@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\LoginIdentifier;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -14,11 +15,13 @@ class AuthController extends Controller
     public function login(Request $request): JsonResponse
     {
         $credentials = $request->validate([
-            'username' => ['required', 'string', 'max:80'],
+            'username' => ['required', 'string', 'max:191'],
             'password' => ['required', 'string'],
         ]);
 
-        $user = User::query()->where('username', $credentials['username'])->first();
+        $identifier = LoginIdentifier::normalize($credentials['username']);
+        $user = User::query()->whereRaw('LOWER(username) = ?', [$identifier])->first();
+        $user ??= User::query()->whereRaw('LOWER(email) = ?', [$identifier])->first();
 
         if (! $user || ! Hash::check($credentials['password'], $user->getAuthPassword()) || ! $user->is_active || ! $user->is_admin) {
             return response()->json([

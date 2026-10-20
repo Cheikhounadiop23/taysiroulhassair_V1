@@ -8,7 +8,7 @@ return [
     'allowed_origins' => array_values(array_filter(array_map('trim', explode(',', $configuredOrigins)))),
     'allowed_origins_patterns' => [],
     'allowed_headers' => ['Accept', 'Authorization', 'Content-Type', 'Idempotency-Key', 'X-Requested-With'],
-    'exposed_headers' => [],
+    'exposed_headers' => ['Content-Disposition'],
     'max_age' => 600,
     'supports_credentials' => false,
 ];

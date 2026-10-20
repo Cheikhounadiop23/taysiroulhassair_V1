@@ -42,10 +42,13 @@ class AdminDocumentDownloadTest extends TestCase
         $file = $this->createFile($path, 'person@example.test.pdf', $content);
         $admin = User::factory()->create(['is_admin' => true, 'can_download_documents' => true]);
 
-        $response = $this->withToken($admin->createToken('test')->plainTextToken)
+        $response = $this->withHeaders(['Origin' => 'http://localhost:3000'])
+            ->withToken($admin->createToken('test')->plainTextToken)
             ->get($this->downloadUrl($file));
 
         $response->assertOk()->assertStreamedContent($content);
+        $response->assertHeader('Access-Control-Allow-Origin', 'http://localhost:3000');
+        $response->assertHeader('Access-Control-Expose-Headers', 'Content-Disposition');
         $this->assertStringStartsWith('attachment;', (string) $response->headers->get('Content-Disposition'));
         $this->assertStringContainsString('person_example.test.pdf', (string) $response->headers->get('Content-Disposition'));
         $response->assertHeader('Content-Type', 'application/pdf');
