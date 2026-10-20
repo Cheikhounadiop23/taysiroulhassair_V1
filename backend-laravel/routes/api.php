@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\ApplicationController;
+use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\ClubJoinController;
 use App\Http\Controllers\Api\V1\ContactController;
 use App\Http\Controllers\Api\V1\PreRegistrationController;
@@ -28,6 +29,15 @@ Route::prefix('v1')->group(function (): void {
             ], 503);
         }
     })->name('api.v1.health');
+
+    Route::post('/auth/login', [AuthController::class, 'login'])
+        ->middleware('throttle:auth-login')
+        ->name('api.v1.auth.login');
+
+    Route::middleware('auth:sanctum')->prefix('auth')->group(function (): void {
+        Route::post('/logout', [AuthController::class, 'logout'])->name('api.v1.auth.logout');
+        Route::get('/me', [AuthController::class, 'me'])->name('api.v1.auth.me');
+    });
 
     Route::middleware(RequireSubmissionIdempotencyKey::class)->group(function (): void {
         Route::post('/contacts', [ContactController::class, 'store'])->middleware('throttle:3,1')->name('api.v1.contacts.store');

@@ -6,13 +6,16 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
+    use HasApiTokens;
+
     /** @use HasFactory<UserFactory> */
     use HasFactory;
 
-    protected $fillable = ['username', 'email', 'hashed_password', 'is_active', 'is_admin'];
+    protected $fillable = ['username', 'email', 'hashed_password', 'is_active', 'is_admin', 'can_download_documents'];
 
     protected $hidden = ['hashed_password'];
 
@@ -21,6 +24,7 @@ class User extends Authenticatable
         return [
             'is_active' => 'boolean',
             'is_admin' => 'boolean',
+            'can_download_documents' => 'boolean',
             'hashed_password' => 'hashed',
         ];
     }

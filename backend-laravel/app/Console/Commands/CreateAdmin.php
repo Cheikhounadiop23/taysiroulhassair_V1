@@ -41,12 +41,15 @@ class CreateAdmin extends Command
             $username = mb_substr($baseUsername, 0, 80 - mb_strlen($suffix)).$suffix;
         }
 
+        $canDownloadDocuments = $this->confirm('Accorder le téléchargement des pièces jointes ?', false);
+
         User::query()->create([
             'username' => $username,
             'email' => $email,
             'hashed_password' => Hash::make($password),
             'is_active' => true,
             'is_admin' => true,
+            'can_download_documents' => $canDownloadDocuments,
         ]);
 
         $this->info('Compte administrateur créé.');

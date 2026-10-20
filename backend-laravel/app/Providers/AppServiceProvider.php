@@ -4,7 +4,11 @@ namespace App\Providers;
 
 use App\Services\Documents\DocumentStorage;
 use App\Services\Documents\LocalPrivateDocumentStorage;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -21,6 +25,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        RateLimiter::for('auth-login', function (Request $request): array {
+            $identifier = Str::lower(trim((string) $request->input('username', '')));
+
+            return [
+                Limit::perMinute(5)->by('auth-login:ip:'.$request->ip()),
+                Limit::perMinute(5)->by('auth-login:identifier:'.hash('sha256', $identifier)),
+            ];
+        });
     }
 }

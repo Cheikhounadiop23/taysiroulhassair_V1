@@ -19,6 +19,7 @@ class UserFactory extends Factory
             'hashed_password' => Hash::make('Synthetic-Test-Password-123!'),
             'is_active' => true,
             'is_admin' => false,
+            'can_download_documents' => false,
         ];
     }
 }

@@ -1,0 +1,68 @@
+<?php
+
+namespace App\Http\Controllers\Api\V1;
+
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Laravel\Sanctum\PersonalAccessToken;
+
+class AuthController extends Controller
+{
+    public function login(Request $request): JsonResponse
+    {
+        $credentials = $request->validate([
+            'username' => ['required', 'string', 'max:80'],
+            'password' => ['required', 'string'],
+        ]);
+
+        $user = User::query()->where('username', $credentials['username'])->first();
+
+        if (! $user || ! Hash::check($credentials['password'], $user->getAuthPassword()) || ! $user->is_active || ! $user->is_admin) {
+            return response()->json([
+                'success' => false,
+                'error' => 'Authentification requise.',
+                'details' => (object) [],
+            ], 401);
+        }
+
+        $token = $user->createToken(
+            'admin-api',
+            ['*'],
+            now()->addHours((int) config('daara.access_token_lifetime_hours', 8)),
+        )->plainTextToken;
+
+        return response()->json([
+            'access_token' => $token,
+            'token_type' => 'bearer',
+        ]);
+    }
+
+    public function logout(Request $request): JsonResponse
+    {
+        $token = $request->user()?->currentAccessToken();
+
+        if ($token instanceof PersonalAccessToken) {
+            $token->delete();
+        }
+
+        return response()->json(['ok' => true]);
+    }
+
+    public function me(Request $request): JsonResponse
+    {
+        $user = $request->user();
+
+        abort_unless($user && $user->is_active, 401);
+
+        return response()->json([
+            'id' => $user->id,
+            'username' => $user->username,
+            'email' => $user->email,
+            'is_admin' => $user->is_admin,
+            'can_download_documents' => $user->can_download_documents,
+        ]);
+    }
+}

@@ -18,6 +18,7 @@ class CreateAdminCommandTest extends TestCase
             ->expectsQuestion('Adresse e-mail administrateur', 'ADMIN@example.test')
             ->expectsQuestion('Mot de passe administrateur (12 caractères minimum)', 'Example-Secure-Password-123!')
             ->expectsQuestion('Confirmer le mot de passe', 'Example-Secure-Password-123!')
+            ->expectsConfirmation('Accorder le téléchargement des pièces jointes ?', 'no')
             ->expectsOutput('Compte administrateur créé.')
             ->assertExitCode(0);
 
@@ -26,7 +27,20 @@ class CreateAdminCommandTest extends TestCase
         $this->assertSame('admin', $admin->username);
         $this->assertTrue($admin->is_admin);
         $this->assertTrue($admin->is_active);
+        $this->assertFalse($admin->can_download_documents);
         $this->assertTrue(Hash::check('Example-Secure-Password-123!', $admin->hashed_password));
+    }
+
+    public function test_command_can_explicitly_grant_document_download_permission(): void
+    {
+        $this->artisan('app:create-admin')
+            ->expectsQuestion('Adresse e-mail administrateur', 'DOWNLOAD@example.test')
+            ->expectsQuestion('Mot de passe administrateur (12 caractères minimum)', 'Example-Secure-Password-123!')
+            ->expectsQuestion('Confirmer le mot de passe', 'Example-Secure-Password-123!')
+            ->expectsConfirmation('Accorder le téléchargement des pièces jointes ?', 'yes')
+            ->assertExitCode(0);
+
+        $this->assertTrue(User::query()->where('email', 'download@example.test')->sole()->can_download_documents);
     }
 
     public function test_database_default_does_not_grant_admin_privileges(): void
