@@ -4,6 +4,7 @@ namespace App\Services\Documents;
 
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use League\Flysystem\UnableToReadFile;
 use RuntimeException;
 
 class LocalPrivateDocumentStorage implements DocumentStorage
@@ -35,5 +36,40 @@ class LocalPrivateDocumentStorage implements DocumentStorage
     public function exists(string $path): bool
     {
         return Storage::disk('private')->exists($path);
+    }
+
+    /** @return resource|false */
+    public function readStream(string $path): mixed
+    {
+        if (
+            $path === ''
+            || str_starts_with($path, '/')
+            || str_contains($path, '\\')
+            || preg_match('/(?:^|\/)\.{1,2}(?:\/|$)|[\x00-\x1F\x7F]/', $path) === 1
+        ) {
+            return false;
+        }
+
+        $disk = Storage::disk('private');
+        $root = realpath($disk->path(''));
+        $resolvedPath = realpath($disk->path($path));
+
+        if ($root === false || $resolvedPath === false || ! is_file($resolvedPath) || ! is_readable($resolvedPath)) {
+            return false;
+        }
+
+        $rootPrefix = rtrim($root, DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR;
+        $comparisonRoot = DIRECTORY_SEPARATOR === '\\' ? strtolower($rootPrefix) : $rootPrefix;
+        $comparisonPath = DIRECTORY_SEPARATOR === '\\' ? strtolower($resolvedPath) : $resolvedPath;
+
+        if (! str_starts_with($comparisonPath, $comparisonRoot)) {
+            return false;
+        }
+
+        try {
+            return $disk->readStream($path);
+        } catch (UnableToReadFile) {
+            return false;
+        }
     }
 }

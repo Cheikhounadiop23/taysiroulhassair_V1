@@ -5,10 +5,12 @@ namespace App\Http\Controllers\Api\V1\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Admin\SubmissionDetailResource;
 use App\Http\Resources\Admin\SubmissionSummaryResource;
+use App\Models\AdminAuditLog;
 use App\Models\Application;
 use App\Models\ClubJoin;
 use App\Models\Contact;
 use App\Models\PreRegistration;
+use App\Models\User;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -67,6 +69,17 @@ class DossierController extends Controller
             ?? $this->clubJoinDetail($reference);
 
         abort_if($item === null, 404);
+
+        $admin = $request->user();
+        abort_unless($admin instanceof User, 401);
+        AdminAuditLog::query()->create([
+            'admin_id' => $admin->getKey(),
+            'action' => 'view_detail',
+            'resource_type' => $item['type'],
+            'resource_id' => $reference,
+            'ip_address' => $request->ip(),
+            'created_at' => now(),
+        ]);
 
         return response()->json([
             'ok' => true,

@@ -11,4 +11,7 @@ interface DocumentStorage
     public function delete(string $path): bool;
 
     public function exists(string $path): bool;
+
+    /** @return resource|false */
+    public function readStream(string $path): mixed;
 }

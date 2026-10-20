@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Admin\DocumentDownloadController;
 use App\Http\Controllers\Api\V1\Admin\DossierController;
 use App\Http\Controllers\Api\V1\ApplicationController;
 use App\Http\Controllers\Api\V1\AuthController;
@@ -45,6 +46,7 @@ Route::prefix('v1')->group(function (): void {
         ->middleware(['auth:sanctum', EnsureActiveAdministrator::class])
         ->group(function (): void {
             Route::get('/', [DossierController::class, 'index'])->name('api.v1.admin.dossiers.index');
+            Route::get('/{reference}/files/{fileId}', [DocumentDownloadController::class, 'download'])->whereNumber('fileId')->name('api.v1.admin.dossiers.files.download');
             Route::get('/{reference}', [DossierController::class, 'show'])->name('api.v1.admin.dossiers.show');
         });
 
