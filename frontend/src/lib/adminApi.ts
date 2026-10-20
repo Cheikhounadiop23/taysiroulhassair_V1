@@ -168,27 +168,34 @@ export async function getDossier(reference: string): Promise<{ ok: true; item: D
   return response.json() as Promise<{ ok: true; item: DossierDetail }>;
 }
 
-function safeFilename(contentDisposition: string | null): string {
+function sanitizeFilename(filename: string): string {
+  const sanitized = filename
+    .split(/[\\/]/).pop()
+    ?.replace(/[\u0000-\u001f\u007f<>:"|?*]/g, '')
+    .trim()
+    .replace(/[. ]+$/, '');
+
+  return sanitized && sanitized !== '.' && sanitized !== '..' ? sanitized : 'document';
+}
+
+function safeFilename(contentDisposition: string | null, fallbackFilename: string): string {
+  const fallback = sanitizeFilename(fallbackFilename);
   if (!contentDisposition) {
-    return 'document';
+    return fallback;
   }
 
   const extended = contentDisposition.match(/filename\*\s*=\s*UTF-8''([^;]+)/i)?.[1];
   const ordinary = contentDisposition.match(/filename\s*=\s*"?([^";]+)"?/i)?.[1];
-  let filename = extended ?? ordinary ?? 'document';
-
+  let filename = extended ?? ordinary;
   if (extended) {
     try {
-      filename = decodeURIComponent(filename);
+      filename = decodeURIComponent(extended);
     } catch {
-      filename = 'document';
+      return fallback;
     }
   }
 
-  filename = filename.split(/[\\/]/).pop() ?? '';
-  filename = filename.replace(/[\u0000-\u001f\u007f<>:"|?*]/g, '').trim().replace(/[. ]+$/, '');
-
-  return filename && filename !== '.' && filename !== '..' ? filename : 'document';
+  return filename ? sanitizeFilename(filename) : fallback;
 }
 
 export async function downloadDocument(reference: string, fileId: number): Promise<void> {
@@ -198,13 +205,17 @@ export async function downloadDocument(reference: string, fileId: number): Promi
   const blob = await response.blob();
   const objectUrl = URL.createObjectURL(blob);
   const link = document.createElement('a');
-  link.href = objectUrl;
-  link.download = safeFilename(response.headers.get('Content-Disposition'));
-  link.hidden = true;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+
+  try {
+    link.href = objectUrl;
+    link.download = safeFilename(response.headers.get('Content-Disposition'), `document-${fileId}`);
+    link.hidden = true;
+    document.body.appendChild(link);
+    link.click();
+  } finally {
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+  }
 }
 
 export function getAdminApiErrorMessage(error: unknown): string {
