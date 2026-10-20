@@ -43,9 +43,15 @@ La table `admin_audit_logs` conserve l’identifiant de l’administrateur, l’
 
 Il n’y a pas de purge automatique des journaux d’audit. La durée de conservation reste en attente d’une décision du responsable des données.
 
+## Unicité des notifications
+
+La table `submission_notification_intents` enregistre une intention par type de dossier, identifiant de dossier et type de notification. Sa contrainte unique empêche de mettre en file plusieurs notifications identiques. Les jobs verrouillent l’intention pendant l’envoi, ignorent une notification déjà envoyée et enregistrent les états `pending`, `failed` et `sent`. Si le dossier a été supprimé avant le traitement, le job ne recrée pas l’intention et n’envoie pas le courriel.
+
+Une réponse positive du transport SMTP est suivie de l’écriture de l’état `sent`. SMTP ne garantit pas une livraison « exactement une fois » : un arrêt du processus après l’acceptation du message par le serveur SMTP mais avant la validation de l’écriture `sent` peut conduire à un nouvel envoi lors d’une reprise. Les intentions devront être supprimées avec leur dossier lors de la mise en œuvre de la purge ; la durée de conservation des dossiers n’étant pas encore décidée, cette purge n’est pas incluse ici.
+
 ## Déploiement des migrations
 
-Les migrations de `personal_access_tokens`, `users.can_download_documents`, `users.name` et `admin_audit_logs` sont additives et réversibles. **Le propriétaire du déploiement** doit examiner et appliquer les migrations sur les bases de développement ou de production via la procédure de déploiement approuvée, par exemple `php artisan migrate --force` après sauvegarde. Aucun agent ne doit exécuter ces migrations hors de la base de test dédiée.
+Les migrations de `personal_access_tokens`, `users.can_download_documents`, `users.name`, `admin_audit_logs` et `submission_notification_intents` sont additives et réversibles. **Le propriétaire du déploiement** doit examiner et appliquer les migrations sur les bases de développement ou de production via la procédure de déploiement approuvée, par exemple `php artisan migrate --force` après sauvegarde. Aucun agent ne doit exécuter ces migrations hors de la base de test dédiée.
 
 ## Risques connus
 

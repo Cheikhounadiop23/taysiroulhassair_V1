@@ -12,6 +12,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Mail\Message;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use RuntimeException;
@@ -33,8 +34,73 @@ class SendSubmissionEmail implements ShouldQueue
 
     public function handle(): void
     {
-        $submission = $this->findSubmission();
-        if ($submission === null) {
+        $missingSubmission = false;
+        $failure = null;
+
+        DB::transaction(function () use (&$missingSubmission, &$failure): void {
+            $submission = $this->findSubmission(lockForUpdate: true);
+            if ($submission === null) {
+                $missingSubmission = true;
+
+                return;
+            }
+
+            $dossierType = $this->dossierType($submission);
+            DB::table('submission_notification_intents')->insertOrIgnore([
+                'dossier_type' => $dossierType,
+                'dossier_id' => $this->submissionId,
+                'notification_type' => $this->kind,
+                'state' => 'pending',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            $intent = DB::table('submission_notification_intents')
+                ->where('dossier_type', $dossierType)
+                ->where('dossier_id', $this->submissionId)
+                ->where('notification_type', $this->kind)
+                ->lockForUpdate()
+                ->first();
+
+            if ($intent === null || $intent->state === 'sent') {
+                return;
+            }
+
+            $details = $this->messageDetails($submission);
+
+            try {
+                $this->assertMailConfiguration($details['recipient'], $details['administrator']);
+            } catch (Throwable $exception) {
+                $this->markNotificationFailed($dossierType);
+                $failure = $exception;
+
+                return;
+            }
+
+            try {
+                Mail::send($details['view'], $details['data'], function (Message $message) use ($details): void {
+                    $message->to($details['recipient'], $details['recipient_name'])
+                        ->subject($details['subject']);
+                });
+            } catch (Throwable) {
+                $this->markNotificationFailed($dossierType);
+                $failure = new RuntimeException('Échec de livraison du courriel via SMTP.');
+
+                return;
+            }
+
+            DB::table('submission_notification_intents')
+                ->where('dossier_type', $dossierType)
+                ->where('dossier_id', $this->submissionId)
+                ->where('notification_type', $this->kind)
+                ->update([
+                    'state' => 'sent',
+                    'sent_at' => now(),
+                    'updated_at' => now(),
+                ]);
+        }, attempts: 3);
+
+        if ($missingSubmission) {
             Log::warning('email.submission_missing', [
                 'kind' => $this->kind,
                 'submission_id' => $this->submissionId,
@@ -44,16 +110,8 @@ class SendSubmissionEmail implements ShouldQueue
             return;
         }
 
-        $details = $this->messageDetails($submission);
-        $this->assertMailConfiguration($details['recipient'], $details['administrator']);
-
-        try {
-            Mail::send($details['view'], $details['data'], function (Message $message) use ($details): void {
-                $message->to($details['recipient'], $details['recipient_name'])
-                    ->subject($details['subject']);
-            });
-        } catch (Throwable) {
-            throw new RuntimeException('Échec de livraison du courriel via SMTP.');
+        if ($failure !== null) {
+            throw $failure;
         }
     }
 
@@ -77,14 +135,42 @@ class SendSubmissionEmail implements ShouldQueue
         Log::error('email.delivery_failed', $context);
     }
 
-    private function findSubmission(): ?Model
+    private function findSubmission(bool $lockForUpdate = false): ?Model
     {
-        return match ($this->kind) {
-            'contact-admin' => Contact::query()->find($this->submissionId),
-            'pre-registration-admin', 'pre-registration-confirmation' => PreRegistration::query()->find($this->submissionId),
-            'application-admin', 'application-confirmation' => Application::query()->find($this->submissionId),
+        $query = match ($this->kind) {
+            'contact-admin' => Contact::query(),
+            'pre-registration-admin', 'pre-registration-confirmation' => PreRegistration::query(),
+            'application-admin', 'application-confirmation' => Application::query(),
             default => throw new RuntimeException('Type de notification inconnu.'),
         };
+
+        if ($lockForUpdate) {
+            $query->lockForUpdate();
+        }
+
+        return $query->find($this->submissionId);
+    }
+
+    private function dossierType(Model $submission): string
+    {
+        return match (true) {
+            $submission instanceof Contact => 'contact',
+            $submission instanceof PreRegistration => 'pre_registration',
+            $submission instanceof Application => 'application',
+            default => throw new RuntimeException('Type de notification inconnu.'),
+        };
+    }
+
+    private function markNotificationFailed(string $dossierType): void
+    {
+        DB::table('submission_notification_intents')
+            ->where('dossier_type', $dossierType)
+            ->where('dossier_id', $this->submissionId)
+            ->where('notification_type', $this->kind)
+            ->update([
+                'state' => 'failed',
+                'updated_at' => now(),
+            ]);
     }
 
     /**

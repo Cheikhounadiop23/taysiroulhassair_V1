@@ -4,17 +4,20 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ContactStoreRequest;
-use App\Jobs\SendSubmissionEmail;
+use App\Services\SubmissionNotificationDispatcher;
 use App\Services\SubmissionService;
 use Illuminate\Http\JsonResponse;
 
 class ContactController extends Controller
 {
-    public function store(ContactStoreRequest $request, SubmissionService $service): JsonResponse
-    {
+    public function store(
+        ContactStoreRequest $request,
+        SubmissionService $service,
+        SubmissionNotificationDispatcher $notifications,
+    ): JsonResponse {
         $data = $request->validated();
         $contact = $service->createContact($data);
-        SendSubmissionEmail::dispatch('contact-admin', $contact->id)->afterCommit();
+        $notifications->dispatch('contact-admin', $contact);
 
         return response()->json([
             'id' => $contact->id,

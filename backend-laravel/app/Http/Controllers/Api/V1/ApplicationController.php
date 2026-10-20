@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ApplicationStoreRequest;
-use App\Jobs\SendSubmissionEmail;
+use App\Services\SubmissionNotificationDispatcher;
 use App\Services\SubmissionService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\UploadedFile;
@@ -12,8 +12,11 @@ use Illuminate\Support\Arr;
 
 class ApplicationController extends Controller
 {
-    public function store(ApplicationStoreRequest $request, SubmissionService $service): JsonResponse
-    {
+    public function store(
+        ApplicationStoreRequest $request,
+        SubmissionService $service,
+        SubmissionNotificationDispatcher $notifications,
+    ): JsonResponse {
         $uploads = [];
         foreach ($request->allFiles() as $field => $fieldFiles) {
             foreach (Arr::flatten([$fieldFiles]) as $file) {
@@ -25,8 +28,8 @@ class ApplicationController extends Controller
 
         $data = $request->validated();
         $application = $service->createApplicationWithFiles($data, $uploads);
-        SendSubmissionEmail::dispatch('application-confirmation', $application->id)->afterCommit();
-        SendSubmissionEmail::dispatch('application-admin', $application->id)->afterCommit();
+        $notifications->dispatch('application-confirmation', $application);
+        $notifications->dispatch('application-admin', $application);
 
         return response()->json([
             'id' => $application->id,
