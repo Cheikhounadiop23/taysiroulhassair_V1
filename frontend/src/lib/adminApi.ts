@@ -3,6 +3,14 @@ import { clearAdminSession, getAdminToken } from '@/lib/adminSession';
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, '');
 
 export type DossierType = 'application' | 'contact' | 'pre_registration' | 'club_join';
+export type ApplicationStatus = 'new' | 'reviewing' | 'pending_documents' | 'accepted' | 'rejected';
+
+export interface ApplicationStatusHistoryEntry {
+  fromStatus: ApplicationStatus | null;
+  toStatus: ApplicationStatus;
+  note: string | null;
+  createdAt: string;
+}
 
 export interface AdminProfile {
   id: number;
@@ -11,6 +19,7 @@ export interface AdminProfile {
   email: string;
   is_admin: boolean;
   can_download_documents: boolean;
+  can_update_submission_status: boolean;
 }
 
 export interface DossierSummary {
@@ -33,6 +42,8 @@ export interface DossierDetail extends Record<string, unknown> {
   reference: string;
   type: DossierType;
   createdAt: string;
+  status?: ApplicationStatus | null;
+  statusHistory?: ApplicationStatusHistoryEntry[];
   files?: DossierFile[];
 }
 
@@ -170,6 +181,20 @@ export async function listDossiers(
 export async function getDossier(reference: string): Promise<{ ok: true; item: DossierDetail }> {
   const response = await request(`/admin/dossiers/${encodeURIComponent(reference)}`);
   return response.json() as Promise<{ ok: true; item: DossierDetail }>;
+}
+
+export async function updateStatus(
+  reference: string,
+  status: ApplicationStatus,
+  note: string,
+): Promise<{ ok: true; item: { reference: string; status: ApplicationStatus; statusHistory: ApplicationStatusHistoryEntry[] } }> {
+  const response = await request(`/admin/dossiers/${encodeURIComponent(reference)}/status`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(note ? { status, note } : { status }),
+  });
+
+  return response.json();
 }
 
 function sanitizeFilename(filename: string): string {
