@@ -7,7 +7,7 @@ L’API Laravel est le backend actif sous `/api/v1`. FastAPI a été retiré de 
 | Méthode et route | Réponse |
 |---|---|
 | `POST /api/v1/auth/login` | Accepte `username` et `password` en formulaire. Renvoie `access_token` et `token_type: bearer`. |
-| `GET /api/v1/auth/me` | Renvoie `id`, `nom`, `username`, `email`, `is_admin` et `can_download_documents`. |
+| `GET /api/v1/auth/me` | Renvoie `id`, `nom`, `username`, `email`, `is_admin`, `can_download_documents` et `can_update_submission_status`. |
 | `POST /api/v1/auth/logout` | Révoque le jeton courant et renvoie `{"ok": true}`. |
 
 `nom` est le nom complet saisi à la création de l’administrateur. Les comptes déjà présents sont initialisés depuis leur `username` par la migration additive de nom ; le propriétaire peut corriger ce nom dans sa base. `username` reste exposé pour ne pas casser le contrat de connexion existant.
@@ -21,10 +21,14 @@ Les échecs de connexion pour identifiant inconnu, mot de passe erroné, compte 
 | `GET /api/v1/admin/dossiers?limit=50&offset=0&type=application` | Renvoie `ok`, `count`, `limit`, `offset` et une page d’éléments. |
 | `GET /api/v1/admin/dossiers/{reference}` | Renvoie `ok` et `item` avec les champs explicitement autorisés du dossier. |
 | `GET /api/v1/admin/dossiers/{reference}/files/{fileId}` | Télécharge une pièce jointe, si les deux permissions requises sont présentes. |
+| `POST /api/v1/admin/dossiers/{reference}/status` | Modifie le statut d’une candidature si `can_update_submission_status=true`. |
+
+Le corps de la mise à jour contient `status` (obligatoire : `new`, `reviewing`, `pending_documents`, `accepted` ou `rejected`) et `note` (facultative, texte nullable plafonné par `admin_status_note_max_length`, 2 000 caractères par défaut). Le point d’entrée existe aussi sous l’alias `/api`. Une référence inconnue renvoie `404` ; une référence existante d’un autre type de dossier renvoie `422`. Répéter le statut actuel est accepté comme no-op : aucun doublon d’historique n’est créé, mais l’action autorisée reste auditée.
 
 Les types acceptés par le filtre sont `application`, `contact`, `pre_registration` et `club_join`. `limit` est au minimum 1 et plafonné par `admin_submissions_page_size_max` dans `config/daara.php` (100 par défaut). `offset` est un entier positif ou nul. La liste est triée par date décroissante, puis par référence ; elle ne propose aucune recherche libre sur les données personnelles. `count` représente le nombre d’éléments de la page renvoyée.
 
 Les éléments de liste contiennent uniquement la référence, le type, la date, le statut éventuel et un intitulé tronqué. Le détail utilise une liste blanche de champs ; les pièces jointes incluent leur identifiant, clé documentaire, nom d’origine, type MIME et taille, mais jamais leur chemin de stockage ou leur empreinte SHA-256.
+Le détail d’une candidature inclut `statusHistory` avec les statuts précédent et courant, la date et la note éventuelle ; aucune identité d’administrateur n’est exposée dans cette liste.
 
 Une requête sans jeton reçoit `401`, un compte non administrateur `403` et une référence inconnue une réponse générique `404`. Les réponses d’erreur ne révèlent pas le chemin de stockage.
 
@@ -32,14 +36,15 @@ Une requête sans jeton reçoit `401`, un compte non administrateur `403` et une
 
 - `is_admin=true` et `is_active=true` autorisent la lecture des dossiers.
 - Le téléchargement exige en plus `can_download_documents=true`.
-- `can_download_documents` vaut `false` par défaut. La commande interactive `php artisan app:create-admin` demande le nom complet et propose explicitement d’accorder cette permission ; répondre non la laisse désactivée.
-- Il n’existe pas de création de comptes administrateurs par API. Les changements de statut, notes internes, exports et suppressions ne sont pas inclus dans ce périmètre.
+- La mise à jour de statut exige en plus `can_update_submission_status=true`, indépendamment du téléchargement. Les refus de cette permission répondent `403` et sont audités sans note ni donnée personnelle.
+- Les deux permissions valent `false` par défaut. La commande interactive `php artisan app:create-admin` propose séparément d’accorder chacune d’elles ; répondre non les laisse désactivées.
+- Il n’existe pas de création de comptes administrateurs par API. Les notes de statut sont conservées dans l’historique et ne remplacent pas `admin_note`. La suppression de dossier n’est pas disponible.
 
 Les téléchargements utilisent le chemin stocké en base et le disque privé local. Le serveur vérifie le SHA-256 enregistré avant de transmettre le flux. Le nom d’origine est assaini, le MIME provient des métadonnées enregistrées et `X-Content-Type-Options: nosniff` est envoyé. Un fichier manquant, un chemin hors du stockage privé ou une empreinte différente reçoit une erreur générique sans chemin local.
 
 ## Journal d’audit
 
-La table `admin_audit_logs` conserve l’identifiant de l’administrateur, l’action, le type et l’identifiant de la ressource, l’adresse IP et la date. Les consultations réussies de détail, téléchargements, refus de téléchargement par permission et erreurs de fichier sont journalisés. Aucun nom, e-mail, contenu de dossier, nom de pièce jointe ou chemin n’est ajouté à ces événements.
+La table `admin_audit_logs` conserve l’identifiant de l’administrateur, l’action, le type et l’identifiant de la ressource, l’adresse IP et la date. Les consultations réussies de détail, téléchargements, refus de téléchargement par permission, changements de statut autorisés (y compris un no-op) et refus de mise à jour de statut sont journalisés. Les notes, noms, e-mails, contenus de dossier, noms de pièce jointe et chemins ne sont jamais ajoutés à ces événements.
 
 Il n’y a pas de purge automatique des journaux d’audit. La durée de conservation reste en attente d’une décision du responsable des données.
 
@@ -51,7 +56,7 @@ Une réponse positive du transport SMTP est suivie de l’écriture de l’état
 
 ## Déploiement des migrations
 
-Les migrations de `personal_access_tokens`, `users.can_download_documents`, `users.name`, `admin_audit_logs` et `submission_notification_intents` sont additives et réversibles. **Le propriétaire du déploiement** doit examiner et appliquer les migrations sur les bases de développement ou de production via la procédure de déploiement approuvée, par exemple `php artisan migrate --force` après sauvegarde. Aucun agent ne doit exécuter ces migrations hors de la base de test dédiée.
+Les migrations de `personal_access_tokens`, `users.can_download_documents`, `users.can_update_submission_status`, `users.name`, `admin_audit_logs` et `submission_notification_intents` sont additives et réversibles. **Le propriétaire du déploiement** doit d’abord confirmer la base visée, effectuer une sauvegarde, examiner les migrations puis les appliquer via la procédure de déploiement approuvée, par exemple `php artisan migrate --force`. Ne lancez aucune migration à l’aveugle. Aucun agent ne doit exécuter ces migrations hors de la base de test dédiée `daara_test_phase6`.
 
 ## Risques connus
 
@@ -61,7 +66,7 @@ Les migrations de `personal_access_tokens`, `users.can_download_documents`, `use
 
 ## Alias `/api` et écarts avec le contrat historique FastAPI
 
-Les alias `/api` réutilisent les contrôleurs Laravel pour la santé, l’authentification, les soumissions, ainsi que la lecture et le téléchargement des dossiers. Aucun alias n’est créé pour le changement de statut ou la suppression, car ces opérations ne sont pas actuellement disponibles dans Laravel.
+Les alias `/api` réutilisent les contrôleurs Laravel pour la santé, l’authentification, les soumissions, ainsi que la lecture, le téléchargement et le changement de statut des dossiers. Aucun alias n’est créé pour la suppression, qui n’est pas disponible dans Laravel.
 
 L’alias conserve les réponses Laravel, il ne convertit pas les formats historiques. Les clients historiques peuvent donc devoir s’adapter : la liste FastAPI ne couvrait que les candidatures et renvoyait des champs supplémentaires, alors que Laravel agrège quatre types de dossiers avec une liste minimale; le détail Laravel expose une liste blanche et des métadonnées de pièces, sans `payload` brut ni URL Cloudinary. Les formats d’erreur et certains codes de statut diffèrent aussi.
 

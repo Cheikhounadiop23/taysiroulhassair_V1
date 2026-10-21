@@ -93,6 +93,8 @@ Cette commande exécute les tests PHPUnit, Laravel Pint en vérification et Lara
 
 Le contrat complet, les permissions, les codes de réponse, les écarts avec l’API historique et les consignes de déploiement des migrations sont décrits dans [la documentation de l’API d’administration](docs/api-administration.md).
 
+La permission `can_update_submission_status` autorise séparément la mise à jour du statut des candidatures ; elle vaut `false` par défaut. La commande `php artisan app:create-admin` demande explicitement si elle doit être accordée. La migration additive correspondante doit être appliquée par le propriétaire après sauvegarde de la base visée ; l’agent ne l’a exécutée que dans les tests protégés sur `daara_test_phase6`.
+
 ## Endpoints publics
 
 Les soumissions sont disponibles sous `/api/v1` et, en alias temporaire, `/api` : `POST /contacts`, `POST /pre-registrations`, `POST /club-joins` et `POST /applications`. Les limites sont de 3 requêtes/minute/IP pour contact et de 5/minute/IP pour les autres. Les clients peuvent envoyer `Idempotency-Key` avec un UUID : la même clé et le même contenu rejouent la réponse pendant 24 heures; une même clé avec un contenu différent reçoit `409`. L’en-tête est autorisé par CORS et les clés expirées sont purgées chaque heure. Chaque formulaire doit envoyer son consentement à `true`; `CONSENT_VERSION` doit correspondre à la version approuvée de la notice. Les notifications de contact, préinscription et candidature sont placées dans la file `database`; aucune notification n’est envoyée pour l’adhésion au club.
