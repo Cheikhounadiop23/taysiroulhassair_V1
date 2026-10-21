@@ -1,6 +1,6 @@
 import { clearAdminSession, getAdminToken } from '@/lib/adminSession';
 
-const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/v1').replace(/\/+$/, '');
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, '');
 
 export type DossierType = 'application' | 'contact' | 'pre_registration' | 'club_join';
 
@@ -106,6 +106,10 @@ async function request(
   }
 
   try {
+    if (!API_BASE_URL) {
+      throw new AdminApiError('Le service est temporairement indisponible.', null);
+    }
+
     const response = await fetch(`${API_BASE_URL}${path}`, {
       ...init,
       headers,

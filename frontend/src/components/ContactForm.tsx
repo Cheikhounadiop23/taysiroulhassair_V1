@@ -31,7 +31,9 @@ export default function ContactForm() {
     try {
       const idempotencyKey = submissionKey.current ?? createIdempotencyKey();
       submissionKey.current = idempotencyKey;
-      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/v1';
+      const API_URL = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, '');
+      if (!API_URL) throw new Error('API URL not configured');
+
       const res = await fetch(`${API_URL}/contacts`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey },
