@@ -45,6 +45,31 @@ class SubmissionIdempotencyTest extends TestCase
         $this->assertEqualsWithDelta(now()->addHours(24)->timestamp, strtotime((string) $expiration), 2);
     }
 
+    public function test_same_club_join_key_and_content_replays_without_duplicate_submission(): void
+    {
+        $key = (string) Str::uuid();
+        $payload = [
+            'club' => 'Robotique',
+            'prenom' => 'Fatou',
+            'nom' => 'Ndiaye',
+            'email' => 'fatou@example.test',
+            'whatsapp' => null,
+            'anneeEtudes' => 'Licence 1',
+            'campus' => 'Dakar',
+            'motivations' => ['Apprendre'],
+            'competences' => null,
+            'consent' => true,
+        ];
+
+        $first = $this->postJson('/api/v1/club-joins', $payload, ['Idempotency-Key' => $key]);
+        $replay = $this->postJson('/api/v1/club-joins', $payload, ['Idempotency-Key' => $key]);
+
+        $first->assertOk()->assertJsonStructure(['id', 'reference', 'createdAt']);
+        $replay->assertOk()->assertExactJson(['reference' => $first->json('reference')]);
+        $this->assertDatabaseCount('club_joins', 1);
+        $this->assertDatabaseCount('submission_idempotency_keys', 1);
+    }
+
     public function test_same_key_can_be_used_once_per_route(): void
     {
         $key = (string) Str::uuid();

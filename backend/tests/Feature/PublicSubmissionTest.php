@@ -84,6 +84,30 @@ class PublicSubmissionTest extends TestCase
             ->assertJsonPath('error', 'Données invalides.');
     }
 
+    public function test_club_join_rejects_false_consent_and_missing_required_fields(): void
+    {
+        $payload = [
+            'club' => 'Robotique',
+            'prenom' => 'Fatou',
+            'nom' => 'Ndiaye',
+            'email' => 'fatou@example.test',
+            'anneeEtudes' => 'Licence 1',
+            'motivations' => ['Apprendre'],
+        ];
+
+        $this->postJson('/api/v1/club-joins', $payload + ['consent' => false])
+            ->assertUnprocessable()
+            ->assertJsonStructure(['details' => ['errors' => ['consent']]]);
+
+        unset($payload['club']);
+
+        $this->postJson('/api/v1/club-joins', $payload + ['consent' => true])
+            ->assertUnprocessable()
+            ->assertJsonStructure(['details' => ['errors' => ['club']]]);
+
+        $this->assertDatabaseCount('club_joins', 0);
+    }
+
     public function test_rate_limits_contact_to_three_requests_per_ip_per_minute(): void
     {
         Queue::fake();
