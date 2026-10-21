@@ -20,6 +20,7 @@ class CreateAdminCommandTest extends TestCase
             ->expectsQuestion('Mot de passe administrateur (12 caractères minimum)', 'Example-Secure-Password-123!')
             ->expectsQuestion('Confirmer le mot de passe', 'Example-Secure-Password-123!')
             ->expectsConfirmation('Accorder le téléchargement des pièces jointes ?', 'no')
+            ->expectsConfirmation('Accorder la modification du statut des candidatures ?', 'no')
             ->expectsOutput('Compte administrateur créé.')
             ->assertExitCode(0);
 
@@ -30,6 +31,7 @@ class CreateAdminCommandTest extends TestCase
         $this->assertTrue($admin->is_admin);
         $this->assertTrue($admin->is_active);
         $this->assertFalse($admin->can_download_documents);
+        $this->assertFalse($admin->can_update_submission_status);
         $this->assertTrue(Hash::check('Example-Secure-Password-123!', $admin->hashed_password));
     }
 
@@ -41,9 +43,26 @@ class CreateAdminCommandTest extends TestCase
             ->expectsQuestion('Mot de passe administrateur (12 caractères minimum)', 'Example-Secure-Password-123!')
             ->expectsQuestion('Confirmer le mot de passe', 'Example-Secure-Password-123!')
             ->expectsConfirmation('Accorder le téléchargement des pièces jointes ?', 'yes')
+            ->expectsConfirmation('Accorder la modification du statut des candidatures ?', 'no')
             ->assertExitCode(0);
 
         $this->assertTrue(User::query()->where('email', 'download@example.test')->sole()->can_download_documents);
+    }
+
+    public function test_command_can_explicitly_grant_status_update_permission(): void
+    {
+        $this->artisan('app:create-admin')
+            ->expectsQuestion('Adresse e-mail administrateur', 'STATUS@example.test')
+            ->expectsQuestion('Nom complet administrateur', 'Synthetic Status Admin')
+            ->expectsQuestion('Mot de passe administrateur (12 caractères minimum)', 'Example-Secure-Password-123!')
+            ->expectsQuestion('Confirmer le mot de passe', 'Example-Secure-Password-123!')
+            ->expectsConfirmation('Accorder le téléchargement des pièces jointes ?', 'no')
+            ->expectsConfirmation('Accorder la modification du statut des candidatures ?', 'yes')
+            ->assertExitCode(0);
+
+        $admin = User::query()->where('email', 'status@example.test')->sole();
+        $this->assertFalse($admin->can_download_documents);
+        $this->assertTrue($admin->can_update_submission_status);
     }
 
     public function test_database_default_does_not_grant_admin_privileges(): void
@@ -59,5 +78,6 @@ class CreateAdminCommandTest extends TestCase
 
         $this->assertFalse(User::query()->where('email', 'ordinary@example.test')->sole()->is_admin);
         $this->assertFalse(User::factory()->create()->is_admin);
+        $this->assertFalse(User::factory()->create()->can_update_submission_status);
     }
 }

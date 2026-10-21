@@ -10,7 +10,7 @@ use Illuminate\Support\Arr;
 class SubmissionDetailResource extends JsonResource
 {
     private const FIELDS = [
-        'reference', 'type', 'createdAt', 'status', 'parcours', 'prenom', 'nom', 'email', 'telephone', 'rgpdChecked',
+        'reference', 'type', 'createdAt', 'status', 'statusHistory', 'parcours', 'prenom', 'nom', 'email', 'telephone', 'rgpdChecked',
         'adminNote', 'motivation', 'dateNaissance', 'genre', 'nationalite', 'paysResidence', 'telephoneParent', 'campus',
         'diplome', 'anneeDiplome', 'programmesSelectionnes', 'niveauxSelectionnes', 'sources', 'files', 'sourcePage',
         'fullName', 'programme', 'internat', 'niveauEtudes', 'objet', 'message', 'consent', 'club', 'whatsapp',

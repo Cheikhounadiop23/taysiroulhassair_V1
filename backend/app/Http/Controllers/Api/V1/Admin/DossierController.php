@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\Api\V1\Admin;
 
+use App\Enums\ApplicationStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Admin\SubmissionDetailResource;
 use App\Http\Resources\Admin\SubmissionSummaryResource;
 use App\Models\AdminAuditLog;
 use App\Models\Application;
+use App\Models\ApplicationStatusHistory;
 use App\Models\ClubJoin;
 use App\Models\Contact;
 use App\Models\PreRegistration;
@@ -87,6 +89,103 @@ class DossierController extends Controller
         ]);
     }
 
+    public function updateStatus(string $reference, Request $request): JsonResponse
+    {
+        $admin = $request->user();
+        abort_unless($admin instanceof User, 401);
+
+        if (! $admin->can_update_submission_status) {
+            AdminAuditLog::query()->create([
+                'admin_id' => $admin->getKey(),
+                'action' => 'status_update_denied',
+                'resource_type' => 'application',
+                'resource_id' => $reference,
+                'ip_address' => $request->ip(),
+                'created_at' => now(),
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'error' => 'Accès refusé.',
+                'details' => (object) [],
+            ], 403);
+        }
+
+        $validated = $request->validate([
+            'status' => ['required', 'string', Rule::in(array_map(
+                static fn (ApplicationStatus $status): string => $status->value,
+                ApplicationStatus::cases(),
+            ))],
+            'note' => ['sometimes', 'nullable', 'string', 'max:'.config('daara.admin_status_note_max_length')],
+        ]);
+        $newStatus = ApplicationStatus::from($validated['status']);
+
+        return DB::transaction(function () use ($reference, $request, $admin, $newStatus, $validated): JsonResponse {
+            $application = Application::query()
+                ->where('reference', $reference)
+                ->lockForUpdate()
+                ->first();
+
+            if (! $application) {
+                $isOtherDossier = Contact::query()->where('reference', $reference)->exists()
+                    || PreRegistration::query()->where('reference', $reference)->exists()
+                    || ClubJoin::query()->where('reference', $reference)->exists();
+
+                if ($isOtherDossier) {
+                    return response()->json([
+                        'success' => false,
+                        'error' => 'Le statut ne peut être modifié que pour une candidature.',
+                        'details' => (object) [],
+                    ], 422);
+                }
+
+                abort(404);
+            }
+
+            $currentStatus = $application->status;
+            if ($currentStatus !== $newStatus) {
+                $application->status = $newStatus;
+                $application->save();
+                $application->statusHistories()->create([
+                    'user_id' => $admin->getKey(),
+                    'from_status' => $currentStatus,
+                    'to_status' => $newStatus,
+                    'note' => $validated['note'] ?? null,
+                ]);
+            }
+
+            AdminAuditLog::query()->create([
+                'admin_id' => $admin->getKey(),
+                'action' => 'update_status',
+                'resource_type' => 'application',
+                'resource_id' => $reference,
+                'ip_address' => $request->ip(),
+                'created_at' => now(),
+            ]);
+
+            $history = $application->statusHistories()
+                ->orderBy('created_at')
+                ->orderBy('id')
+                ->get(['from_status', 'to_status', 'note', 'created_at'])
+                ->map(static fn (ApplicationStatusHistory $entry): array => [
+                    'fromStatus' => $entry->from_status?->value,
+                    'toStatus' => $entry->to_status->value,
+                    'note' => $entry->note,
+                    'createdAt' => $entry->created_at->toIso8601String(),
+                ])
+                ->all();
+
+            return response()->json([
+                'ok' => true,
+                'item' => [
+                    'reference' => $application->reference,
+                    'status' => $application->status->value,
+                    'statusHistory' => $history,
+                ],
+            ]);
+        });
+    }
+
     private function summaryQuery(string $type): Builder
     {
         $typeLiteral = "'{$type}' as type";
@@ -103,7 +202,10 @@ class DossierController extends Controller
     /** @return array<string, mixed>|null */
     private function applicationDetail(string $reference): ?array
     {
-        $application = Application::query()->with('files')->where('reference', $reference)->first();
+        $application = Application::query()
+            ->with(['files', 'statusHistories' => fn ($query) => $query->orderBy('created_at')->orderBy('id')])
+            ->where('reference', $reference)
+            ->first();
 
         if (! $application) {
             return null;
@@ -118,6 +220,12 @@ class DossierController extends Controller
             'type' => 'application',
             'createdAt' => $application->created_at,
             'status' => $application->getRawOriginal('status'),
+            'statusHistory' => $application->statusHistories->map(static fn (ApplicationStatusHistory $entry): array => [
+                'fromStatus' => $entry->from_status?->value,
+                'toStatus' => $entry->to_status->value,
+                'note' => $entry->note,
+                'createdAt' => $entry->created_at->toIso8601String(),
+            ])->all(),
             'parcours' => $application->parcours,
             'prenom' => $application->prenom,
             'nom' => $application->nom,

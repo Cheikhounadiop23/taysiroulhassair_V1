@@ -48,6 +48,7 @@ $registerApiRoutes = static function (string $prefix, string $namePrefix): void 
             ->group(function () use ($namePrefix): void {
                 Route::get('/', [DossierController::class, 'index'])->name($namePrefix.'.admin.dossiers.index');
                 Route::get('/{reference}/files/{fileId}', [DocumentDownloadController::class, 'download'])->whereNumber('fileId')->name($namePrefix.'.admin.dossiers.files.download');
+                Route::post('/{reference}/status', [DossierController::class, 'updateStatus'])->name($namePrefix.'.admin.dossiers.status.update');
                 Route::get('/{reference}', [DossierController::class, 'show'])->name($namePrefix.'.admin.dossiers.show');
             });
 

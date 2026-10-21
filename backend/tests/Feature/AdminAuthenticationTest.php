@@ -124,9 +124,13 @@ class AdminAuthenticationTest extends TestCase
         $this->assertDatabaseCount('personal_access_tokens', 0);
     }
 
-    public function test_me_returns_only_the_admin_profile_and_download_permission(): void
+    public function test_me_returns_only_the_admin_profile_and_admin_permissions(): void
     {
-        $user = User::factory()->create(['is_admin' => true, 'can_download_documents' => true]);
+        $user = User::factory()->create([
+            'is_admin' => true,
+            'can_download_documents' => true,
+            'can_update_submission_status' => true,
+        ]);
         $token = $user->createToken('test', ['*'], now()->addHours(8))->plainTextToken;
 
         $this->withToken($token)->getJson('/api/v1/auth/me')->assertOk()->assertExactJson([
@@ -136,6 +140,7 @@ class AdminAuthenticationTest extends TestCase
             'email' => $user->email,
             'is_admin' => true,
             'can_download_documents' => true,
+            'can_update_submission_status' => true,
         ]);
     }
 

@@ -15,7 +15,7 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory;
 
-    protected $fillable = ['name', 'username', 'email', 'hashed_password', 'is_active', 'is_admin', 'can_download_documents'];
+    protected $fillable = ['name', 'username', 'email', 'hashed_password', 'is_active', 'is_admin', 'can_download_documents', 'can_update_submission_status'];
 
     protected $hidden = ['hashed_password'];
 
@@ -25,6 +25,7 @@ class User extends Authenticatable
             'is_active' => 'boolean',
             'is_admin' => 'boolean',
             'can_download_documents' => 'boolean',
+            'can_update_submission_status' => 'boolean',
             'hashed_password' => 'hashed',
         ];
     }

@@ -9,6 +9,7 @@ return [
     'consent_version' => env('CONSENT_VERSION'),
     'access_token_lifetime_hours' => max(1, (int) env('ACCESS_TOKEN_LIFETIME_HOURS', 8)),
     'admin_submissions_page_size_max' => max(1, (int) env('ADMIN_SUBMISSIONS_PAGE_SIZE_MAX', 100)),
+    'admin_status_note_max_length' => max(1, (int) env('ADMIN_STATUS_NOTE_MAX_LENGTH', 2000)),
     'upload_max_files' => (int) env('UPLOAD_MAX_FILES', 5),
     'upload_max_total_mb' => (int) env('UPLOAD_MAX_TOTAL_MB', 20),
     'input_limits' => [

@@ -21,6 +21,7 @@ class UserFactory extends Factory
             'is_active' => true,
             'is_admin' => false,
             'can_download_documents' => false,
+            'can_update_submission_status' => false,
         ];
     }
 }
