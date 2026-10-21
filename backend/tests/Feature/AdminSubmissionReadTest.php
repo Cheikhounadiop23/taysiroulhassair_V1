@@ -84,6 +84,44 @@ class AdminSubmissionReadTest extends TestCase
             ->assertJsonMissingPath('item.unapproved_field');
     }
 
+    public function test_detail_resolves_each_submission_type_with_its_expected_fields(): void
+    {
+        $this->adminToken();
+
+        $cases = [
+            [
+                Application::factory()->create(['reference' => 'APP-ALL-TYPES-1']),
+                'application',
+                ['status', 'statusHistory', 'parcours', 'files'],
+            ],
+            [
+                Contact::factory()->create(['reference' => 'CONTACT-ALL-TYPES-1']),
+                'contact',
+                ['prenom', 'nom', 'email', 'objet', 'message', 'consent'],
+            ],
+            [
+                PreRegistration::factory()->create(['reference' => 'PRE-ALL-TYPES-1']),
+                'pre_registration',
+                ['sourcePage', 'fullName', 'programme', 'niveauEtudes', 'consent'],
+            ],
+            [
+                ClubJoin::factory()->create(['reference' => 'CLB-ALL-TYPES-1']),
+                'club_join',
+                ['club', 'prenom', 'nom', 'motivations', 'competences', 'consent'],
+            ],
+        ];
+
+        foreach ($cases as [$submission, $type, $fields]) {
+            $this->withToken($this->token)
+                ->getJson('/api/v1/admin/dossiers/'.$submission->reference)
+                ->assertOk()
+                ->assertJsonPath('item.reference', $submission->reference)
+                ->assertJsonPath('item.type', $type)
+                ->assertJsonStructure(['item' => array_merge(['reference', 'type', 'createdAt'], $fields)])
+                ->assertJsonMissingPath('item.payload');
+        }
+    }
+
     public function test_detail_returns_a_generic_404_for_an_unknown_reference(): void
     {
         $this->adminToken();
