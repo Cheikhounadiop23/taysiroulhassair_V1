@@ -1,5 +1,7 @@
 # Plan d'Implémentation : Refonte Daara Taysiroul Hassir
 
+> Document historique du projet FastAPI ; le backend FastAPI est conservé sur la branche `fastapi-archive`. Le backend actif de `main` est Laravel sous `backend/`.
+
 ## Objectif
 Restructurer le projet pour le rendre "Production-Ready" en passant d'un script Python Vanilla à une architecture moderne basée sur **FastAPI**, **PostgreSQL** et une vraie gestion de la **Sécurité** et des **Fichiers**.
 

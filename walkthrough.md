@@ -1,5 +1,7 @@
 # Walkthrough : Correction Connectivité Docker DB
 
+> Procédure historique FastAPI/Docker. Le backend actif de `main` est Laravel sous `backend/`; le code FastAPI est conservé sur la branche `fastapi-archive`.
+
 Le problème de connexion "Connection refused" entre le backend et PostgreSQL a été résolu en harmonisant la configuration réseau Docker.
 
 ## Changements Effectués

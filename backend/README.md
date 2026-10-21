@@ -1,6 +1,6 @@
-# Backend Laravel — Daara Taysiroul Hassir
+# Backend — Daara Taysiroul Hassir
 
-Nouvelle API PHP indépendante de l’ancien backend `backend/`. La cible est Laravel 13, PHP 8.3+, MySQL/MariaDB, JSON sous `/api/v1` et Apache avec `public/` comme racine web. Le préfixe historique `/api` sans version est retiré.
+API principale du projet, exécutée avec Laravel 13, PHP 8.3+, MySQL/MariaDB, JSON sous `/api/v1` et Apache avec `public/` comme racine web. L’ancien backend FastAPI est archivé sur la branche `fastapi-archive`; aucune donnée n’a été importée. Les routes équivalentes restent aussi accessibles temporairement sous `/api`.
 
 ## Prérequis WAMP
 
@@ -33,7 +33,7 @@ GRANT ALL PRIVILEGES ON daara_test.* TO 'daara_app'@'127.0.0.1';
 FLUSH PRIVILEGES;
 ```
 
-Depuis `backend-laravel/` :
+Depuis `backend/` :
 
 ```powershell
 composer install
@@ -69,8 +69,8 @@ Activer `mod_rewrite`, autoriser les `.htaccess`, puis ajouter dans le fichier `
 ```apache
 <VirtualHost *:80>
     ServerName daara-api.local
-    DocumentRoot "C:/Users/cheix/Downloads/taysiroulhassair-dev/backend-laravel/public"
-    <Directory "C:/Users/cheix/Downloads/taysiroulhassair-dev/backend-laravel/public">
+    DocumentRoot "C:/Users/cheix/Downloads/taysiroulhassair-dev/backend/public"
+    <Directory "C:/Users/cheix/Downloads/taysiroulhassair-dev/backend/public">
         AllowOverride All
         Require local
     </Directory>
@@ -91,11 +91,11 @@ Cette commande exécute les tests PHPUnit, Laravel Pint en vérification et Lara
 
 ## Administration API Laravel
 
-Le contrat complet, les permissions, les codes de réponse, les différences avec FastAPI et les consignes de déploiement des migrations sont décrits dans [la documentation de l’API d’administration](docs/api-administration.md). Les fonctions d’administration restent indépendantes de l’API FastAPI active.
+Le contrat complet, les permissions, les codes de réponse, les écarts avec l’API historique et les consignes de déploiement des migrations sont décrits dans [la documentation de l’API d’administration](docs/api-administration.md).
 
 ## Endpoints publics
 
-Les soumissions sont disponibles sous `/api/v1` : `POST /contacts`, `POST /pre-registrations`, `POST /club-joins` et `POST /applications`. Les limites sont de 3 requêtes/minute/IP pour contact et de 5/minute/IP pour les autres. Les clients peuvent envoyer `Idempotency-Key` avec un UUID : la même clé et le même contenu rejouent la réponse pendant 24 heures; une même clé avec un contenu différent reçoit `409`. L’en-tête est autorisé par CORS et les clés expirées sont purgées chaque heure. Chaque formulaire doit envoyer son consentement à `true`; `CONSENT_VERSION` doit correspondre à la version approuvée de la notice. Les notifications de contact, préinscription et candidature sont placées dans la file `database`; aucune notification n’est envoyée pour l’adhésion au club.
+Les soumissions sont disponibles sous `/api/v1` et, en alias temporaire, `/api` : `POST /contacts`, `POST /pre-registrations`, `POST /club-joins` et `POST /applications`. Les limites sont de 3 requêtes/minute/IP pour contact et de 5/minute/IP pour les autres. Les clients peuvent envoyer `Idempotency-Key` avec un UUID : la même clé et le même contenu rejouent la réponse pendant 24 heures; une même clé avec un contenu différent reçoit `409`. L’en-tête est autorisé par CORS et les clés expirées sont purgées chaque heure. Chaque formulaire doit envoyer son consentement à `true`; `CONSENT_VERSION` doit correspondre à la version approuvée de la notice. Les notifications de contact, préinscription et candidature sont placées dans la file `database`; aucune notification n’est envoyée pour l’adhésion au club.
 
 `POST /applications` accepte JSON ou multipart; les champs JSON `programmesSelectionnes`, `niveauxSelectionnes`, `sources` et `uploadedDocs` sont des chaînes JSON en multipart. Les pièces jointes PDF/JPG/PNG sont limitées à 5 MiB chacune, 5 fichiers et 20 MiB cumulés. Les contenus sont vérifiés par `finfo`, stockés avec un nom UUID sous `storage/app/private` et ne reçoivent pas d’URL publique. La purge planifiée retire les fichiers après la durée configurée, actuellement proposée à 12 mois en attente d’approbation. Voir [le registre des données personnelles](../docs/donnees-personnelles.md).
 
@@ -103,11 +103,11 @@ Les soumissions sont disponibles sous `/api/v1` : `POST /contacts`, `POST /pre-r
 
 Les quatre endpoints acceptent au maximum 256 Kio de corps JSON. Le multipart de candidature est plafonné à 25 Mio au niveau HTTP, avec les limites de fichiers précisées ci-dessus. Les champs texte sont bornés dans `config/daara.php` : contact (message 2 000 caractères et champs de contexte 20 à 150), préinscription (nom complet 100, motivation 2 000, sources 1 000, autres champs de profil 20 à 50), adhésion (20 motivations de 200 caractères au plus), candidature (programmes et sources : 20 éléments de 100 caractères au plus). Les noms de champs multipart acceptés pour les fichiers sont `files`, `fichier_cv` et `fichier_photo`. Le formulaire frontend actuel reste dans les limites existantes ; vérifier toute future saisie libre contre ces plafonds.
 
-Définir `NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1` dans `frontend/.env.local`. Le formulaire de contact et celui de préinscription utilisent ce préfixe; le formulaire d’adhésion club n’est pas encore raccordé à l’API. Aucun appel à l’ancien `/api/` backend n’a été trouvé.
+Définir `NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1` dans `frontend/.env.local`. Le formulaire de contact et celui de préinscription utilisent ce préfixe; le formulaire d’adhésion club n’est pas encore raccordé à l’API.
 
 ## Déploiement mutualisé Apache / cPanel — guide provisoire
 
-- Configurer le document root du sous-domaine API sur `backend-laravel/public/` et sélectionner PHP 8.3+ avec les extensions requises.
+- Configurer le document root du sous-domaine API sur `backend/public/` et sélectionner PHP 8.3+ avec les extensions requises.
 - Créer une base MySQL et un utilisateur dédiés; ne pas utiliser `root`.
 - Déployer les sources sans `vendor/` ni `.env`, puis lancer `composer install --no-dev --optimize-autoloader` via SSH si disponible.
 - Créer `.env` à partir de `.env.example`, renseigner des secrets propres à la production, puis exécuter `php artisan key:generate` une seule fois et `php artisan migrate --force`.

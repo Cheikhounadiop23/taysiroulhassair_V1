@@ -19,7 +19,7 @@ La rotation doit précéder le nettoyage d’historique : réécrire Git n’inv
 
 ```powershell
 git ls-files -- '.env' '.env.*' '**/.env' '**/.env.*' ':!:**/.env.example' ':!:**/.env.*.example'
-git check-ignore -v backend/.env backend/.env.production backend-laravel/.env
+git check-ignore -v backend/.env backend/.env.testing backend/.env.production
 ```
 
 La première commande doit ne rien retourner pour les fichiers d’environnement réels. Les fichiers `.env.example` peuvent être suivis uniquement s’ils ne contiennent que des noms de variables et valeurs factices/non sensibles. La seconde doit montrer les règles d’ignorance correspondantes. Vérifier aussi les commits précédents et les branches/tags, car `.gitignore` n’affecte pas les fichiers déjà suivis.

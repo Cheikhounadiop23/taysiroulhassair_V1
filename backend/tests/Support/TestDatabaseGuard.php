@@ -62,12 +62,12 @@ final class TestDatabaseGuard
     public static function assertTestingEnvironmentFile(string $path): array
     {
         if (! is_file($path)) {
-            throw new RuntimeException('Tests refusés : backend-laravel/.env.testing est introuvable.');
+            throw new RuntimeException('Tests refusés : backend/.env.testing est introuvable.');
         }
 
         $contents = file_get_contents($path);
         if ($contents === false) {
-            throw new RuntimeException('Tests refusés : backend-laravel/.env.testing est illisible.');
+            throw new RuntimeException('Tests refusés : backend/.env.testing est illisible.');
         }
 
         $environment = Dotenv::parse($contents);

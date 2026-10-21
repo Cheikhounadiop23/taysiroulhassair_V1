@@ -22,7 +22,7 @@ La version PHP du cPanel de production n’a pas été fournie. Il faut confirme
 
 MySQL 8.3.0 répond sur `127.0.0.1:3306`. L’instance utilise `utf8mb4_unicode_ci`, une page InnoDB de 16 Kio, et définit **MyISAM** comme moteur par défaut. La connexion Laravel force donc explicitement **InnoDB** pour préserver les clés étrangères et les suppressions en cascade.
 
-Les bases locales `daara` et `daara_test` ont été créées en `utf8mb4` / `utf8mb4_unicode_ci`, avec le compte applicatif `daara_app` limité à ces bases. Les secrets restent dans le fichier `backend-laravel/.env`, ignoré par Git.
+Les bases locales `daara` et `daara_test` ont été créées en `utf8mb4` / `utf8mb4_unicode_ci`, avec le compte applicatif `daara_app` limité à ces bases. Les secrets restent dans le fichier `backend/.env`, ignoré par Git.
 
 Vérifications réalisées :
 
@@ -39,4 +39,4 @@ Vérifications réalisées :
 - Les limites CLI sont trop faibles pour les pièces jointes. Régler le `php.ini` WAMP à `upload_max_filesize=5M`, `post_max_size=25M` (marge multipart au-dessus des 20 Mio autorisés), `max_file_uploads=5` ou davantage, et conserver une mémoire suffisante, par exemple `128M`. Redémarrer Apache et rouvrir le terminal après modification; contrôler séparément le PHP CLI et le PHP Apache.
 - Sur le cPanel de production, appliquer les mêmes limites dans MultiPHP INI Editor ou le réglage PHP équivalent. Le serveur web doit aussi accepter un corps de requête d’au moins 25 Mio.
 
-Composer n’est actuellement pas disponible sous son nom court. Après installation locale de Composer 2 et ajout du PHP WAMP au `PATH`, les commandes usuelles du guide Laravel s’exécutent depuis `backend-laravel/`.
+Composer n’est actuellement pas disponible sous son nom court. Après installation locale de Composer 2 et ajout du PHP WAMP au `PATH`, les commandes usuelles du guide Laravel s’exécutent depuis `backend/`.

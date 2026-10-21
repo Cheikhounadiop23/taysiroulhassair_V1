@@ -1,6 +1,6 @@
 # API d’administration Laravel
 
-L’API d’administration Laravel est disponible sous `/api/v1`. FastAPI reste actif et n’est pas basculé par cette phase. Les routes d’administration nécessitent un jeton valide, un compte actif et `is_admin=true`.
+L’API Laravel est le backend actif sous `/api/v1`. FastAPI a été retiré de `main` et son code est conservé sur la branche `fastapi-archive`. Les routes équivalentes sont aussi accessibles sous `/api` pour une compatibilité temporaire. Les routes d’administration nécessitent un jeton valide, un compte actif et `is_admin=true`.
 
 ## Authentification et profil
 
@@ -59,13 +59,17 @@ Les migrations de `personal_access_tokens`, `users.can_download_documents`, `use
 - Les fichiers téléchargeables ne sont pas analysés par un antivirus faute de service de scan configuré.
 - Le journal d’audit n’a pas de purge ; sa rétention doit être décidée et documentée avant toute purge.
 
-## Écarts avec le contrat FastAPI
+## Alias `/api` et écarts avec le contrat historique FastAPI
 
-FastAPI demeure actif. Dans l’implémentation consultée, sa liste d’administration porte sur les candidatures et renvoie davantage de champs personnels ; Laravel agrège quatre types (`application`, `contact`, `pre_registration`, `club_join`) avec une liste minimale, un filtre par type, une limite maximale et des ressources explicites. Le détail Laravel expose aussi une liste blanche et des métadonnées de pièces, sans chemin ni payload brut.
+Les alias `/api` réutilisent les contrôleurs Laravel pour la santé, l’authentification, les soumissions, ainsi que la lecture et le téléchargement des dossiers. Aucun alias n’est créé pour le changement de statut ou la suppression, car ces opérations ne sont pas actuellement disponibles dans Laravel.
 
-Le contrat FastAPI ne fournit pas `logout` ni `me`. Son login prend l’e-mail comme valeur du champ de formulaire `username`, renvoie un JWT et traite différemment certains refus, notamment le compte inactif ; Laravel utilise le nom d’utilisateur, des jetons opaques Sanctum expirant après huit heures par défaut et un refus générique `401`. Le frontend doit traiter le jeton Laravel comme opaque.
+L’alias conserve les réponses Laravel, il ne convertit pas les formats historiques. Les clients historiques peuvent donc devoir s’adapter : la liste FastAPI ne couvrait que les candidatures et renvoyait des champs supplémentaires, alors que Laravel agrège quatre types de dossiers avec une liste minimale; le détail Laravel expose une liste blanche et des métadonnées de pièces, sans `payload` brut ni URL Cloudinary. Les formats d’erreur et certains codes de statut diffèrent aussi.
 
-FastAPI expose aussi des opérations de changement de statut et de suppression qui ne sont volontairement pas portées dans cette phase. Le filtre `type`, le téléchargement contrôlé par `can_download_documents` et le journal d’audit sont des fonctionnalités Laravel supplémentaires. Aucune bascule du trafic ni modification FastAPI n’est incluse.
+Dans l’implémentation FastAPI archivée, la liste d’administration porte sur les candidatures et renvoie davantage de champs personnels ; Laravel agrège quatre types (`application`, `contact`, `pre_registration`, `club_join`) avec une liste minimale, un filtre par type, une limite maximale et des ressources explicites. Le détail Laravel expose aussi une liste blanche et des métadonnées de pièces, sans chemin ni payload brut.
+
+Le contrat FastAPI historique ne fournit pas `logout` ni `me`. Son login prend l’e-mail comme valeur du champ de formulaire `username`, renvoie un JWT et traite différemment certains refus, notamment le compte inactif ; Laravel accepte le nom d’utilisateur ou l’e-mail, utilise des jetons opaques Sanctum expirant après huit heures par défaut et un refus générique `401`. Le frontend doit traiter le jeton Laravel comme opaque.
+
+Le contrat FastAPI historique exposait aussi le changement de statut et la suppression. La suppression reste différée ; le changement de statut attend une conception validée. Le filtre `type`, le téléchargement contrôlé par `can_download_documents` et le journal d’audit sont des fonctionnalités Laravel supplémentaires.
 
 ## Adaptations frontend à prévoir (non réalisées)
 

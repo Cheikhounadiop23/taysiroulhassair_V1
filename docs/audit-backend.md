@@ -1,10 +1,10 @@
 # Audit du backend existant — Daara Taysiroul Hassir
 
-**Périmètre :** lecture statique de `backend/` au 19 octobre 2026, en préparation de la phase de migration FastAPI vers Laravel. Les valeurs des fichiers `.env` ne sont pas reproduites. Aucun code backend n’a été modifié et aucun test n’a été exécuté pour cet audit.
+**Périmètre :** audit historique, lecture statique du backend FastAPI tel qu’il existait le 19 octobre 2026, avant sa suppression de `main`. Le code correspondant est archivé sous `backend/` sur la branche `fastapi-archive`; le dossier `backend/` de `main` est désormais Laravel. Les valeurs des fichiers `.env` ne sont pas reproduites.
 
 ## 1. Vue d’ensemble
 
-Le backend courant est une API FastAPI sous `/api/v1`, avec une seconde inclusion des routes métier sous `/api` à des fins de compatibilité. Il utilise SQLAlchemy pour MySQL, MariaDB, PostgreSQL ou SQLite, tout en conservant une branche d’accès SQLite avec SQL brut. Les fichiers de candidature sont actuellement envoyés à Cloudinary et les courriels à l’API REST de Brevo via des tâches FastAPI en arrière-plan.
+Le backend audité était une API FastAPI sous `/api/v1`, avec une seconde inclusion des routes métier sous `/api` à des fins de compatibilité. Il utilisait SQLAlchemy pour MySQL, MariaDB, PostgreSQL ou SQLite, tout en conservant une branche d’accès SQLite avec SQL brut. Les fichiers de candidature étaient envoyés à Cloudinary et les courriels à l’API REST de Brevo via des tâches FastAPI en arrière-plan.
 
 La configuration par défaut présente une incohérence importante : `DATABASE_URL` prend par défaut une URL SQLite, `get_db()` fournit alors une connexion `sqlite3.Connection` car `uses_sqlite` est vrai, mais les services choisissent leur implémentation brute/ORM uniquement sur `USE_SQLITE`, qui est faux par défaut. Les opérations publiques appellent donc les méthodes ORM avec une connexion SQLite brute et peuvent échouer. Le mode SQLite prévu fonctionne si `USE_SQLITE=true`; il faut confirmer si cette option est la configuration locale à préserver.
 
@@ -96,7 +96,7 @@ Variables effectivement lues via `Settings` Pydantic et leurs usages :
 |---|---|
 | `PROJECT_NAME`, `PROJECT_VERSION`, `API_V1_STR` | Métadonnées et préfixe API; défauts déclarés dans `config.py`. |
 | `DEBUG`, `ENVIRONMENT` | Niveau de log et identification d’environnement; `DEBUG=True`, `ENVIRONMENT=development` par défaut. `ENVIRONMENT` n’est pas observé dans une logique de branchement applicative. |
-| `USE_SQLITE`, `DATABASE_URL`, `DB_PATH` | Choix du dialecte / chemin SQLite. `DATABASE_URL` défaut pointe vers `backend/data/taysir.db`; `DB_PATH` défaut vers le même fichier. Les services testent `USE_SQLITE`, tandis que la fabrique de dépendance teste aussi `uses_sqlite` (déduit de l’URL). |
+| `USE_SQLITE`, `DATABASE_URL`, `DB_PATH` | Choix du dialecte / chemin SQLite. `DATABASE_URL` défaut pointait vers `fastapi-archive:backend/data/taysir.db`; `DB_PATH` défaut vers le même fichier. Les services testaient `USE_SQLITE`, tandis que la fabrique de dépendance testait aussi `uses_sqlite` (déduit de l’URL). |
 | `UPLOADS_DIR` | Chemin historique/compatibilité des anciens fichiers, utilisé par script de migration local; le service actuel envoie à Cloudinary. |
 | `SECRET_KEY`, `ALGORITHM`, `ACCESS_TOKEN_EXPIRE_MINUTES` | Signature JWT; secret obligatoire sans valeur par défaut; algorithme défaut `HS256`; expiration défaut 30 min. |
 | `ALLOWED_ORIGINS` | Origines CORS séparées par virgules; défaut `http://localhost:3000,http://127.0.0.1:5500`. |
@@ -104,18 +104,18 @@ Variables effectivement lues via `Settings` Pydantic et leurs usages :
 | `BREVO_API_KEY`, `EMAIL_FROM`, `EMAIL_FROM_NAME` | Authentification API Brevo et identité expéditeur; le défaut d’expéditeur est une adresse du domaine de l’association et le nom `Daara Taysiroul Hassir`. |
 | `ADMIN_TOKEN` | Champ de configuration conservé comme ancien système; aucune utilisation applicative trouvée dans les routes/services actuels. Le README le décrit encore comme mécanisme d’accès admin, ce qui est périmé. |
 
-Les fichiers `backend/.env` et `backend/.env.production` existent localement et sont exclus par `backend/.gitignore`. Seuls les noms de leurs variables ont été consultés pour cet audit; aucune valeur n’est reproduite. Docker Compose utilise aussi les substitutions `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` dans le fichier racine `docker-compose.yml`, qui ne font pas partie du modèle `Settings` FastAPI.
+Au moment de l’audit, les fichiers `backend/.env` et `backend/.env.production` étaient locaux et exclus par `backend/.gitignore`. Ils ont depuis été déplacés hors du dépôt sous `fastapi-local-preserved/backend/`. Seuls les noms de leurs variables ont été consultés; aucune valeur n’est reproduite. Le fichier `docker-compose.yml` historique utilisait aussi les substitutions PostgreSQL qui ne faisaient pas partie du modèle `Settings` FastAPI.
 
 ## 7. Correspondance FastAPI → Laravel
 
 | FastAPI actuel | Cible Laravel suggérée par le prompt |
 |---|---|
-| `app/api/routes/auth.py` | `AuthController`; Form Request de login; Sanctum pour auth à la place du JWT après décision de compatibilité. |
-| `app/api/routes/contacts.py` | `ContactController@store`; `ContactStoreRequest`; `Contact` Eloquent; service/Job de notification. |
-| `app/api/routes/pre_registrations.py` | `PreRegistrationController@store`; Form Request; modèle Eloquent; Jobs email candidat/admin. |
-| `app/api/routes/club_joins.py` | `MembershipController@store` ou `ClubJoinController@store`; Form Request; modèle Eloquent. À confirmer si “adhésion” signifie adhésion à un club uniquement. |
-| `app/api/routes/applications.py` | `ApplicationController@store`; Form Request; `Application` Eloquent; `FileStorageService`; Jobs emails. |
-| `app/api/routes/admin.py` | Contrôleurs admin séparés : candidatures/list/detail/statut/suppression; Policy/Gate; historique de statut, documents, CSV et stats à ajouter car non présents aujourd’hui. |
+| `fastapi-archive:backend/app/api/routes/auth.py` | `AuthController`; Form Request de login; Sanctum pour auth à la place du JWT. |
+| `fastapi-archive:backend/app/api/routes/contacts.py` | `ContactController@store`; `ContactStoreRequest`; `Contact` Eloquent; service/Job de notification. |
+| `fastapi-archive:backend/app/api/routes/pre_registrations.py` | `PreRegistrationController@store`; Form Request; modèle Eloquent; Jobs email candidat/admin. |
+| `fastapi-archive:backend/app/api/routes/club_joins.py` | `MembershipController@store` ou `ClubJoinController@store`; Form Request; modèle Eloquent; adhésion à un club. |
+| `fastapi-archive:backend/app/api/routes/applications.py` | `ApplicationController@store`; Form Request; `Application` Eloquent; `FileStorageService`; Jobs emails. |
+| `fastapi-archive:backend/app/api/routes/admin.py` | Contrôleurs admin séparés : candidatures/list/detail/statut/suppression; Policy/Gate; historique de statut, documents, CSV et stats. |
 | `GET /health` et `GET /` | `HealthController` pour disponibilité DB; éventuelle route racine informative. |
 | Modèles SQLAlchemy dans `app/models/` | Migrations réversibles et modèles Eloquent correspondants; migrer les champs JSON en colonnes structurées/document tables selon décision. |
 | Schémas `app/schemas/*.py`, `StatusUpdate` | Form Requests; API Resources pour stabiliser les réponses. Conserver les contraintes d’audit et signaler les champs incohérents/ambiguës avant de les normaliser. |
@@ -130,8 +130,8 @@ Les fichiers `backend/.env` et `backend/.env.production` existent localement et 
 ### Écarts / constats à garder pour la migration
 
 1. Le prompt cible PostgreSQL vers MySQL, mais le dépôt contient aussi SQLite, MySQL/MariaDB et PostgreSQL. Il faut identifier la base actuellement utilisée et la base contenant la source de vérité avant de spécifier une migration de données.
-2. Le `README` backend décrit `server.py`, un token `X-Admin-Token`, SQLite et un stockage local ; ces éléments ne correspondent pas au backend FastAPI présent (JWT, SQLAlchemy, Cloudinary, chemins `/api/v1` et `/api`).
-3. `backend/alembic.ini` contient une URL de connexion PostgreSQL avec identifiants en clair d’exemple. À traiter comme configuration obsolète et à retirer/remplacer par une configuration env avant de réutiliser Alembic. Aucun fichier de migration Alembic applicatif n’a été trouvé dans l’inventaire.
+2. Le README FastAPI historique décrivait `server.py`, un token `X-Admin-Token`, SQLite et un stockage local ; ces éléments ne correspondaient pas au code FastAPI audité (JWT, SQLAlchemy, Cloudinary, chemins `/api/v1` et `/api`).
+3. L’ancien `backend/alembic.ini` contenait une URL PostgreSQL avec identifiants d’exemple. Il a été retiré de `main` avec l’archive FastAPI. Aucun fichier de migration Alembic applicatif n’avait été trouvé dans l’inventaire.
 4. Le contrôle de santé n’interroge pas la base et les erreurs d’initialisation sont avalées.
 5. Les routes d’administration actuelles ne couvrent que les candidatures; il n’y a pas d’API admin pour les contacts, préinscriptions ou adhésions, ni stats, export, historique ou téléchargement sécurisé.
 6. Le modèle utilisateur prévoit `is_admin` booléen, pas de rôles nommés; aucune base de preuve dans le backend ne justifie un rôle `editor`.
@@ -161,4 +161,3 @@ Les fichiers `backend/.env` et `backend/.env.production` existent localement et 
 ## 9. Fichiers de référence parcourus
 
 `backend/app/` (routes, schémas, modèles, services, configuration, sécurité, base de données, middleware et gestion d’erreurs), `backend/scripts/`, `backend/alembic.ini`, `backend/alembic/env.py`, `backend/requirements.txt`, `backend/README.md`, `backend/Dockerfile`, `backend/start.sh`, les tests `backend/test_*.py`, les fichiers `.env` (noms de variables seulement) et le `docker-compose.yml` racine pour relever la configuration de base.
-

@@ -1,6 +1,6 @@
 # Données personnelles traitées par l’API Laravel
 
-État de la phase 4. Les formulaires sont reçus sous `/api/v1`; les noms de champs validés et les colonnes sont décrits par les Form Requests et migrations de `backend-laravel/`.
+État de la phase 4. Les formulaires sont reçus sous `/api/v1`; les noms de champs validés et les colonnes sont décrits par les Form Requests et migrations de `backend/`.
 
 | Données | Finalité | Stockage |
 |---|---|---|
