@@ -1,16 +1,182 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { createIdempotencyKey } from '@/lib/idempotency';
+
+type ClubJoinField =
+  | 'club'
+  | 'prenom'
+  | 'nom'
+  | 'email'
+  | 'whatsapp'
+  | 'anneeEtudes'
+  | 'campus'
+  | 'motivations'
+  | 'competences'
+  | 'consent';
+
+type ClubJoinErrors = Partial<Record<ClubJoinField, string>>;
+
+const validationMessages: Record<string, { field: ClubJoinField; message: string }> = {
+  club: { field: 'club', message: 'Vérifiez le club sélectionné.' },
+  prenom: { field: 'prenom', message: 'Vérifiez votre prénom.' },
+  nom: { field: 'nom', message: 'Vérifiez votre nom.' },
+  email: { field: 'email', message: 'Vérifiez votre adresse e-mail.' },
+  whatsapp: { field: 'whatsapp', message: 'Vérifiez votre numéro WhatsApp.' },
+  anneeEtudes: { field: 'anneeEtudes', message: 'Sélectionnez votre année d’études.' },
+  campus: { field: 'campus', message: 'Vérifiez le campus sélectionné.' },
+  motivations: { field: 'motivations', message: 'Sélectionnez au moins une motivation.' },
+  competences: { field: 'competences', message: 'Vérifiez ce champ.' },
+  consent: { field: 'consent', message: 'Votre accord est obligatoire.' },
+};
+
+function fieldErrorsFromResponse(payload: unknown): ClubJoinErrors {
+  if (!payload || typeof payload !== 'object') return {};
+
+  const details = 'details' in payload ? payload.details : null;
+  if (!details || typeof details !== 'object' || !('errors' in details)) return {};
+
+  const errors = details.errors;
+  if (!errors || typeof errors !== 'object') return {};
+
+  return Object.keys(errors).reduce<ClubJoinErrors>((fieldErrors, key) => {
+    const validation = validationMessages[key.startsWith('motivations.') ? 'motivations' : key];
+    if (validation) fieldErrors[validation.field] = validation.message;
+    return fieldErrors;
+  }, {});
+}
+
+function retryDelaySeconds(response: Response): number {
+  const retryAfter = response.headers.get('Retry-After');
+  if (!retryAfter) return 60;
+
+  if (/^\d+$/.test(retryAfter)) return Math.max(1, Number(retryAfter));
+
+  const retryAt = Date.parse(retryAfter);
+  return Number.isNaN(retryAt) ? 60 : Math.max(1, Math.ceil((retryAt - Date.now()) / 1000));
+}
 
 export default function VieAssociative() {
   const [activeNav, setActiveNav] = useState('club-info');
   const [selectedClub, setSelectedClub] = useState('Al-Mubtakir');
+  const [formValues, setFormValues] = useState({
+    prenom: '',
+    nom: '',
+    email: '',
+    whatsapp: '',
+    anneeEtudes: '',
+    campus: 'Plateau — Principal',
+    motivations: ['Développer mes compétences'],
+    competences: '',
+  });
+  const [consentAccepted, setConsentAccepted] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<ClubJoinErrors>({});
+  const [formError, setFormError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+  const submissionKey = useRef<string | null>(null);
+  const submissionInProgress = useRef(false);
   const [openClubs, setOpenClubs] = useState<Record<string, boolean>>({
     'club-info': true
   });
   const toggleClub = (id: string) => {
     setOpenClubs(prev => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const updateField = <Field extends keyof typeof formValues>(
+    field: Field,
+    value: (typeof formValues)[Field],
+  ) => {
+    setFormValues(previous => ({ ...previous, [field]: value }));
+    setFieldErrors(previous => ({ ...previous, [field]: undefined }));
+    setFormError('');
+  };
+
+  const toggleMotivation = (motivation: string) => {
+    const selected = formValues.motivations.includes(motivation)
+      ? formValues.motivations.filter(item => item !== motivation)
+      : [...formValues.motivations, motivation];
+    updateField('motivations', selected);
+  };
+
+  const submitClubJoin = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (submissionInProgress.current) return;
+
+    if (!consentAccepted) {
+      setFieldErrors(previous => ({ ...previous, consent: 'Votre accord est obligatoire.' }));
+      return;
+    }
+
+    submissionInProgress.current = true;
+    setIsSubmitting(true);
+    setFormError('');
+    setFieldErrors({});
+
+    try {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, '');
+      if (!apiUrl) {
+        setFormError('Impossible de joindre le service. Réessayez plus tard.');
+        return;
+      }
+
+      const idempotencyKey = submissionKey.current ?? createIdempotencyKey();
+      submissionKey.current = idempotencyKey;
+      const response = await fetch(`${apiUrl}/club-joins`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Idempotency-Key': idempotencyKey,
+        },
+        body: JSON.stringify({
+          club: selectedClub,
+          ...formValues,
+          consent: true,
+        }),
+      });
+
+      if (response.ok) {
+        submissionKey.current = null;
+        setIsSuccess(true);
+        return;
+      }
+
+      if (response.status === 409 || response.status === 422) {
+        submissionKey.current = null;
+      }
+
+      if (response.status === 422) {
+        let payload: unknown = null;
+        try {
+          payload = await response.json();
+        } catch {
+          setFormError('Vérifiez les champs du formulaire puis réessayez.');
+          return;
+        }
+
+        const validationErrors = fieldErrorsFromResponse(payload);
+        if (Object.keys(validationErrors).length > 0) {
+          setFieldErrors(validationErrors);
+        } else {
+          setFormError('Vérifiez les champs du formulaire puis réessayez.');
+        }
+        return;
+      }
+
+      if (response.status === 429) {
+        const seconds = retryDelaySeconds(response);
+        setFormError(`Trop de demandes. Réessayez dans ${seconds} seconde${seconds === 1 ? '' : 's'}.`);
+        return;
+      }
+
+      setFormError('Impossible d’envoyer votre demande. Réessayez plus tard.');
+    } catch {
+      setFormError('Impossible de joindre le service. Vérifiez votre connexion puis réessayez.');
+    } finally {
+      submissionInProgress.current = false;
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -984,19 +1150,46 @@ export default function VieAssociative() {
           <div className="join-form-sub">Formulaire d'adhésion · Réponse sous 48h · Inscription gratuite pour les étudiants de la daara</div>
         </div>
 
-        <div className="join-form-body" id="join-form-body">
-          <div className="jrow cols-2">
-            <div className="jg"><label>Prénom *</label><input type="text" id="join-firstname" placeholder="Ibrahima" /></div>
-            <div className="jg"><label>Nom *</label><input type="text" id="join-lastname" placeholder="Sow" /></div>
+        {fieldErrors.club && <p className="join-field-error" role="alert">{fieldErrors.club}</p>}
+
+        {isSuccess ? (
+          <div className="join-success" id="join-success">
+            <div className="join-success-icon">✦</div>
+            <span className="join-success-ar">أَهلًا وَسَهلًا</span>
+            <h3 className="join-success-title">Bienvenue dans la famille !</h3>
+            <p className="join-success-desc">Votre demande d'adhésion a été reçue. Le bureau de l'association vous contactera sur WhatsApp dans les <strong>48 heures</strong> pour vous accueillir. بارك الله فيكم</p>
           </div>
+        ) : (
+          <>
+          <form className="join-form-body" id="club-join-form" onSubmit={submitClubJoin}>
           <div className="jrow cols-2">
-            <div className="jg"><label>Email *</label><input type="email" id="join-email" placeholder="ibrahima@example.com" /></div>
-            <div className="jg"><label>WhatsApp</label><input type="tel" id="join-whatsapp" placeholder="+221 77 000 00 00" /></div>
+            <div className="jg">
+              <label htmlFor="join-firstname">Prénom *</label>
+              <input type="text" id="join-firstname" placeholder="Ibrahima" maxLength={50} required value={formValues.prenom} aria-invalid={Boolean(fieldErrors.prenom)} aria-describedby={fieldErrors.prenom ? 'join-firstname-error' : undefined} onChange={event => updateField('prenom', event.target.value)} />
+              {fieldErrors.prenom && <span className="join-field-error" id="join-firstname-error" role="alert">{fieldErrors.prenom}</span>}
+            </div>
+            <div className="jg">
+              <label htmlFor="join-lastname">Nom *</label>
+              <input type="text" id="join-lastname" placeholder="Sow" maxLength={50} required value={formValues.nom} aria-invalid={Boolean(fieldErrors.nom)} aria-describedby={fieldErrors.nom ? 'join-lastname-error' : undefined} onChange={event => updateField('nom', event.target.value)} />
+              {fieldErrors.nom && <span className="join-field-error" id="join-lastname-error" role="alert">{fieldErrors.nom}</span>}
+            </div>
           </div>
           <div className="jrow cols-2">
             <div className="jg">
-              <label>Année d'études *</label>
-              <select id="join-year">
+              <label htmlFor="join-email">Email *</label>
+              <input type="email" id="join-email" placeholder="ibrahima@example.com" maxLength={191} required value={formValues.email} aria-invalid={Boolean(fieldErrors.email)} aria-describedby={fieldErrors.email ? 'join-email-error' : undefined} onChange={event => updateField('email', event.target.value)} />
+              {fieldErrors.email && <span className="join-field-error" id="join-email-error" role="alert">{fieldErrors.email}</span>}
+            </div>
+            <div className="jg">
+              <label htmlFor="join-whatsapp">WhatsApp</label>
+              <input type="tel" id="join-whatsapp" placeholder="+221 77 000 00 00" maxLength={20} value={formValues.whatsapp} aria-invalid={Boolean(fieldErrors.whatsapp)} aria-describedby={fieldErrors.whatsapp ? 'join-whatsapp-error' : undefined} onChange={event => updateField('whatsapp', event.target.value)} />
+              {fieldErrors.whatsapp && <span className="join-field-error" id="join-whatsapp-error" role="alert">{fieldErrors.whatsapp}</span>}
+            </div>
+          </div>
+          <div className="jrow cols-2">
+            <div className="jg">
+              <label htmlFor="join-year">Année d'études *</label>
+              <select id="join-year" required value={formValues.anneeEtudes} aria-invalid={Boolean(fieldErrors.anneeEtudes)} aria-describedby={fieldErrors.anneeEtudes ? 'join-year-error' : undefined} onChange={event => updateField('anneeEtudes', event.target.value)}>
                 <option value="">— Sélectionner —</option>
                 <option>1ère année</option>
                 <option>2ème année</option>
@@ -1004,10 +1197,11 @@ export default function VieAssociative() {
                 <option>4ème année</option>
                 <option>5ème année (Master)</option>
               </select>
+              {fieldErrors.anneeEtudes && <span className="join-field-error" id="join-year-error" role="alert">{fieldErrors.anneeEtudes}</span>}
             </div>
             <div className="jg">
-              <label>Campus</label>
-              <select id="join-campus">
+              <label htmlFor="join-campus">Campus</label>
+              <select id="join-campus" value={formValues.campus} aria-invalid={Boolean(fieldErrors.campus)} aria-describedby={fieldErrors.campus ? 'join-campus-error' : undefined} onChange={event => updateField('campus', event.target.value)}>
                 <option>Plateau — Principal</option>
                 <option>Ouakam</option>
                 <option>Almadies</option>
@@ -1017,39 +1211,51 @@ export default function VieAssociative() {
                 <option>Guédiawaye</option>
                 <option>Rufisque</option>
               </select>
+              {fieldErrors.campus && <span className="join-field-error" id="join-campus-error" role="alert">{fieldErrors.campus}</span>}
             </div>
           </div>
 
           <div className="daara-taysiroul-hassir-vie-associative-inl-090">Pourquoi voulez-vous rejoindre ? (choisissez tout ce qui s'applique)</div>
-          <div className="motivation-choices" id="join-motivations">
-            <div className="mc-item" data-classname="sel"><span className="mc-icon">🌱</span>Apprendre &amp; grandir</div>
-            <div className="mc-item" data-classname="sel"><span className="mc-icon">🤝</span>Rencontrer des frères/sœurs</div>
-            <div className="mc-item" data-classname="sel"><span className="mc-icon">🚀</span>Travailler sur des projets</div>
-            <div className="mc-item" data-classname="sel"><span className="mc-icon">🏆</span>Participer à des compétitions</div>
-            <div className="mc-item" data-classname="sel"><span className="mc-icon">🤲</span>Servir la communauté</div>
-            <div className="mc-item sel" data-classname="sel"><span className="mc-icon">💡</span>Développer mes compétences</div>
+          <div className="motivation-choices" id="join-motivations" aria-invalid={Boolean(fieldErrors.motivations)} aria-describedby={fieldErrors.motivations ? 'join-motivations-error' : undefined}>
+            <div className={`mc-item ${formValues.motivations.includes('Apprendre & grandir') ? 'sel' : ''}`} role="checkbox" aria-checked={formValues.motivations.includes('Apprendre & grandir')} tabIndex={0} onClick={() => toggleMotivation('Apprendre & grandir')} onKeyDown={event => { if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); toggleMotivation('Apprendre & grandir'); } }}><span className="mc-icon">🌱</span>Apprendre &amp; grandir</div>
+            <div className={`mc-item ${formValues.motivations.includes('Rencontrer des frères/sœurs') ? 'sel' : ''}`} role="checkbox" aria-checked={formValues.motivations.includes('Rencontrer des frères/sœurs')} tabIndex={0} onClick={() => toggleMotivation('Rencontrer des frères/sœurs')} onKeyDown={event => { if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); toggleMotivation('Rencontrer des frères/sœurs'); } }}><span className="mc-icon">🤝</span>Rencontrer des frères/sœurs</div>
+            <div className={`mc-item ${formValues.motivations.includes('Travailler sur des projets') ? 'sel' : ''}`} role="checkbox" aria-checked={formValues.motivations.includes('Travailler sur des projets')} tabIndex={0} onClick={() => toggleMotivation('Travailler sur des projets')} onKeyDown={event => { if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); toggleMotivation('Travailler sur des projets'); } }}><span className="mc-icon">🚀</span>Travailler sur des projets</div>
+            <div className={`mc-item ${formValues.motivations.includes('Participer à des compétitions') ? 'sel' : ''}`} role="checkbox" aria-checked={formValues.motivations.includes('Participer à des compétitions')} tabIndex={0} onClick={() => toggleMotivation('Participer à des compétitions')} onKeyDown={event => { if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); toggleMotivation('Participer à des compétitions'); } }}><span className="mc-icon">🏆</span>Participer à des compétitions</div>
+            <div className={`mc-item ${formValues.motivations.includes('Servir la communauté') ? 'sel' : ''}`} role="checkbox" aria-checked={formValues.motivations.includes('Servir la communauté')} tabIndex={0} onClick={() => toggleMotivation('Servir la communauté')} onKeyDown={event => { if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); toggleMotivation('Servir la communauté'); } }}><span className="mc-icon">🤲</span>Servir la communauté</div>
+            <div className={`mc-item ${formValues.motivations.includes('Développer mes compétences') ? 'sel' : ''}`} role="checkbox" aria-checked={formValues.motivations.includes('Développer mes compétences')} tabIndex={0} onClick={() => toggleMotivation('Développer mes compétences')} onKeyDown={event => { if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); toggleMotivation('Développer mes compétences'); } }}><span className="mc-icon">💡</span>Développer mes compétences</div>
+          </div>
+          {fieldErrors.motivations && <span className="join-field-error" id="join-motivations-error" role="alert">{fieldErrors.motivations}</span>}
+
+          <div className="jrow">
+            <div className="jg">
+              <label htmlFor="join-skills">Compétences / expériences que vous apportez</label>
+              <textarea id="join-skills" placeholder="Ex: Je programme en Python depuis 2 ans, j'ai mémorisé 10 juz, je joue au football en ligue amateur…" maxLength={500} value={formValues.competences} aria-invalid={Boolean(fieldErrors.competences)} aria-describedby={fieldErrors.competences ? 'join-skills-error' : undefined} onChange={event => updateField('competences', event.target.value)}></textarea>
+              {fieldErrors.competences && <span className="join-field-error" id="join-skills-error" role="alert">{fieldErrors.competences}</span>}
+            </div>
           </div>
 
           <div className="jrow">
             <div className="jg">
-              <label>Compétences / expériences que vous apportez</label>
-              <textarea id="join-skills" placeholder="Ex: Je programme en Python depuis 2 ans, j'ai mémorisé 10 juz, je joue au football en ligue amateur…"></textarea>
+              <label htmlFor="join-consent">
+                <input type="checkbox" id="join-consent" required checked={consentAccepted} aria-invalid={Boolean(fieldErrors.consent)} aria-describedby={fieldErrors.consent ? 'join-consent-error' : undefined} onChange={event => {
+                  setConsentAccepted(event.target.checked);
+                  setFieldErrors(previous => ({ ...previous, consent: undefined }));
+                }} />
+                {' '}J'accepte que les informations saisies soient utilisées pour traiter ma demande d'adhésion. Elles sont conservées 12 mois puis supprimées. Les notifications internes passent par notre prestataire d'envoi de courriels (Brevo). Mes données ne sont pas partagées avec d'autres tiers sans mon consentement explicite.
+              </label>
+              {fieldErrors.consent && <span className="join-field-error" id="join-consent-error" role="alert">{fieldErrors.consent}</span>}
             </div>
           </div>
-        </div>
 
-        {/*  Succès  */}
-        <div className="join-success" id="join-success">
-          <div className="join-success-icon">✦</div>
-          <span className="join-success-ar">أَهلًا وَسَهلًا</span>
-          <h3 className="join-success-title">Bienvenue dans la famille !</h3>
-          <p className="join-success-desc">Votre demande d'adhésion a été reçue. Le bureau de l'association vous contactera sur WhatsApp dans les <strong>48 heures</strong> pour vous accueillir. بارك الله فيكم</p>
-        </div>
+          {formError && <p className="join-form-error" role="alert">{formError}</p>}
+          </form>
 
         <div className="join-form-footer" id="join-form-footer">
           <div className="join-form-note" id="join-form-note">Adhésion gratuite pour tous les étudiants de Daara Taysiroul Hassir. Aucune expérience préalable requise.</div>
-          <button className="join-submit" id="join-submit-btn">Envoyer ma demande →</button>
+          <button className="join-submit" id="join-submit-btn" type="submit" form="club-join-form" disabled={isSubmitting}>{isSubmitting ? 'Envoi en cours…' : 'Envoyer ma demande →'}</button>
         </div>
+          </>
+        )}
       </div>
     </div>
   </div>
