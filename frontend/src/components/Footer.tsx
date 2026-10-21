@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 
 export default function Footer() {
   const pathname = usePathname();
-  if (pathname === '/inscription') return null;
+  if (pathname === '/inscription' || pathname.startsWith('/admin')) return null;
 
   return (
     <footer>

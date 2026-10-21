@@ -1,14 +1,40 @@
+import Link from 'next/link';
 import InscriptionForm from '../../components/InscriptionForm';
+import styles from './inscription.module.css';
 
 export default function InscriptionPage() {
   return (
-    <div className="min-h-screen w-full bg-[#060c08] py-20 px-4 relative overflow-hidden flex flex-col justify-center">
-      {/* Background Glows */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#c8a94b]/[0.03] blur-[100px] rounded-full pointer-events-none"></div>
-      
-      <div className="max-w-4xl w-full mx-auto relative z-10">
+    <main className={styles.page}>
+      <div className={styles.glow} aria-hidden="true" />
+      <div className={styles.pattern} aria-hidden="true" />
+
+      <div className={styles.content}>
+        <header className={styles.header}>
+          <Link href="/" className={styles.brand} aria-label="Daara Taysiroul Hassir, accueil">
+            <span className={styles.brandMark}>
+              <img src="/Fichier 5.svg" alt="" width="42" height="42" />
+            </span>
+            <span className={styles.brandCopy}>
+              <span className={styles.brandArabic}>دار تيسير العسير</span>
+              <span className={styles.brandName}>Daara Taysiroul Hassir</span>
+            </span>
+          </Link>
+          <span className={styles.headerNote}>
+            <span className={styles.statusDot} />
+            Portail de candidature
+          </span>
+        </header>
+
         <InscriptionForm />
+
+        <footer className={styles.footer}>
+          <span>Un parcours pensé pour votre ambition.</span>
+          <span className={styles.footerSeal}>
+            <span aria-hidden="true">✦</span>
+            Dakar · Sénégal
+          </span>
+        </footer>
       </div>
-    </div>
+    </main>
   );
 }

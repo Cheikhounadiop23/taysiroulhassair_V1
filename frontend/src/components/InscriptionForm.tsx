@@ -1,7 +1,8 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useId, useRef, useState, type CSSProperties } from 'react';
 import { createIdempotencyKey } from '@/lib/idempotency';
+import styles from '../app/inscription/inscription.module.css';
 
 const PROJECT_TYPES = [
   {
@@ -50,9 +51,143 @@ const SOURCES_OPTIONS = [
   "Un alumni de la daara", "Médias / presse"
 ];
 
+type InscriptionFormData = {
+  type_projet: string;
+  nom_complet: string;
+  date_naissance: string;
+  nationalite: string;
+  pays_residence: string;
+  email: string;
+  whatsapp: string;
+  dernier_diplome: string;
+  motivation: string;
+  parcours: string[];
+  sources: string[];
+  docs: { cni: boolean; diplome: boolean; photo: boolean };
+  consent: boolean;
+};
+
+type TextFieldName = Exclude<keyof InscriptionFormData, 'type_projet' | 'parcours' | 'sources' | 'docs' | 'consent'>;
+
+function getSubmissionErrorMessage(responseText: string, status: number): string {
+  let body: unknown;
+  try {
+    body = JSON.parse(responseText);
+  } catch {
+    return `L’inscription n’a pas pu être envoyée (erreur ${status}). Réessayez dans quelques instants.`;
+  }
+
+  if (typeof body === 'object' && body !== null) {
+    const payload = body as Record<string, unknown>;
+    const details = payload.details;
+    if (typeof details === 'object' && details !== null) {
+      const errors = (details as Record<string, unknown>).errors;
+      if (typeof errors === 'object' && errors !== null) {
+        const firstError = Object.values(errors as Record<string, unknown>)
+          .flatMap(value => Array.isArray(value) ? value : [value])
+          .find((value): value is string => typeof value === 'string');
+        if (firstError) return firstError;
+      }
+    }
+
+    for (const key of ['error', 'message', 'detail']) {
+      const message = payload[key];
+      if (typeof message === 'string') return message;
+    }
+  }
+
+  return `L’inscription n’a pas pu être envoyée (erreur ${status}). Réessayez dans quelques instants.`;
+}
+
+function InputField({
+  label,
+  id,
+  type = 'text',
+  placeholder = '',
+  value,
+  onChange,
+}: {
+  label: string;
+  id: TextFieldName;
+  type?: string;
+  placeholder?: string;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <div className={styles.field}>
+      <label className={styles.fieldLabel} htmlFor={id}>{label}</label>
+      <input
+        id={id}
+        name={id}
+        type={type}
+        placeholder={placeholder}
+        value={value}
+        onChange={event => onChange(event.target.value)}
+        className={styles.textInput}
+      />
+    </div>
+  );
+}
+
+function CheckboxGroup({
+  label,
+  options,
+  selectedValues,
+  onToggle,
+}: {
+  label: string;
+  options: string[];
+  selectedValues: string[];
+  onToggle: (value: string) => void;
+}) {
+  const groupId = useId();
+  return (
+    <fieldset className={styles.choiceGroup}>
+      <legend className={styles.choiceLegend}>{label}</legend>
+      <div className={styles.choiceGrid}>
+        {options.map((option, index) => {
+          const checked = selectedValues.includes(option);
+          const id = `${groupId}-${index}`;
+          return (
+            <label
+              key={option}
+              htmlFor={id}
+              className={`${styles.choiceCard} ${checked ? styles.choiceCardSelected : ''}`}
+            >
+              <input
+                id={id}
+                type="checkbox"
+                checked={checked}
+                onChange={() => onToggle(option)}
+                className={styles.choiceInput}
+              />
+              <span className={styles.choiceMark} aria-hidden="true">{checked ? '✓' : ''}</span>
+              <span className={styles.choiceText}>{option}</span>
+            </label>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
+
+function FileCard({ title, description, icon }: { title: string; description: string; icon: string }) {
+  return (
+    <article className={styles.documentCard}>
+      <span className={styles.documentIcon} aria-hidden="true">{icon}</span>
+      <span className={styles.documentCopy}>
+        <span className={styles.documentTitle}>{title}</span>
+        <span className={styles.documentDescription}>{description}</span>
+      </span>
+      <span className={styles.documentStatus}>À transmettre plus tard</span>
+    </article>
+  );
+}
+
 export default function InscriptionForm() {
   const [step, setStep] = useState(0); // 0 (projet) to 5 (recap)
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<InscriptionFormData>({
     type_projet: '',
     nom_complet: '', date_naissance: '', nationalite: '', pays_residence: '', email: '', whatsapp: '',
     dernier_diplome: '', motivation: '',
@@ -62,10 +197,14 @@ export default function InscriptionForm() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const submissionKey = useRef<string | null>(null);
   const submissionInProgress = useRef(false);
 
-  const updateForm = (key: string, value: any) => setFormData(prev => ({ ...prev, [key]: value }));
+  const updateForm = <K extends keyof InscriptionFormData>(key: K, value: InscriptionFormData[K]) => {
+    setSubmitError(null);
+    setFormData(prev => ({ ...prev, [key]: value }));
+  };
 
   const toggleArray = (key: 'parcours' | 'sources', value: string) => {
     setFormData(prev => {
@@ -88,6 +227,7 @@ export default function InscriptionForm() {
     }
     submissionInProgress.current = true;
     setIsSubmitting(true);
+    setSubmitError(null);
     try {
       const idempotencyKey = submissionKey.current ?? createIdempotencyKey();
       submissionKey.current = idempotencyKey;
@@ -116,270 +256,262 @@ export default function InscriptionForm() {
         setIsSuccess(true);
       } else {
         if (res.status === 409 || res.status === 422) submissionKey.current = null;
-        alert("Erreur lors de l'inscription.");
+        setSubmitError(getSubmissionErrorMessage(await res.text(), res.status));
       }
-    } catch (err) {
-      alert("Erreur de connexion au serveur.");
+    } catch {
+      setSubmitError("Impossible de joindre l’API Laravel. Vérifiez que le serveur est démarré, puis réessayez.");
     } finally {
       submissionInProgress.current = false;
       setIsSubmitting(false);
     }
   };
 
-  const InputField = ({ label, keyName, type = 'text', placeholder = '' }: any) => (
-    <div style={{ marginBottom: '1.5rem', position: 'relative' }}>
-      <label style={{ display: 'block', color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{label}</label>
-      <input type={type} placeholder={placeholder} value={(formData as any)[keyName]} onChange={e => updateForm(keyName, e.target.value)}
-        className="w-full bg-transparent border-b border-white/10 text-white py-2 text-lg outline-none transition-colors focus:border-[#c8a94b] placeholder:text-white/20"
-      />
-      <div className="absolute right-0 top-8 text-white/20">❔</div>
-    </div>
-  );
-
-  const CheckboxGroup = ({ label, options, stateKey }: any) => (
-    <div style={{ marginBottom: '3rem' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
-        <div style={{ height: '1px', width: '30px', background: '#c8a94b' }}></div>
-        <h4 style={{ color: '#c8a94b', textTransform: 'uppercase', letterSpacing: '0.15em', fontSize: '0.85rem', margin: 0 }}>{label}</h4>
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {options.map((opt: string) => {
-          const checked = formData[stateKey as 'parcours'|'sources'].includes(opt);
-          return (
-            <label key={opt} className={`flex items-center gap-4 p-4 border transition-all cursor-pointer ${checked ? 'border-[#c8a94b] bg-[#c8a94b]/5' : 'border-white/5 bg-white/[0.02] hover:border-white/20'}`}>
-              <div className={`w-5 h-5 border flex items-center justify-center ${checked ? 'border-[#c8a94b]' : 'border-white/20'}`}>
-                {checked && <div className="w-3 h-3 bg-[#c8a94b]"></div>}
-              </div>
-              <span className={`text-sm ${checked ? 'text-white' : 'text-white/60'}`}>{opt}</span>
-            </label>
-          );
-        })}
-      </div>
-    </div>
-  );
-
-  const FileCard = ({ title, desc, icon }: any) => (
-    <div style={{ marginBottom: '2rem' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
-        <div style={{ height: '1px', width: '30px', background: '#c8a94b' }}></div>
-        <h4 style={{ color: '#c8a94b', textTransform: 'uppercase', letterSpacing: '0.15em', fontSize: '0.85rem', margin: 0 }}>{title}</h4>
-      </div>
-      <div className="border border-dashed border-white/15 p-12 text-center bg-white/[0.01]">
-        <div className="text-4xl mb-4 opacity-80">{icon}</div>
-        <p className="text-white mb-2">{title}</p>
-        <p className="text-white/40 text-xs">PDF, JPG, PNG — max 5 Mo</p>
-      </div>
-    </div>
-  );
+  const selectedProject = PROJECT_TYPES.find(project => project.id === formData.type_projet);
 
   if (isSuccess) return (
-    <div className="text-center max-w-lg mx-auto py-20">
-      <h2 className="font-[family-name:var(--font-cormorant)] text-4xl text-[#c8a94b] mb-4">Candidature reçue !</h2>
-      <p className="text-white/70 leading-relaxed">Votre dossier a été transmis avec succès. Notre équipe vous contactera sur WhatsApp sous 48 à 72 heures.</p>
+    <div className={styles.success}>
+      <span className={styles.successIcon} aria-hidden="true">✓</span>
+      <h2 className={styles.successTitle}>Candidature reçue !</h2>
+      <p className={styles.successCopy}>Votre dossier a été transmis avec succès. Notre équipe vous contactera sur WhatsApp sous 48 à 72 heures.</p>
     </div>
   );
 
   return (
-    <div className="w-full font-[family-name:var(--font-jost)] text-white">
+    <div className={`${styles.formRoot} text-white`}>
       
       {/* ─── ETAPE 0 : SÉLECTION DU PROJET ─── */}
       {step === 0 && (
         <div className="animate-fade-up">
-          <div className="text-center mb-16">
-            <h2 className="font-[family-name:var(--font-cormorant)] text-5xl md:text-6xl text-white font-light mb-6">
-              Quel est votre <span className="text-[#c8a94b] italic">projet</span> ?
-            </h2>
-            <p className="text-white/50 max-w-2xl mx-auto text-lg leading-relaxed">
+          <div className={styles.projectIntro}>
+            <p className={styles.eyebrow}>Votre prochaine étape commence ici</p>
+            <h1 className={styles.projectTitle}>
+              Quel est votre <em>projet</em> ?
+            </h1>
+            <p className={styles.projectDescription}>
               Choisissez le parcours qui correspond à votre ambition. Votre formulaire sera adapté en conséquence — précis, sans questions inutiles.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className={styles.projectGrid}>
             {PROJECT_TYPES.map(p => {
               const isSelected = formData.type_projet === p.id;
               return (
-                <div 
+                <button
                   key={p.id}
+                  type="button"
+                  aria-label={`Choisir ${p.title}`}
+                  aria-pressed={isSelected}
                   onClick={() => handleProjectSelect(p.id)}
-                  className={`relative p-8 border cursor-pointer transition-all duration-300 group ${isSelected ? 'bg-white/5 border-white/20' : 'bg-[#0f1c12] border-white/5 hover:border-white/20 hover:bg-[#132016]'}`}
+                  className={styles.projectCard}
+                  style={{ '--project-accent': p.color } as CSSProperties}
                 >
-                  <div className="absolute top-6 right-6 w-5 h-5 rounded-full border border-white/20 flex items-center justify-center">
-                    {isSelected && <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: p.color }}></div>}
-                  </div>
+                  <span className={styles.projectCardTop}>
+                    <span className={styles.projectIcon} aria-hidden="true">{p.icon}</span>
+                    <span className={styles.projectArrow} aria-hidden="true">↗</span>
+                  </span>
+                  <span className={styles.projectTitleText}>{p.title}</span>
+                  <span className={styles.projectCopy}>{p.desc}</span>
                   
-                  <div className="text-4xl mb-6">{p.icon}</div>
-                  <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold mb-3">{p.title}</h3>
-                  <p className="text-white/50 text-sm mb-8 leading-relaxed min-h-[40px]">{p.desc}</p>
-                  
-                  <div className="flex flex-wrap gap-2">
+                  <span className={styles.projectTags}>
                     {p.tags.map(tag => (
-                      <span key={tag} className="text-[10px] tracking-widest px-3 py-1 border uppercase" style={{ color: p.color, borderColor: `${p.color}40` }}>
+                      <span key={tag} className={styles.projectTag}>
                         {tag}
                       </span>
                     ))}
-                  </div>
-                </div>
+                  </span>
+                </button>
               );
             })}
           </div>
+          <p className={styles.secureNote}>
+            <span className={styles.secureIcon} aria-hidden="true">✦</span>
+            Votre candidature est traitée avec soin et confidentialité.
+          </p>
         </div>
       )}
 
       {/* ─── ÉTAPES 1 À 5 : LE FORMULAIRE ─── */}
       {step > 0 && (
-        <div className="max-w-2xl mx-auto animate-fade-up">
+        <div className={`${styles.stepContent} animate-fade-up`}>
           {/* Header des étapes */}
-          <div className="mb-12">
-            <p className="text-[#c8a94b] uppercase tracking-widest text-xs flex items-center gap-4 mb-4">
-              <span className="w-8 h-px bg-[#c8a94b]"></span>
+          <div className={styles.stepHeading}>
+            <p className={styles.stepEyebrow}>
+              <span className={styles.stepRule} aria-hidden="true" />
               Étape {step} sur 5
             </p>
-            <h2 className="font-[family-name:var(--font-cormorant)] text-4xl md:text-5xl text-white font-light m-0">
-              {step === 1 && <>Votre <span className="text-[#c8a94b] italic">identité</span></>}
-              {step === 2 && <>Votre <span className="text-[#c8a94b] italic">projet</span></>}
-              {step === 3 && <>Vos <span className="text-[#c8a94b] italic">parcours</span></>}
-              {step === 4 && <>Vos <span className="text-[#c8a94b] italic">documents</span></>}
-              {step === 5 && <>Vérifiez votre <span className="text-[#c8a94b] italic">dossier</span></>}
+            <div
+              className={styles.progressTrack}
+              role="progressbar"
+              aria-label="Progression de la candidature"
+              aria-valuemin={1}
+              aria-valuemax={5}
+              aria-valuenow={step}
+            >
+              {Array.from({ length: 5 }, (_, index) => (
+                <span
+                  key={index}
+                  className={`${styles.progressSegment} ${index < step ? styles.progressSegmentActive : ''}`}
+                />
+              ))}
+            </div>
+            <h2 className={styles.stepTitle}>
+              {step === 1 && <>Votre <em>identité</em></>}
+              {step === 2 && <>Votre <em>projet</em></>}
+              {step === 3 && <>Vos <em>parcours</em></>}
+              {step === 4 && <>Vos <em>documents</em></>}
+              {step === 5 && <>Vérifiez votre <em>dossier</em></>}
             </h2>
-            <p className="text-white/50 mt-4 text-sm leading-relaxed">
+            <p className={styles.stepDescription}>
               {step === 4 && "Ces documents nous permettent de valider votre candidature. Tous les formats sont acceptés. Vous pourrez aussi les envoyer par email après soumission."}
               {step === 5 && "Relisez les informations avant de soumettre votre candidature. Cliquez sur « Retour » pour corriger une section."}
             </p>
           </div>
 
-          <div className="min-h-[400px]">
+          <div className={styles.stepBody}>
             {step === 1 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
-                <div className="col-span-full"><InputField label="Nom complet" keyName="nom_complet" placeholder="Ex: Bamba Diop" /></div>
-                <InputField label="Date de naissance" keyName="date_naissance" type="date" />
-                <InputField label="Nationalité" keyName="nationalite" />
-                <InputField label="Pays de résidence" keyName="pays_residence" />
-                <div className="col-span-full"></div>
-                <InputField label="Email" keyName="email" type="email" />
-                <InputField label="WhatsApp" keyName="whatsapp" type="tel" />
+              <div className={styles.identityGrid}>
+                <div className={styles.fieldWide}>
+                  <InputField label="Nom complet" id="nom_complet" placeholder="Ex. Bamba Diop" value={formData.nom_complet} onChange={value => updateForm('nom_complet', value)} />
+                </div>
+                <InputField label="Date de naissance" id="date_naissance" type="date" value={formData.date_naissance} onChange={value => updateForm('date_naissance', value)} />
+                <InputField label="Nationalité" id="nationalite" placeholder="Ex. Sénégalaise" value={formData.nationalite} onChange={value => updateForm('nationalite', value)} />
+                <InputField label="Pays de résidence" id="pays_residence" placeholder="Ex. Sénégal" value={formData.pays_residence} onChange={value => updateForm('pays_residence', value)} />
+                <InputField label="Email" id="email" type="email" placeholder="vous@exemple.com" value={formData.email} onChange={value => updateForm('email', value)} />
+                <InputField label="WhatsApp" id="whatsapp" type="tel" placeholder="+221 77 000 00 00" value={formData.whatsapp} onChange={value => updateForm('whatsapp', value)} />
               </div>
             )}
 
             {step === 2 && (
-              <div>
-                <InputField label="Dernier diplôme ou niveau d'étude" keyName="dernier_diplome" placeholder="Ex: Baccalauréat Scientifique" />
+              <div className={styles.projectFields}>
+                <InputField label="Dernier diplôme ou niveau d'étude" id="dernier_diplome" placeholder="Ex. Baccalauréat scientifique" value={formData.dernier_diplome} onChange={value => updateForm('dernier_diplome', value)} />
                 
-                <div className="mt-12">
-                  <div className="flex items-center gap-4 mb-6">
-                    <div className="h-px w-8 bg-[#c8a94b]"></div>
-                    <h4 className="text-[#c8a94b] uppercase tracking-widest text-xs m-0">Parlez-nous de votre projet et motivations *</h4>
-                  </div>
+                <div className={styles.motivationField}>
+                  <label className={styles.motivationLabel} htmlFor="motivation">Parlez-nous de votre projet et de vos motivations</label>
                   <textarea 
+                    id="motivation"
+                    name="motivation"
                     value={formData.motivation} onChange={e => updateForm('motivation', e.target.value)}
                     placeholder="Décrivez pourquoi vous souhaitez rejoindre Daara Taysiroul Hassir, votre projet de vie, vos compétences actuelles..."
-                    className="w-full min-h-[200px] bg-transparent border border-white/20 text-white p-5 text-base outline-none resize-y focus:border-[#c8a94b] transition-colors placeholder:text-white/20"
+                    className={styles.motivationInput}
                   />
-                  <p className="text-white/40 text-xs mt-2">Minimum 80 mots. Soyez précis et sincère — nous lisons chaque candidature.</p>
+                  <p className={styles.fieldHint}>Un minimum de 80 mots est recommandé. Soyez précis et sincère — nous lisons chaque candidature.</p>
                 </div>
               </div>
             )}
 
             {step === 3 && (
-              <div>
-                <CheckboxGroup label="Parcours ou cours principal visé" options={PARCOURS_OPTIONS} stateKey="parcours" />
-                <CheckboxGroup label="Comment nous avez-vous connus ?" options={SOURCES_OPTIONS} stateKey="sources" />
+              <div className={styles.choices}>
+                <CheckboxGroup label="Parcours ou cours principal visé" options={PARCOURS_OPTIONS} selectedValues={formData.parcours} onToggle={value => toggleArray('parcours', value)} />
+                <CheckboxGroup label="Comment nous avez-vous connus ?" options={SOURCES_OPTIONS} selectedValues={formData.sources} onToggle={value => toggleArray('sources', value)} />
               </div>
             )}
 
             {step === 4 && (
-              <div>
-                <FileCard title="Pièces d'identité" icon="📄" />
-                <FileCard title="Diplômes & Relevés de notes" icon="🎓" />
-                <FileCard title="Attestation Coranique (Optionnel)" icon="📖" />
+              <div className={styles.documents}>
+                <FileCard title="Pièce d'identité" description="Carte nationale d'identité ou passeport" icon="▤" />
+                <FileCard title="Diplômes & relevés de notes" description="Dernier diplôme obtenu, si disponible" icon="✦" />
+                <FileCard title="Attestation coranique" description="Facultative — pour les parcours concernés" icon="◈" />
                 
-                <div className="bg-[#c8a94b]/5 border border-[#c8a94b]/20 p-6 mt-10">
-                  <p className="m-0 text-white/70 text-sm leading-relaxed">
-                    <strong className="text-[#c8a94b] font-normal">Note :</strong> Ces documents sont optionnels à cette étape. Si vous ne les avez pas sous la main, passez à l'étape suivante — notre équipe vous contactera par WhatsApp pour vous guider.
+                <div className={styles.documentNote}>
+                  <span className={styles.documentNoteIcon} aria-hidden="true">i</span>
+                  <p>
+                    <strong>Pas de souci si vous ne les avez pas sous la main.</strong> Ces documents ne sont pas à téléverser ici. Notre équipe vous indiquera comment les transmettre après votre préinscription.
                   </p>
                 </div>
               </div>
             )}
 
             {step === 5 && (
-              <div>
-                <div className="border border-white/10 mb-8">
-                  <div className="p-6 border-b border-white/10">
-                    <div className="flex justify-between items-center mb-6">
-                      <h4 className="text-[#c8a94b] uppercase tracking-[0.2em] text-[10px]">Identité & Coordonnées</h4>
-                      <button onClick={() => setStep(1)} className="text-white/40 text-xs uppercase hover:text-white transition-colors">— Modifier</button>
-                    </div>
-                    <div className="grid grid-cols-[150px_1fr] gap-4 text-white/60 text-sm">
-                      <span>Nom complet</span><span className="text-white">❓ {formData.nom_complet || '-'}</span>
-                      <span>Email</span><span className="text-white">❓ {formData.email || '-'}</span>
-                      <span>WhatsApp</span><span className="text-white">❓ {formData.whatsapp || '-'}</span>
-                      <span>Nationalité</span><span className="text-white">❓ {formData.nationalite || '-'}</span>
-                    </div>
-                  </div>
+              <div className={styles.review}>
+                <section className={styles.reviewSection} aria-labelledby="review-identity">
+                  <header className={styles.reviewHeader}>
+                    <h3 id="review-identity" className={styles.reviewHeading}>Identité & coordonnées</h3>
+                    <button type="button" onClick={() => setStep(1)} className={styles.editButton}>Modifier <span aria-hidden="true">↗</span></button>
+                  </header>
+                  <dl className={styles.reviewGrid}>
+                    <div className={styles.reviewRow}><dt>Nom complet</dt><dd>{formData.nom_complet || 'Non renseigné'}</dd></div>
+                    <div className={styles.reviewRow}><dt>Date de naissance</dt><dd>{formData.date_naissance || 'Non renseignée'}</dd></div>
+                    <div className={styles.reviewRow}><dt>Nationalité</dt><dd>{formData.nationalite || 'Non renseignée'}</dd></div>
+                    <div className={styles.reviewRow}><dt>Pays de résidence</dt><dd>{formData.pays_residence || 'Non renseigné'}</dd></div>
+                    <div className={styles.reviewRow}><dt>Email</dt><dd>{formData.email || 'Non renseigné'}</dd></div>
+                    <div className={styles.reviewRow}><dt>WhatsApp</dt><dd>{formData.whatsapp || 'Non renseigné'}</dd></div>
+                  </dl>
+                </section>
 
-                  <div className="p-6 border-b border-white/10">
-                    <div className="flex justify-between items-center mb-6">
-                      <h4 className="text-[#c8a94b] uppercase tracking-[0.2em] text-[10px]">Projet & Niveau</h4>
-                      <button onClick={() => setStep(2)} className="text-white/40 text-xs uppercase hover:text-white transition-colors">— Modifier</button>
-                    </div>
-                    <div className="grid grid-cols-[150px_1fr] gap-4 text-white/60 text-sm">
-                      <span>Dernier diplôme</span><span className="text-white">❓ {formData.dernier_diplome || '-'}</span>
-                      <span>Motivation</span><span className="text-white">❓ {formData.motivation ? 'Renseignée' : '-'}</span>
-                    </div>
-                  </div>
+                <section className={styles.reviewSection} aria-labelledby="review-project">
+                  <header className={styles.reviewHeader}>
+                    <h3 id="review-project" className={styles.reviewHeading}>Projet & motivations</h3>
+                    <button type="button" onClick={() => setStep(2)} className={styles.editButton}>Modifier <span aria-hidden="true">↗</span></button>
+                  </header>
+                  <dl className={styles.reviewGrid}>
+                    <div className={styles.reviewRow}><dt>Dernier diplôme</dt><dd>{formData.dernier_diplome || 'Non renseigné'}</dd></div>
+                    <div className={styles.reviewRow}><dt>Motivations</dt><dd>{formData.motivation ? 'Renseignées' : 'Non renseignées'}</dd></div>
+                  </dl>
+                </section>
 
-                  <div className="p-6 border-b border-white/10">
-                    <div className="flex justify-between items-center mb-6">
-                      <h4 className="text-[#c8a94b] uppercase tracking-[0.2em] text-[10px]">Parcours choisi</h4>
-                      <button onClick={() => setStep(3)} className="text-white/40 text-xs uppercase hover:text-white transition-colors">— Modifier</button>
-                    </div>
-                    <div className="grid grid-cols-[150px_1fr] gap-4 text-white/60 text-sm">
-                      <span>Type</span><span className="text-white">❓ {formData.type_projet || '-'}</span>
-                      <span>Spécialités</span><span className="text-white">❓ {formData.parcours.join(', ') || '-'}</span>
-                    </div>
-                  </div>
+                <section className={styles.reviewSection} aria-labelledby="review-path">
+                  <header className={styles.reviewHeader}>
+                    <h3 id="review-path" className={styles.reviewHeading}>Parcours choisi</h3>
+                    <button type="button" onClick={() => setStep(3)} className={styles.editButton}>Modifier <span aria-hidden="true">↗</span></button>
+                  </header>
+                  <dl className={styles.reviewGrid}>
+                    <div className={styles.reviewRow}><dt>Projet</dt><dd>{selectedProject?.title ?? 'Non renseigné'}</dd></div>
+                    <div className={styles.reviewRow}><dt>Spécialités</dt><dd>{formData.parcours.join(', ') || 'Aucune sélection'}</dd></div>
+                    <div className={styles.reviewRow}><dt>Comment nous avez-vous connus ?</dt><dd>{formData.sources.join(', ') || 'Non renseigné'}</dd></div>
+                  </dl>
+                </section>
 
-                  <div className="p-6">
-                    <div className="flex justify-between items-center mb-6">
-                      <h4 className="text-[#c8a94b] uppercase tracking-[0.2em] text-[10px]">Documents</h4>
-                      <button onClick={() => setStep(4)} className="text-white/40 text-xs uppercase hover:text-white transition-colors">— Modifier</button>
-                    </div>
-                    <div className="flex flex-col gap-3 text-white/60 text-sm">
-                      <div className="flex justify-between"><span>Pièce d'identité</span><span className="text-white flex items-center gap-2">Non fournie <span>❓</span> envoyer par email</span></div>
-                      <div className="flex justify-between"><span>Diplôme</span><span className="text-white flex items-center gap-2">Non fourni <span>❓</span> envoyer par email</span></div>
-                      <div className="flex justify-between"><span>Photo</span><span className="text-white flex items-center gap-2">Non fournie <span>❓</span> envoyer par email</span></div>
-                    </div>
-                  </div>
-                </div>
+                <section className={styles.reviewSection} aria-labelledby="review-documents">
+                  <header className={styles.reviewHeader}>
+                    <h3 id="review-documents" className={styles.reviewHeading}>Documents à transmettre</h3>
+                    <button type="button" onClick={() => setStep(4)} className={styles.editButton}>Voir les consignes <span aria-hidden="true">↗</span></button>
+                  </header>
+                  <p className={styles.reviewNote}>Les pièces justificatives pourront être transmises après cette préinscription.</p>
+                </section>
 
-                <label className="flex gap-4 items-start cursor-pointer border border-white/10 p-6">
-                  <input type="checkbox" checked={formData.consent} onChange={e => updateForm('consent', e.target.checked)} className="w-5 h-5 mt-1 accent-[#c8a94b] bg-transparent" />
-                  <span className="text-sm text-white/70 leading-relaxed">
-                    J'accepte que Daara Taysiroul Hassir traite mes données personnelles dans le cadre de ma candidature, conformément à sa <span className="text-[#c8a94b]">politique de confidentialité</span>. Mes données ne seront jamais partagées avec des tiers sans mon consentement explicite.
+                <label className={styles.consentCard}>
+                  <input
+                    type="checkbox"
+                    checked={formData.consent}
+                    onChange={e => updateForm('consent', e.target.checked)}
+                    className={styles.consentInput}
+                  />
+                  <span className={styles.consentMark} aria-hidden="true">{formData.consent ? '✓' : ''}</span>
+                  <span className={styles.consentText}>
+                    J'accepte que Daara Taysiroul Hassir traite mes données personnelles dans le cadre de ma candidature, conformément à sa <a href="/confidentialite">politique de confidentialité</a>. Mes données ne seront jamais partagées avec des tiers sans mon consentement explicite.
                   </span>
                 </label>
 
-                <div className="border border-white/10 p-6 mt-6">
-                  <p className="m-0 text-sm text-white/70 leading-relaxed">
-                    <strong className="text-[#c8a94b] font-normal">Prochaines étapes :</strong> Après soumission, vous recevrez un email de confirmation dans les 5 minutes. Notre équipe vous contactera sur WhatsApp sous <strong>48-72h</strong> pour vous informer de la suite.
-                    <br/><br/><span className="font-[family-name:var(--font-amiri)] text-lg opacity-50">بارك الله فيكم</span>
+                <aside className={styles.nextSteps}>
+                  <span className={styles.nextStepsIcon} aria-hidden="true">✦</span>
+                  <p>
+                    <strong>Et ensuite ?</strong> Vous recevrez un email de confirmation après l&apos;envoi. Notre équipe vous contactera sur WhatsApp sous <strong>48 à 72&nbsp;h</strong> pour vous informer de la suite.
+                    <span className={styles.blessing} lang="ar" dir="rtl">بارك الله فيكم</span>
                   </p>
-                </div>
+                </aside>
               </div>
             )}
           </div>
 
+          {submitError && (
+            <p className={styles.submitError} role="alert">
+              <span aria-hidden="true">!</span>
+              {submitError}
+            </p>
+          )}
+
           {/* Navigation Footer */}
-          <div className="flex justify-between items-center mt-12 pt-8 border-t border-white/10">
-            <button onClick={() => setStep(s => s - 1)} disabled={isSubmitting} className="px-8 py-4 bg-transparent border border-white/20 text-white text-sm tracking-widest uppercase hover:bg-white/5 transition-all">
+          <div className={styles.navigation}>
+            <button type="button" onClick={() => setStep(s => s - 1)} disabled={isSubmitting} className={styles.backButton}>
               ← Retour
             </button>
 
             {step < 5 ? (
-              <button onClick={() => setStep(s => s + 1)} className="px-8 py-4 bg-[#c8a94b] text-[#060c08] font-bold text-sm tracking-widest uppercase hover:bg-[#e6c97a] transition-all">
+              <button type="button" onClick={() => setStep(s => s + 1)} className={styles.nextButton}>
                 {step === 4 ? 'VÉRIFIER MON DOSSIER →' : 'ÉTAPE SUIVANTE →'}
               </button>
             ) : (
-              <button onClick={handleSubmit} disabled={!formData.consent || isSubmitting} className={`px-8 py-4 bg-[#c8a94b] text-[#060c08] font-bold text-sm tracking-widest uppercase transition-all ${(!formData.consent || isSubmitting) ? 'opacity-50 cursor-not-allowed' : 'hover:bg-[#e6c97a] cursor-pointer'}`}>
+              <button type="button" onClick={handleSubmit} disabled={!formData.consent || isSubmitting} className={styles.nextButton}>
                 {isSubmitting ? 'ENVOI...' : 'SOUMETTRE MA CANDIDATURE ✦'}
               </button>
             )}

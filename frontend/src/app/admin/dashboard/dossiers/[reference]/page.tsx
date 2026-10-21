@@ -18,6 +18,8 @@ import {
   updateStatus,
 } from '@/lib/adminApi';
 import { clearAdminSession } from '@/lib/adminSession';
+import AdminWorkspace from '../../../AdminWorkspace';
+import styles from '../../../admin.module.css';
 
 function displayValue(value: unknown): string {
   if (value === null || value === undefined || value === '') {
@@ -37,6 +39,10 @@ function displayValue(value: unknown): string {
 
 function fieldLabel(field: string): string {
   const labels: Record<string, string> = {
+    application: 'Candidature',
+    contact: 'Contact',
+    pre_registration: 'Préinscription',
+    club_join: 'Adhésion au club',
     parcours: 'Parcours',
     prenom: 'Prénom',
     nom: 'Nom',
@@ -230,8 +236,8 @@ export default function AdminDossierDetail() {
 
   if (isCheckingSession || !profile) {
     return error ? (
-      <main style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: 'var(--bg)', color: 'var(--fg)' }}>
-        <p role="alert">{error}</p>
+      <main className={styles.loginPage}>
+        <p className={styles.loginError} role="alert">{error}</p>
       </main>
     ) : null;
   }
@@ -239,90 +245,49 @@ export default function AdminDossierDetail() {
   const fields = dossier
     ? Object.entries(dossier).filter(([key]) => !['reference', 'type', 'createdAt', 'status', 'statusHistory', 'files'].includes(key))
     : [];
+  const createdAt = dossier ? new Date(dossier.createdAt) : null;
+  const formattedDate = createdAt && !Number.isNaN(createdAt.getTime())
+    ? createdAt.toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })
+    : '—';
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg)', color: 'var(--fg)', display: 'flex', fontFamily: 'var(--font-jost)' }}>
-      <aside style={{
-        width: '280px',
-        borderRight: '1px solid rgba(255, 255, 255, 0.05)',
-        background: 'rgba(0, 0, 0, 0.5)',
-        padding: '2rem',
-        display: 'flex',
-        flexDirection: 'column',
-      }} className="hidden md:flex">
-        <h2 style={{ fontFamily: 'var(--font-cormorant)', fontSize: '1.8rem', fontWeight: 700, color: 'var(--gold)', marginBottom: '3rem' }}>
-          Daara Admin
-        </h2>
-        <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', flex: 1 }}>
-          <Link href="/admin/dashboard" style={{
-            padding: '1rem 1.25rem',
-            color: 'var(--gold)',
-            borderRadius: '1rem',
-            textDecoration: 'none',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '1rem',
-          }}>
-            ← Tous les dossiers
-          </Link>
-        </nav>
-        <button
-          type="button"
-          onClick={handleLogout}
-          disabled={isLoggingOut}
-          style={{ padding: '1rem', color: '#ef4444', background: 'transparent', border: 'none', textAlign: 'left', cursor: 'pointer', fontWeight: 600 }}
-        >
-          {isLoggingOut ? 'Déconnexion…' : 'Déconnexion'}
-        </button>
-      </aside>
+    <AdminWorkspace profile={profile} isLoggingOut={isLoggingOut} onLogout={handleLogout}>
+      <main className={styles.pageMain}>
+        <Link href="/admin/dashboard" className={styles.backLink}>
+          <span aria-hidden="true">←</span> Retour aux dossiers
+        </Link>
 
-      <main style={{ flex: 1, padding: 'clamp(1.25rem, 4vw, 3rem)', minWidth: 0 }}>
-        <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
+        <header className={styles.detailHeading}>
           <div>
-            <Link href="/admin/dashboard" style={{ color: 'var(--gold)', textDecoration: 'none' }}>← Tous les dossiers</Link>
-            <h1 style={{ fontFamily: 'var(--font-cormorant)', fontSize: '2.5rem', fontWeight: 700, marginTop: '0.75rem', overflowWrap: 'anywhere' }}>
-              {dossier?.reference ?? 'Détail du dossier'}
-            </h1>
+            <p className={styles.eyebrow}>Consultation</p>
+            <h1 className={styles.pageTitle}>{dossier?.reference ?? 'Détail du dossier'}</h1>
+            <p className={styles.pageSubtitle}>Informations transmises lors de la soumission.</p>
           </div>
-          <button
-            type="button"
-            onClick={handleLogout}
-            disabled={isLoggingOut}
-            className="md:hidden"
-            style={{ padding: '0.75rem', color: '#ef4444', background: 'transparent', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '0.75rem' }}
-          >
-            {isLoggingOut ? 'Déconnexion…' : 'Déconnexion'}
-          </button>
+          {dossier && (
+            <div className={styles.detailBadges}>
+              <span className={styles.typeBadge}>{fieldLabel(dossier.type)}</span>
+              <span className={styles.statusBadge}>{formattedDate}</span>
+            </div>
+          )}
         </header>
 
-        {error && <p role="alert" style={{ color: '#f87171', marginBottom: '1rem' }}>{error}</p>}
+        {error && <p role="alert" className={styles.alert}>{error}</p>}
         {isLoading ? (
-          <p role="status" style={{ color: 'rgba(255,255,255,0.6)' }}>Chargement du dossier…</p>
+          <div className={`${styles.panel} ${styles.loadingState}`} role="status">
+            <span className={styles.spinner} aria-hidden="true" />
+            Chargement du dossier…
+          </div>
         ) : dossier ? (
-          <section style={{
-            background: 'rgba(255,255,255,0.02)',
-            border: '1px solid rgba(255,255,255,0.05)',
-            borderRadius: '2.5rem',
-            padding: 'clamp(1.25rem, 3vw, 2.5rem)',
-          }}>
-            <div style={{ marginBottom: '2rem' }}>
-              <p style={{ color: 'rgba(255,255,255,0.55)' }}>Type : {dossier.type}</p>
-              <p style={{ color: 'rgba(255,255,255,0.55)', marginTop: '0.35rem' }}>Date : {displayValue(dossier.createdAt)}</p>
-            </div>
-
+          <section className={`${styles.panel} ${styles.detailPanel}`} aria-label="Informations du dossier">
             {dossier.type === 'application' && (
-              <section aria-labelledby="status-heading" style={{ marginBottom: '2rem', paddingBottom: '1.5rem', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-                <h2 id="status-heading" style={{ fontFamily: 'var(--font-cormorant)', fontSize: '1.6rem', fontWeight: 700, marginBottom: '1rem' }}>
-                  Statut de la candidature
-                </h2>
-                <p style={{ marginBottom: '1rem' }}>
-                  Statut actuel : {dossier.status ? STATUS_LABELS[dossier.status] : '—'}
-                </p>
+              <div className={styles.attachmentSection}>
+                <h2 className={styles.detailSectionTitle}>Statut de la candidature</h2>
                 {profile.can_update_submission_status && (
-                  <div style={{ display: 'grid', gap: '0.75rem', maxWidth: '560px', marginBottom: '1.5rem' }}>
-                    <label htmlFor="application-status">Nouveau statut</label>
+                  <div className={styles.formField}>
+                    <label className={styles.inputLabel} htmlFor="application-status">Nouveau statut</label>
                     <select
                       id="application-status"
+                      className={styles.select}
                       value={selectedStatus}
                       onChange={(event) => {
                         if (isApplicationStatus(event.target.value)) {
@@ -330,99 +295,105 @@ export default function AdminDossierDetail() {
                         }
                       }}
                       disabled={isUpdatingStatus}
-                      style={{ padding: '0.75rem', borderRadius: '0.75rem' }}
                     >
                       {Object.entries(STATUS_LABELS).map(([value, label]) => (
                         <option key={value} value={value}>{label}</option>
                       ))}
                     </select>
-                    <label htmlFor="application-status-note">Note facultative</label>
+                    <label className={styles.inputLabel} htmlFor="application-status-note">Note facultative</label>
                     <textarea
                       id="application-status-note"
+                      className={styles.input}
                       rows={3}
                       value={statusNote}
                       onChange={(event) => setStatusNote(event.target.value)}
                       disabled={isUpdatingStatus}
-                      style={{ padding: '0.75rem', borderRadius: '0.75rem', resize: 'vertical' }}
                     />
                     <button
                       type="button"
+                      className={styles.loginButton}
                       onClick={() => void handleStatusUpdate()}
                       disabled={isUpdatingStatus}
-                      style={{ padding: '0.75rem 1rem', border: 'none', borderRadius: '0.75rem', background: 'var(--gold)', color: 'black', fontWeight: 700, cursor: isUpdatingStatus ? 'wait' : 'pointer' }}
                     >
                       {isUpdatingStatus ? 'Enregistrement…' : 'Enregistrer le statut'}
                     </button>
                   </div>
                 )}
-                <h3 style={{ fontWeight: 700, marginBottom: '0.75rem' }}>Historique</h3>
+                <div className={styles.field}>
+                  <p className={styles.fieldLabel}>Statut actuel</p>
+                  <p className={styles.fieldValue}>
+                    {dossier.status ? STATUS_LABELS[dossier.status] : '—'}
+                  </p>
+                </div>
+                <h3 className={styles.inputLabel}>Historique</h3>
                 {dossier.statusHistory?.length ? (
-                  <div style={{ display: 'grid', gap: '0.75rem' }}>
+                  <div className={styles.attachmentList}>
                     {dossier.statusHistory.map((entry: ApplicationStatusHistoryEntry, index) => (
-                      <article key={`${entry.createdAt}-${index}`} style={{ padding: '0.75rem', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '0.75rem' }}>
-                        <p>
-                          {entry.fromStatus ? STATUS_LABELS[entry.fromStatus] : 'Création'}
-                          {' → '}
-                          {STATUS_LABELS[entry.toStatus]}
-                        </p>
-                        <p style={{ color: 'rgba(255,255,255,0.55)', marginTop: '0.25rem' }}>{formatStatusDate(entry.createdAt)}</p>
-                        {entry.note && <p style={{ whiteSpace: 'pre-wrap', marginTop: '0.5rem' }}>{entry.note}</p>}
+                      <article key={`${entry.createdAt}-${index}`} className={styles.attachment}>
+                        <div className={styles.attachmentInfo}>
+                          <div>
+                            <p className={styles.fieldValue}>
+                              {entry.fromStatus ? STATUS_LABELS[entry.fromStatus] : 'Création'}
+                              {' → '}
+                              {STATUS_LABELS[entry.toStatus]}
+                            </p>
+                            <p className={styles.fileMeta}>{formatStatusDate(entry.createdAt)}</p>
+                            {entry.note && <p className={styles.fieldValue}>{entry.note}</p>}
+                          </div>
+                        </div>
                       </article>
                     ))}
                   </div>
                 ) : (
-                  <p style={{ color: 'rgba(255,255,255,0.6)' }}>Aucun changement enregistré.</p>
+                  <p className={styles.fieldValue}>Aucun changement enregistré.</p>
                 )}
-              </section>
+              </div>
+            )}
+            {fields.length > 0 ? (
+              <dl className={styles.fieldGrid}>
+                {fields.map(([field, value]) => (
+                  <div key={field} className={styles.field}>
+                    <dt className={styles.fieldLabel}>{fieldLabel(field)}</dt>
+                    <dd className={styles.fieldValue}>{displayValue(value)}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              <div className={styles.emptyState}>
+                <p className={styles.emptyTitle}>Aucune information complémentaire</p>
+              </div>
             )}
 
-            <dl style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1rem 2rem' }}>
-              {fields.map(([field, value]) => (
-                <div key={field} style={{ borderBottom: '1px solid rgba(255,255,255,0.08)', padding: '0.75rem 0' }}>
-                  <dt style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.85rem', marginBottom: '0.35rem' }}>{fieldLabel(field)}</dt>
-                  <dd style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{displayValue(value)}</dd>
-                </div>
-              ))}
-            </dl>
-
             {dossier.files && dossier.files.length > 0 && (
-              <section aria-labelledby="attachments-heading" style={{ marginTop: '2.5rem' }}>
-                <h2 id="attachments-heading" style={{ fontFamily: 'var(--font-cormorant)', fontSize: '1.6rem', fontWeight: 700, marginBottom: '1rem' }}>
-                  Pièces jointes
-                </h2>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              <section className={styles.attachmentSection} aria-labelledby="attachments-heading">
+                <h2 id="attachments-heading" className={styles.detailSectionTitle}>Pièces jointes</h2>
+                <div className={styles.attachmentList}>
                   {dossier.files.map((file) => (
-                    <article key={file.id} style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      gap: '1rem',
-                      flexWrap: 'wrap',
-                      padding: '1rem',
-                      border: '1px solid rgba(255,255,255,0.08)',
-                      borderRadius: '1rem',
-                    }}>
-                      <div style={{ minWidth: 0 }}>
-                        <p style={{ overflowWrap: 'anywhere' }}>{file.originalName}</p>
-                        <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.85rem', marginTop: '0.25rem' }}>
-                          {file.mimeType} · {file.size.toLocaleString('fr-FR')} octets
-                        </p>
+                    <article key={file.id} className={styles.attachment}>
+                      <div className={styles.attachmentInfo}>
+                        <span className={styles.fileIcon} aria-hidden="true">
+                          <svg viewBox="0 0 24 24">
+                            <path d="M13.5 3H6.75A1.75 1.75 0 0 0 5 4.75v14.5A1.75 1.75 0 0 0 6.75 21h10.5A1.75 1.75 0 0 0 19 19.25V8.5Z" />
+                            <path d="M13 3v6h6M8 14h8M8 17h6" />
+                          </svg>
+                        </span>
+                        <span style={{ minWidth: 0 }}>
+                          <span className={styles.fileName}>{file.originalName}</span>
+                          <span className={styles.fileMeta}>
+                            {file.mimeType} · {file.size.toLocaleString('fr-FR')} octets
+                          </span>
+                        </span>
                       </div>
                       {profile.can_download_documents && (
                         <button
                           type="button"
                           onClick={() => void handleDownload(file.id)}
                           disabled={downloadingFileId !== null}
-                          style={{
-                            padding: '0.7rem 1rem',
-                            border: 'none',
-                            borderRadius: '0.8rem',
-                            background: 'var(--gold)',
-                            color: 'black',
-                            fontWeight: 700,
-                            cursor: downloadingFileId !== null ? 'wait' : 'pointer',
-                          }}
+                          className={styles.downloadButton}
                         >
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" />
+                          </svg>
                           {downloadingFileId === file.id ? 'Téléchargement…' : 'Télécharger'}
                         </button>
                       )}
@@ -433,9 +404,12 @@ export default function AdminDossierDetail() {
             )}
           </section>
         ) : error ? null : (
-          <p style={{ color: 'rgba(255,255,255,0.6)' }}>Dossier introuvable.</p>
+          <div className={`${styles.panel} ${styles.emptyState}`}>
+            <p className={styles.emptyTitle}>Dossier introuvable</p>
+            <p className={styles.emptyDescription}>Le dossier demandé n’est pas disponible.</p>
+          </div>
         )}
       </main>
-    </div>
+    </AdminWorkspace>
   );
 }

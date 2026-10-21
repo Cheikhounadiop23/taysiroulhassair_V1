@@ -35,7 +35,7 @@ export default function Navbar() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  if (pathname === '/inscription') return null;
+  if (pathname === '/inscription' || pathname.startsWith('/admin')) return null;
 
   return (
     <nav id="main-nav">
