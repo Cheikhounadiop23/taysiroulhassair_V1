@@ -35,7 +35,7 @@ export default function Navbar() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  if (pathname === '/inscription' || pathname.startsWith('/admin')) return null;
+  if (pathname === '/inscription' || pathname === '/candidature' || pathname.startsWith('/admin')) return null;
 
   return (
     <nav id="main-nav">
@@ -61,7 +61,7 @@ export default function Navbar() {
         <li><Link href="/contact" onClick={closeMenu}>Contact</Link></li>
       </ul>
       
-      <Link href="/inscription" className="nav-cta" onClick={closeMenu}>Inscription</Link>
+      <Link href="/candidature" className="nav-cta" onClick={closeMenu}>Candidature</Link>
       
       <button 
         className={`hamburger ${menuOpen ? 'active' : ''}`} 

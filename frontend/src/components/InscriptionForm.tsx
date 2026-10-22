@@ -271,7 +271,7 @@ export default function InscriptionForm() {
   if (isSuccess) return (
     <div className={styles.success}>
       <span className={styles.successIcon} aria-hidden="true">✓</span>
-      <h2 className={styles.successTitle}>Candidature reçue !</h2>
+      <h2 className={styles.successTitle}>Préinscription reçue !</h2>
       <p className={styles.successCopy}>Votre dossier a été transmis avec succès. Notre équipe vous contactera sur WhatsApp sous 48 à 72 heures.</p>
     </div>
   );
@@ -325,7 +325,7 @@ export default function InscriptionForm() {
           </div>
           <p className={styles.secureNote}>
             <span className={styles.secureIcon} aria-hidden="true">✦</span>
-            Votre candidature est traitée avec soin et confidentialité.
+            Votre demande de préinscription est traitée avec soin et confidentialité.
           </p>
         </div>
       )}
@@ -342,7 +342,7 @@ export default function InscriptionForm() {
             <div
               className={styles.progressTrack}
               role="progressbar"
-              aria-label="Progression de la candidature"
+              aria-label="Progression de la préinscription"
               aria-valuemin={1}
               aria-valuemax={5}
               aria-valuenow={step}
@@ -362,8 +362,8 @@ export default function InscriptionForm() {
               {step === 5 && <>Vérifiez votre <em>dossier</em></>}
             </h2>
             <p className={styles.stepDescription}>
-              {step === 4 && "Ces documents nous permettent de valider votre candidature. Tous les formats sont acceptés. Vous pourrez aussi les envoyer par email après soumission."}
-              {step === 5 && "Relisez les informations avant de soumettre votre candidature. Cliquez sur « Retour » pour corriger une section."}
+              {step === 4 && "Ces documents ne sont pas à téléverser ici. L’équipe vous indiquera les pièces attendues après votre préinscription."}
+              {step === 5 && "Relisez les informations avant d’envoyer votre demande de préinscription. Cliquez sur « Retour » pour corriger une section."}
             </p>
           </div>
 
@@ -394,7 +394,7 @@ export default function InscriptionForm() {
                     placeholder="Décrivez pourquoi vous souhaitez rejoindre Daara Taysiroul Hassir, votre projet de vie, vos compétences actuelles..."
                     className={styles.motivationInput}
                   />
-                  <p className={styles.fieldHint}>Un minimum de 80 mots est recommandé. Soyez précis et sincère — nous lisons chaque candidature.</p>
+                  <p className={styles.fieldHint}>Un minimum de 80 mots est recommandé. Soyez précis et sincère — nous étudierons votre demande de préinscription.</p>
                 </div>
               </div>
             )}
@@ -478,7 +478,7 @@ export default function InscriptionForm() {
                   />
                   <span className={styles.consentMark} aria-hidden="true">{formData.consent ? '✓' : ''}</span>
                   <span className={styles.consentText}>
-                    J'accepte que Daara Taysiroul Hassir traite mes données personnelles dans le cadre de ma candidature, conformément à sa <a href="/confidentialite">politique de confidentialité</a>. Mes données ne seront jamais partagées avec des tiers sans mon consentement explicite.
+                    J’accepte que Daara Taysiroul Hassir traite mes données personnelles pour ma demande de préinscription, conformément à sa politique de confidentialité. Mes données ne seront jamais partagées avec des tiers sans mon consentement explicite.
                   </span>
                 </label>
 

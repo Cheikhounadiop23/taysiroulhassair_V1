@@ -19,10 +19,9 @@ export default function InscriptionPage() {
               <span className={styles.brandName}>Daara Taysiroul Hassir</span>
             </span>
           </Link>
-          <span className={styles.headerNote}>
-            <span className={styles.statusDot} />
-            Portail de candidature
-          </span>
+          <Link href="/candidature" className={styles.headerNote}>
+            Déposer une candidature <span aria-hidden="true">↗</span>
+          </Link>
         </header>
 
         <InscriptionForm />

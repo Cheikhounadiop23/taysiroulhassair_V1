@@ -60,7 +60,7 @@ export default function Footer() {
             <h4>Nous rejoindre</h4>
             <ul>
               <li><Link href="/inscription">Inscription 2025–2026</Link></li>
-              <li><Link href="/inscription">Bourse d'excellence</Link></li>
+              <li><Link href="/candidature">Bourse d'excellence — candidater</Link></li>
               <li><Link href="/daara">📍 Plateau, Dakar</Link></li>
               <li><Link href="tel:+221330000000">📞 +221 33 000 00 00</Link></li>
               <li><Link href="mailto:contact@daara-taysiroul-hassir.sn">✉️ contact@daara-taysiroul-hassir.sn</Link></li>

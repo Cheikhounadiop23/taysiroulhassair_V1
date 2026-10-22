@@ -438,7 +438,7 @@ export default function Home() {
           <p>Session 2025–2026 ouverte. Candidatures acceptées jusqu'au 30 juin 2025. Bourse d'excellence disponible pour
             les candidats méritants. Présentiel ou e-learning selon votre situation.</p>
           <div className="cta-btns">
-            <Link href="/inscription" className="btn-gold">Déposer ma candidature</Link>
+            <Link href="/candidature" className="btn-gold">Déposer ma candidature</Link>
             <Link href="/programmes" className="btn-out">Découvrir les programmes</Link>
             <Link href="/contact" className="btn-out">Nous contacter</Link>
           </div>

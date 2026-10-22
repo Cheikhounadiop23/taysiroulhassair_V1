@@ -24,7 +24,7 @@ export default function HeroSection() {
           service d'Allah.
         </p>
         <div className="hero-btns">
-          <Link href="/inscription" className="btn-gold">S'inscrire — Session 2025</Link>
+          <Link href="/candidature" className="btn-gold">Déposer ma candidature</Link>
           <Link href="/programmes" className="btn-out">Découvrir les programmes</Link>
         </div>
         <div className="hero-scroll">
