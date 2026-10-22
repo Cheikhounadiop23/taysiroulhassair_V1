@@ -1,6 +1,7 @@
 *.log
 .DS_Store
-.env
+.env*
+!.env.example
 .env.testing
 .env.backup
 .env.production
@@ -20,8 +21,18 @@
 /public/hot
 /public/storage
 /storage/*.key
+/storage/app/private/*
+!/storage/app/private/.gitignore
+/storage/logs/*
+!/storage/logs/.gitignore
 /storage/pail
 /vendor
+/.pytest_cache
+/uploads/
+/dumps/
+*.sql
+*.pem
+*.key
 _ide_helper.php
 Homestead.json
 Homestead.yaml

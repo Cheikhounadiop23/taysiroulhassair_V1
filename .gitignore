@@ -1,0 +1,36 @@
+# Local credentials and environment files
+.env*
+!.env.example
+
+# Dependencies and generated output
+**/vendor/
+**/node_modules/
+/frontend/.next/
+/frontend/.next-dev-*/
+/frontend/out/
+/frontend/build/
+*.tsbuildinfo
+
+# Private application data and local exports
+/backend/storage/app/private/*
+!/backend/storage/app/private/.gitignore
+/backend/storage/logs/*
+!/backend/storage/logs/.gitignore
+**/uploads/
+**/dumps/
+*.sql
+*.log
+*.pem
+*.key
+
+# Python caches
+__pycache__/
+**/.pytest_cache/
+*.py[cod]
+
+# Personal IDE and operating-system files
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
