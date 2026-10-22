@@ -111,8 +111,27 @@ export default function AdminDossierDetail() {
   const [selectedStatus, setSelectedStatus] = useState<ApplicationStatus>('new');
   const [statusNote, setStatusNote] = useState('');
   const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
+  const [isStatusConfirmationOpen, setIsStatusConfirmationOpen] = useState(false);
   const statusUpdateLock = useRef(false);
+  const statusDialogRef = useRef<HTMLDialogElement>(null);
+  const statusCancelButtonRef = useRef<HTMLButtonElement>(null);
+  const statusTriggerRef = useRef<HTMLButtonElement>(null);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    const dialog = statusDialogRef.current;
+    if (!dialog) {
+      return;
+    }
+
+    if (isStatusConfirmationOpen && !dialog.open) {
+      dialog.showModal();
+      statusCancelButtonRef.current?.focus();
+    } else if (!isStatusConfirmationOpen && dialog.open) {
+      dialog.close();
+      statusTriggerRef.current?.focus();
+    }
+  }, [isStatusConfirmationOpen]);
 
   useEffect(() => {
     let isCurrent = true;
@@ -208,16 +227,11 @@ export default function AdminDossierDetail() {
   }
 
   async function handleStatusUpdate() {
-    if (!dossier || dossier.type !== 'application' || statusUpdateLock.current) {
+    if (!dossier || dossier.type !== 'application' || statusUpdateLock.current || isUpdatingStatus) {
       return;
     }
 
     statusUpdateLock.current = true;
-    if (!window.confirm(`Confirmer le changement de statut vers « ${STATUS_LABELS[selectedStatus]} » ?`)) {
-      statusUpdateLock.current = false;
-      return;
-    }
-
     setIsUpdatingStatus(true);
     setError('');
     try {
@@ -226,6 +240,7 @@ export default function AdminDossierDetail() {
         ? { ...current, status: response.item.status, statusHistory: response.item.statusHistory }
         : current);
       setStatusNote('');
+      setIsStatusConfirmationOpen(false);
     } catch (requestError) {
       setError(getAdminApiErrorMessage(requestError));
     } finally {
@@ -312,10 +327,14 @@ export default function AdminDossierDetail() {
                     <button
                       type="button"
                       className={styles.loginButton}
-                      onClick={() => void handleStatusUpdate()}
+                      ref={statusTriggerRef}
+                      onClick={() => {
+                        setError('');
+                        setIsStatusConfirmationOpen(true);
+                      }}
                       disabled={isUpdatingStatus}
                     >
-                      {isUpdatingStatus ? 'Enregistrement…' : 'Enregistrer le statut'}
+                      Enregistrer le statut
                     </button>
                   </div>
                 )}
@@ -410,6 +429,69 @@ export default function AdminDossierDetail() {
           </div>
         )}
       </main>
+      <dialog
+        ref={statusDialogRef}
+        className={styles.statusDialog}
+        aria-labelledby="status-confirmation-title"
+        aria-describedby="status-confirmation-description"
+        onCancel={(event) => {
+          event.preventDefault();
+          if (!isUpdatingStatus) {
+            setIsStatusConfirmationOpen(false);
+          }
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget && !isUpdatingStatus) {
+            setIsStatusConfirmationOpen(false);
+          }
+        }}
+      >
+        <div className={styles.statusDialogContent}>
+          <span className={styles.statusDialogIcon} aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 8v4m0 4h.01M10.3 3.9 2.8 17a2 2 0 0 0 1.74 3h14.92a2 2 0 0 0 1.74-3l-7.46-13.1a2 2 0 0 0-3.48 0Z" />
+            </svg>
+          </span>
+          <p className={styles.statusDialogEyebrow}>Confirmation requise</p>
+          <h2 id="status-confirmation-title" className={styles.statusDialogTitle}>
+            Modifier le statut ?
+          </h2>
+          <p id="status-confirmation-description" className={styles.statusDialogDescription}>
+            Le statut de cette candidature passera à :
+          </p>
+          <div className={styles.statusDialogValue}>{STATUS_LABELS[selectedStatus]}</div>
+          <p className={styles.statusDialogNote}>
+            {statusNote.trim()
+              ? 'La note saisie sera ajoutée à l’historique du dossier.'
+              : 'Cette modification sera ajoutée à l’historique du dossier.'}
+          </p>
+          {error && <p className={styles.statusDialogError} role="alert">{error}</p>}
+          <div className={styles.statusDialogActions}>
+            <button
+              ref={statusCancelButtonRef}
+              type="button"
+              className={styles.statusDialogCancel}
+              onClick={() => setIsStatusConfirmationOpen(false)}
+              disabled={isUpdatingStatus}
+            >
+              Annuler
+            </button>
+            <button
+              type="button"
+              className={styles.statusDialogConfirm}
+              onClick={() => void handleStatusUpdate()}
+              disabled={isUpdatingStatus}
+            >
+              {isUpdatingStatus ? (
+                <>
+                  <span className={styles.statusDialogSpinner} aria-hidden="true" />
+                  Enregistrement…
+                </>
+              ) : 'Confirmer le changement'}
+            </button>
+          </div>
+        </div>
+      </dialog>
     </AdminWorkspace>
   );
 }
