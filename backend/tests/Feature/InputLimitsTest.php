@@ -83,4 +83,28 @@ class InputLimitsTest extends TestCase
             ->assertUnprocessable()
             ->assertJsonStructure(['details' => ['errors' => ['files']]]);
     }
+
+    public function test_body_limits_also_cover_the_legacy_api_prefix(): void
+    {
+        Queue::fake();
+        $maximum = (int) config('daara.input_limits.json_body_bytes');
+
+        $this->postJson('/api/contacts', ['padding' => str_repeat('x', $maximum)])
+            ->assertStatus(413)
+            ->assertJsonPath('success', false);
+
+        $this->postJson('/api/applications', ['padding' => str_repeat('x', $maximum)])
+            ->assertStatus(413)
+            ->assertJsonPath('success', false);
+
+        // A multipart application keeps the larger allowance on the legacy
+        // prefix as well, so the JSON limit must not reject it.
+        $this->post('/api/applications', [
+            'parcours' => 'Sciences', 'prenom' => 'Ali', 'nom' => 'Fall', 'email' => 'ali@example.test',
+            'telephone' => '+221700000003', 'motivation' => 'Je souhaite poursuivre mes études en sciences.',
+            'rgpdChecked' => 'true',
+            'files' => [UploadedFile::fake()->createWithContent('dossier.pdf', "%PDF-1.4\n".str_repeat('x', $maximum)."\n%%EOF")],
+        ], ['Accept' => 'application/json', 'Content-Type' => 'multipart/form-data; boundary=test-boundary'])
+            ->assertOk();
+    }
 }

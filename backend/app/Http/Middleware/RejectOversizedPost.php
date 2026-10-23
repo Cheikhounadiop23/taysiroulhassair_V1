@@ -33,15 +33,15 @@ class RejectOversizedPost
             return null;
         }
 
-        $isContact = $request->is('api/v1/contacts');
-        $isPreRegistration = $request->is('api/v1/pre-registrations');
-        $isClubJoin = $request->is('api/v1/club-joins');
-        $isApplication = $request->is('api/v1/applications');
-        if (! $isContact && ! $isPreRegistration && ! $isClubJoin && ! $isApplication) {
+        // Matched on the route name, not the path: every submission route is
+        // registered twice, under /api/v1 and under the legacy /api prefix.
+        $name = (string) $request->route()?->getName();
+        $pattern = '/^api\.(?:v1|legacy)\.(contacts|pre-registrations|club-joins|applications)\.store$/';
+        if (preg_match($pattern, $name, $matches) !== 1) {
             return null;
         }
 
-        $isApplicationMultipart = $isApplication
+        $isApplicationMultipart = $matches[1] === 'applications'
             && str_contains(strtolower((string) $request->header('Content-Type')), 'multipart/form-data');
 
         return (int) config($isApplicationMultipart
