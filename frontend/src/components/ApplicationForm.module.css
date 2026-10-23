@@ -90,6 +90,83 @@
   color: #fca5a5;
 }
 
+.fileInput {
+  padding: 9px 11px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.fileInput::file-selector-button {
+  margin-right: 11px;
+  padding: 7px 13px;
+  border: 1px solid rgba(200, 169, 75, 0.34);
+  border-radius: 7px;
+  background: rgba(200, 169, 75, 0.1);
+  color: #e6c97a;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 150ms ease-out, background 150ms ease-out;
+}
+
+.fileInput::file-selector-button:hover {
+  border-color: rgba(200, 169, 75, 0.55);
+  background: rgba(200, 169, 75, 0.17);
+}
+
+.fileList {
+  display: grid;
+  gap: 7px;
+  margin: 3px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fileItem {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 9px;
+  background: rgba(4, 10, 6, 0.5);
+}
+
+.fileName {
+  overflow: hidden;
+  flex: 1 1 auto;
+  min-width: 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileSize {
+  flex: 0 0 auto;
+  color: rgba(255, 255, 255, 0.44);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fileRemove {
+  flex: 0 0 auto;
+  padding: 4px 9px;
+  border: 1px solid rgba(248, 113, 113, 0.26);
+  border-radius: 7px;
+  background: none;
+  color: #fca5a5;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 150ms ease-out, background 150ms ease-out;
+}
+
+.fileRemove:hover {
+  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(127, 29, 29, 0.2);
+}
+
 .consent {
   display: flex;
   align-items: flex-start;

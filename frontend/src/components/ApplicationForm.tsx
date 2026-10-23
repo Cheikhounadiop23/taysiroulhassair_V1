@@ -4,6 +4,43 @@ import { useRef, useState } from 'react';
 import { createIdempotencyKey } from '@/lib/idempotency';
 import styles from './ApplicationForm.module.css';
 
+// Mirrors backend/config/daara.php. The server stays authoritative and
+// re-checks every file's real content with finfo.
+const MAX_FILES = 5;
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const MAX_TOTAL_BYTES = 20 * 1024 * 1024;
+const ALLOWED_EXTENSIONS = ['pdf', 'jpg', 'jpeg', 'png'];
+
+function extensionOf(name: string): string {
+  const dot = name.lastIndexOf('.');
+  return dot < 0 ? '' : name.slice(dot + 1).toLowerCase();
+}
+
+function formatSize(bytes: number): string {
+  return bytes < 1024 * 1024
+    ? `${Math.max(1, Math.round(bytes / 1024))} Ko`
+    : `${(bytes / (1024 * 1024)).toFixed(1).replace('.', ',')} Mo`;
+}
+
+function rejectReason(file: File, accepted: File[]): string | null {
+  if (!ALLOWED_EXTENSIONS.includes(extensionOf(file.name))) {
+    return `« ${file.name} » : seuls les fichiers PDF, JPG et PNG sont acceptés.`;
+  }
+  if (file.size < 1) {
+    return `« ${file.name} » est vide.`;
+  }
+  if (file.size > MAX_FILE_BYTES) {
+    return `« ${file.name} » dépasse 5 Mo.`;
+  }
+  if (accepted.length >= MAX_FILES) {
+    return `Le dossier ne peut pas contenir plus de ${MAX_FILES} fichiers.`;
+  }
+  if (accepted.reduce((sum, item) => sum + item.size, 0) + file.size > MAX_TOTAL_BYTES) {
+    return 'La taille totale des pièces jointes dépasse 20 Mo.';
+  }
+  return null;
+}
+
 interface ApplicationFields {
   parcours: string;
   prenom: string;
@@ -76,11 +113,45 @@ export default function ApplicationForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const idempotencyKey = useRef<string | null>(null);
   const submitLock = useRef(false);
+  const [files, setFiles] = useState<File[]>([]);
+  const [filesError, setFilesError] = useState('');
+  const [uploadedCount, setUploadedCount] = useState(0);
 
   function updateField(field: ApplicationField, value: string) {
     setFields((current) => ({ ...current, [field]: value }));
     setFieldErrors((current) => ({ ...current, [field]: undefined }));
     setFormError('');
+  }
+
+  function addFiles(selected: FileList | null) {
+    if (!selected || selected.length === 0) {
+      return;
+    }
+
+    const accepted = [...files];
+    let firstError = '';
+    for (const file of Array.from(selected)) {
+      if (accepted.some((item) => item.name === file.name && item.size === file.size)) {
+        continue;
+      }
+
+      const reason = rejectReason(file, accepted);
+      if (reason) {
+        firstError ||= reason;
+        continue;
+      }
+
+      accepted.push(file);
+    }
+
+    setFiles(accepted);
+    setFilesError(firstError);
+    setFormError('');
+  }
+
+  function removeFile(index: number) {
+    setFiles((current) => current.filter((_, position) => position !== index));
+    setFilesError('');
   }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -92,6 +163,7 @@ export default function ApplicationForm() {
     submitLock.current = true;
     setIsSubmitting(true);
     setFieldErrors({});
+    setFilesError('');
     setFormError('');
 
     try {
@@ -101,23 +173,38 @@ export default function ApplicationForm() {
         return;
       }
 
+      // Sent as multipart so one request carries the fields and the
+      // attachments; the browser sets the Content-Type and its boundary.
+      const payload = new FormData();
+      for (const [field, value] of Object.entries(fields)) {
+        if (value !== '') {
+          payload.append(field, value);
+        }
+      }
+      payload.append('rgpdChecked', consent ? 'true' : 'false');
+      for (const file of files) {
+        // The bracket suffix is what makes PHP build an array: several parts
+        // named "files" would collapse to the last one.
+        payload.append('files[]', file);
+      }
+
       idempotencyKey.current ??= createIdempotencyKey();
       const response = await fetch(`${apiUrl}/applications`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Idempotency-Key': idempotencyKey.current,
-        },
-        body: JSON.stringify({
-          ...fields,
-          rgpdChecked: consent,
-        }),
+        headers: { 'Idempotency-Key': idempotencyKey.current },
+        body: payload,
       });
 
       if (response.ok) {
-        const result: { reference?: string } = await response.json();
+        const result: { reference?: string; files?: unknown[] } = await response.json();
         idempotencyKey.current = null;
+        setUploadedCount(Array.isArray(result.files) ? result.files.length : 0);
         setReference(result.reference ?? '');
+        return;
+      }
+
+      if (response.status === 413) {
+        setFilesError('Les pièces jointes dépassent la taille autorisée. Réduisez-les puis réessayez.');
         return;
       }
 
@@ -126,15 +213,18 @@ export default function ApplicationForm() {
         const body = await response.json() as {
           details?: { errors?: Record<string, string[]> };
         };
+        const errors = body.details?.errors ?? {};
         const nextErrors: FieldErrors = {};
-        for (const [key, messages] of Object.entries(body.details?.errors ?? {})) {
+        for (const [key, messages] of Object.entries(errors)) {
           const field = fieldErrorKey(key);
           if (field && messages[0]) {
             nextErrors[field] = messages[0];
           }
         }
         setFieldErrors(nextErrors);
-        setFormError(Object.keys(nextErrors).length
+        const fileMessage = errors.files?.[0] ?? '';
+        setFilesError(fileMessage);
+        setFormError(Object.keys(nextErrors).length > 0 || fileMessage
           ? 'Vérifiez les champs signalés.'
           : 'Certaines informations ne sont pas valides. Vérifiez le formulaire.');
         return;
@@ -173,6 +263,12 @@ export default function ApplicationForm() {
         <h2>Candidature envoyée</h2>
         <p>Votre dossier a bien été transmis à l’équipe.</p>
         <p className={styles.reference}>Référence : <strong>{reference}</strong></p>
+        {uploadedCount > 0 && (
+          <p>
+            {uploadedCount} pièce{uploadedCount > 1 ? 's' : ''} justificative{uploadedCount > 1 ? 's' : ''}
+            {' '}reçue{uploadedCount > 1 ? 's' : ''}.
+          </p>
+        )}
       </section>
     );
   }
@@ -239,6 +335,47 @@ export default function ApplicationForm() {
         {fieldErrors.motivation && <small id="motivation-error" className={styles.fieldError}>{fieldErrors.motivation}</small>}
       </div>
 
+      <div className={styles.field}>
+        <label htmlFor="files">Pièces justificatives</label>
+        <input
+          id="files"
+          name="files"
+          type="file"
+          multiple
+          accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+          className={styles.fileInput}
+          aria-invalid={Boolean(filesError)}
+          aria-describedby={filesError ? 'files-error' : 'files-hint'}
+          onChange={(event) => {
+            addFiles(event.target.files);
+            event.target.value = '';
+          }}
+        />
+        <small id="files-hint">
+          PDF, JPG ou PNG. {MAX_FILES} fichiers au maximum, 5 Mo par fichier et 20 Mo en tout. Facultatif.
+        </small>
+        {filesError && <small id="files-error" className={styles.fieldError}>{filesError}</small>}
+
+        {files.length > 0 && (
+          <ul className={styles.fileList}>
+            {files.map((file, index) => (
+              <li key={`${file.name}-${file.size}-${index}`} className={styles.fileItem}>
+                <span className={styles.fileName}>{file.name}</span>
+                <span className={styles.fileSize}>{formatSize(file.size)}</span>
+                <button
+                  type="button"
+                  className={styles.fileRemove}
+                  onClick={() => removeFile(index)}
+                  aria-label={`Retirer ${file.name}`}
+                >
+                  Retirer
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
       <label className={styles.consent}>
         <input
           type="checkbox"
@@ -257,7 +394,10 @@ export default function ApplicationForm() {
       <button className={styles.submit} type="submit" disabled={isSubmitting}>
         {isSubmitting ? 'Envoi en cours…' : 'Envoyer ma candidature'}
       </button>
-      <p className={styles.privacyNote}>Les pièces justificatives pourront être transmises séparément si elles sont demandées.</p>
+      <p className={styles.privacyNote}>
+        Vos pièces justificatives sont transmises avec le dossier, conservées sur un espace privé
+        accessible aux seuls administrateurs habilités, puis supprimées au terme de la durée de conservation.
+      </p>
     </form>
   );
 }
