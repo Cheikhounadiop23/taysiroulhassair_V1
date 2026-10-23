@@ -204,4 +204,34 @@ class ApplicationDocumentsTest extends TestCase
     {
         return ['Accept' => 'application/json', 'Content-Type' => 'multipart/form-data; boundary=test-boundary'];
     }
+
+    public function test_accepts_the_exact_multipart_shape_the_web_form_sends(): void
+    {
+        // ApplicationForm.tsx omits the optional text fields it has no value
+        // for and never sends the four JSON array fields at all, so the
+        // request shape below is narrower than the one above.
+        $response = $this->post('/api/v1/applications', [
+            'parcours' => 'Sciences',
+            'prenom' => 'Ali',
+            'nom' => 'Fall',
+            'email' => 'ali@example.test',
+            'telephone' => '+221700000003',
+            'motivation' => 'Je souhaite poursuivre mes études en sciences.',
+            'rgpdChecked' => 'true',
+            'files' => [$this->pdf('diplome.pdf'), $this->file('photo.png', base64_decode(
+                'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg=='
+            ))],
+        ], $this->multipartHeaders());
+
+        $response->assertOk();
+        $this->assertCount(2, $response->json('files'));
+        $this->assertSame('application/pdf', $response->json('files.0.contentType'));
+        $this->assertSame('image/png', $response->json('files.1.contentType'));
+
+        $application = Application::query()->where('reference', $response->json('reference'))->sole();
+        $this->assertCount(2, $application->files);
+        foreach ($application->files as $file) {
+            Storage::disk('private')->assertExists($file->storage_path);
+        }
+    }
 }
