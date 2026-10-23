@@ -1,0 +1,87 @@
+name: QA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    services:
+      mysql:
+        image: mysql:8
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: daara_test_phase6
+          MYSQL_USER: daara_test
+          MYSQL_PASSWORD: daara_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, mbstring, fileinfo, gd, zip, intl
+          coverage: none
+
+      - run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Write the application environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      # TestDatabaseGuard requires this exact file and refuses any other
+      # connection, so the values below must stay in sync with it.
+      - name: Write the testing environment
+        run: |
+          {
+            echo 'APP_ENV=testing'
+            echo 'DB_CONNECTION=mysql'
+            echo 'DB_HOST=127.0.0.1'
+            echo 'DB_PORT=3306'
+            echo 'DB_DATABASE=daara_test_phase6'
+            echo 'DB_USERNAME=daara_test'
+            echo 'DB_PASSWORD=daara_test'
+          } > .env.testing
+
+      - name: Tests, Pint and PHPStan
+        run: composer qa
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+
+      - run: npx tsc --noEmit
+
+      - run: npm run lint
+
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_API_URL: https://api.example.invalid/api/v1
