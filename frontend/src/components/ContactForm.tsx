@@ -17,7 +17,7 @@ export default function ContactForm() {
   const submissionKey = useRef<string | null>(null);
   const submissionInProgress = useRef(false);
 
-  const updateForm = (key: string, value: any) => setFormData(prev => ({ ...prev, [key]: value }));
+  const updateForm = <K extends keyof typeof formData>(key: K, value: (typeof formData)[K]) => setFormData(prev => ({ ...prev, [key]: value }));
 
   const handleSubmit = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
