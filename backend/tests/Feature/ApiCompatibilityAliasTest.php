@@ -17,6 +17,7 @@ class ApiCompatibilityAliasTest extends TestCase
             'admin.dossiers.index' => ['api.v1.admin.dossiers.index', 'api.legacy.admin.dossiers.index'],
             'admin.dossiers.show' => ['api.v1.admin.dossiers.show', 'api.legacy.admin.dossiers.show'],
             'admin.dossiers.files.download' => ['api.v1.admin.dossiers.files.download', 'api.legacy.admin.dossiers.files.download'],
+            'admin.dossiers.status.update' => ['api.v1.admin.dossiers.status.update', 'api.legacy.admin.dossiers.status.update'],
             'contacts.store' => ['api.v1.contacts.store', 'api.legacy.contacts.store'],
             'pre-registrations.store' => ['api.v1.pre-registrations.store', 'api.legacy.pre-registrations.store'],
             'club-joins.store' => ['api.v1.club-joins.store', 'api.legacy.club-joins.store'],
@@ -32,8 +33,10 @@ class ApiCompatibilityAliasTest extends TestCase
             $this->assertSame($versioned->getActionName(), $legacy->getActionName());
         }
 
-        $this->assertNull($routes->getByName('api.legacy.admin.dossiers.status'));
-        $this->assertNull($routes->getByName('api.legacy.admin.dossiers.delete'));
+        // Deletion is the one admin operation kept off the legacy prefix, as
+        // docs/api-administration.md states.
+        $this->assertNotNull($routes->getByName('api.v1.admin.dossiers.destroy'));
+        $this->assertNull($routes->getByName('api.legacy.admin.dossiers.destroy'));
     }
 
     public function test_legacy_health_alias_uses_laravel_database_health_check(): void

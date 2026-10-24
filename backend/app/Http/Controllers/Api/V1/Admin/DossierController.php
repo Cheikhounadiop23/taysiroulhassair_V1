@@ -13,6 +13,7 @@ use App\Models\ClubJoin;
 use App\Models\Contact;
 use App\Models\PreRegistration;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -74,14 +75,7 @@ class DossierController extends Controller
 
         $admin = $request->user();
         abort_unless($admin instanceof User, 401);
-        AdminAuditLog::query()->create([
-            'admin_id' => $admin->getKey(),
-            'action' => 'view_detail',
-            'resource_type' => $item['type'],
-            'resource_id' => $reference,
-            'ip_address' => $request->ip(),
-            'created_at' => now(),
-        ]);
+        $this->audit($admin, 'view_detail', (string) $item['type'], $reference, $request);
 
         return response()->json([
             'ok' => true,
@@ -95,14 +89,7 @@ class DossierController extends Controller
         abort_unless($admin instanceof User, 401);
 
         if (! $admin->can_update_submission_status) {
-            AdminAuditLog::query()->create([
-                'admin_id' => $admin->getKey(),
-                'action' => 'status_update_denied',
-                'resource_type' => 'application',
-                'resource_id' => $reference,
-                'ip_address' => $request->ip(),
-                'created_at' => now(),
-            ]);
+            $this->audit($admin, 'status_update_denied', 'application', $reference, $request);
 
             return response()->json([
                 'success' => false,
@@ -154,14 +141,7 @@ class DossierController extends Controller
                 ]);
             }
 
-            AdminAuditLog::query()->create([
-                'admin_id' => $admin->getKey(),
-                'action' => 'update_status',
-                'resource_type' => 'application',
-                'resource_id' => $reference,
-                'ip_address' => $request->ip(),
-                'created_at' => now(),
-            ]);
+            $this->audit($admin, 'update_status', 'application', $reference, $request);
 
             $history = $application->statusHistories()
                 ->orderBy('created_at')
@@ -184,6 +164,89 @@ class DossierController extends Controller
                 ],
             ]);
         });
+    }
+
+    public function destroy(string $reference, Request $request): JsonResponse
+    {
+        $admin = $request->user();
+        abort_unless($admin instanceof User, 401);
+
+        if (! $admin->can_delete_submissions) {
+            $this->audit($admin, 'delete_denied', 'dossier', $reference, $request);
+
+            return response()->json([
+                'success' => false,
+                'error' => 'Accès refusé.',
+                'details' => (object) [],
+            ], 403);
+        }
+
+        return DB::transaction(function () use ($reference, $request, $admin): JsonResponse {
+            $dossier = $this->lockDossier($reference);
+            abort_if($dossier === null, 404);
+
+            // Application::deleting takes the attachments and their content
+            // with it, and refuses the deletion if any content remains.
+            if ($dossier['model']->delete() === false) {
+                $this->audit($admin, 'delete_failed', $dossier['type'], $reference, $request);
+
+                return response()->json([
+                    'success' => false,
+                    'error' => 'Le dossier n’a pas pu être supprimé entièrement. Réessayez plus tard.',
+                    'details' => (object) [],
+                ], 409);
+            }
+
+            DB::table('submission_notification_intents')
+                ->where('dossier_type', $dossier['type'])
+                ->where('dossier_id', $dossier['id'])
+                ->delete();
+
+            $this->audit($admin, 'delete', $dossier['type'], $reference, $request);
+
+            return response()->json([
+                'ok' => true,
+                'reference' => $reference,
+                'type' => $dossier['type'],
+            ]);
+        });
+    }
+
+    /** @return array{model: Model, type: string, id: int}|null */
+    private function lockDossier(string $reference): ?array
+    {
+        $application = Application::query()->where('reference', $reference)->lockForUpdate()->first();
+        if ($application !== null) {
+            return ['model' => $application, 'type' => 'application', 'id' => (int) $application->getKey()];
+        }
+
+        $contact = Contact::query()->where('reference', $reference)->lockForUpdate()->first();
+        if ($contact !== null) {
+            return ['model' => $contact, 'type' => 'contact', 'id' => (int) $contact->getKey()];
+        }
+
+        $registration = PreRegistration::query()->where('reference', $reference)->lockForUpdate()->first();
+        if ($registration !== null) {
+            return ['model' => $registration, 'type' => 'pre_registration', 'id' => (int) $registration->getKey()];
+        }
+
+        $clubJoin = ClubJoin::query()->where('reference', $reference)->lockForUpdate()->first();
+
+        return $clubJoin !== null
+            ? ['model' => $clubJoin, 'type' => 'club_join', 'id' => (int) $clubJoin->getKey()]
+            : null;
+    }
+
+    private function audit(User $admin, string $action, string $resourceType, string $reference, Request $request): void
+    {
+        AdminAuditLog::query()->create([
+            'admin_id' => $admin->getKey(),
+            'action' => $action,
+            'resource_type' => $resourceType,
+            'resource_id' => $reference,
+            'ip_address' => $request->ip(),
+            'created_at' => now(),
+        ]);
     }
 
     private function summaryQuery(string $type): Builder

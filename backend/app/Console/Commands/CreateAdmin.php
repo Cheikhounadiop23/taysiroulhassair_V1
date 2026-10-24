@@ -53,6 +53,7 @@ class CreateAdmin extends Command
 
         $canDownloadDocuments = $this->confirm('Accorder le téléchargement des pièces jointes ?', false);
         $canUpdateSubmissionStatus = $this->confirm('Accorder la modification du statut des candidatures ?', false);
+        $canDeleteSubmissions = $this->confirm('Accorder la suppression définitive des dossiers ?', false);
 
         User::query()->create([
             'name' => $name,
@@ -63,6 +64,7 @@ class CreateAdmin extends Command
             'is_admin' => true,
             'can_download_documents' => $canDownloadDocuments,
             'can_update_submission_status' => $canUpdateSubmissionStatus,
+            'can_delete_submissions' => $canDeleteSubmissions,
         ]);
 
         $this->info('Compte administrateur créé.');

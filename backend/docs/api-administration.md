@@ -7,7 +7,7 @@ L’API Laravel est le backend actif sous `/api/v1`. FastAPI a été retiré de 
 | Méthode et route | Réponse |
 |---|---|
 | `POST /api/v1/auth/login` | Accepte `username` et `password` en formulaire. Renvoie `access_token` et `token_type: bearer`. |
-| `GET /api/v1/auth/me` | Renvoie `id`, `nom`, `username`, `email`, `is_admin`, `can_download_documents` et `can_update_submission_status`. |
+| `GET /api/v1/auth/me` | Renvoie `id`, `nom`, `username`, `email`, `is_admin`, `can_download_documents`, `can_update_submission_status` et `can_delete_submissions`. |
 | `POST /api/v1/auth/logout` | Révoque le jeton courant et renvoie `{"ok": true}`. |
 
 `nom` est le nom complet saisi à la création de l’administrateur. Les comptes déjà présents sont initialisés depuis leur `username` par la migration additive de nom ; le propriétaire peut corriger ce nom dans sa base. `username` reste exposé pour ne pas casser le contrat de connexion existant.
@@ -22,6 +22,9 @@ Les échecs de connexion pour identifiant inconnu, mot de passe erroné, compte 
 | `GET /api/v1/admin/dossiers/{reference}` | Renvoie `ok` et `item` avec les champs explicitement autorisés du dossier. |
 | `GET /api/v1/admin/dossiers/{reference}/files/{fileId}` | Télécharge une pièce jointe, si les deux permissions requises sont présentes. |
 | `POST /api/v1/admin/dossiers/{reference}/status` | Modifie le statut d’une candidature si `can_update_submission_status=true`. |
+| `DELETE /api/v1/admin/dossiers/{reference}` | Supprime définitivement un dossier des quatre types si `can_delete_submissions=true`. |
+
+La suppression renvoie `{"ok": true, "reference", "type"}`. Elle efface le dossier, ses pièces jointes et leur contenu sur le disque privé, l’historique de statut et les intentions de notification associées. Une référence inconnue renvoie `404`. Si le contenu d’une pièce ne peut pas être retiré du disque, rien n’est supprimé et la réponse est `409` : la suppression partielle est refusée pour ne jamais laisser de document orphelin. L’action et les refus sont audités. Ce point d’entrée n’existe pas sous l’alias `/api`.
 
 Le corps de la mise à jour contient `status` (obligatoire : `new`, `reviewing`, `pending_documents`, `accepted` ou `rejected`) et `note` (facultative, texte nullable plafonné par `admin_status_note_max_length`, 2 000 caractères par défaut). Le point d’entrée existe aussi sous l’alias `/api`. Une référence inconnue renvoie `404` ; une référence existante d’un autre type de dossier renvoie `422`. Répéter le statut actuel est accepté comme no-op : aucun doublon d’historique n’est créé, mais l’action autorisée reste auditée.
 
@@ -37,8 +40,9 @@ Une requête sans jeton reçoit `401`, un compte non administrateur `403` et une
 - `is_admin=true` et `is_active=true` autorisent la lecture des dossiers.
 - Le téléchargement exige en plus `can_download_documents=true`.
 - La mise à jour de statut exige en plus `can_update_submission_status=true`, indépendamment du téléchargement. Les refus de cette permission répondent `403` et sont audités sans note ni donnée personnelle.
-- Les deux permissions valent `false` par défaut. La commande interactive `php artisan app:create-admin` propose séparément d’accorder chacune d’elles ; répondre non les laisse désactivées.
-- Il n’existe pas de création de comptes administrateurs par API. Les notes de statut sont conservées dans l’historique et ne remplacent pas `admin_note`. La suppression de dossier n’est pas disponible.
+- La suppression exige en plus `can_delete_submissions=true`, indépendamment des deux autres. Les refus répondent `403` et sont audités.
+- Les trois permissions valent `false` par défaut. La commande interactive `php artisan app:create-admin` propose séparément d’accorder chacune d’elles ; répondre non les laisse désactivées.
+- Il n’existe pas de création de comptes administrateurs par API. Les notes de statut sont conservées dans l’historique et ne remplacent pas `admin_note`.
 
 Les téléchargements utilisent le chemin stocké en base et le disque privé local. Le serveur vérifie le SHA-256 enregistré avant de transmettre le flux. Le nom d’origine est assaini, le MIME provient des métadonnées enregistrées et `X-Content-Type-Options: nosniff` est envoyé. Un fichier manquant, un chemin hors du stockage privé ou une empreinte différente reçoit une erreur générique sans chemin local.
 
@@ -66,7 +70,7 @@ Les migrations de `personal_access_tokens`, `users.can_download_documents`, `use
 
 ## Alias `/api` et écarts avec le contrat historique FastAPI
 
-Les alias `/api` réutilisent les contrôleurs Laravel pour la santé, l’authentification, les soumissions, ainsi que la lecture, le téléchargement et le changement de statut des dossiers. Aucun alias n’est créé pour la suppression, qui n’est pas disponible dans Laravel.
+Les alias `/api` réutilisent les contrôleurs Laravel pour la santé, l’authentification, les soumissions, ainsi que la lecture, le téléchargement et le changement de statut des dossiers. Aucun alias n’est créé pour la suppression, qui n’existe que sous `/api/v1`.
 
 L’alias conserve les réponses Laravel, il ne convertit pas les formats historiques. Les clients historiques peuvent donc devoir s’adapter : la liste FastAPI ne couvrait que les candidatures et renvoyait des champs supplémentaires, alors que Laravel agrège quatre types de dossiers avec une liste minimale; le détail Laravel expose une liste blanche et des métadonnées de pièces, sans `payload` brut ni URL Cloudinary. Les formats d’erreur et certains codes de statut diffèrent aussi.
 
@@ -74,7 +78,7 @@ Dans l’implémentation FastAPI archivée, la liste d’administration porte su
 
 Le contrat FastAPI historique ne fournit pas `logout` ni `me`. Son login prend l’e-mail comme valeur du champ de formulaire `username`, renvoie un JWT et traite différemment certains refus, notamment le compte inactif ; Laravel accepte le nom d’utilisateur ou l’e-mail, utilise des jetons opaques Sanctum expirant après huit heures par défaut et un refus générique `401`. Le frontend doit traiter le jeton Laravel comme opaque.
 
-Le contrat FastAPI historique exposait aussi le changement de statut et la suppression. La suppression reste différée ; le changement de statut attend une conception validée. Le filtre `type`, le téléchargement contrôlé par `can_download_documents` et le journal d’audit sont des fonctionnalités Laravel supplémentaires.
+Le contrat FastAPI historique exposait aussi le changement de statut et la suppression. Les deux existent désormais dans Laravel, chacun derrière sa propre permission, audités, et la suppression retire aussi le contenu des pièces jointes du disque privé — ce que FastAPI ne garantissait pas, puisqu’il supprimait la ligne même quand l’effacement distant du fichier échouait. Le filtre `type`, le téléchargement contrôlé par `can_download_documents` et le journal d’audit sont des fonctionnalités Laravel supplémentaires.
 
 ## Adaptations frontend à prévoir (non réalisées)
 

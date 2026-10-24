@@ -21,6 +21,7 @@ class CreateAdminCommandTest extends TestCase
             ->expectsQuestion('Confirmer le mot de passe', 'Example-Secure-Password-123!')
             ->expectsConfirmation('Accorder le téléchargement des pièces jointes ?', 'no')
             ->expectsConfirmation('Accorder la modification du statut des candidatures ?', 'no')
+            ->expectsConfirmation('Accorder la suppression définitive des dossiers ?', 'no')
             ->expectsOutput('Compte administrateur créé.')
             ->assertExitCode(0);
 
@@ -32,6 +33,7 @@ class CreateAdminCommandTest extends TestCase
         $this->assertTrue($admin->is_active);
         $this->assertFalse($admin->can_download_documents);
         $this->assertFalse($admin->can_update_submission_status);
+        $this->assertFalse($admin->can_delete_submissions);
         $this->assertTrue(Hash::check('Example-Secure-Password-123!', $admin->hashed_password));
     }
 
@@ -44,6 +46,7 @@ class CreateAdminCommandTest extends TestCase
             ->expectsQuestion('Confirmer le mot de passe', 'Example-Secure-Password-123!')
             ->expectsConfirmation('Accorder le téléchargement des pièces jointes ?', 'yes')
             ->expectsConfirmation('Accorder la modification du statut des candidatures ?', 'no')
+            ->expectsConfirmation('Accorder la suppression définitive des dossiers ?', 'no')
             ->assertExitCode(0);
 
         $this->assertTrue(User::query()->where('email', 'download@example.test')->sole()->can_download_documents);
@@ -58,6 +61,7 @@ class CreateAdminCommandTest extends TestCase
             ->expectsQuestion('Confirmer le mot de passe', 'Example-Secure-Password-123!')
             ->expectsConfirmation('Accorder le téléchargement des pièces jointes ?', 'no')
             ->expectsConfirmation('Accorder la modification du statut des candidatures ?', 'yes')
+            ->expectsConfirmation('Accorder la suppression définitive des dossiers ?', 'no')
             ->assertExitCode(0);
 
         $admin = User::query()->where('email', 'status@example.test')->sole();
@@ -79,5 +83,6 @@ class CreateAdminCommandTest extends TestCase
         $this->assertFalse(User::query()->where('email', 'ordinary@example.test')->sole()->is_admin);
         $this->assertFalse(User::factory()->create()->is_admin);
         $this->assertFalse(User::factory()->create()->can_update_submission_status);
+        $this->assertFalse(User::factory()->create()->can_delete_submissions);
     }
 }

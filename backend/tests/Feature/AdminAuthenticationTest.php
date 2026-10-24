@@ -130,6 +130,7 @@ class AdminAuthenticationTest extends TestCase
             'is_admin' => true,
             'can_download_documents' => true,
             'can_update_submission_status' => true,
+            'can_delete_submissions' => true,
         ]);
         $token = $user->createToken('test', ['*'], now()->addHours(8))->plainTextToken;
 
@@ -141,6 +142,7 @@ class AdminAuthenticationTest extends TestCase
             'is_admin' => true,
             'can_download_documents' => true,
             'can_update_submission_status' => true,
+            'can_delete_submissions' => true,
         ]);
     }
 

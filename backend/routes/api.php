@@ -12,8 +12,8 @@ use App\Http\Middleware\RequireSubmissionIdempotencyKey;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
-$registerApiRoutes = static function (string $prefix, string $namePrefix): void {
-    Route::prefix($prefix)->group(function () use ($namePrefix): void {
+$registerApiRoutes = static function (string $prefix, string $namePrefix, bool $versioned): void {
+    Route::prefix($prefix)->group(function () use ($namePrefix, $versioned): void {
         Route::get('/health', function () {
             try {
                 DB::select('select 1');
@@ -45,10 +45,16 @@ $registerApiRoutes = static function (string $prefix, string $namePrefix): void 
 
         Route::prefix('admin/dossiers')
             ->middleware(['auth:sanctum', EnsureActiveAdministrator::class])
-            ->group(function () use ($namePrefix): void {
+            ->group(function () use ($namePrefix, $versioned): void {
                 Route::get('/', [DossierController::class, 'index'])->name($namePrefix.'.admin.dossiers.index');
                 Route::get('/{reference}/files/{fileId}', [DocumentDownloadController::class, 'download'])->whereNumber('fileId')->name($namePrefix.'.admin.dossiers.files.download');
                 Route::post('/{reference}/status', [DossierController::class, 'updateStatus'])->name($namePrefix.'.admin.dossiers.status.update');
+
+                // Deliberately absent from the legacy /api alias, as
+                // docs/api-administration.md states.
+                if ($versioned) {
+                    Route::delete('/{reference}', [DossierController::class, 'destroy'])->name($namePrefix.'.admin.dossiers.destroy');
+                }
                 Route::get('/{reference}', [DossierController::class, 'show'])->name($namePrefix.'.admin.dossiers.show');
             });
 
@@ -61,5 +67,5 @@ $registerApiRoutes = static function (string $prefix, string $namePrefix): void 
     });
 };
 
-$registerApiRoutes('v1', 'api.v1');
-$registerApiRoutes('', 'api.legacy');
+$registerApiRoutes('v1', 'api.v1', true);
+$registerApiRoutes('', 'api.legacy', false);

@@ -68,6 +68,7 @@ class AuthController extends Controller
             'is_admin' => $user->is_admin,
             'can_download_documents' => $user->can_download_documents,
             'can_update_submission_status' => $user->can_update_submission_status,
+            'can_delete_submissions' => $user->can_delete_submissions,
         ]);
     }
 }

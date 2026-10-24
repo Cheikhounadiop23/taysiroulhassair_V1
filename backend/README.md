@@ -93,7 +93,7 @@ Cette commande exécute les tests PHPUnit, Laravel Pint en vérification et Lara
 
 Le contrat complet, les permissions, les codes de réponse, les écarts avec l’API historique et les consignes de déploiement des migrations sont décrits dans [la documentation de l’API d’administration](docs/api-administration.md).
 
-La permission `can_update_submission_status` autorise séparément la mise à jour du statut des candidatures ; elle vaut `false` par défaut. La commande `php artisan app:create-admin` demande explicitement si elle doit être accordée. La migration additive correspondante doit être appliquée par le propriétaire après sauvegarde de la base visée ; l’agent ne l’a exécutée que dans les tests protégés sur `daara_test_phase6`.
+Les permissions `can_update_submission_status` et `can_delete_submissions` autorisent séparément la mise à jour du statut des candidatures et la suppression définitive d’un dossier ; elles valent `false` par défaut. La commande `php artisan app:create-admin` demande explicitement si elle doit être accordée. La migration additive correspondante doit être appliquée par le propriétaire après sauvegarde de la base visée ; l’agent ne l’a exécutée que dans les tests protégés sur `daara_test_phase6`.
 
 ## Endpoints publics
 
