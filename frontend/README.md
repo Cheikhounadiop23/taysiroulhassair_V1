@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Frontend — Daara Taysiroul Hassir
 
-## Getting Started
+Interface web Next.js : pages publiques, les quatre formulaires de soumission et
+l’espace d’administration. Elle ne parle à aucune base de données et dépend
+entièrement de l’API Laravel de `../backend`.
 
-First, run the development server:
+L’installation complète des deux côtés est décrite dans le
+[README racine](../README.md).
 
-```bash
+## Démarrer
+
+```powershell
+Copy-Item .env.example .env.local
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Le site écoute sur `http://localhost:3000`. L’API doit tourner en parallèle,
+sinon les formulaires affichent « Impossible de joindre le service » :
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```powershell
+cd ../backend
+php artisan serve --host=127.0.0.1 --port=8000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environnement
 
-## Learn More
+Une seule variable est nécessaire, et elle est lue au moment de la
+construction, pas à l’exécution :
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Rôle |
+|---|---|
+| `NEXT_PUBLIC_API_URL` | Préfixe complet de l’API, par exemple `http://localhost:8000/api/v1` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Comme la valeur est compilée dans le code envoyé au navigateur, **un build
+reprend celle de la machine qui construit**. Vérifiez qu’un `.env.production`
+local ne contient pas une adresse de développement : le site en ligne
+essaierait alors de joindre l’ordinateur du visiteur. En déploiement, laissez
+l’hébergeur fournir la valeur.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Vérifications
 
-## Deploy on Vercel
+```powershell
+npx tsc --noEmit
+npm run lint
+npm run build
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Ces trois commandes sont celles que la CI exécute à chaque envoi, dans
+`.github/workflows/qa.yml`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Dossiers de construction
+
+Le développement écrit dans `.next-dev`, la production dans `.next`. La
+séparation est volontaire et déclarée dans `next.config.ts` : `next build`
+efface son dossier de sortie avant de le réécrire, donc un build lancé pendant
+qu’un serveur de développement sert depuis le même dossier lui retire ses
+fichiers sous les pieds. Les symptômes sont déroutants — composants qui se
+remontent en pleine interaction, sélecteur de fichier qui se referme seul.
+
+## En-têtes de sécurité
+
+`next.config.ts` envoie une politique de sécurité du contenu **appliquée**, pas
+seulement observée, ainsi que les en-têtes contre l’affichage en cadre, le
+reniflage de type et la fuite de référent.
+
+La politique nomme une par une les destinations autorisées. **Si vous ajoutez
+une ressource externe — image, police, script, appel réseau — la page sera
+bloquée tant que son origine n’est pas ajoutée à la directive correspondante.**
+Les seules origines externes actuelles sont `images.unsplash.com` et
+`randomuser.me`, dans `img-src`.
+
+Pour diagnostiquer un blocage sans casser la page, remplacez le nom de l’en-tête
+par `Content-Security-Policy-Report-Only` : le navigateur signale les violations
+dans sa console au lieu de les appliquer. Testez toujours contre un build de
+production ; en développement, le rechargement à chaud produit des violations
+qui n’existent pas en ligne.
+
+Les scripts en ligne restent autorisés parce que les pages sont pré-générées et
+qu’une politique à jeton exigerait de les rendre dynamiques. La politique
+n’empêche donc pas un script injecté de s’exécuter — elle l’empêche d’envoyer
+quoi que ce soit vers l’extérieur, ce qui protège le jeton d’administration.
+
+## Session d’administration
+
+Le jeton renvoyé par l’API est conservé dans le `sessionStorage` du navigateur
+et envoyé en en-tête `Authorization`. Il disparaît à la fermeture de l’onglet.
+Toute l’autorisation est contrôlée par l’API à chaque requête ; les gardes
+côté navigateur n’améliorent que la navigation.
