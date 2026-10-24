@@ -6,6 +6,7 @@
 **/vendor/
 **/node_modules/
 /frontend/.next/
+/frontend/.next-dev/
 /frontend/.next-dev-*/
 /frontend/out/
 /frontend/build/
