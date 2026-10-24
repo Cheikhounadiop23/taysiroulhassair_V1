@@ -18,10 +18,11 @@ const eslintConfig = defineConfig([
   ]),
   {
     rules: {
+      // Kept off: the French copy is full of apostrophes, and <img> is used
+      // deliberately where next/image brings nothing.
       "react/no-unescaped-entities": "off",
       "@next/next/no-img-element": "off",
-      "@next/next/no-css-tags": "off",
-      "@typescript-eslint/no-unused-vars": "off"
+      "@next/next/no-css-tags": "off"
     }
   }
 ]);

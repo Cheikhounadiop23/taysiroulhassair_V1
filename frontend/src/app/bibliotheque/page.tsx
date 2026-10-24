@@ -31,7 +31,6 @@ const hadithsList = [
 ];
 
 export default function Bibliotheque() {
-  const [readerOpen, setReaderOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState('Toutes les ressources');
   const [activeLang, setActiveLang] = useState('');
   const [activeAccess, setActiveAccess] = useState('Toutes les ressources');

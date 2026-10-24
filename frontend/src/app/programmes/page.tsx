@@ -5,7 +5,6 @@ import './modal.css';
 
 export default function Programmes() {
   const [activeFilter, setActiveFilter] = useState('tous');
-  const [activeAcc, setActiveAcc] = useState(0);
   const [activeModal, setActiveModal] = useState<number | null>(null);
 
   return (

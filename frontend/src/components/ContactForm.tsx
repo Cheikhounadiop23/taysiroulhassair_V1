@@ -46,7 +46,7 @@ export default function ContactForm() {
         if (res.status === 409 || res.status === 422) submissionKey.current = null;
         alert("Erreur lors de l'envoi.");
       }
-    } catch (err) {
+    } catch {
       alert("Erreur de connexion au serveur.");
     } finally {
       submissionInProgress.current = false;

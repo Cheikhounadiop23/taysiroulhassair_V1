@@ -2,8 +2,7 @@
 
 import Link from 'next/link';
 import ContactForm from '../../components/ContactForm';
-import Script from 'next/script';
-import { Phone, MessageCircle, Mail, GraduationCap, Handshake, Users, Newspaper, Check, ClipboardList, Landmark, Coins, BookOpen, Monitor, Bot, Map as MapIcon, Moon, Sparkles, MapPin, Globe, Star, Bus, Laptop, Award, HelpCircle, Trophy } from 'lucide-react';
+import { Phone, MessageCircle, Mail, GraduationCap, Handshake, Users, Newspaper, BookOpen, MapPin, Globe, Star, Bus, Laptop, Trophy } from 'lucide-react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faFacebook, faInstagram, faYoutube, faLinkedin } from '@fortawesome/free-brands-svg-icons';
 

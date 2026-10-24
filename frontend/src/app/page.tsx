@@ -1,14 +1,11 @@
 'use client';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState } from 'react';
 import Reveal from '@/components/Reveal';
 import HeroSection from '@/components/home/HeroSection';
 import StatsSection from '@/components/home/StatsSection';
 
 export default function Home() {
-  const [isPlaying, setIsPlaying] = useState(false);
-
   return (
     <main>
       <div className="geo-bg"></div>
