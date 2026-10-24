@@ -42,6 +42,7 @@ export default function AdminDashboard() {
   const [items, setItems] = useState<DossierSummary[]>([]);
   const [selectedType, setSelectedType] = useState<DossierType | ''>('');
   const [offset, setOffset] = useState(0);
+  const [total, setTotal] = useState(0);
   const [isCheckingSession, setIsCheckingSession] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
@@ -98,6 +99,7 @@ export default function AdminDashboard() {
       .then((page) => {
         if (isCurrent) {
           setItems(page.items);
+          setTotal(page.total);
         }
       })
       .catch((requestError: unknown) => {
@@ -136,7 +138,9 @@ export default function AdminDashboard() {
     ) : null;
   }
 
-  const hasNextPage = items.length === PAGE_SIZE;
+  // Counting the page's own length cannot tell a full last page from a full
+  // middle one, and offered a next page that was empty.
+  const hasNextPage = offset + items.length < total;
   if (isCheckingSession || !profile) {
     return error ? (
       <main className={styles.loginPage}>
@@ -146,6 +150,7 @@ export default function AdminDashboard() {
   }
 
   const pageNumber = Math.floor(offset / PAGE_SIZE) + 1;
+  const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   return (
     <AdminWorkspace profile={profile} isLoggingOut={isLoggingOut} onLogout={handleLogout}>
@@ -246,7 +251,10 @@ export default function AdminDashboard() {
             >
               ← Précédent
             </button>
-            <span className={styles.paginationLabel}>Page {pageNumber}</span>
+            <span className={styles.paginationLabel}>
+              Page {pageNumber} sur {pageCount}
+              {total > 0 && ` · ${total} dossier${total > 1 ? 's' : ''}`}
+            </span>
             <button
               type="button"
               className={styles.paginationButton}

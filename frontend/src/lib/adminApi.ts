@@ -50,7 +50,10 @@ export interface DossierDetail extends Record<string, unknown> {
 
 export interface DossierPage {
   ok: true;
+  /** Items on this page. */
   count: number;
+  /** Every dossier matching the filter, across all pages. */
+  total: number;
   limit: number;
   offset: number;
   items: DossierSummary[];

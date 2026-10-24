@@ -45,6 +45,7 @@ class DossierController extends Controller
             $union->unionAll($query);
         }
 
+        $total = (int) DB::query()->fromSub($union, 'submissions')->count();
         $items = DB::query()
             ->fromSub($union, 'submissions')
             ->orderByDesc('created_at')
@@ -57,7 +58,10 @@ class DossierController extends Controller
 
         return response()->json([
             'ok' => true,
+            // count is this page; total is every dossier matching the filter,
+            // which is what the interface needs to know there is a next page.
             'count' => count($items),
+            'total' => $total,
             'limit' => $limit,
             'offset' => $offset,
             'items' => $items,
@@ -251,13 +255,14 @@ class DossierController extends Controller
 
     private function summaryQuery(string $type): Builder
     {
-        $typeLiteral = "'{$type}' as type";
-
+        // Each literal is written out rather than interpolated from $type, so
+        // no value is ever concatenated into raw SQL here. The column order
+        // has to stay identical across the four branches for the union.
         return match ($type) {
-            'application' => DB::table('applications')->select('reference', DB::raw($typeLiteral), 'created_at', 'status', DB::raw('parcours as title')),
-            'contact' => DB::table('contacts')->select('reference', DB::raw($typeLiteral), 'created_at', DB::raw('null as status'), DB::raw('objet as title')),
-            'pre_registration' => DB::table('pre_registrations')->select('reference', DB::raw($typeLiteral), 'created_at', DB::raw('null as status'), DB::raw('programme as title')),
-            'club_join' => DB::table('club_joins')->select('reference', DB::raw($typeLiteral), 'created_at', DB::raw('null as status'), DB::raw('club as title')),
+            'application' => DB::table('applications')->select('reference', DB::raw("'application' as type"), 'created_at', 'status', DB::raw('parcours as title')),
+            'contact' => DB::table('contacts')->select('reference', DB::raw("'contact' as type"), 'created_at', DB::raw('null as status'), DB::raw('objet as title')),
+            'pre_registration' => DB::table('pre_registrations')->select('reference', DB::raw("'pre_registration' as type"), 'created_at', DB::raw('null as status'), DB::raw('programme as title')),
+            'club_join' => DB::table('club_joins')->select('reference', DB::raw("'club_join' as type"), 'created_at', DB::raw('null as status'), DB::raw('club as title')),
             default => throw new LogicException('Type de dossier non pris en charge.'),
         };
     }
