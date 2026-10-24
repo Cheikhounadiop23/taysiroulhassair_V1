@@ -19,6 +19,21 @@ class Application extends Model
         return ['rgpd_checked' => 'boolean', 'consent_at' => 'immutable_datetime', 'status' => ApplicationStatus::class, 'payload' => 'array'];
     }
 
+    protected static function booted(): void
+    {
+        // The database cascade on application_files never fires model events,
+        // so the attachments are deleted here to take their content with them.
+        static::deleting(function (Application $application): bool {
+            foreach ($application->files as $file) {
+                if ($file->delete() === false) {
+                    return false;
+                }
+            }
+
+            return true;
+        });
+    }
+
     /** @return HasMany<ApplicationFile, $this> */
     public function files(): HasMany
     {
