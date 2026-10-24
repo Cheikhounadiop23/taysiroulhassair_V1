@@ -132,7 +132,7 @@ class AdminSubmissionReadTest extends TestCase
         $this->assertStringNotContainsString('APP-DOES-NOT-EXIST', $response->getContent());
     }
 
-    public function test_list_uses_a_single_union_query_for_all_submission_types(): void
+    public function test_list_covers_every_submission_type_in_one_union_per_query(): void
     {
         $this->adminToken();
         Application::factory()->count(2)->create();
@@ -147,7 +147,14 @@ class AdminSubmissionReadTest extends TestCase
         $submissionQueries = collect(DB::getQueryLog())->filter(function (array $query): bool {
             return preg_match('/\b(applications|contacts|pre_registrations|club_joins)\b/i', $query['query']) === 1;
         });
-        $this->assertCount(1, $submissionQueries);
+        // Two queries: the page and its total. What matters is that neither
+        // fans out per type -- each has to span the four tables in one union.
+        $this->assertCount(2, $submissionQueries->values());
+        foreach ($submissionQueries as $query) {
+            foreach (['applications', 'contacts', 'pre_registrations', 'club_joins'] as $table) {
+                $this->assertStringContainsString($table, $query['query']);
+            }
+        }
         DB::disableQueryLog();
     }
 
