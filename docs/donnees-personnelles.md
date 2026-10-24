@@ -19,6 +19,12 @@ Les notifications email configurées sont envoyées par le SMTP Brevo. Les email
 
 ## Durée de conservation
 
-La conservation des fichiers est configurée à **12 mois** après leur dépôt et une commande planifiée supprime les fichiers échus et leurs métadonnées. Cette durée est une proposition qui attend la validation du responsable des données. La durée de conservation des dossiers, messages et preuves de consentement n’a pas été fournie et n’est pas automatisée ici.
+**Décision du responsable des données, 24 octobre 2026 : aucune durée de conservation n’est définie et aucun effacement automatique n’est effectué, pour aucune catégorie de données.** Cela couvre les dossiers, messages, préinscriptions, adhésions, preuves de consentement et pièces jointes.
+
+En conséquence, `DOCUMENT_RETENTION_MONTHS` vaut `0`, les pièces jointes ne reçoivent pas de date d’expiration, et la purge quotidienne n’est pas enregistrée dans le planificateur. Les dates d’expiration posées sous la proposition antérieure de 12 mois ont été effacées par la migration `2026_10_24_010000_clear_application_file_expiry` afin que le code ne contredise pas la décision.
+
+La suppression est désormais possible au cas par cas : un administrateur disposant de `can_delete_submissions` peut supprimer un dossier depuis l’espace d’administration, ce qui retire le dossier, son historique, ses pièces jointes et leur contenu sur le disque privé. C’est le seul mécanisme d’effacement en place, et il est manuel et audité.
+
+Conserver sans limite des pièces d’identité et des dossiers de candidature est une décision qui doit pouvoir être justifiée auprès des personnes concernées et d’une autorité de contrôle. Pour revenir à une durée définie, il suffit de renseigner `DOCUMENT_RETENTION_MONTHS` : la purge se réenregistre et les fichiers déposés ensuite reçoivent une échéance. Les fichiers déjà déposés devront recevoir une échéance séparément.
 
 Avant de recevoir de vrais formulaires, renseigner `CONSENT_VERSION` avec l’identifiant approuvé de la notice. La version n’est pas devinée par le code; tant qu’elle est vide, la création des soumissions retourne une erreur de configuration et aucune demande n’est enregistrée.

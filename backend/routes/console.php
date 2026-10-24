@@ -8,6 +8,10 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Schedule::command('app:purge-expired-documents')->daily();
+// Registered only when a retention period is configured; 0 means the
+// documents are kept without a time limit.
+if ((int) config('daara.document_retention_months') > 0) {
+    Schedule::command('app:purge-expired-documents')->daily();
+}
 Schedule::command('queue:prune-failed --hours='.(config('daara.failed_job_retention_days') * 24))->daily();
 Schedule::command('app:prune-idempotency-keys')->hourly();

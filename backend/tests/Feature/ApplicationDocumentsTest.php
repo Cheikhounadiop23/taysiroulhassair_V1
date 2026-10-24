@@ -40,11 +40,28 @@ class ApplicationDocumentsTest extends TestCase
         $this->assertSame('identity.pdf', $record->original_name);
         $this->assertSame('application/pdf', $record->mime_type);
         $this->assertSame(hash_file('sha256', $file->getRealPath()), $record->sha256);
-        $this->assertNotNull($record->expires_at);
+        // No expiry by default: the data owner keeps the attachments without a
+        // time limit. See test_a_configured_retention_sets_an_expiry.
+        $this->assertNull($record->expires_at);
         $this->assertStringStartsWith('applications/'.$response->json('reference').'/', $record->storage_path);
         $this->assertStringNotContainsString('identity.pdf', $record->storage_path);
         Storage::disk('private')->assertExists($record->storage_path);
         $this->assertDatabaseHas('applications', ['reference' => $response->json('reference')]);
+    }
+
+    public function test_a_configured_retention_sets_an_expiry(): void
+    {
+        config(['daara.document_retention_months' => 6]);
+
+        $this->post('/api/v1/applications', $this->payload(['files' => [$this->pdf('identity.pdf')]]), $this->multipartHeaders())
+            ->assertOk();
+
+        $record = ApplicationFile::query()->sole();
+        $this->assertNotNull($record->expires_at);
+        $this->assertSame(
+            now()->addMonths(6)->startOfDay()->toDateString(),
+            $record->expires_at->startOfDay()->toDateString(),
+        );
     }
 
     public function test_documented_legacy_file_field_is_accepted(): void

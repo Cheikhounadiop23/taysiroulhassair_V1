@@ -1241,7 +1241,7 @@ export default function VieAssociative() {
                   setConsentAccepted(event.target.checked);
                   setFieldErrors(previous => ({ ...previous, consent: undefined }));
                 }} />
-                {' '}J'accepte que les informations saisies soient utilisées pour traiter ma demande d'adhésion. Elles sont conservées 12 mois puis supprimées. Les notifications internes passent par notre prestataire d'envoi de courriels (Brevo). Mes données ne sont pas partagées avec d'autres tiers sans mon consentement explicite.
+                {' '}J'accepte que les informations saisies soient utilisées pour traiter ma demande d'adhésion. Elles sont conservées jusqu’à leur suppression par l’équipe. Les notifications internes passent par notre prestataire d'envoi de courriels (Brevo). Mes données ne sont pas partagées avec d'autres tiers sans mon consentement explicite.
               </label>
               {fieldErrors.consent && <span className="join-field-error" id="join-consent-error" role="alert">{fieldErrors.consent}</span>}
             </div>

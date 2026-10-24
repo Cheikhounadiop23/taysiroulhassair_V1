@@ -395,8 +395,8 @@ export default function ApplicationForm() {
         {isSubmitting ? 'Envoi en cours…' : 'Envoyer ma candidature'}
       </button>
       <p className={styles.privacyNote}>
-        Vos pièces justificatives sont transmises avec le dossier, conservées sur un espace privé
-        accessible aux seuls administrateurs habilités, puis supprimées au terme de la durée de conservation.
+        Vos pièces justificatives sont transmises avec le dossier et conservées sur un espace privé
+        accessible aux seuls administrateurs habilités, jusqu’à leur suppression par l’équipe.
       </p>
     </form>
   );

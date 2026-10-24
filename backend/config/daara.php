@@ -50,8 +50,11 @@ return [
             'application_uploaded_docs' => ['max_items' => 5, 'max_item_length' => 255, 'max_depth' => 3],
         ],
     ],
-    // Proposition de conservation de 12 mois, à valider avec le responsable des données.
-    'document_retention_months' => (int) env('DOCUMENT_RETENTION_MONTHS', 12),
+    // 0 signifie aucune expiration : les pièces jointes sont conservées sans
+    // limite et la purge planifiée n'est pas enregistrée. Décision du
+    // responsable des données du 24 octobre 2026, voir
+    // ../docs/donnees-personnelles.md.
+    'document_retention_months' => max(0, (int) env('DOCUMENT_RETENTION_MONTHS', 0)),
     'failed_job_retention_days' => max(1, (int) env('FAILED_JOB_RETENTION_DAYS', 30)),
     'cloudinary' => [
         'cloud_name' => env('CLOUDINARY_CLOUD_NAME'),

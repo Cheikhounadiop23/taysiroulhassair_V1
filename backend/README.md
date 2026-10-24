@@ -99,7 +99,7 @@ Les permissions `can_update_submission_status` et `can_delete_submissions` autor
 
 Les soumissions sont disponibles sous `/api/v1` et, en alias temporaire, `/api` : `POST /contacts`, `POST /pre-registrations`, `POST /club-joins` et `POST /applications`. Les limites sont de 3 requêtes/minute/IP pour contact et de 5/minute/IP pour les autres. Les clients peuvent envoyer `Idempotency-Key` avec un UUID : la même clé et le même contenu rejouent la réponse pendant 24 heures; une même clé avec un contenu différent reçoit `409`. L’en-tête est autorisé par CORS et les clés expirées sont purgées chaque heure. Chaque formulaire doit envoyer son consentement à `true`; `CONSENT_VERSION` doit correspondre à la version approuvée de la notice. Les notifications de contact, préinscription et candidature sont placées dans la file `database`; aucune notification n’est envoyée pour l’adhésion au club.
 
-`POST /applications` accepte JSON ou multipart; les champs JSON `programmesSelectionnes`, `niveauxSelectionnes`, `sources` et `uploadedDocs` sont des chaînes JSON en multipart. Les pièces jointes PDF/JPG/PNG sont limitées à 5 MiB chacune, 5 fichiers et 20 MiB cumulés. Les contenus sont vérifiés par `finfo`, stockés avec un nom UUID sous `storage/app/private` et ne reçoivent pas d’URL publique. La purge planifiée retire les fichiers après la durée configurée, actuellement proposée à 12 mois en attente d’approbation. Voir [le registre des données personnelles](../docs/donnees-personnelles.md).
+`POST /applications` accepte JSON ou multipart; les champs JSON `programmesSelectionnes`, `niveauxSelectionnes`, `sources` et `uploadedDocs` sont des chaînes JSON en multipart. Les pièces jointes PDF/JPG/PNG sont limitées à 5 MiB chacune, 5 fichiers et 20 MiB cumulés. Les contenus sont vérifiés par `finfo`, stockés avec un nom UUID sous `storage/app/private` et ne reçoivent pas d’URL publique. Aucune durée de conservation n’est configurée : `DOCUMENT_RETENTION_MONTHS` vaut `0`, les fichiers ne reçoivent pas d’échéance et la purge n’est pas planifiée. Voir [le registre des données personnelles](../docs/donnees-personnelles.md).
 
 ## Configuration frontend
 
@@ -122,7 +122,7 @@ Définir `NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1` dans `frontend/.env.
 
 - La purge des documents expirés et des entrées `failed_jobs` est planifiée quotidiennement par Laravel. La rétention des échecs est configurable en jours avec `FAILED_JOB_RETENTION_DAYS` (30 par défaut). Sans processus permanent, une autre tâche cron peut traiter la queue avec `php artisan queue:work --stop-when-empty`. Les courriels utilisent Brevo SMTP; des paramètres absents ou invalides font échouer le job, qui est tenté trois fois avec des délais de 60 puis 300 secondes. L’échec final est conservé dans `failed_jobs` et journalisé avec la référence et la classe d’exception, sans donnée personnelle.
 
-L’hébergeur réel, les versions PHP/MySQL, l’accès SSH et les possibilités cron/worker restent à confirmer. La conservation proposée de 12 mois pour les pièces jointes attend la validation du responsable des données.
+L’hébergeur réel, les versions PHP/MySQL, l’accès SSH et les possibilités cron/worker restent à confirmer. La conservation des pièces jointes est illimitée par décision du responsable des données du 24 octobre 2026; la purge planifiée n’est donc pas enregistrée.
 
 ### Contrôles avant mise en ligne
 

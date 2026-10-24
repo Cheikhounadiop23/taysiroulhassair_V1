@@ -117,11 +117,12 @@ class SubmissionService
         }
 
         $version = $this->consentVersion();
+        $retentionMonths = (int) config('daara.document_retention_months', 0);
         $storedPaths = [];
         $activeReference = null;
 
         try {
-            return $this->createWithReference('APP', now()->utc()->format('Y'), function (string $reference) use ($data, $uploads, $version, &$storedPaths, &$activeReference): Application {
+            return $this->createWithReference('APP', now()->utc()->format('Y'), function (string $reference) use ($data, $uploads, $version, $retentionMonths, &$storedPaths, &$activeReference): Application {
                 $activeReference = $reference;
                 $application = $this->newApplication($reference, $data, $version);
 
@@ -153,7 +154,7 @@ class SubmissionService
                         'mime_type' => $mime,
                         'size' => (int) $file->getSize(),
                         'sha256' => $sha256,
-                        'expires_at' => now()->addMonths((int) config('daara.document_retention_months', 12)),
+                        'expires_at' => $retentionMonths > 0 ? now()->addMonths($retentionMonths) : null,
                     ]);
                 }
 
