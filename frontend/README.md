@@ -43,10 +43,15 @@ l’hébergeur fournir la valeur.
 ```powershell
 npx tsc --noEmit
 npm run lint
+npm test
 npm run build
 ```
 
-Ces trois commandes sont celles que la CI exécute à chaque envoi, dans
+Les tests tournent sous Vitest avec Testing Library, dans un DOM simulé. Ils
+couvrent les règles de pièces jointes du formulaire de candidature, le client
+de l’API d’administration et la génération des clés d’idempotence.
+
+Ces quatre commandes sont celles que la CI exécute à chaque envoi, dans
 `.github/workflows/qa.yml`.
 
 ## Dossiers de construction
