@@ -39,13 +39,18 @@ const contentSecurityPolicy = [
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
-  ...(isProduction ? ['upgrade-insecure-requests'] : []),
+  // Only coherent once every origin above is HTTPS: on a plain-HTTP API it
+  // would rewrite the call to an address that does not answer.
+  ...(isProduction && apiOrigin?.startsWith('https://') ? ['upgrade-insecure-requests'] : []),
 ].join('; ');
 
-// Report-only until a pass through every page confirms the browser console
-// reports no violation. Rename to 'Content-Security-Policy' to enforce it;
-// nothing else needs to change.
-const cspHeaderName = 'Content-Security-Policy-Report-Only';
+// Enforced. A pass through every page in a production build reported no
+// violation, and nothing outside this policy is referenced: no external URL in
+// the stylesheets, no remote @import, no third-party script or link tag. The
+// only external origins are the two image hosts named in img-src.
+// Switch back to 'Content-Security-Policy-Report-Only' to diagnose a blocked
+// resource without breaking the page.
+const cspHeaderName = 'Content-Security-Policy';
 
 const nextConfig: NextConfig = {
   // A production build wipes and rewrites its output directory, so sharing it
