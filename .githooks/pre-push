@@ -1,0 +1,32 @@
+#!/bin/sh
+# Refuse to rewrite or delete main. An unresolved merge sat in this
+# repository because its history had been rewritten and force-pushed.
+#
+# Enable: git config core.hooksPath .githooks
+# Override, for a deliberate rewrite: ALLOW_FORCE=1 git push --force-with-lease
+
+zero=0000000000000000000000000000000000000000
+
+while read -r _local_ref local_sha remote_ref remote_sha; do
+    [ "$remote_ref" = "refs/heads/main" ] || continue
+
+    if [ "$local_sha" = "$zero" ]; then
+        [ "$ALLOW_FORCE" = "1" ] && continue
+        echo "pre-push: refusing to delete main." >&2
+        echo "          Re-run with ALLOW_FORCE=1 if that is really intended." >&2
+        exit 1
+    fi
+
+    # An absent remote branch is not a rewrite.
+    [ "$remote_sha" = "$zero" ] && continue
+
+    if ! git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null; then
+        [ "$ALLOW_FORCE" = "1" ] && continue
+        echo "pre-push: refusing to rewrite main's history." >&2
+        echo "          $remote_sha is not an ancestor of $local_sha." >&2
+        echo "          Re-run with ALLOW_FORCE=1 if that is really intended." >&2
+        exit 1
+    fi
+done
+
+exit 0
