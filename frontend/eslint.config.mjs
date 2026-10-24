@@ -12,7 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Leftover per-PID dev builds from a removed distDir override.
+    // Dev build output, and the per-PID directories an older override left.
+    ".next-dev/**",
     ".next-dev-*/**",
   ]),
   {
