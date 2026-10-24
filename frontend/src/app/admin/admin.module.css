@@ -728,7 +728,8 @@
 }
 
 .statusDialogCancel,
-.statusDialogConfirm {
+.statusDialogConfirm,
+.statusDialogDanger {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
@@ -763,23 +764,67 @@
   color: #10130d;
 }
 
+.statusDialogDanger {
+  flex: 1;
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  background: rgba(127, 29, 29, 0.42);
+  color: #fecaca;
+}
+
+.statusDialogDanger:hover:not(:disabled) {
+  border-color: rgba(248, 113, 113, 0.66);
+  background: rgba(127, 29, 29, 0.58);
+}
+
+.statusDialogIconDanger {
+  border-color: rgba(248, 113, 113, 0.3);
+  background: rgba(127, 29, 29, 0.24);
+  color: #fca5a5;
+}
+
+.dangerButton {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 15px;
+  padding: 0 17px;
+  border: 1px solid rgba(248, 113, 113, 0.36);
+  border-radius: 10px;
+  background: rgba(127, 29, 29, 0.28);
+  color: #fca5a5;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  transition: border-color 150ms ease-out, background 150ms ease-out;
+}
+
+.dangerButton:hover {
+  border-color: rgba(248, 113, 113, 0.6);
+  background: rgba(127, 29, 29, 0.44);
+}
+
 .statusDialogConfirm:hover:not(:disabled) {
   filter: brightness(1.06);
 }
 
 .statusDialogCancel:active:not(:disabled),
-.statusDialogConfirm:active:not(:disabled) {
+.statusDialogConfirm:active:not(:disabled),
+.statusDialogDanger:active:not(:disabled) {
   transform: scale(0.98);
 }
 
 .statusDialogCancel:focus-visible,
-.statusDialogConfirm:focus-visible {
+.statusDialogConfirm:focus-visible,
+.statusDialogDanger:focus-visible {
   outline: 2px solid var(--admin-gold-light);
   outline-offset: 3px;
 }
 
 .statusDialogCancel:disabled,
-.statusDialogConfirm:disabled {
+.statusDialogConfirm:disabled,
+.statusDialogDanger:disabled {
   cursor: wait;
   opacity: 0.58;
 }

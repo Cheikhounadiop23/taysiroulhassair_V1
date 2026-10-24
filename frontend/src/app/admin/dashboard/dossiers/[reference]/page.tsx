@@ -13,6 +13,7 @@ import {
   getDossier,
   hasAdminSession,
   me,
+  deleteDossier,
   downloadDocument,
   logout,
   updateStatus,
@@ -117,6 +118,14 @@ export default function AdminDossierDetail() {
   const statusCancelButtonRef = useRef<HTMLButtonElement>(null);
   const statusTriggerRef = useRef<HTMLButtonElement>(null);
   const [error, setError] = useState('');
+  const [isDeleteConfirmationOpen, setIsDeleteConfirmationOpen] = useState(false);
+  const [deleteConfirmation, setDeleteConfirmation] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
+  const deleteLock = useRef(false);
+  const deleteDialogRef = useRef<HTMLDialogElement>(null);
+  const deleteCancelButtonRef = useRef<HTMLButtonElement>(null);
+  const deleteTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const dialog = statusDialogRef.current;
@@ -132,6 +141,21 @@ export default function AdminDossierDetail() {
       statusTriggerRef.current?.focus();
     }
   }, [isStatusConfirmationOpen]);
+
+  useEffect(() => {
+    const dialog = deleteDialogRef.current;
+    if (!dialog) {
+      return;
+    }
+
+    if (isDeleteConfirmationOpen && !dialog.open) {
+      dialog.showModal();
+      deleteCancelButtonRef.current?.focus();
+    } else if (!isDeleteConfirmationOpen && dialog.open) {
+      dialog.close();
+      deleteTriggerRef.current?.focus();
+    }
+  }, [isDeleteConfirmationOpen]);
 
   useEffect(() => {
     let isCurrent = true;
@@ -246,6 +270,25 @@ export default function AdminDossierDetail() {
     } finally {
       setIsUpdatingStatus(false);
       statusUpdateLock.current = false;
+    }
+  }
+
+  async function handleDelete() {
+    if (!dossier || deleteLock.current || isDeleting) {
+      return;
+    }
+
+    deleteLock.current = true;
+    setIsDeleting(true);
+    setDeleteError('');
+    try {
+      await deleteDossier(dossier.reference);
+      router.replace('/admin/dashboard');
+    } catch (requestError) {
+      setDeleteError(getAdminApiErrorMessage(requestError));
+      setIsDeleting(false);
+    } finally {
+      deleteLock.current = false;
     }
   }
 
@@ -421,6 +464,27 @@ export default function AdminDossierDetail() {
                 </div>
               </section>
             )}
+            {profile.can_delete_submissions && (
+              <section className={styles.panel}>
+                <h2 className={styles.panelTitle}>Supprimer ce dossier</h2>
+                <p className={styles.emptyDescription}>
+                  La suppression est définitive : le dossier, ses pièces jointes et leur contenu
+                  sont effacés sans possibilité de restauration.
+                </p>
+                <button
+                  type="button"
+                  ref={deleteTriggerRef}
+                  className={styles.dangerButton}
+                  onClick={() => {
+                    setDeleteError('');
+                    setDeleteConfirmation('');
+                    setIsDeleteConfirmationOpen(true);
+                  }}
+                >
+                  Supprimer définitivement
+                </button>
+              </section>
+            )}
           </section>
         ) : error ? null : (
           <div className={`${styles.panel} ${styles.emptyState}`}>
@@ -488,6 +552,76 @@ export default function AdminDossierDetail() {
                   Enregistrement…
                 </>
               ) : 'Confirmer le changement'}
+            </button>
+          </div>
+        </div>
+      </dialog>
+      <dialog
+        ref={deleteDialogRef}
+        className={styles.statusDialog}
+        aria-labelledby="delete-confirmation-title"
+        aria-describedby="delete-confirmation-description"
+        onCancel={(event) => {
+          event.preventDefault();
+          if (!isDeleting) {
+            setIsDeleteConfirmationOpen(false);
+          }
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget && !isDeleting) {
+            setIsDeleteConfirmationOpen(false);
+          }
+        }}
+      >
+        <div className={styles.statusDialogContent}>
+          <span className={`${styles.statusDialogIcon} ${styles.statusDialogIconDanger}`} aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 7h16M9 7V4h6v3m-7 0 1 13h6l1-13" />
+            </svg>
+          </span>
+          <p className={styles.statusDialogEyebrow}>Action irréversible</p>
+          <h2 id="delete-confirmation-title" className={styles.statusDialogTitle}>
+            Supprimer ce dossier ?
+          </h2>
+          <p id="delete-confirmation-description" className={styles.statusDialogDescription}>
+            Pour confirmer, saisissez la référence du dossier :
+          </p>
+          <div className={styles.statusDialogValue}>{dossier?.reference}</div>
+          <input
+            className={styles.input}
+            value={deleteConfirmation}
+            onChange={(event) => setDeleteConfirmation(event.target.value)}
+            disabled={isDeleting}
+            aria-label="Référence du dossier à supprimer"
+            autoComplete="off"
+          />
+          <p className={styles.statusDialogNote}>
+            Le dossier, ses pièces jointes et leur contenu seront effacés définitivement.
+            L’opération est enregistrée dans le journal d’audit.
+          </p>
+          {deleteError && <p className={styles.statusDialogError} role="alert">{deleteError}</p>}
+          <div className={styles.statusDialogActions}>
+            <button
+              ref={deleteCancelButtonRef}
+              type="button"
+              className={styles.statusDialogCancel}
+              onClick={() => setIsDeleteConfirmationOpen(false)}
+              disabled={isDeleting}
+            >
+              Annuler
+            </button>
+            <button
+              type="button"
+              className={styles.statusDialogDanger}
+              onClick={() => void handleDelete()}
+              disabled={isDeleting || deleteConfirmation.trim() !== dossier?.reference}
+            >
+              {isDeleting ? (
+                <>
+                  <span className={styles.statusDialogSpinner} aria-hidden="true" />
+                  Suppression…
+                </>
+              ) : 'Supprimer définitivement'}
             </button>
           </div>
         </div>

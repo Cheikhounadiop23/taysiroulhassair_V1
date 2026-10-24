@@ -20,6 +20,7 @@ export interface AdminProfile {
   is_admin: boolean;
   can_download_documents: boolean;
   can_update_submission_status: boolean;
+  can_delete_submissions: boolean;
 }
 
 export interface DossierSummary {
@@ -192,6 +193,16 @@ export async function updateStatus(
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(note ? { status, note } : { status }),
+  });
+
+  return response.json();
+}
+
+export async function deleteDossier(
+  reference: string,
+): Promise<{ ok: true; reference: string; type: DossierType }> {
+  const response = await request(`/admin/dossiers/${encodeURIComponent(reference)}`, {
+    method: 'DELETE',
   });
 
   return response.json();
