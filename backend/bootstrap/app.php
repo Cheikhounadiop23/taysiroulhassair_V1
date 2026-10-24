@@ -52,7 +52,6 @@ return Application::configure(basePath: dirname(__DIR__))
                 403 => 'Accès refusé.',
                 404 => 'Ressource introuvable.',
                 400 => 'Corps de requête invalide.',
-                400 => 'Corps de requête invalide.',
                 405 => 'Méthode non autorisée.',
                 413 => 'Requête trop volumineuse.',
                 429 => 'Trop de requêtes. Réessayez plus tard.',
