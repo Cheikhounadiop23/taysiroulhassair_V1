@@ -241,6 +241,19 @@ class DossierController extends Controller
             : null;
     }
 
+    /**
+     * A json column can decode to something other than an array, so the
+     * callers get a shape they can index without checking every time.
+     *
+     * @return array<string, mixed>
+     */
+    private function payloadOf(Model $submission): array
+    {
+        $payload = $submission->getAttribute('payload');
+
+        return is_array($payload) ? $payload : [];
+    }
+
     private function audit(User $admin, string $action, string $resourceType, string $reference, Request $request): void
     {
         AdminAuditLog::query()->create([
@@ -328,7 +341,15 @@ class DossierController extends Controller
     {
         $contact = Contact::query()->where('reference', $reference)->first();
 
-        return $contact ? [
+        if (! $contact) {
+            return null;
+        }
+
+        // The form collects more than the table has columns for; the rest only
+        // exists in the payload, and used to be invisible to the reader.
+        $payload = $this->payloadOf($contact);
+
+        return [
             'reference' => $contact->reference,
             'type' => 'contact',
             'createdAt' => $contact->created_at,
@@ -339,7 +360,18 @@ class DossierController extends Controller
             'objet' => $contact->objet,
             'message' => $contact->message,
             'consent' => $contact->consent,
-        ] : null;
+            'profile' => $payload['profile'] ?? null,
+            'ville' => $payload['ville'] ?? null,
+            'source' => $payload['source'] ?? null,
+            'sujet' => $payload['sujet'] ?? null,
+            'urgence' => $payload['urgence'] ?? null,
+            'contactPref' => $payload['contact_pref'] ?? null,
+            'prog' => $payload['prog'] ?? null,
+            'campus' => $payload['campus'] ?? null,
+            'rentree' => $payload['rentree'] ?? null,
+            'niveau' => $payload['niveau'] ?? null,
+            'internat' => $payload['internat'] ?? null,
+        ];
     }
 
     /** @return array<string, mixed>|null */
@@ -347,7 +379,13 @@ class DossierController extends Controller
     {
         $registration = PreRegistration::query()->where('reference', $reference)->first();
 
-        return $registration ? [
+        if (! $registration) {
+            return null;
+        }
+
+        $payload = $this->payloadOf($registration);
+
+        return [
             'reference' => $registration->reference,
             'type' => 'pre_registration',
             'createdAt' => $registration->created_at,
@@ -362,7 +400,12 @@ class DossierController extends Controller
             'internat' => $registration->internat,
             'niveauEtudes' => $registration->niveau_etudes,
             'consent' => $registration->consent,
-        ] : null;
+            'motivation' => $payload['motivation'] ?? null,
+            'nationalite' => $payload['nationalite'] ?? null,
+            'pays' => $payload['pays'] ?? null,
+            'dateNaissance' => $payload['dateNaissance'] ?? null,
+            'sources' => $payload['sources'] ?? null,
+        ];
     }
 
     /** @return array<string, mixed>|null */

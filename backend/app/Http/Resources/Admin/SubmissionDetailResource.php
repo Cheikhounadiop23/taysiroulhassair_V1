@@ -14,7 +14,8 @@ class SubmissionDetailResource extends JsonResource
         'adminNote', 'motivation', 'dateNaissance', 'genre', 'nationalite', 'paysResidence', 'telephoneParent', 'campus',
         'diplome', 'anneeDiplome', 'programmesSelectionnes', 'niveauxSelectionnes', 'sources', 'files', 'sourcePage',
         'fullName', 'programme', 'internat', 'niveauEtudes', 'objet', 'message', 'consent', 'club', 'whatsapp',
-        'anneeEtudes', 'motivations', 'competences',
+        'anneeEtudes', 'motivations', 'competences', 'pays', 'profile', 'ville', 'source', 'sujet',
+        'urgence', 'contactPref', 'prog', 'rentree', 'niveau',
     ];
 
     public function toArray(Request $request): array

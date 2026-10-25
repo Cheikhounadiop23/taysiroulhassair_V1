@@ -19,7 +19,7 @@ Les échecs de connexion pour identifiant inconnu, mot de passe erroné, compte 
 | Méthode et route | Contrat |
 |---|---|
 | `GET /api/v1/admin/dossiers?limit=50&offset=0&type=application` | Renvoie `ok`, `count`, `limit`, `offset` et une page d’éléments. |
-| `GET /api/v1/admin/dossiers/{reference}` | Renvoie `ok` et `item` avec les champs explicitement autorisés du dossier. |
+| `GET /api/v1/admin/dossiers/{reference}` | Renvoie `ok` et `item` avec les champs explicitement autorisés du dossier, y compris ceux que seul le `payload` porte : contact (`profile`, `ville`, `source`, `sujet`, `urgence`, `contactPref`, `prog`, `campus`, `rentree`, `niveau`, `internat`) et préinscription (`motivation`, `nationalite`, `pays`, `dateNaissance`, `sources`). |
 | `GET /api/v1/admin/dossiers/{reference}/files/{fileId}` | Télécharge une pièce jointe, si les deux permissions requises sont présentes. |
 | `POST /api/v1/admin/dossiers/{reference}/status` | Modifie le statut d’une candidature si `can_update_submission_status=true`. |
 | `DELETE /api/v1/admin/dossiers/{reference}` | Supprime définitivement un dossier des quatre types si `can_delete_submissions=true`. |

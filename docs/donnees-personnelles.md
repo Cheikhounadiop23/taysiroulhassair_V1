@@ -11,6 +11,29 @@
 | Fichiers de candidature : nom d’origine, type MIME détecté, taille, SHA-256 et expiration | Conserver les pièces du dossier et contrôler leur intégrité | Métadonnées dans MySQL `application_files`; contenu sous `storage/app/private/applications/`, avec un nom UUID généré |
 | Consentement | Documenter l’accord associé à la soumission | `consent`, `consent_at` et `consent_version` dans les tables métier |
 
+## Où vit chaque champ
+
+La colonne `payload` n'est pas une copie des colonnes dédiées : pour une partie
+des champs, elle est le **seul** stockage. Les formulaires collectent plus de
+champs que les tables n'ont de colonnes, et le surplus n'existe que là.
+
+| Dossier | Champs en colonnes | Champs uniquement dans `payload` |
+|---|---|---|
+| Contact | prénom, nom, email, téléphone, objet, message | profil, ville, provenance, sujet, urgence, canal de réponse préféré, programme visé, campus, rentrée, niveau, internat |
+| Préinscription | page source, nom complet, prénom, nom, email, téléphone, programme, campus, internat, niveau d'études | motivation, nationalité, pays, date de naissance, sources |
+| Adhésion | tous les champs du formulaire | aucun |
+| Candidature | référence, parcours, prénom, nom, email, téléphone, statut | motivation, date de naissance, genre, nationalité, pays de résidence, téléphone du parent, campus, diplôme, année du diplôme, programmes, niveaux, sources |
+
+Ces 16 champs de contact et de préinscription étaient enregistrés sans jamais
+être affichés dans l'espace d'administration : la motivation d'un candidat en
+préinscription, par exemple, n'était lisible par personne. Ils sont désormais
+exposés par le détail de dossier.
+
+Conséquence pour l'effacement : supprimer une donnée d'un dossier demande de
+traiter la colonne **et** le `payload` quand les deux la portent. La
+suppression d'un dossier depuis l'espace d'administration retire la ligne
+entière, donc les deux à la fois.
+
 ## Accès et services externes
 
 Le contenu des fichiers se trouve sur le disque local privé `storage/app/private`, jamais dans `public/`; aucun lien public ou endpoint de téléchargement n’est créé en phase 4. Les traitements applicatifs accèdent aux données via Laravel et le compte SQL `daara_app`. Les administrateurs système ayant accès au compte d’hébergement ou au disque peuvent également accéder aux fichiers.

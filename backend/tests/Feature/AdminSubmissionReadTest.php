@@ -167,6 +167,78 @@ class AdminSubmissionReadTest extends TestCase
 
     private string $token = '';
 
+    public function test_contact_detail_shows_the_fields_only_the_payload_holds(): void
+    {
+        $this->adminToken();
+        Contact::factory()->create([
+            'reference' => 'MSG-PAYLOAD-1',
+            'payload' => [
+                'profile' => 'Parent',
+                'ville' => 'Rufisque',
+                'source' => 'Bouche à oreille',
+                'sujet' => 'Admissions',
+                'urgence' => 'Urgente',
+                'contact_pref' => 'WhatsApp',
+                'prog' => 'Hifz',
+                'campus' => 'Plateau',
+                'rentree' => 'Octobre 2026',
+                'niveau' => 'Débutant',
+                'internat' => 'Oui',
+            ],
+        ]);
+
+        // The contact form collects eleven fields the table has no column for.
+        // They were stored and shown to nobody.
+        $this->withToken($this->token)->getJson('/api/v1/admin/dossiers/MSG-PAYLOAD-1')
+            ->assertOk()
+            ->assertJsonPath('item.profile', 'Parent')
+            ->assertJsonPath('item.ville', 'Rufisque')
+            ->assertJsonPath('item.source', 'Bouche à oreille')
+            ->assertJsonPath('item.sujet', 'Admissions')
+            ->assertJsonPath('item.urgence', 'Urgente')
+            ->assertJsonPath('item.contactPref', 'WhatsApp')
+            ->assertJsonPath('item.prog', 'Hifz')
+            ->assertJsonPath('item.campus', 'Plateau')
+            ->assertJsonPath('item.rentree', 'Octobre 2026')
+            ->assertJsonPath('item.niveau', 'Débutant')
+            ->assertJsonPath('item.internat', 'Oui');
+    }
+
+    public function test_pre_registration_detail_shows_the_candidate_motivation(): void
+    {
+        $this->adminToken();
+        PreRegistration::factory()->create([
+            'reference' => 'PRE-PAYLOAD-1',
+            'payload' => [
+                'motivation' => 'Je souhaite approfondir mes études coraniques.',
+                'nationalite' => 'Sénégalaise',
+                'pays' => 'Sénégal',
+                'dateNaissance' => '2005-04-12',
+                'sources' => 'Mosquée, un alumni',
+            ],
+        ]);
+
+        $this->withToken($this->token)->getJson('/api/v1/admin/dossiers/PRE-PAYLOAD-1')
+            ->assertOk()
+            ->assertJsonPath('item.motivation', 'Je souhaite approfondir mes études coraniques.')
+            ->assertJsonPath('item.nationalite', 'Sénégalaise')
+            ->assertJsonPath('item.pays', 'Sénégal')
+            ->assertJsonPath('item.dateNaissance', '2005-04-12')
+            ->assertJsonPath('item.sources', 'Mosquée, un alumni');
+    }
+
+    public function test_detail_survives_a_payload_that_is_not_an_object(): void
+    {
+        $this->adminToken();
+        $contact = Contact::factory()->create(['reference' => 'MSG-PAYLOAD-ODD']);
+        // A json column can hold a scalar; indexing it would be a fatal error.
+        DB::table('contacts')->where('id', $contact->id)->update(['payload' => '"not an object"']);
+
+        $this->withToken($this->token)->getJson('/api/v1/admin/dossiers/MSG-PAYLOAD-ODD')
+            ->assertOk()
+            ->assertJsonPath('item.ville', null);
+    }
+
     private function adminToken(): void
     {
         $user = User::factory()->create(['is_admin' => true]);
