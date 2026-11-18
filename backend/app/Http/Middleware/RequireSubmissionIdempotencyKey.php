@@ -36,6 +36,15 @@ class RequireSubmissionIdempotencyKey
             return $this->errorResponse('La requête ne peut pas être identifiée de façon sûre.', 400);
         }
 
+        try {
+            return $this->claimAndHandle($request, $next, $key, $requestHash, $route);
+        } catch (SubmissionRolledBack $rolledBack) {
+            return $rolledBack->response;
+        }
+    }
+
+    private function claimAndHandle(Request $request, Closure $next, string $key, string $requestHash, string $route): Response
+    {
         return DB::transaction(function () use ($request, $next, $key, $requestHash, $route): Response {
             $claimed = false;
             for ($attempt = 0; $attempt < 3; $attempt++) {
@@ -76,7 +85,18 @@ class RequireSubmissionIdempotencyKey
                 return $this->errorResponse('Cette clé de soumission est déjà en cours de traitement.', 409, ['Retry-After' => '1']);
             }
 
+            // Laravel renders an exception into a response before it reaches
+            // this point, so a failure after the dossier was written arrives
+            // as a 5xx and not as a throw. Without an explicit rollback the
+            // dossier would be committed while the client, told to retry,
+            // creates it a second time. The claimed key goes with it.
             $response = $next($request);
+            if ($response->getStatusCode() >= 500) {
+                throw new SubmissionRolledBack($response);
+            }
+
+            // A 4xx wrote nothing worth undoing, and committing keeps the
+            // rate limiter's hit, which lives in the same database.
             if ($response->getStatusCode() < 200 || $response->getStatusCode() >= 300) {
                 DB::table(self::TABLE)->where('idempotency_key', $key)->where('route', $route)->delete();
 
@@ -87,15 +107,11 @@ class RequireSubmissionIdempotencyKey
             try {
                 $decoded = json_decode($body, true, 512, JSON_THROW_ON_ERROR);
             } catch (JsonException) {
-                DB::table(self::TABLE)->where('idempotency_key', $key)->where('route', $route)->delete();
-
-                return $this->errorResponse('La réponse de soumission ne peut pas être rejouée.', 500);
+                throw new SubmissionRolledBack($this->errorResponse('La réponse de soumission ne peut pas être rejouée.', 500));
             }
 
             if (! is_array($decoded) || ! is_string($decoded['reference'] ?? null)) {
-                DB::table(self::TABLE)->where('idempotency_key', $key)->where('route', $route)->delete();
-
-                return $this->errorResponse('La réponse de soumission ne peut pas être rejouée.', 500);
+                throw new SubmissionRolledBack($this->errorResponse('La réponse de soumission ne peut pas être rejouée.', 500));
             }
 
             $replayBody = json_encode(['reference' => $decoded['reference']], JSON_THROW_ON_ERROR);

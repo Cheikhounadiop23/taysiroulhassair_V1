@@ -2,12 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Services\SubmissionNotificationDispatcher;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schedule;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use RuntimeException;
 use Symfony\Component\Process\Process;
 use Tests\TestCase;
 
@@ -209,6 +211,53 @@ class SubmissionIdempotencyTest extends TestCase
         );
         $this->assertNotNull($event);
         $this->assertSame('0 * * * *', $event->expression);
+    }
+
+    public function test_a_failure_after_the_dossier_is_created_rolls_it_back_so_the_retry_creates_exactly_one(): void
+    {
+        Storage::fake('private');
+        $key = (string) Str::uuid();
+        $payload = [
+            'parcours' => 'Licence',
+            'prenom' => 'Awa',
+            'nom' => 'Ba',
+            'email' => 'application-failure@example.test',
+            'telephone' => '+221700000000',
+            'motivation' => 'Motivation suffisamment longue pour la candidature.',
+            'rgpdChecked' => 'true',
+            'files' => [UploadedFile::fake()->createWithContent('identity.pdf', "%PDF-1.4\nIdentity\n%%EOF")],
+        ];
+        $headers = [
+            'Accept' => 'application/json',
+            'Content-Type' => 'multipart/form-data; boundary=test-boundary',
+            'Idempotency-Key' => $key,
+        ];
+
+        // The application and its file are written, then queuing the
+        // notification fails: the client receives a 500 and keeps its key.
+        $this->mock(SubmissionNotificationDispatcher::class)
+            ->shouldReceive('dispatch')
+            ->andThrow(new RuntimeException('Queue unavailable.'));
+
+        $this->post('/api/v1/applications', $payload, $headers)->assertStatus(500);
+
+        $this->assertDatabaseCount('applications', 0);
+        $this->assertDatabaseCount('application_files', 0);
+        $this->assertDatabaseCount('submission_idempotency_keys', 0);
+        $this->assertSame([], Storage::disk('private')->allFiles());
+
+        $this->app->instance(SubmissionNotificationDispatcher::class, $this->app->build(SubmissionNotificationDispatcher::class));
+
+        $retry = $this->post('/api/v1/applications', $payload, $headers);
+
+        $retry->assertOk();
+        $this->assertDatabaseCount('applications', 1);
+        $this->assertDatabaseCount('application_files', 1);
+        $this->assertCount(1, Storage::disk('private')->allFiles());
+        $this->post('/api/v1/applications', $payload, $headers)
+            ->assertOk()
+            ->assertExactJson(['reference' => $retry->json('reference')]);
+        $this->assertDatabaseCount('applications', 1);
     }
 
     public function test_concurrent_requests_with_the_same_key_create_one_submission_and_replay_one_reference(): void

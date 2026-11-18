@@ -344,7 +344,7 @@ Depuis `backend/` :
 composer qa
 ```
 
-Tests Laravel (118 au 2026-11-17), Pint en vérification, PHPStan niveau 5. Tout
+Tests Laravel (119 au 2026-11-18), Pint en vérification, PHPStan niveau 5. Tout
 doit passer.
 
 Depuis `frontend/` :
