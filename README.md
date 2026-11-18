@@ -75,6 +75,10 @@ npm run lint
 
 ## Documentation complémentaire
 
+- [Guide d'exécution (exploitation, déploiement, incidents)](./docs/guide-execution.md)
+- [Décisions d'architecture (ADR)](./docs/adr/README.md)
+- [Registre de la dette technique](./docs/dette-technique.md)
+- Matrices : [traçabilité](./docs/matrices/tracabilite.md) · [risques](./docs/matrices/risques.md) · [permissions et accès](./docs/matrices/permissions.md) · [responsabilités (RACI)](./docs/matrices/raci.md)
 - [Environnement local](./docs/environnement-local.md)
 - [Données personnelles](./docs/donnees-personnelles.md)
 - [Sécurité et gestion des secrets](./docs/securite-secrets.md)
