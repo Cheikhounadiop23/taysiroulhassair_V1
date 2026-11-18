@@ -34,7 +34,7 @@ cycle de travail ; P3 = quand le sujet est touché.
 | DT-07 | Contenu éditorial codé dans les pages | Frontend | P2 | L | Ouverte |
 | DT-08 | Champs libres non typés et stockés seulement en `payload` | Données | P2 | M | Ouverte |
 | DT-09 | Quatre gestions d'envoi de formulaire différentes | Frontend | P2 | M | Ouverte |
-| DT-10 | Témoignages et photos fictifs | Contenu | **P1** | S | Ouverte |
+| DT-10 | Témoignages et photos fictifs | Contenu | **P1** | S | En cours (témoignages retirés le 2026-11-18) |
 | DT-11 | Formulaires et pages admin sans tests frontend | Tests | P2 | M | Ouverte |
 | DT-12 | Alias `/api` sans date de retrait | Backend | P3 | S | Ouverte |
 | DT-13 | Aucune commande pour modifier un compte admin | Backend | P3 | S | Ouverte |
@@ -150,8 +150,17 @@ cycle de travail ; P3 = quand le sujet est touché.
   Mamadou Kouyaté, Kenza Benali, Mariama Keïta) portent des photos générées de
   `randomuser.me`. Les chiffres « 8 campus, 3 200 étudiants » des métadonnées
   sont à vérifier.
-- **À faire :** remplacer par de vrais témoignages autorisés, ou retirer la
-  section ; retirer ensuite `randomuser.me` de la CSP et de `next.config.ts`.
+- **Fait le 2026-11-18 :** les 12 témoignages et portraits fictifs (accueil, vie
+  associative, actualités) sont retirés, ainsi que `randomuser.me` de la CSP et
+  de `next.config.ts`. Les sections lisent désormais
+  [lib/temoignages.ts](../frontend/src/lib/temoignages.ts) et ne s'affichent que
+  si la liste contient des entrées. Chaque entrée exige un accord écrit daté et
+  une photo locale, et un test le vérifie.
+- **Reste à faire :**
+  - recueillir de vrais témoignages, avec l'accord écrit des personnes ;
+  - remplacer les photos `images.unsplash.com` (galerie, actualités, vie
+    associative), qui passent pour des photos de la daara ;
+  - vérifier les chiffres « 8 campus, 3 200 étudiants ».
 
 ### DT-11 — Formulaires et pages admin sans tests frontend
 - **Où :** seuls `ApplicationForm`, `adminApi` et `idempotency` sont testés

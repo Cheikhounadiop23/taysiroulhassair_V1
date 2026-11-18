@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import Reveal from '@/components/Reveal';
+import { temoignagesAccueil } from '@/lib/temoignages';
 import HeroSection from '@/components/home/HeroSection';
 import StatsSection from '@/components/home/StatsSection';
 
@@ -293,71 +294,42 @@ export default function Home() {
 
       <div className="divider"></div>
 
-      {/* ═══ TÉMOIGNAGES ═══ */}
-      <section className="sec temoins-section">
-        <div className="inner">
-          <Reveal className="temoins-header">
-            <div>
-              <div className="eyelet">
-                <div className="el-l"></div><span className="el-t">Ils nous ont fait confiance</span>
+      {/* ═══ TÉMOIGNAGES ═══ (réels et autorisés seulement : voir lib/temoignages.ts) */}
+      {temoignagesAccueil.length > 0 && (
+        <>
+          <section className="sec temoins-section">
+            <div className="inner">
+              <Reveal className="temoins-header">
+                <div>
+                  <div className="eyelet">
+                    <div className="el-l"></div><span className="el-t">Ils nous ont fait confiance</span>
+                  </div>
+                  <h2 className="s-title">Paroles d'<em>alumni</em></h2>
+                </div>
+              </Reveal>
+              <div className="temoins-grid">
+                {temoignagesAccueil.map((t, i) => (
+                  <Reveal key={t.nom} className="temoin-card" delayClass={i === 0 ? '' : `reveal-delay-${Math.min(i * 2, 4)}`}>
+                    <div className="tc-quote">« {t.citation} »</div>
+                    <div className="tc-bottom">
+                      {t.photo && (
+                        <Image src={t.photo} alt={t.nom} className="tc-av" width={48} height={48} style={{ objectFit: 'cover', padding: 0 }} />
+                      )}
+                      <div>
+                        <div className="tc-name">{t.nom}</div>
+                        <div className="tc-role">{t.role}</div>
+                      </div>
+                    </div>
+                    <div className="tc-deco">❝</div>
+                  </Reveal>
+                ))}
               </div>
-              <h2 className="s-title">Paroles d'<em>alumni</em></h2>
             </div>
-            <Link href="/daara" className="btn-out">Tous les témoignages →</Link>
-          </Reveal>
-          <div className="temoins-grid">
-            <Reveal className="temoin-card">
-              <span className="tc-flag">🇸🇳</span>
-              <div className="tc-stars">⭐⭐⭐⭐⭐</div>
-              <div className="tc-quote">« Daara Taysiroul Hassir m'a donné ce que je cherchais depuis des années : une formation
-                technique de niveau international sans sacrifier ma foi. J'ai mémorisé 30 juz tout en obtenant ma licence en
-                informatique. »</div>
-              <div className="tc-bottom">
-                <Image src="https://randomuser.me/api/portraits/men/22.jpg" alt="Ibrahima Sow" className="tc-av" width={48} height={48} style={{ objectFit: 'cover', padding: 0 }} />
-                <div>
-                  <div className="tc-name">Ibrahima Sow</div>
-                  <div className="tc-role">Lead Développeur · Al-Mubtakir Tech · Promo 2021</div>
-                </div>
-              </div>
-              <div className="tc-deco">❝</div>
-            </Reveal>
+          </section>
 
-            <Reveal className="temoin-card" delayClass="reveal-delay-2">
-              <span className="tc-flag">🇬🇳</span>
-              <div className="tc-stars">⭐⭐⭐⭐⭐</div>
-              <div className="tc-quote">« Je venais de Conakry sans connexions à Dakar. La daara m'a offert une famille, un
-                réseau et une formation. Aujourd'hui je dirige une startup d'AgriTech islamique avec 3 projets au Sahel. »
-              </div>
-              <div className="tc-bottom">
-                <Image src="https://randomuser.me/api/portraits/men/54.jpg" alt="Mamadou Kouyaté" className="tc-av" width={48} height={48} style={{ objectFit: 'cover', padding: 0 }} />
-                <div>
-                  <div className="tc-name">Mamadou Kouyaté</div>
-                  <div className="tc-role">CEO · AgriHalal Sahel · Promo 2020</div>
-                </div>
-              </div>
-              <div className="tc-deco">❝</div>
-            </Reveal>
-
-            <Reveal className="temoin-card" delayClass="reveal-delay-4">
-              <span className="tc-flag">🇫🇷</span>
-              <div className="tc-stars">⭐⭐⭐⭐⭐</div>
-              <div className="tc-quote">« J'ai suivi le Master IA & Éthique Islamique en ligne depuis Lyon. La qualité des cours
-                est comparable aux meilleures universités européennes — avec en plus une profondeur spirituelle qu'on ne
-                trouve nulle part ailleurs. »</div>
-              <div className="tc-bottom">
-                <Image src="https://randomuser.me/api/portraits/women/33.jpg" alt="Kenza Benali" className="tc-av" width={48} height={48} style={{ objectFit: 'cover', padding: 0 }} />
-                <div>
-                  <div className="tc-name">Kenza Benali</div>
-                  <div className="tc-role">Data Scientist · ONG IslamicAI · Lyon, France</div>
-                </div>
-              </div>
-              <div className="tc-deco">❝</div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <div className="divider"></div>
+          <div className="divider"></div>
+        </>
+      )}
 
       {/* ═══ ACTUALITÉS ═══ */}
       <section className="sec actu-section">

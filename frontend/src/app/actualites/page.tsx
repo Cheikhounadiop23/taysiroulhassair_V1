@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
+import { portraitsAlumni } from '@/lib/temoignages';
 
 export default function Actualites() {
   const [activeFilter, setActiveFilter] = useState('all');
@@ -774,7 +775,8 @@ export default function Actualites() {
 
 <div className="divider"></div>
 
-{/* PORTRAITS ALUMNI */}
+{/* PORTRAITS ALUMNI (réels et autorisés seulement : voir lib/temoignages.ts) */}
+{portraitsAlumni.length > 0 && (
 <section className="section alumni-section">
   <div className="s-inner">
     <div className="eyelet"><div className="el-line"></div><span className="el-txt">Portraits &amp; témoignages</span></div>
@@ -782,36 +784,22 @@ export default function Actualites() {
     <p className="daara-taysiroul-hassir-actualites-inl-018">Chaque diplômé est une preuve vivante que l'excellence islamique et l'excellence technologique ne sont pas seulement compatibles — elles se renforcent.</p>
 
     <div className="alumni-grid">
-      <Link href="/actualites" className="alumni-card">
-        <div className="alumni-promo">Promo 2018</div>
-        <div className="alumni-avatar">👨‍💼</div>
-        <div className="alumni-name">Moussa Thiongane</div>
-        <div className="alumni-role">Chef de projet Digital — Sonatel</div>
-        <blockquote className="alumni-quote">« Je code en récitant Al-Baqara. C'est ma façon d'être au monde. »</blockquote>
-        <div className="alumni-fact">Hafiz complet · Master Informatique UCAD · 15 personnes sous sa direction · Coache les étudiants de la daara le jeudi soir.</div>
-        <div className="alumni-deco-num">18</div>
-      </Link>
-      <Link href="/actualites" className="alumni-card">
-        <div className="alumni-promo">Promo 2020</div>
-        <div className="alumni-avatar">👩‍💻</div>
-        <div className="alumni-name">Aïssatou Diallo</div>
-        <div className="alumni-role">Ingénieure Géomaticienne — ANSD</div>
-        <blockquote className="alumni-quote">« 20 juz mémorisés et les données géographiques de tout le Sénégal dans mes mains. »</blockquote>
-        <div className="alumni-fact">Première femme hafiz de sa promotion · Cartographie les zones rurales du Sénégal · Prépare un Master à Paris-Saclay en 2026.</div>
-        <div className="alumni-deco-num">20</div>
-      </Link>
-      <Link href="/actualites" className="alumni-card">
-        <div className="alumni-promo">Promo 2022</div>
-        <div className="alumni-avatar">👨‍💻</div>
-        <div className="alumni-name">Oumar Camara</div>
-        <div className="alumni-role">Fondateur — IslamTech Guinea</div>
-        <blockquote className="alumni-quote">« J'ai quitté Conakry pour apprendre. Je suis revenu pour construire. »</blockquote>
-        <div className="alumni-fact">A lancé une plateforme d'éducation islamique IA pour la Guinée · 8 000 utilisateurs en 18 mois · Lauréat AfriTech Innovation 2024.</div>
-        <div className="alumni-deco-num">22</div>
-      </Link>
+      {portraitsAlumni.map((t) => (
+        <div key={t.nom} className="alumni-card">
+          {t.promo && <div className="alumni-promo">{t.promo}</div>}
+          {t.photo && (
+            <Image src={t.photo} alt={t.nom} className="alumni-avatar" width={64} height={64} style={{ objectFit: 'cover', padding: 0 }} />
+          )}
+          <div className="alumni-name">{t.nom}</div>
+          <div className="alumni-role">{t.role}</div>
+          <blockquote className="alumni-quote">« {t.citation} »</blockquote>
+          {t.detail && <div className="alumni-fact">{t.detail}</div>}
+        </div>
+      ))}
     </div>
   </div>
 </section>
+)}
 
 {/* LOAD MORE */}
 <div className="load-more-section">
