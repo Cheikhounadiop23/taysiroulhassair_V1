@@ -72,8 +72,7 @@ reniflage de type et la fuite de référent.
 La politique nomme une par une les destinations autorisées. **Si vous ajoutez
 une ressource externe — image, police, script, appel réseau — la page sera
 bloquée tant que son origine n’est pas ajoutée à la directive correspondante.**
-Les seules origines externes actuelles sont `images.unsplash.com` et
-`randomuser.me`, dans `img-src`.
+La seule origine externe actuelle est `images.unsplash.com`, dans `img-src`.
 
 Pour diagnostiquer un blocage sans casser la page, remplacez le nom de l’en-tête
 par `Content-Security-Policy-Report-Only` : le navigateur signale les violations

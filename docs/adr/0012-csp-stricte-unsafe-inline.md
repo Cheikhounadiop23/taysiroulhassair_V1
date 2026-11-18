@@ -32,9 +32,9 @@ sont pré-rendues au build.
 
 - Tout nouveau domaine externe (images, analytics, polices) doit être ajouté
   explicitement à la CSP, sinon il est bloqué.
-- Les deux hébergeurs d'images autorisés (`images.unsplash.com`,
-  `randomuser.me`) servent du contenu de démonstration. Les retirer de la CSP
-  quand ce contenu sera remplacé (DT-10).
+- `randomuser.me` a été retiré le 2026-11-18 avec les témoignages fictifs.
+  Le seul hébergeur d'images restant, `images.unsplash.com`, sert des photos de
+  banque d'images ; le retirer de la CSP quand elles seront remplacées (DT-10).
 
 ## Liens
 

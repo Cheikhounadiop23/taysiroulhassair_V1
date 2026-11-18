@@ -11,8 +11,8 @@ ou après tout incident.
 
 |  | Impact 1 | Impact 2 | Impact 3 |
 |---|---|---|---|
-| **P 3** | R-12 | R-08 | R-02 |
-| **P 2** | R-13, R-14 | R-07, R-11 | R-03, R-04, R-10 |
+| **P 3** | R-12 | | R-02 |
+| **P 2** | R-13, R-14 | R-07, R-08, R-11 | R-03, R-04, R-10 |
 | **P 1** | | R-01 | R-05, R-06, R-09 |
 
 ## Registre
@@ -23,7 +23,7 @@ ou après tout incident.
 | R-03 | **Perte des pièces jointes** : un seul disque, aucune sauvegarde définie | 2 | 3 | **6** | Fichiers hors de `public/`, empreinte SHA-256 | Mettre en place et tester les sauvegardes base + disque | Propriétaire du déploiement | ADR 0006, [guide](../guide-execution.md) § 6 |
 | R-04 | **Non-conformité sur la durée de conservation** (loi 2008-12, RGPD) | 2 | 3 | **6** | Suppression possible au cas par cas, journalisée | Fixer des durées par catégorie | Responsable des données | ADR 0009 |
 | R-10 | **Connaissance concentrée sur une personne** : départ ou indisponibilité du développeur | 2 | 3 | **6** | Documentation abondante, ADR, ce guide | Désigner un second développeur ou prestataire qui a lu la doc et a déjà déployé une fois | Direction | [RACI](raci.md) |
-| R-08 | **Atteinte à la crédibilité** : témoignages et photos fictifs, chiffres non vérifiés | 3 | 2 | **6** | — | Remplacer ou retirer avant la mise en ligne | Direction (contenu) | DT-10 |
+| R-08 | **Atteinte à la crédibilité** : témoignages et photos fictifs, chiffres non vérifiés | 2 | 2 | 4 | Témoignages fictifs retirés le 2026-11-18 ; seuls des témoignages autorisés peuvent être publiés | Remplacer les photos de banque d'images, vérifier les chiffres | Direction (contenu) | DT-10 |
 | R-01 | **Dossiers en double** après un nouvel essai | 1 | 2 | 2 | Idempotence ; rollback sur 5xx depuis le 2026-11-18 (DT-01 soldée) | Surveiller ; seul subsiste un envoi sans clé d'idempotence | Développeur | DT-01, ADR 0004 |
 | R-07 | **Fichier malveillant** ouvert par un administrateur | 2 | 2 | 4 | Contrôle du type réel, doubles extensions refusées, `nosniff`, téléchargement réservé | Antivirus côté serveur | Développeur | DT-23 |
 | R-11 | **Mise en production retardée** : hébergeur non choisi | 2 | 2 | 4 | Guide provisoire cPanel | Choisir l'hébergeur | Direction | DT-22 |

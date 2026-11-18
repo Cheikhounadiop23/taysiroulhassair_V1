@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { createIdempotencyKey } from '@/lib/idempotency';
+import { temoignagesMembres } from '@/lib/temoignages';
 
 type ClubJoinField =
   | 'club'
@@ -923,7 +924,9 @@ export default function VieAssociative() {
 
 <div className="divider"></div>
 
-{/*  TÉMOIGNAGES MEMBRES  */}
+{/*  TÉMOIGNAGES MEMBRES (réels et autorisés seulement : voir lib/temoignages.ts)  */}
+{temoignagesMembres.length > 0 && (
+<>
 <section className="section temoignages-section">
   <div className="s-inner">
     <div className="temoignages-header">
@@ -933,90 +936,29 @@ export default function VieAssociative() {
     </div>
 
     <div className="temoignages-grid">
-
-      <div className="temoignage-card">
-        <span className="temoignage-assoc-badge daara-taysiroul-hassir-vie-associative-inl-082">Al-Mubtakir</span>
-        <blockquote className="temoignage-quote daara-taysiroul-hassir-vie-associative-inl-004">« Je suis arrivée à Daara Taysiroul Hassir sans savoir programmer. Deux ans plus tard, j'ai co-conçu QuranCode qui aide 5 000 personnes à mémoriser le Coran. Al-Mubtakir m'a donné les outils — l'Islam m'a donné la direction. »</blockquote>
-        <div className="temoignage-author">
-          <Image src="https://randomuser.me/api/portraits/women/44.jpg" alt="Mariama Keïta" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-083" width={100} height={100} style={{ objectFit: 'cover', padding: 0 }} />
-          <div>
-            <div className="temoignage-name">Mariama Keïta</div>
-            <div className="temoignage-role">VP Projets Al-Mubtakir · 3ème année Licence</div>
+      {temoignagesMembres.map((t) => (
+        <div key={t.nom} className="temoignage-card">
+          {t.association && <span className="temoignage-assoc-badge">{t.association}</span>}
+          <blockquote className="temoignage-quote">« {t.citation} »</blockquote>
+          <div className="temoignage-author">
+            {t.photo && (
+              <Image src={t.photo} alt={t.nom} className="temoignage-avatar" width={100} height={100} style={{ objectFit: 'cover', padding: 0 }} />
+            )}
+            <div>
+              <div className="temoignage-name">{t.nom}</div>
+              <div className="temoignage-role">{t.role}</div>
+            </div>
           </div>
+          <div className="temoignage-deco">"</div>
         </div>
-        <div className="temoignage-deco">"</div>
-      </div>
-
-      <div className="temoignage-card">
-        <span className="temoignage-assoc-badge daara-taysiroul-hassir-vie-associative-inl-024">Halqat Taysiroul Hassir</span>
-        <blockquote className="temoignage-quote daara-taysiroul-hassir-vie-associative-inl-021">« Les sessions Fajr du cercle ont structuré toute ma vie d'étudiant. Se lever à l'aube pour réciter ensemble, c'est la discipline la plus douce qui soit. »</blockquote>
-        <div className="temoignage-author">
-          <Image src="https://randomuser.me/api/portraits/men/32.jpg" alt="Cheikh Alioune Traoré" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-084" width={100} height={100} style={{ objectFit: 'cover', padding: 0 }} />
-          <div>
-            <div className="temoignage-name">Cheikh Alioune Traoré</div>
-            <div className="temoignage-role">Président Halqat Taysiroul Hassir · Hafiz complet</div>
-          </div>
-        </div>
-        <div className="temoignage-deco">"</div>
-      </div>
-
-      <div className="temoignage-card">
-        <span className="temoignage-assoc-badge daara-taysiroul-hassir-vie-associative-inl-035">Nafâa</span>
-        <blockquote className="temoignage-quote daara-taysiroul-hassir-vie-associative-inl-032">« Servir 600 personnes chaque soir du Ramadan — voir leurs sourires en rompant le jeûne — aucun diplôme ne m'a autant appris sur le sens de la vie. »</blockquote>
-        <div className="temoignage-author">
-          <Image src="https://randomuser.me/api/portraits/women/65.jpg" alt="Adja Sylla" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-085" width={100} height={100} style={{ objectFit: 'cover', padding: 0 }} />
-          <div>
-            <div className="temoignage-name">Adja Sylla</div>
-            <div className="temoignage-role">Présidente Nafâa · 3ème année</div>
-          </div>
-        </div>
-        <div className="temoignage-deco">"</div>
-      </div>
-
-      <div className="temoignage-card">
-        <span className="temoignage-assoc-badge daara-taysiroul-hassir-vie-associative-inl-068">Zakhraf</span>
-        <blockquote className="temoignage-quote daara-taysiroul-hassir-vie-associative-inl-065">« On m'a toujours dit que la calligraphie et l'informatique n'avaient rien à voir. À Daara Taysiroul Hassir, je conçois des interfaces en m'inspirant de la géométrie islamique. La beauté n'a pas de frontières — et Allah est Al-Jamîl, le Beau. »</blockquote>
-        <div className="temoignage-author">
-          <Image src="https://randomuser.me/api/portraits/women/68.jpg" alt="Rokhaya Dème" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-086" width={100} height={100} style={{ objectFit: 'cover', padding: 0 }} />
-          <div>
-            <div className="temoignage-name">Rokhaya Dème</div>
-            <div className="temoignage-role">Présidente Zakhraf · Designer UI islamique</div>
-          </div>
-        </div>
-        <div className="temoignage-deco">"</div>
-      </div>
-
-      <div className="temoignage-card">
-        <span className="temoignage-assoc-badge daara-taysiroul-hassir-vie-associative-inl-046">Al-Fasaha</span>
-        <blockquote className="temoignage-quote daara-taysiroul-hassir-vie-associative-inl-043">« Débattre en arabe classique sur des questions de bioéthique islamique contemporaine — Al-Fasaha m'a donné un niveau d'expression que je n'aurais jamais imaginé. »</blockquote>
-        <div className="temoignage-author">
-          <Image src="https://randomuser.me/api/portraits/women/8.jpg" alt="Aminata Diop" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-087" width={100} height={100} style={{ objectFit: 'cover', padding: 0 }} />
-          <div>
-            <div className="temoignage-name">Aminata Diop</div>
-            <div className="temoignage-role">Présidente Al-Fasaha · Finaliste tournoi national</div>
-          </div>
-        </div>
-        <div className="temoignage-deco">"</div>
-      </div>
-
-      <div className="temoignage-card">
-        <span className="temoignage-assoc-badge daara-taysiroul-hassir-vie-associative-inl-057">Al-Quwwa</span>
-        <blockquote className="temoignage-quote daara-taysiroul-hassir-vie-associative-inl-054">« Courir 5km après Fajr avec 20 frères, c'est une expérience spirituelle autant que sportive. Le sport halal dans un cadre islamique, c'est possible et c'est magnifique. »</blockquote>
-        <div className="temoignage-author">
-          <Image src="https://randomuser.me/api/portraits/men/46.jpg" alt="Abdou Guèye" className="temoignage-avatar daara-taysiroul-hassir-vie-associative-inl-088" width={100} height={100} style={{ objectFit: 'cover', padding: 0 }} />
-          <div>
-            <div className="temoignage-name">Abdou Guèye</div>
-            <div className="temoignage-role">Président Al-Quwwa · Capitaine de l'équipe</div>
-          </div>
-        </div>
-        <div className="temoignage-deco">"</div>
-      </div>
-
+      ))}
     </div>
   </div>
 </section>
 
 <div className="divider"></div>
+</>
+)}
 
 {/*  IMPACT & SOLIDARITÉ — NAFÂA ZOOM  */}
 <section className="section impact-section">

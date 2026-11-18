@@ -28,7 +28,7 @@ const contentSecurityPolicy = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://images.unsplash.com https://randomuser.me",
+  "img-src 'self' data: blob: https://images.unsplash.com",
   "font-src 'self' data:",
   `connect-src 'self'${apiOrigin ? ` ${apiOrigin}` : ''}`,
   "media-src 'self'",
@@ -47,7 +47,7 @@ const contentSecurityPolicy = [
 // Enforced. A pass through every page in a production build reported no
 // violation, and nothing outside this policy is referenced: no external URL in
 // the stylesheets, no remote @import, no third-party script or link tag. The
-// only external origins are the two image hosts named in img-src.
+// only external origin is the image host named in img-src.
 // Switch back to 'Content-Security-Policy-Report-Only' to diagnose a blocked
 // resource without breaking the page.
 const cspHeaderName = 'Content-Security-Policy';
@@ -62,10 +62,6 @@ const nextConfig: NextConfig = {
   },
   images: {
     remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'randomuser.me',
-      },
       {
         protocol: 'https',
         hostname: 'images.unsplash.com',
