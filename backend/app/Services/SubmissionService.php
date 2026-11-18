@@ -15,7 +15,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use RuntimeException;
-use Throwable;
 
 class SubmissionService
 {
@@ -118,56 +117,55 @@ class SubmissionService
 
         $version = $this->consentVersion();
         $retentionMonths = (int) config('daara.document_retention_months', 0);
-        $storedPaths = [];
-        $activeReference = null;
 
-        try {
-            return $this->createWithReference('APP', now()->utc()->format('Y'), function (string $reference) use ($data, $uploads, $version, $retentionMonths, &$storedPaths, &$activeReference): Application {
-                $activeReference = $reference;
-                $application = $this->newApplication($reference, $data, $version);
+        return $this->createWithReference('APP', now()->utc()->format('Y'), function (string $reference) use ($data, $uploads, $version, $retentionMonths): Application {
+            $application = $this->newApplication($reference, $data, $version);
 
-                foreach ($uploads as $upload) {
-                    $file = $upload['file'];
-                    $originalName = $file->getClientOriginalName();
-                    $extension = strtolower($file->getClientOriginalExtension());
-                    $path = 'applications/'.$reference.'/'.Str::uuid().'.'.$extension;
-                    $storedPaths[] = $path;
-                    if (! $this->documentStorage->store($file, $path)) {
-                        throw new RuntimeException('Échec du stockage privé d’une pièce jointe.');
-                    }
-
-                    $realPath = $file->getRealPath();
-                    $sha256 = $realPath === false ? false : hash_file('sha256', $realPath);
-                    $mime = $file->getMimeType();
-                    if (! is_string($sha256) || ! is_string($mime)) {
-                        throw new RuntimeException('Métadonnées de pièce jointe indisponibles.');
-                    }
-
-                    $stem = pathinfo($originalName, PATHINFO_FILENAME);
-                    $docKey = Str::before($stem, '.');
-                    $docKey = mb_substr(preg_replace('/[^a-zA-Z0-9_-]/', '_', $docKey) ?: 'document', 0, 80);
-
-                    $application->files()->create([
-                        'doc_key' => $docKey,
-                        'storage_path' => $path,
-                        'original_name' => $originalName,
-                        'mime_type' => $mime,
-                        'size' => (int) $file->getSize(),
-                        'sha256' => $sha256,
-                        'expires_at' => $retentionMonths > 0 ? now()->addMonths($retentionMonths) : null,
-                    ]);
+            foreach ($uploads as $upload) {
+                $file = $upload['file'];
+                $originalName = $file->getClientOriginalName();
+                $extension = strtolower($file->getClientOriginalExtension());
+                $path = 'applications/'.$reference.'/'.Str::uuid().'.'.$extension;
+                // Registered before the write so a partial write is removed
+                // too. It fires whichever transaction rolls back: this one,
+                // on a failure here, or an enclosing one after this one has
+                // committed (the idempotency middleware does so on a 5xx).
+                // The content must never outlive its row.
+                DB::afterRollBack(fn () => $this->discardStoredDocument($path, $reference));
+                if (! $this->documentStorage->store($file, $path)) {
+                    throw new RuntimeException('Échec du stockage privé d’une pièce jointe.');
                 }
 
-                return $application->load('files');
-            });
-        } catch (Throwable $exception) {
-            foreach ($storedPaths as $path) {
-                if (! $this->documentStorage->delete($path) && $this->documentStorage->exists($path)) {
-                    Log::warning('documents.rollback_cleanup_failed', ['reference' => $activeReference]);
+                $realPath = $file->getRealPath();
+                $sha256 = $realPath === false ? false : hash_file('sha256', $realPath);
+                $mime = $file->getMimeType();
+                if (! is_string($sha256) || ! is_string($mime)) {
+                    throw new RuntimeException('Métadonnées de pièce jointe indisponibles.');
                 }
+
+                $stem = pathinfo($originalName, PATHINFO_FILENAME);
+                $docKey = Str::before($stem, '.');
+                $docKey = mb_substr(preg_replace('/[^a-zA-Z0-9_-]/', '_', $docKey) ?: 'document', 0, 80);
+
+                $application->files()->create([
+                    'doc_key' => $docKey,
+                    'storage_path' => $path,
+                    'original_name' => $originalName,
+                    'mime_type' => $mime,
+                    'size' => (int) $file->getSize(),
+                    'sha256' => $sha256,
+                    'expires_at' => $retentionMonths > 0 ? now()->addMonths($retentionMonths) : null,
+                ]);
             }
 
-            throw $exception;
+            return $application->load('files');
+        });
+    }
+
+    private function discardStoredDocument(string $path, string $reference): void
+    {
+        if (! $this->documentStorage->delete($path) && $this->documentStorage->exists($path)) {
+            Log::warning('documents.rollback_cleanup_failed', ['reference' => $reference]);
         }
     }
 
