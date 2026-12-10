@@ -1,16 +1,23 @@
 <?php
 
+// Contrat de validation Laravel pour UsesConfiguredInputLimits. La forme validée alimente la logique métier
+// avant tout enregistrement.
+
 namespace App\Http\Requests\Concerns;
 
 use Closure;
 
 trait UsesConfiguredInputLimits
 {
+    // Construit la règle Laravel de longueur maximale à partir du groupe et du champ dans la configuration
+    // métier.
     protected function textMax(string $group, string $field): string
     {
         return 'max:'.(int) config("daara.input_limits.text.{$group}.{$field}");
     }
 
+    // Construit un validateur pour les arbres transmis par certains champs. La profondeur, le nombre
+    // d’éléments et la longueur des chaînes limitent la structure avant stockage.
     protected function boundedTree(string $configKey): Closure
     {
         $maximumItems = (int) config("daara.input_limits.arrays.{$configKey}.max_items");

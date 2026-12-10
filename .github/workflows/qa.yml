@@ -1,3 +1,4 @@
+# Vérifie séparément l’API sur une base MySQL dédiée et le frontend sur Node.
 name: QA
 
 on:
@@ -6,6 +7,8 @@ on:
   pull_request:
 
 jobs:
+  # Le service MySQL appartient à cette exécution CI. Les tests d’intégration
+  # peuvent préparer le schéma et exercer les transactions sur cette base.
   backend:
     runs-on: ubuntu-latest
     defaults:
@@ -61,6 +64,7 @@ jobs:
       - name: Tests, Pint and PHPStan
         run: composer qa
 
+  # Les contrôles progressent du typage et du lint vers les tests puis le build réel.
   frontend:
     runs-on: ubuntu-latest
     defaults:
@@ -78,7 +82,7 @@ jobs:
 
       - run: npm ci
 
-      - run: npx tsc --noEmit
+      - run: npm run typecheck
 
       - run: npm run lint
 

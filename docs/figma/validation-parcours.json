@@ -1,0 +1,749 @@
+{
+  "errors": [],
+  "flows": [
+    {
+      "mode": "desktop",
+      "section": "Section Coranique",
+      "checked": 7
+    },
+    {
+      "mode": "desktop",
+      "section": "Primaire accéléré",
+      "checked": 7
+    },
+    {
+      "mode": "desktop",
+      "section": "Primaire normal",
+      "checked": 7
+    },
+    {
+      "mode": "desktop",
+      "section": "Section Majaliss",
+      "checked": 7
+    },
+    {
+      "mode": "mobile",
+      "section": "Section Coranique",
+      "checked": 7
+    },
+    {
+      "mode": "mobile",
+      "section": "Primaire accéléré",
+      "checked": 7
+    },
+    {
+      "mode": "mobile",
+      "section": "Primaire normal",
+      "checked": 7
+    },
+    {
+      "mode": "mobile",
+      "section": "Section Majaliss",
+      "checked": 7
+    }
+  ],
+  "stats": [
+    {
+      "key": "desktop-catalog-all",
+      "id": "22:544",
+      "w": 1440,
+      "h": 2069,
+      "texts": 57,
+      "instances": 39,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-catalog-coranique",
+      "id": "22:657",
+      "w": 1440,
+      "h": 1772,
+      "texts": 48,
+      "instances": 30,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-catalog-primaire",
+      "id": "22:739",
+      "w": 1440,
+      "h": 1794,
+      "texts": 51,
+      "instances": 33,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-catalog-majaliss",
+      "id": "22:831",
+      "w": 1440,
+      "h": 1772,
+      "texts": 48,
+      "instances": 30,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-detail-coranique",
+      "id": "22:913",
+      "w": 1440,
+      "h": 1568,
+      "texts": 50,
+      "instances": 33,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-detail-accelere",
+      "id": "22:1006",
+      "w": 1440,
+      "h": 1607,
+      "texts": 51,
+      "instances": 33,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-detail-normal",
+      "id": "22:1099",
+      "w": 1440,
+      "h": 1568,
+      "texts": 50,
+      "instances": 33,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-detail-majaliss",
+      "id": "22:1193",
+      "w": 1440,
+      "h": 1730,
+      "texts": 52,
+      "instances": 37,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-catalog-all",
+      "id": "22:1300",
+      "w": 390,
+      "h": 3447,
+      "texts": 48,
+      "instances": 31,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-catalog-coranique",
+      "id": "22:1404",
+      "w": 390,
+      "h": 2534,
+      "texts": 39,
+      "instances": 22,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-catalog-primaire",
+      "id": "22:1478",
+      "w": 390,
+      "h": 2853,
+      "texts": 42,
+      "instances": 25,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-catalog-majaliss",
+      "id": "22:1562",
+      "w": 390,
+      "h": 2534,
+      "texts": 39,
+      "instances": 22,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-detail-coranique",
+      "id": "22:1636",
+      "w": 390,
+      "h": 2743,
+      "texts": 41,
+      "instances": 25,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-detail-accelere",
+      "id": "22:1720",
+      "w": 390,
+      "h": 2759,
+      "texts": 42,
+      "instances": 25,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-detail-normal",
+      "id": "22:1804",
+      "w": 390,
+      "h": 2720,
+      "texts": 41,
+      "instances": 25,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-detail-majaliss",
+      "id": "22:1889",
+      "w": 390,
+      "h": 2886,
+      "texts": 43,
+      "instances": 29,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-choice",
+      "id": "23:3771",
+      "w": 1440,
+      "h": 1306,
+      "texts": 20,
+      "instances": 14,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-identity",
+      "id": "23:3910",
+      "w": 1440,
+      "h": 1166,
+      "texts": 23,
+      "instances": 9,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-project",
+      "id": "23:4046",
+      "w": 1440,
+      "h": 1049,
+      "texts": 13,
+      "instances": 5,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-discovery",
+      "id": "23:4160",
+      "w": 1440,
+      "h": 914,
+      "texts": 14,
+      "instances": 15,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-documents",
+      "id": "23:4294",
+      "w": 1440,
+      "h": 900,
+      "texts": 11,
+      "instances": 4,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-recap",
+      "id": "23:4403",
+      "w": 1440,
+      "h": 1946,
+      "texts": 42,
+      "instances": 14,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-consent",
+      "id": "23:4569",
+      "w": 1440,
+      "h": 1946,
+      "texts": 42,
+      "instances": 15,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-success",
+      "id": "23:4735",
+      "w": 1440,
+      "h": 900,
+      "texts": 10,
+      "instances": 6,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-choice",
+      "id": "23:4839",
+      "w": 390,
+      "h": 1961,
+      "texts": 20,
+      "instances": 14,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-identity",
+      "id": "23:4976",
+      "w": 390,
+      "h": 1408,
+      "texts": 23,
+      "instances": 9,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-project",
+      "id": "23:5110",
+      "w": 390,
+      "h": 1092,
+      "texts": 13,
+      "instances": 5,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-discovery",
+      "id": "23:5224",
+      "w": 390,
+      "h": 1182,
+      "texts": 14,
+      "instances": 15,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-documents",
+      "id": "23:5356",
+      "w": 390,
+      "h": 896,
+      "texts": 11,
+      "instances": 4,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-recap",
+      "id": "23:5465",
+      "w": 390,
+      "h": 2474,
+      "texts": 42,
+      "instances": 14,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-consent",
+      "id": "23:5628",
+      "w": 390,
+      "h": 2474,
+      "texts": 42,
+      "instances": 15,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-success",
+      "id": "23:5791",
+      "w": 390,
+      "h": 991,
+      "texts": 10,
+      "instances": 6,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "home-desktop",
+      "id": "7:165",
+      "w": 1440,
+      "h": 4003,
+      "texts": 92,
+      "instances": 52,
+      "imageNodes": 1,
+      "unstyled": 0
+    },
+    {
+      "key": "home-mobile",
+      "id": "7:530",
+      "w": 390,
+      "h": 6606,
+      "texts": 83,
+      "instances": 44,
+      "imageNodes": 1,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-accelere-identity",
+      "id": "28:5315",
+      "w": 1440,
+      "h": 1166,
+      "texts": 23,
+      "instances": 9,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-accelere-project",
+      "id": "28:5351",
+      "w": 1440,
+      "h": 1049,
+      "texts": 13,
+      "instances": 5,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-accelere-discovery",
+      "id": "28:5377",
+      "w": 1440,
+      "h": 914,
+      "texts": 14,
+      "instances": 15,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-accelere-documents",
+      "id": "28:5409",
+      "w": 1440,
+      "h": 900,
+      "texts": 11,
+      "instances": 4,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-accelere-recap",
+      "id": "28:5434",
+      "w": 1440,
+      "h": 1946,
+      "texts": 42,
+      "instances": 14,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-accelere-consent",
+      "id": "28:5496",
+      "w": 1440,
+      "h": 1946,
+      "texts": 42,
+      "instances": 15,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-normal-identity",
+      "id": "28:5558",
+      "w": 1440,
+      "h": 1166,
+      "texts": 23,
+      "instances": 9,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-normal-project",
+      "id": "28:5594",
+      "w": 1440,
+      "h": 1049,
+      "texts": 13,
+      "instances": 5,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-normal-discovery",
+      "id": "28:5620",
+      "w": 1440,
+      "h": 914,
+      "texts": 14,
+      "instances": 15,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-normal-documents",
+      "id": "28:5652",
+      "w": 1440,
+      "h": 900,
+      "texts": 11,
+      "instances": 4,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-normal-recap",
+      "id": "28:5677",
+      "w": 1440,
+      "h": 1946,
+      "texts": 42,
+      "instances": 14,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-normal-consent",
+      "id": "28:5739",
+      "w": 1440,
+      "h": 1946,
+      "texts": 42,
+      "instances": 15,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-majaliss-identity",
+      "id": "28:5801",
+      "w": 1440,
+      "h": 1166,
+      "texts": 23,
+      "instances": 9,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-majaliss-project",
+      "id": "28:5837",
+      "w": 1440,
+      "h": 1049,
+      "texts": 13,
+      "instances": 5,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-majaliss-discovery",
+      "id": "28:5863",
+      "w": 1440,
+      "h": 914,
+      "texts": 14,
+      "instances": 15,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-majaliss-documents",
+      "id": "28:5895",
+      "w": 1440,
+      "h": 900,
+      "texts": 11,
+      "instances": 4,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-majaliss-recap",
+      "id": "28:5920",
+      "w": 1440,
+      "h": 1946,
+      "texts": 42,
+      "instances": 14,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "desktop-majaliss-consent",
+      "id": "28:5982",
+      "w": 1440,
+      "h": 1946,
+      "texts": 42,
+      "instances": 15,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-accelere-identity",
+      "id": "28:6044",
+      "w": 390,
+      "h": 1408,
+      "texts": 23,
+      "instances": 9,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-accelere-project",
+      "id": "28:6078",
+      "w": 390,
+      "h": 1092,
+      "texts": 13,
+      "instances": 5,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-accelere-discovery",
+      "id": "28:6104",
+      "w": 390,
+      "h": 1182,
+      "texts": 14,
+      "instances": 15,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-accelere-documents",
+      "id": "28:6134",
+      "w": 390,
+      "h": 896,
+      "texts": 11,
+      "instances": 4,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-accelere-recap",
+      "id": "28:6159",
+      "w": 390,
+      "h": 2474,
+      "texts": 42,
+      "instances": 14,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-accelere-consent",
+      "id": "28:6218",
+      "w": 390,
+      "h": 2474,
+      "texts": 42,
+      "instances": 15,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-normal-identity",
+      "id": "28:6277",
+      "w": 390,
+      "h": 1408,
+      "texts": 23,
+      "instances": 9,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-normal-project",
+      "id": "28:6311",
+      "w": 390,
+      "h": 1092,
+      "texts": 13,
+      "instances": 5,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-normal-discovery",
+      "id": "28:6337",
+      "w": 390,
+      "h": 1182,
+      "texts": 14,
+      "instances": 15,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-normal-documents",
+      "id": "28:6367",
+      "w": 390,
+      "h": 896,
+      "texts": 11,
+      "instances": 4,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-normal-recap",
+      "id": "28:6392",
+      "w": 390,
+      "h": 2474,
+      "texts": 42,
+      "instances": 14,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-normal-consent",
+      "id": "28:6451",
+      "w": 390,
+      "h": 2474,
+      "texts": 42,
+      "instances": 15,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-majaliss-identity",
+      "id": "28:6510",
+      "w": 390,
+      "h": 1408,
+      "texts": 23,
+      "instances": 9,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-majaliss-project",
+      "id": "28:6544",
+      "w": 390,
+      "h": 1092,
+      "texts": 13,
+      "instances": 5,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-majaliss-discovery",
+      "id": "28:6570",
+      "w": 390,
+      "h": 1182,
+      "texts": 14,
+      "instances": 15,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-majaliss-documents",
+      "id": "28:6600",
+      "w": 390,
+      "h": 896,
+      "texts": 11,
+      "instances": 4,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-majaliss-recap",
+      "id": "28:6625",
+      "w": 390,
+      "h": 2474,
+      "texts": 42,
+      "instances": 14,
+      "imageNodes": 0,
+      "unstyled": 0
+    },
+    {
+      "key": "mobile-majaliss-consent",
+      "id": "28:6684",
+      "w": 390,
+      "h": 2474,
+      "texts": 42,
+      "instances": 15,
+      "imageNodes": 0,
+      "unstyled": 0
+    }
+  ],
+  "linkedNodes": 416,
+  "newScreens": 68
+}

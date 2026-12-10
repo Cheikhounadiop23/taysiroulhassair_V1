@@ -1,5 +1,8 @@
 <?php
 
+// Vérifie le téléchargement de pièces privées, l’association avec le bon dossier et les refus liés à la
+// permission ou à un fichier indisponible.
+
 namespace Tests\Feature;
 
 use App\Models\AdminAuditLog;
@@ -15,6 +18,8 @@ class AdminDocumentDownloadTest extends TestCase
 {
     use RefreshDatabase;
 
+    // Vérifie le résultat visible et les valeurs effectivement enregistrées. Les assertions SQL distinguent
+    // acceptation HTTP et persistance métier.
     public function test_admin_without_download_permission_is_denied_and_audited(): void
     {
         Storage::fake('private');
@@ -33,6 +38,8 @@ class AdminDocumentDownloadTest extends TestCase
         ]);
     }
 
+    // Vérifie le résultat visible et les valeurs effectivement enregistrées. Les assertions SQL distinguent
+    // acceptation HTTP et persistance métier.
     public function test_admin_with_permission_receives_a_verified_private_stream_and_safe_headers(): void
     {
         Storage::fake('private');
@@ -102,6 +109,8 @@ class AdminDocumentDownloadTest extends TestCase
         }
     }
 
+    // Vérifie le résultat visible et les valeurs effectivement enregistrées. Les assertions SQL distinguent
+    // acceptation HTTP et persistance métier.
     public function test_missing_or_modified_files_return_a_generic_error_without_exposing_storage_paths(): void
     {
         Storage::fake('private');

@@ -1,3 +1,4 @@
+# Normalise les sources texte en LF et sélectionne les formats de diff selon leur type.
 * text=auto eol=lf
 
 *.blade.php diff=html

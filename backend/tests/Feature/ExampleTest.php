@@ -1,5 +1,8 @@
 <?php
 
+// Vérifie la réponse de la racine Laravel et les métadonnées utilisées pour identifier le service et sa
+// version de route.
+
 namespace Tests\Feature;
 
 // use Illuminate\Foundation\Testing\RefreshDatabase;

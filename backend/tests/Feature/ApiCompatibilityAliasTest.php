@@ -1,5 +1,8 @@
 <?php
 
+// Contrôle les contrats disponibles sous l’ancien préfixe et les différences prévues avec la version
+// canonique.
+
 namespace Tests\Feature;
 
 use Tests\TestCase;

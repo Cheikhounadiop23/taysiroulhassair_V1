@@ -1,0 +1,295 @@
+{
+  "frames": {
+    "desktop-choice": "23:3771",
+    "desktop-identity": "23:3910",
+    "desktop-project": "23:4046",
+    "desktop-discovery": "23:4160",
+    "desktop-documents": "23:4294",
+    "desktop-recap": "23:4403",
+    "desktop-consent": "23:4569",
+    "desktop-success": "23:4735",
+    "mobile-choice": "23:4839",
+    "mobile-identity": "23:4976",
+    "mobile-project": "23:5110",
+    "mobile-discovery": "23:5224",
+    "mobile-documents": "23:5356",
+    "mobile-recap": "23:5465",
+    "mobile-consent": "23:5628",
+    "mobile-success": "23:5791"
+  },
+  "links": [
+    {
+      "id": "23:3863",
+      "dest": "desktop-identity",
+      "value": "Section Coranique"
+    },
+    {
+      "id": "23:3873",
+      "dest": "desktop-identity",
+      "value": "Primaire accéléré"
+    },
+    {
+      "id": "23:3884",
+      "dest": "desktop-identity",
+      "value": "Primaire normal"
+    },
+    {
+      "id": "23:3894",
+      "dest": "desktop-identity",
+      "value": "Section Majaliss"
+    },
+    {
+      "id": "23:3904",
+      "dest": "desktop-catalog-all"
+    },
+    {
+      "id": "23:4008",
+      "dest": "desktop-choice"
+    },
+    {
+      "id": "23:4038",
+      "dest": "desktop-choice"
+    },
+    {
+      "id": "23:4040",
+      "dest": "desktop-project"
+    },
+    {
+      "id": "23:4152",
+      "dest": "desktop-identity"
+    },
+    {
+      "id": "23:4154",
+      "dest": "desktop-discovery"
+    },
+    {
+      "id": "23:4286",
+      "dest": "desktop-project"
+    },
+    {
+      "id": "23:4288",
+      "dest": "desktop-documents"
+    },
+    {
+      "id": "23:4395",
+      "dest": "desktop-discovery"
+    },
+    {
+      "id": "23:4397",
+      "dest": "desktop-recap"
+    },
+    {
+      "id": "23:4502",
+      "dest": "desktop-identity"
+    },
+    {
+      "id": "23:4527",
+      "dest": "desktop-project"
+    },
+    {
+      "id": "23:4537",
+      "dest": "desktop-choice"
+    },
+    {
+      "id": "23:4542",
+      "dest": "desktop-discovery"
+    },
+    {
+      "id": "23:4549",
+      "dest": "desktop-documents"
+    },
+    {
+      "id": "23:4551",
+      "dest": "desktop-consent"
+    },
+    {
+      "id": "23:4561",
+      "dest": "desktop-documents"
+    },
+    {
+      "id": "23:4668",
+      "dest": "desktop-identity"
+    },
+    {
+      "id": "23:4693",
+      "dest": "desktop-project"
+    },
+    {
+      "id": "23:4703",
+      "dest": "desktop-choice"
+    },
+    {
+      "id": "23:4708",
+      "dest": "desktop-discovery"
+    },
+    {
+      "id": "23:4715",
+      "dest": "desktop-documents"
+    },
+    {
+      "id": "23:4717",
+      "dest": "desktop-recap"
+    },
+    {
+      "id": "23:4727",
+      "dest": "desktop-documents"
+    },
+    {
+      "id": "23:4729",
+      "dest": "desktop-success"
+    },
+    {
+      "id": "23:4831",
+      "dest": "home-desktop"
+    },
+    {
+      "id": "23:4833",
+      "dest": "desktop-catalog-all"
+    },
+    {
+      "id": "23:4930",
+      "dest": "mobile-identity",
+      "value": "Section Coranique"
+    },
+    {
+      "id": "23:4940",
+      "dest": "mobile-identity",
+      "value": "Primaire accéléré"
+    },
+    {
+      "id": "23:4950",
+      "dest": "mobile-identity",
+      "value": "Primaire normal"
+    },
+    {
+      "id": "23:4960",
+      "dest": "mobile-identity",
+      "value": "Section Majaliss"
+    },
+    {
+      "id": "23:4970",
+      "dest": "mobile-catalog-all"
+    },
+    {
+      "id": "23:5074",
+      "dest": "mobile-choice"
+    },
+    {
+      "id": "23:5102",
+      "dest": "mobile-choice"
+    },
+    {
+      "id": "23:5104",
+      "dest": "mobile-project"
+    },
+    {
+      "id": "23:5216",
+      "dest": "mobile-identity"
+    },
+    {
+      "id": "23:5218",
+      "dest": "mobile-discovery"
+    },
+    {
+      "id": "23:5348",
+      "dest": "mobile-project"
+    },
+    {
+      "id": "23:5350",
+      "dest": "mobile-documents"
+    },
+    {
+      "id": "23:5457",
+      "dest": "mobile-discovery"
+    },
+    {
+      "id": "23:5459",
+      "dest": "mobile-recap"
+    },
+    {
+      "id": "23:5564",
+      "dest": "mobile-identity"
+    },
+    {
+      "id": "23:5586",
+      "dest": "mobile-project"
+    },
+    {
+      "id": "23:5596",
+      "dest": "mobile-choice"
+    },
+    {
+      "id": "23:5601",
+      "dest": "mobile-discovery"
+    },
+    {
+      "id": "23:5608",
+      "dest": "mobile-documents"
+    },
+    {
+      "id": "23:5610",
+      "dest": "mobile-consent"
+    },
+    {
+      "id": "23:5620",
+      "dest": "mobile-documents"
+    },
+    {
+      "id": "23:5727",
+      "dest": "mobile-identity"
+    },
+    {
+      "id": "23:5749",
+      "dest": "mobile-project"
+    },
+    {
+      "id": "23:5759",
+      "dest": "mobile-choice"
+    },
+    {
+      "id": "23:5764",
+      "dest": "mobile-discovery"
+    },
+    {
+      "id": "23:5771",
+      "dest": "mobile-documents"
+    },
+    {
+      "id": "23:5773",
+      "dest": "mobile-recap"
+    },
+    {
+      "id": "23:5783",
+      "dest": "mobile-documents"
+    },
+    {
+      "id": "23:5785",
+      "dest": "mobile-success"
+    },
+    {
+      "id": "23:5887",
+      "dest": "home-mobile"
+    },
+    {
+      "id": "23:5889",
+      "dest": "mobile-catalog-all"
+    }
+  ],
+  "variableId": "VariableID:23:3743",
+  "components": {
+    "field": "23:3748",
+    "textarea": "23:3752",
+    "tick": "23:3756",
+    "source": "23:3759",
+    "info": "23:3764",
+    "recap": "23:3767"
+  },
+  "sectionTextNodes": [
+    "23:4007",
+    "23:4538",
+    "23:4704",
+    "23:5073",
+    "23:5597",
+    "23:5760"
+  ]
+}

@@ -1,5 +1,8 @@
 <?php
 
+// Vérifie que le garde accepte uniquement les paramètres de la base MySQL de test et rejette les
+// substitutions hors contexte.
+
 namespace Tests\Unit;
 
 use PHPUnit\Framework\TestCase;

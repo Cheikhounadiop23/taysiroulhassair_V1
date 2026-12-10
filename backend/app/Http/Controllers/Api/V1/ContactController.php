@@ -1,5 +1,8 @@
 <?php
 
+// Contrôleur HTTP ContactController. Reçoit la requête Laravel et transforme le résultat des traitements en
+// contrat de réponse pour le client.
+
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
@@ -10,6 +13,8 @@ use Illuminate\Http\JsonResponse;
 
 class ContactController extends Controller
 {
+    // Enregistre le message validé et programme l’alerte administrative.
+    // La référence permet de retrouver ce message parmi les autres types de dossiers.
     public function store(
         ContactStoreRequest $request,
         SubmissionService $service,

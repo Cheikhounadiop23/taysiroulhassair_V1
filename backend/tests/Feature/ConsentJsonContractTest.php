@@ -1,5 +1,7 @@
 <?php
 
+// Vérifie les valeurs de consentement acceptées et refusées par les contrats JSON des demandes publiques.
+
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -9,6 +11,8 @@ class ConsentJsonContractTest extends TestCase
 {
     use RefreshDatabase;
 
+    // Prépare le contexte commun au scénario avant l’action vérifiée. PHPUnit appelle cette méthode pour
+    // chaque test de la classe.
     protected function setUp(): void
     {
         parent::setUp();
@@ -16,6 +20,8 @@ class ConsentJsonContractTest extends TestCase
         config(['daara.consent_version' => 'test-consent-v1']);
     }
 
+    // Vérifie le résultat visible et les valeurs effectivement enregistrées. Les assertions SQL distinguent
+    // acceptation HTTP et persistance métier.
     public function test_pre_registration_json_contract_uses_boolean_consent(): void
     {
         $response = $this->postJson('/api/v1/pre-registrations', [
@@ -31,6 +37,8 @@ class ConsentJsonContractTest extends TestCase
         ]);
     }
 
+    // Vérifie le résultat visible et les valeurs effectivement enregistrées. Les assertions SQL distinguent
+    // acceptation HTTP et persistance métier.
     public function test_application_json_contract_uses_boolean_rgpd_checked(): void
     {
         $response = $this->postJson('/api/v1/applications', $this->applicationPayload(true));
@@ -43,6 +51,8 @@ class ConsentJsonContractTest extends TestCase
         ]);
     }
 
+    // Soumet les valeurs limites ou invalides définies ci-dessous. Le statut 422 confirme que la validation a
+    // arrêté le parcours prévu.
     public function test_json_false_consent_is_rejected_for_both_contracts(): void
     {
         $this->postJson('/api/v1/pre-registrations', [
@@ -58,6 +68,8 @@ class ConsentJsonContractTest extends TestCase
         $this->assertDatabaseCount('applications', 0);
     }
 
+    // Soumet les valeurs limites ou invalides définies ci-dessous. Le statut 422 confirme que la validation a
+    // arrêté le parcours prévu.
     public function test_json_consent_does_not_accept_string_or_integer_coercion(): void
     {
         foreach (['true', 1, '1'] as $value) {
@@ -72,6 +84,8 @@ class ConsentJsonContractTest extends TestCase
         ])->assertUnprocessable()->assertJsonStructure(['details' => ['errors' => ['consent']]]);
     }
 
+    // Soumet les valeurs limites ou invalides définies ci-dessous. Le statut 422 confirme que la validation a
+    // arrêté le parcours prévu.
     public function test_consent_fields_are_not_aliased_between_json_contracts(): void
     {
         $this->postJson('/api/v1/pre-registrations', [

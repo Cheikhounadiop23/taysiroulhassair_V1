@@ -1,5 +1,7 @@
 <?php
 
+// Test unitaire minimal du squelette. Valide que PHPUnit peut charger et exécuter la suite unitaire.
+
 namespace Tests\Unit;
 
 use PHPUnit\Framework\TestCase;

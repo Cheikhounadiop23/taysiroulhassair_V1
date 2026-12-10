@@ -1,5 +1,9 @@
 <?php
 
+// Configuration de identité de l’application, locale, fuseau, mode de maintenance et paramètres de
+// chiffrement. Les valeurs déployées viennent de l’environnement et les valeurs de repli restent visibles dans
+// la définition ci-dessous.
+
 return [
 
     /*

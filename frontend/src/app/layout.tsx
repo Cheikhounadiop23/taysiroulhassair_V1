@@ -1,4 +1,7 @@
+// Layout racine appliqué à l’arbre des routes. Charge les familles typographiques et les styles globaux, déclare les métadonnées communes, puis compose les éléments présents autour de chaque page.
+
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { Jost, Amiri, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 
@@ -22,14 +25,14 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: "Daara Taysiroul Hassir — Ecole islamique a Dakar",
-  description: "Daara Taysiroul Hassir — École islamique d'excellence à Dakar. Formation en sciences islamiques, informatique, IA et géomatique depuis 2004. 8 campus, 3 200 étudiants.",
+  title: "Daara Taysiroul Hassir — École islamique à Touba",
+  description: "Site de démonstration de Daara Taysiroul Hassir à Touba. Présentation des sections et démarches de préinscription.",
   icons: {
     icon: "/favicon.png",
   },
   openGraph: {
-    title: "Daara Taysiroul Hassir — Ecole islamique a Dakar",
-    description: "Formation en sciences islamiques, informatique, IA et géomatique depuis 2004. 8 campus, 3 200 étudiants.",
+    title: "Daara Taysiroul Hassir — École islamique à Touba",
+    description: "Site de démonstration. Présentation des sections et démarches de préinscription.",
     url: "https://daara-taysiroul-hassir.sn",
     siteName: "Daara Taysiroul Hassir",
     images: [
@@ -46,22 +49,27 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Daara Taysiroul Hassir",
-    description: "Formation en sciences islamiques, informatique, IA et géomatique depuis 2004.",
+    description: "Site de démonstration à Touba. Présentation des sections et démarches de préinscription.",
     images: ["https://daara-taysiroul-hassir.sn/Fichier 5.svg"],
   },
 };
 
+import DemoNotice from "@/components/DemoNotice";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // A per-request CSP nonce requires request-time rendering.
+  await connection();
+
   return (
     <html lang="fr">
       <body className={`${jost.variable} ${cormorant.variable} ${amiri.variable} antialiased`}>
+        <DemoNotice />
         <Navbar />
         {children}
         <Footer />

@@ -1,5 +1,8 @@
 <?php
 
+// Modèle Eloquent ApplicationFile. Les attributs assignables, conversions et relations ci-dessous définissent le
+// passage des colonnes SQL aux traitements PHP.
+
 namespace App\Models;
 
 use App\Services\Documents\DocumentStorage;
@@ -14,11 +17,15 @@ class ApplicationFile extends Model
 
     protected $fillable = ['application_id', 'doc_key', 'storage_path', 'original_name', 'mime_type', 'size', 'sha256', 'expires_at'];
 
+    // Déclare les conversions Eloquent utilisées à la lecture et à l’écriture. Les appels métier
+    // manipulent ainsi les types PHP attendus pour les colonnes déclarées.
     protected function casts(): array
     {
         return ['size' => 'integer', 'expires_at' => 'immutable_datetime'];
     }
 
+    // Enregistre les événements du modèle. Les opérations Eloquent déclenchent ces callbacks lors de leur
+    // cycle de vie.
     protected static function booted(): void
     {
         // Deleting the row without the content would leave the document on the

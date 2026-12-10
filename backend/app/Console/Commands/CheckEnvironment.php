@@ -1,5 +1,8 @@
 <?php
 
+// Commande Artisan CheckEnvironment. Le nom console définit le point d’entrée opérateur et le code de retour
+// résume le résultat de son exécution.
+
 declare(strict_types=1);
 
 namespace App\Console\Commands;
@@ -17,6 +20,8 @@ final class CheckEnvironment extends Command
     /** @var list<string> */
     private array $failures = [];
 
+    // Point d’entrée appelé par Laravel. Les premières vérifications établissent si le traitement peut
+    // avancer dans le contexte courant.
     public function handle(): int
     {
         $this->checkPhpVersion();
@@ -95,6 +100,8 @@ final class CheckEnvironment extends Command
         $this->report($removed, 'Écriture dans storage/app/private');
     }
 
+    // Compare les paramètres du SAPI courant aux limites applicatives. En CLI, ce résultat caractérise le
+    // processus qui exécute la commande.
     private function checkUploadLimits(): void
     {
         $maxFileBytes = $this->iniToBytes((string) ini_get('upload_max_filesize'));
@@ -112,6 +119,8 @@ final class CheckEnvironment extends Command
         $this->line('<fg=gray>INFO</> SAPI PHP : '.PHP_SAPI);
     }
 
+    // Évalue les réglages de déploiement et de messagerie en produisant des diagnostics sans afficher les
+    // valeurs secrètes.
     private function checkDeploymentConfiguration(): void
     {
         $origins = array_values(array_filter((array) config('cors.allowed_origins'), 'is_string'));
@@ -122,6 +131,7 @@ final class CheckEnvironment extends Command
         $hasWildcardOrigin = in_array('*', $origins, true);
 
         if (app()->environment('production')) {
+            $this->report(! (bool) config('app.debug'), 'APP_DEBUG=false');
             $this->report(
                 $origins !== [] && ! $hasLocalOrigin && ! $hasWildcardOrigin,
                 'Origines CORS de production définies sans origine locale ni joker',

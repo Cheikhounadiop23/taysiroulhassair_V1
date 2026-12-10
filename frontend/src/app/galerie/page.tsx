@@ -1,8 +1,11 @@
+// Galerie des visuels de démonstration. La collection locale associe les images à leurs informations de présentation puis alimente la grille.
+
 import Image from 'next/image';
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
 
 export default function Galerie() {
+  // Collection éditoriale locale, parcourue au rendu pour produire des éléments ayant la même structure.
   const images = [
     { src: 'https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&q=80&w=1200', alt: 'Mosquée et architecture', span: 'col-span-1 row-span-2' },
     { src: 'https://images.unsplash.com/photo-1585036156171-384164a8c675?auto=format&fit=crop&q=80&w=800', alt: 'Lecture du Saint Coran', span: 'col-span-1 row-span-1' },
@@ -16,6 +19,7 @@ export default function Galerie() {
     <main>
       <div className="geo-bg"></div>
       
+      {/* Transforme le catalogue local de visuels en cartes de galerie avec leur texte de présentation. */}
       <section className="sec" style={{ paddingTop: '160px', paddingBottom: '80px' }}>
         <div className="inner" style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <Reveal>
@@ -25,7 +29,7 @@ export default function Galerie() {
               </div>
               <h1 className="s-title">Galerie <em>Photographique</em></h1>
               <p className="s-desc" style={{ marginTop: '1.5rem' }}>
-                Découvrez l'environnement d'apprentissage, l'architecture de nos campus, et la vie quotidienne de nos 3 200 étudiants à travers Dakar.
+                Découvrez, à travers cette galerie de démonstration, des exemples d'environnements d'apprentissage associés à la Daara à Touba.
               </p>
             </div>
           </Reveal>

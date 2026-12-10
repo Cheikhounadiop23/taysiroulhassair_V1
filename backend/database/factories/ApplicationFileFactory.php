@@ -1,5 +1,8 @@
 <?php
 
+// Fabrique Eloquent pour ApplicationFile. Sert à composer des enregistrements synthétiques cohérents pour les
+// tests et les seeders qui l’utilisent.
+
 namespace Database\Factories;
 
 use App\Models\Application;
@@ -10,6 +13,8 @@ use Illuminate\Support\Str;
 /** @extends Factory<ApplicationFile> */
 class ApplicationFileFactory extends Factory
 {
+    // Produit les attributs par défaut d’un modèle synthétique. Les tests peuvent surcharger les champs
+    // nécessaires à leur scénario.
     public function definition(): array
     {
         $uuid = (string) Str::uuid();

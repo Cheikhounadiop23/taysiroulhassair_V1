@@ -1,4 +1,4 @@
-<html>
+{{-- Accusé de réception destiné au candidat. La référence permet de rapprocher le courriel du dossier enregistré. Les interpolations Blade échappent les valeurs affichées. --}}<html>
   <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
     <div style="text-align: center; margin-bottom: 20px;"><h2 style="color: #c8a94b;">Daara Taysiroul Hassir</h2></div>
     <p><strong>Assalamu alaykum {{ $prenom ?? 'Candidat' }},</strong></p>

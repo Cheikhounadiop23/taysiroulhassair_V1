@@ -1,3 +1,5 @@
+// Génère la clé UUID utilisée pour relier les reprises d’une même soumission. Les composants conservent la valeur entre les tentatives selon leur état.
+
 export function createIdempotencyKey(): string {
   const cryptoApi = globalThis.crypto;
 

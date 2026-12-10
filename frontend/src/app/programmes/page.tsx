@@ -1,4 +1,7 @@
+// Catalogue illustratif des programmes. Le filtre règle les cartes visibles et l’index de modale identifie le programme dont le détail est affiché.
+
 'use client';
+import SiteIcon from '@/components/SiteIcon';
 import { useState } from 'react';
 import Link from 'next/link';
 import './modal.css';
@@ -36,12 +39,12 @@ export default function Programmes() {
           <div className="stat-label">Sections d'études</div>
         </div>
         <div className="stat-item">
-          <div className="stat-num">100%</div>
-          <div className="stat-label">Éducation Islamique</div>
+          <div className="stat-num">3 ans</div>
+          <div className="stat-label">Primaire accéléré</div>
         </div>
         <div className="stat-item">
-          <div className="stat-num">∞</div>
-          <div className="stat-label">Sagesse partagée</div>
+          <div className="stat-num">6 ans</div>
+          <div className="stat-label">Primaire normal</div>
         </div>
       </div>
 
@@ -54,6 +57,7 @@ export default function Programmes() {
       </div>
 
       {/* ═══ PROGRAMMES PHARES ═══ */}
+      {/* Expose les axes de formation avant le catalogue et ses interactions. */}
       <section className="section">
         <div className="section-inner">
           <div className="section-header">
@@ -68,16 +72,16 @@ export default function Programmes() {
           <div className="featured-grid">
 
             {/* Card 1 — Grande (span 2 rows) */}
-            <div className="prog-featured" onClick={() => setActiveModal(0)}>
+            {(activeFilter === 'tous' || activeFilter === 'coranique') && <div className="prog-featured" onClick={() => setActiveModal(0)}>
               <div className="prog-num-big">I</div>
               <div className="prog-badge"><span className="prog-badge-dot"></span> Section Fondamentale</div>
               <span className="prog-arabic">قِسْمُ القُرْآنِ الكَرِيمِ</span>
               <h2 className="prog-title">Section Coranique</h2>
               <p className="prog-desc">Dédiée à l'apprentissage, la mémorisation (Hifz) et la parfaite récitation du Saint Coran avec les règles du Tajwid.</p>
               <div className="prog-pills">
-                <span className="pill">📖 Mémorisation du Coran</span>
-                <span className="pill">🗣️ Tajwid</span>
-                <span className="pill">✨ Récitation</span>
+                <span className="pill"><SiteIcon symbol="📖" /> Mémorisation du Coran</span>
+                <span className="pill"><SiteIcon symbol="🗣️" /> Tajwid</span>
+                <span className="pill"><SiteIcon symbol="✨" /> Récitation</span>
               </div>
               <div className="prog-footer">
                 <div className="prog-meta-item">
@@ -86,34 +90,34 @@ export default function Programmes() {
                 </div>
                 <button className="btn-prog btn-prog-fill">Détails de la section</button>
               </div>
-            </div>
+            </div>}
 
             {/* Card 2 */}
-            <div className="prog-featured" onClick={() => setActiveModal(1)}>
+            {(activeFilter === 'tous' || activeFilter === 'primaire') && <div className="prog-featured" onClick={() => setActiveModal(1)}>
               <div className="prog-num-big">II</div>
               <span className="prog-arabic">الابْتِدَائِيُّ المُسَرَّعُ</span>
               <h2 className="prog-title">Primaire Accéléré</h2>
-              <p className="prog-desc">Un programme intensif permettant aux élèves d'acquérir les bases de l'éducation primaire en un temps réduit, idéal pour les élèves ayant commencé par le mémorisation du Coran.</p>
-              <div className="prog-pills"><span className="pill">Intensif</span><span className="pill">Bases académiques</span></div>
+              <p className="prog-desc">Une section de trois ans dont le programme est distinct de celui du Primaire normal de six ans. Les contenus détaillés et les conditions d’admission restent à confirmer.</p>
+              <div className="prog-pills"><span className="pill">3 ans</span><span className="pill">Programme distinct</span></div>
               <div className="prog-footer">
                 <button className="btn-prog">Détails</button>
               </div>
-            </div>
+            </div>}
 
             {/* Card 3 */}
-            <div className="prog-featured" onClick={() => setActiveModal(2)}>
+            {(activeFilter === 'tous' || activeFilter === 'primaire') && <div className="prog-featured" onClick={() => setActiveModal(2)}>
               <div className="prog-num-big">III</div>
               <span className="prog-arabic">الابْتِدَائِيُّ النِّظَامِيُّ</span>
-              <h2 className="prog-title">Primaire Classique</h2>
+              <h2 className="prog-title">Primaire normal</h2>
               <p className="prog-desc">Cursus primaire régulier combinant l'enseignement académique standard et l'éducation religieuse islamique fondamentale.</p>
-              <div className="prog-pills"><span className="pill">Cursus complet</span><span className="pill">Bilingue</span></div>
+              <div className="prog-pills"><span className="pill">6 ans</span><span className="pill">Bilingue</span></div>
               <div className="prog-footer">
                 <button className="btn-prog">Détails</button>
               </div>
-            </div>
+            </div>}
 
             {/* Card 4 */}
-            <div className="prog-featured" onClick={() => setActiveModal(3)}>
+            {(activeFilter === 'tous' || activeFilter === 'majaliss') && <div className="prog-featured" onClick={() => setActiveModal(3)}>
               <div className="prog-num-big">IV</div>
               <span className="prog-arabic">المَجَالِسُ</span>
               <h2 className="prog-title">Section Majaliss</h2>
@@ -122,7 +126,7 @@ export default function Programmes() {
               <div className="prog-footer">
                 <button className="btn-prog">Détails</button>
               </div>
-            </div>
+            </div>}
 
           </div>
         </div>
@@ -162,9 +166,9 @@ export default function Programmes() {
                 <div className="panel-header">
                   <span className="panel-ar">الابْتِدَائِيُّ المُسَرَّعُ</span>
                   <h3 className="panel-title">Primaire Accéléré</h3>
-                  <span className="panel-sub">Cursus intensif de rattrapage</span>
+                  <span className="panel-sub">Section de trois ans</span>
                 </div>
-                <p className="panel-body-text">Conçu spécifiquement pour les élèves plus âgés ou ceux ayant consacré leurs premières années exclusivement à la mémorisation du Coran. Ce programme accéléré condense les apprentissages du cycle primaire pour leur permettre d'acquérir rapidement les compétences fondamentales (lecture, écriture, calcul) et de réintégrer le cursus normal ou secondaire.</p>
+                <p className="panel-body-text">Le Primaire accéléré est une section distincte d’une durée de trois ans. Son programme diffère de celui du Primaire normal de six ans. Les matières ci-dessous sont des exemples de démonstration ; la progression, les contenus officiels, les conditions d’admission, les pièces et les frais restent à confirmer auprès de la Daara.</p>
                 <div className="panel-modules">
                   <h4>Matières principales</h4>
                   <div className="modules-grid">
@@ -184,8 +188,8 @@ export default function Programmes() {
               <div className="accordion-panel visible">
                 <div className="panel-header">
                   <span className="panel-ar">الابْتِدَائِيُّ النِّظَامِيُّ</span>
-                  <h3 className="panel-title">Primaire Classique</h3>
-                  <span className="panel-sub">Cursus académique et spirituel</span>
+                  <h3 className="panel-title">Primaire normal</h3>
+                  <span className="panel-sub">Section de six ans — cursus académique et spirituel</span>
                 </div>
                 <p className="panel-body-text">Cette section offre un cursus complet correspondant à l'enseignement élémentaire officiel, tout en l'enrichissant d'un solide programme d'éducation islamique. Les élèves y développent leurs connaissances académiques et religieuses de manière équilibrée.</p>
                 <div className="panel-modules">
@@ -233,6 +237,7 @@ export default function Programmes() {
       )}
 
       {/* ═══ CTA FINAL ═══ */}
+      {/* Appel à poursuivre vers le parcours de formation après la consultation des programmes. */}
       <section className="cta-section">
         <div className="cta-rings">
           <div className="cta-ring"></div><div className="cta-ring"></div><div className="cta-ring"></div>

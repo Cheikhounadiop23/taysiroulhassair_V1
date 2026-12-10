@@ -1,3 +1,5 @@
+// Formulaire de contact. Regroupe le contexte, les coordonnées et le message, vérifie l’accord puis déclenche le POST JSON.
+
 'use client';
 
 import { useRef, useState } from 'react';
@@ -9,11 +11,12 @@ export default function ContactForm() {
   const [formData, setFormData] = useState({
     profile: '', prenom: '', nom: '', email: '', tel: '', ville: '', source: '',
     sujet: '', objet: '', message: '', urgence: 'Pas urgente — je me renseigne', contact_pref: 'Email',
-    prog: '', campus: '', rentree: 'Octobre 2025', niveau: '', internat: 'À déterminer',
+    prog: '', campus: '', rentree: '', niveau: '', internat: 'À déterminer',
     consent: false
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  // Retient l’UUID de la tentative logique entre les rendus et les reprises décidées par le formulaire.
   const submissionKey = useRef<string | null>(null);
   const submissionInProgress = useRef(false);
 
@@ -31,9 +34,11 @@ export default function ContactForm() {
     try {
       const idempotencyKey = submissionKey.current ?? createIdempotencyKey();
       submissionKey.current = idempotencyKey;
+      // Adresse d’API fournie au build. Cette valeur publique est visible dans le client.
       const API_URL = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, '');
       if (!API_URL) throw new Error('API URL not configured');
 
+      // Envoie les données HTTP préparées ci-dessus. Le statut distingue le succès de transport des erreurs métier et des refus.
       const res = await fetch(`${API_URL}/contacts`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey },
@@ -63,7 +68,7 @@ export default function ContactForm() {
         <div className="success-icon" style={{ color: 'var(--gold)', marginBottom: '1rem' }}><Sparkles className="w-12 h-12" /></div>
         <span className="success-ar" style={{ fontFamily: 'var(--font-amiri)', fontSize: '2rem', marginBottom: '1rem' }}>جَزَاكُمُ اللَّهُ خَيرًا</span>
         <h3 className="success-title" style={{ fontFamily: 'var(--font-cormorant)', fontSize: '2rem', fontWeight: 700, marginBottom: '1rem' }}>Message envoyé avec succès !</h3>
-        <p className="success-desc" style={{ color: 'rgba(255,255,255,0.6)' }}>Que Dieu vous bénisse. Votre message a bien été reçu. Notre équipe vous répondra dans les <strong>72 heures</strong>.</p>
+        <p className="success-desc" style={{ color: 'rgba(255,255,255,0.6)' }}>Que Dieu vous bénisse. Votre message a bien été reçu. Votre demande sera examinée. Aucun délai de réponse fixe n’est annoncé.</p>
       </div>
     );
   }
@@ -148,7 +153,7 @@ export default function ContactForm() {
                 </div>
               ))}
             </div>
-            <div className="frow"><div className="fg"><label>Objet *</label><input type="text" value={formData.objet} onChange={e => updateForm('objet', e.target.value)} placeholder="Ex: Inscription 2025" /></div></div>
+            <div className="frow"><div className="fg"><label>Objet *</label><input type="text" value={formData.objet} onChange={e => updateForm('objet', e.target.value)} placeholder="Ex. Renseignements sur la préinscription" /></div></div>
             <div className="frow"><div className="fg"><label>Message *</label><textarea rows={5} value={formData.message} onChange={e => updateForm('message', e.target.value)} placeholder="Votre message..."></textarea></div></div>
           </div>
         )}

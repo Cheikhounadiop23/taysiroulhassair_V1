@@ -1,5 +1,8 @@
 <?php
 
+// Met des tentatives de notification en concurrence pour vérifier la coordination du job par les verrous
+// et l’état d’intention.
+
 namespace Tests\Feature;
 
 use App\Models\Contact;

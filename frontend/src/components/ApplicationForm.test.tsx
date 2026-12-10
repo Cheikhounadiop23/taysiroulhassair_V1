@@ -1,3 +1,5 @@
+// Scénarios de candidature dans un DOM de test. Les réponses fetch et les fichiers synthétiques permettent de vérifier les plafonds, les erreurs et la réutilisation de clé sans solliciter l’API.
+
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import ApplicationForm from './ApplicationForm';

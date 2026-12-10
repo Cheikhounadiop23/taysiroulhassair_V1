@@ -1,5 +1,9 @@
 <?php
 
+// Point d’entrée des contrats HTTP. Le même groupe est enregistré sous le préfixe canonique v1 et sous son
+// alias historique. Chaque groupe associe authentification, permissions, validation ou limitation de débit selon
+// la route.
+
 use App\Http\Controllers\Api\V1\Admin\DocumentDownloadController;
 use App\Http\Controllers\Api\V1\Admin\DossierController;
 use App\Http\Controllers\Api\V1\ApplicationController;

@@ -1,5 +1,8 @@
 <?php
 
+// Vérifie l’enregistrement et l’exécution du nettoyage des échecs de file dans le cadre de la durée
+// configurée.
+
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -13,6 +16,8 @@ class FailedJobRetentionTest extends TestCase
 {
     use RefreshDatabase;
 
+    // Prépare le contexte commun au scénario avant l’action vérifiée. PHPUnit appelle cette méthode pour
+    // chaque test de la classe.
     protected function setUp(): void
     {
         parent::setUp();
@@ -25,6 +30,8 @@ class FailedJobRetentionTest extends TestCase
         ]);
     }
 
+    // Vérifie la réponse et l’absence en base de l’enregistrement visé. Une réponse correcte seule
+    // laisserait passer un effet de bord persistant.
     public function test_prune_failed_removes_only_rows_older_than_configured_retention(): void
     {
         $oldId = $this->insertFailedJob(now()->subDays(31));

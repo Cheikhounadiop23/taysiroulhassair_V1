@@ -1,0 +1,35 @@
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve(__dirname, '../..');
+const manuscript = path.join(root, 'docs/memoire-voix-personnelle.md');
+const out = path.join(root, 'docs/livraison/charte-et-prototype');
+let s = fs.readFileSync(manuscript, 'utf8').replace(/\r\n/g, '\n');
+const start = s.indexOf('#### 3.2.6 Schémas complémentaires');
+const end = s.indexOf('### 3.3 Organisation', start);
+if (start < 0 || end < 0) throw Error('Section à retirer absente.');
+fs.copyFileSync(manuscript, path.join(out, 'manuscrit-avec-schemas-reconstitues.md'));
+fs.copyFileSync(path.join(out, 'Memoire_Daara_Taysiroul_Hassir.docx'), path.join(out, 'Memoire_avant_retrait_schemas.docx'));
+s = s.slice(0, start) + 'La candidature et l’administration sont présentées à partir des captures du site au chapitre 4, notamment dans les figures 4.5 à 4.7. La conception illustrée ici repose sur les maquettes Figma disponibles.\n\n' + s.slice(end);
+s = s.replace('Elles sont accompagnées de schémas de structure et d’extraits de la charte graphique Figma', 'Elles sont accompagnées d’extraits de la charte graphique Figma');
+s = s.replace('Les schémas complètent cette présentation pour la candidature et l’administration. ', 'Les captures du site documentent séparément la candidature et l’administration. ');
+// Renuméroter les figures suivantes sans toucher aux numéros de sections.
+s = s.replace(/\b([Ff]igure) 3\.(1[2-8])\b/g, (_, word, n) => `${word} 3.${Number(n) - 2}`);
+const figures = [...s.matchAll(/^\*(Figure \d+\.\d+ — .*?) Source :.*?\*$/gm)].map(m => '- ' + m[1]);
+const a = s.indexOf('### Liste des figures');
+const b = s.indexOf('### Liste des tableaux', a);
+s = s.slice(0, a) + '### Liste des figures\n\n' + figures.join('\n') + '\n\n' + s.slice(b);
+// Le document Word génère son sommaire ; garder aussi le sommaire source à jour.
+const c = s.indexOf('### Table des matières');
+const d = s.indexOf('## Introduction générale', c);
+const body = s.slice(d);
+const toc = [...body.matchAll(/^(#{2,3}) (.+)$/gm)].map(m => (m[1].length === 2 ? '- ' : '  - ') + m[2]);
+s = s.slice(0, c) + '### Table des matières\n\n' + toc.join('\n') + '\n\n' + body;
+if (/maquette-(formulaires|administration)\.png/.test(s)) throw Error('Ancienne image encore référencée');
+if (figures.length !== 35) throw Error('Nombre de figures inattendu');
+fs.writeFileSync(manuscript, s);
+const metaPath = path.join(out, 'actualisation.json');
+const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
+meta.figures = 35;
+meta.schemasReconstituesRetires = 2;
+fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2));
+console.log(JSON.stringify({figures: figures.length, maquettesFigmaConservees: 9, schemasRetires: 2}));

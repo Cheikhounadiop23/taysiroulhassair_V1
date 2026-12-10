@@ -1,5 +1,8 @@
+// Pied de page transversal. Centralise les rubriques, coordonnées de démonstration et liens qui complètent la navigation principale.
+
 'use client';
 
+import SiteIcon from '@/components/SiteIcon';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -21,14 +24,8 @@ export default function Footer() {
             <span className="footer-brand-ar">نُورٌ عَلَى نُور</span>
             <span className="footer-brand-tagline">Lumière sur Lumière</span>
             <p className="footer-brand-p">Préserver et transmettre la sagesse coranique dans la tradition islamique sénégalaise
-              depuis 2004. 8 campus · 3 200 étudiants · 18 pays.</p>
-            <div className="footer-socials">
-              <Link href="https://facebook.com/DaaraAlNourDakar" className="social-btn" title="Facebook">f</Link>
-              <Link href="https://instagram.com/daara_taysiroul_hassir" className="social-btn" title="Instagram">ig</Link>
-              <Link href="https://youtube.com/@DaaraAlNourTV" className="social-btn" title="YouTube">yt</Link>
-              <Link href="https://linkedin.com/company/daara-taysiroul-hassir" className="social-btn" title="LinkedIn">in</Link>
-              <Link href="https://wa.me/221770000000" className="social-btn" title="WhatsApp">wa</Link>
-            </div>
+              à Touba.</p>
+            
           </div>
 
           <div className="footer-col">
@@ -37,7 +34,7 @@ export default function Footer() {
               <li><Link href="/programmes">Tous les programmes</Link></li>
               <li><Link href="/programmes">Section Coranique</Link></li>
               <li><Link href="/programmes">Primaire Accéléré</Link></li>
-              <li><Link href="/programmes">Primaire Classique</Link></li>
+              <li><Link href="/programmes">Primaire normal</Link></li>
               <li><Link href="/programmes">Section Majaliss</Link></li>
               <li><Link href="/bibliotheque">Bibliothèque numérique</Link></li>
             </ul>
@@ -48,8 +45,8 @@ export default function Footer() {
             <ul>
               <li><Link href="/mission">Notre mission</Link></li>
               <li><Link href="/daara">La Daara</Link></li>
-              <li><Link href="/daara">Corps enseignant</Link></li>
-              <li><Link href="/daara">Nos campus</Link></li>
+              
+              
               <li><Link href="/vie-associative">Vie associative</Link></li>
               <li><Link href="/actualites">Actualités</Link></li>
               <li><Link href="/contact">Contact</Link></li>
@@ -59,18 +56,18 @@ export default function Footer() {
           <div className="footer-col">
             <h4>Nous rejoindre</h4>
             <ul>
-              <li><Link href="/inscription">Inscription 2025–2026</Link></li>
-              <li><Link href="/candidature">Bourse d'excellence — candidater</Link></li>
-              <li><Link href="/daara">📍 Plateau, Dakar</Link></li>
-              <li><Link href="tel:+221330000000">📞 +221 33 000 00 00</Link></li>
-              <li><Link href="mailto:contact@daara-taysiroul-hassir.sn">✉️ contact@daara-taysiroul-hassir.sn</Link></li>
-              <li><Link href="https://wa.me/221770000000">💬 WhatsApp</Link></li>
+              <li><Link href="/inscription">Préinscription</Link></li>
+              <li><Link href="/candidature">Candidature avec pièces</Link></li>
+              <li><Link href="/daara"><SiteIcon symbol="📍" /> Touba, Sénégal</Link></li>
+              <li><span><SiteIcon symbol="📞" /> Téléphone à confirmer</span></li>
+              <li><span><SiteIcon symbol="✉️" /> E-mail à confirmer</span></li>
+              <li><span><SiteIcon symbol="💬" /> WhatsApp à confirmer</span></li>
             </ul>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <p>© 2025 Daara Taysiroul Hassir · Tous droits réservés · Dakar, Sénégal</p>
+          <p><SiteIcon symbol="©" /> Daara Taysiroul Hassir · Touba, Sénégal · Site de démonstration</p>
           <div className="footer-bottom-right">
             <Link href="/mentions-legales">Mentions légales</Link>
             <Link href="/confidentialite">Politique de confidentialité</Link>

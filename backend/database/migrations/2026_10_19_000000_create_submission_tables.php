@@ -1,13 +1,19 @@
 <?php
 
+// Introduit les quatre types de dossiers et les structures de candidature associées. Les références
+// uniques identifient les dossiers dans les réponses et l’administration.
+
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    // Applique l’évolution de schéma dans l’ordre des migrations. Les colonnes, index ou valeurs modifiés
+    // ci-dessous deviennent disponibles aux traitements suivants.
     public function up(): void
     {
+        // Crée la table avec ses types, valeurs par défaut et contraintes dans l’ordre déclaré ici.
         Schema::create('contacts', function (Blueprint $table): void {
             $table->id();
             $table->string('reference', 120)->unique();
@@ -25,6 +31,7 @@ return new class extends Migration
             $table->index('created_at');
         });
 
+        // Crée la table avec ses types, valeurs par défaut et contraintes dans l’ordre déclaré ici.
         Schema::create('pre_registrations', function (Blueprint $table): void {
             $table->id();
             $table->string('reference', 120)->unique();
@@ -46,6 +53,7 @@ return new class extends Migration
             $table->index('created_at');
         });
 
+        // Crée la table avec ses types, valeurs par défaut et contraintes dans l’ordre déclaré ici.
         Schema::create('club_joins', function (Blueprint $table): void {
             $table->id();
             $table->string('reference', 120)->unique();
@@ -66,6 +74,7 @@ return new class extends Migration
             $table->index('created_at');
         });
 
+        // Crée la table avec ses types, valeurs par défaut et contraintes dans l’ordre déclaré ici.
         Schema::create('applications', function (Blueprint $table): void {
             $table->id();
             $table->string('reference', 120)->unique();
@@ -84,6 +93,7 @@ return new class extends Migration
             $table->index('created_at');
         });
 
+        // Crée la table avec ses types, valeurs par défaut et contraintes dans l’ordre déclaré ici.
         Schema::create('application_files', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('application_id')->constrained()->cascadeOnDelete();
@@ -99,6 +109,7 @@ return new class extends Migration
             $table->index('expires_at');
         });
 
+        // Crée la table avec ses types, valeurs par défaut et contraintes dans l’ordre déclaré ici.
         Schema::create('application_status_histories', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('application_id')->constrained()->cascadeOnDelete();
@@ -111,6 +122,8 @@ return new class extends Migration
         });
     }
 
+    // Décrit la procédure suivie par Laravel lors du retour arrière de cette migration. Examiner les
+    // opérations ci-dessous avant de conclure que des données historiques seraient restaurées.
     public function down(): void
     {
         Schema::dropIfExists('application_status_histories');

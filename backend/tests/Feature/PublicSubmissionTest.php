@@ -1,5 +1,8 @@
 <?php
 
+// Exerce les parcours publics de dépôt et contrôle les réponses, les valeurs persistées et les
+// notifications prévues.
+
 namespace Tests\Feature;
 
 use App\Jobs\SendSubmissionEmail;
@@ -17,12 +20,16 @@ class PublicSubmissionTest extends TestCase
 {
     use RefreshDatabase;
 
+    // Prépare le contexte commun au scénario avant l’action vérifiée. PHPUnit appelle cette méthode pour
+    // chaque test de la classe.
     protected function setUp(): void
     {
         parent::setUp();
         config(['daara.consent_version' => 'test-consent-v1']);
     }
 
+    // Vérifie le résultat visible et les valeurs effectivement enregistrées. Les assertions SQL distinguent
+    // acceptation HTTP et persistance métier.
     public function test_valid_public_submissions_keep_only_declared_fields_and_queue_the_expected_mail(): void
     {
         Queue::fake();
@@ -48,7 +55,7 @@ class PublicSubmissionTest extends TestCase
 
         $clubJoin = $this->postJson('/api/v1/club-joins', [
             'club' => 'Robotique', 'prenom' => 'Fatou', 'nom' => 'Ndiaye', 'email' => 'fatou@example.test',
-            'whatsapp' => null, 'anneeEtudes' => 'Licence 1', 'campus' => 'Dakar',
+            'whatsapp' => null, 'anneeEtudes' => 'Licence 1', 'campus' => 'Touba',
             'motivations' => ['Apprendre'], 'competences' => null, 'consent' => true,
         ])->assertOk()->assertJsonStructure(['id', 'reference', 'createdAt'])->assertJsonPath('reference', fn ($value) => str_starts_with($value, 'CLB-'));
         $this->assertDatabaseHas('club_joins', ['reference' => $clubJoin->json('reference'), 'consent' => true]);
@@ -67,6 +74,8 @@ class PublicSubmissionTest extends TestCase
         $this->assertSame(1, Application::query()->count());
     }
 
+    // Soumet les valeurs limites ou invalides définies ci-dessous. Le statut 422 confirme que la validation a
+    // arrêté le parcours prévu.
     public function test_required_true_consent_and_invalid_fields_use_common_french_validation_errors(): void
     {
         $this->postJson('/api/v1/contacts', ['email' => 'valid@example.test', 'consent' => false])
@@ -84,6 +93,8 @@ class PublicSubmissionTest extends TestCase
             ->assertJsonPath('error', 'Données invalides.');
     }
 
+    // Soumet les valeurs limites ou invalides définies ci-dessous. Le statut 422 confirme que la validation a
+    // arrêté le parcours prévu.
     public function test_club_join_rejects_false_consent_and_missing_required_fields(): void
     {
         $payload = [

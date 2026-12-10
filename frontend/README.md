@@ -41,7 +41,7 @@ l’hébergeur fournir la valeur.
 ## Vérifications
 
 ```powershell
-npx tsc --noEmit
+npm run typecheck
 npm run lint
 npm test
 npm run build
@@ -51,8 +51,12 @@ Les tests tournent sous Vitest avec Testing Library, dans un DOM simulé. Ils
 couvrent les règles de pièces jointes du formulaire de candidature, le client
 de l’API d’administration et la génération des clés d’idempotence.
 
-Ces quatre commandes sont celles que la CI exécute à chaque envoi, dans
+Ces commandes sont celles que la CI exécute à chaque envoi, dans
 `.github/workflows/qa.yml`.
+
+Le build utilise `next/font/google` et doit pouvoir télécharger les polices
+Google au premier build. La CI GitHub doit donc avoir un accès réseau sortant
+vers `fonts.googleapis.com` et `fonts.gstatic.com`.
 
 ## Dossiers de construction
 
@@ -65,7 +69,7 @@ remontent en pleine interaction, sélecteur de fichier qui se referme seul.
 
 ## En-têtes de sécurité
 
-`next.config.ts` envoie une politique de sécurité du contenu **appliquée**, pas
+`proxy.ts` envoie une politique de sécurité du contenu **appliquée**, pas
 seulement observée, ainsi que les en-têtes contre l’affichage en cadre, le
 reniflage de type et la fuite de référent.
 
@@ -81,10 +85,11 @@ dans sa console au lieu de les appliquer. Testez toujours contre un build de
 production ; en développement, le rechargement à chaud produit des violations
 qui n’existent pas en ligne.
 
-Les scripts en ligne restent autorisés parce que les pages sont pré-générées et
-qu’une politique à jeton exigerait de les rendre dynamiques. La politique
-n’empêche donc pas un script injecté de s’exécuter — elle l’empêche d’envoyer
-quoi que ce soit vers l’extérieur, ce qui protège le jeton d’administration.
+Chaque requête de page reçoit un nonce aléatoire transmis à Next.js pour ses
+scripts. `script-src` n’autorise pas `'unsafe-inline'` en production. Ce choix
+rend les pages dynamiques : le serveur Next.js doit être exécuté en production,
+et les pages ne peuvent pas être servies comme un export statique. Les styles
+inline restent autorisés pour conserver les styles React existants.
 
 ## Session d’administration
 

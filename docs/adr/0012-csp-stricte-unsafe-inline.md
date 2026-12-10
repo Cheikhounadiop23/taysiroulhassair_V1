@@ -1,6 +1,6 @@
 # 0012 — CSP appliquée, avec `'unsafe-inline'` pour les scripts
 
-- **Statut :** Accepté
+- **Statut :** Remplacé par 0013
 - **Date :** à renseigner
 - **Décideur(s) :** à renseigner
 
@@ -11,7 +11,10 @@ Le jeton admin est lisible par tout script de l'origine du frontend (voir
 scripts injectés, mais un nonce exige une requête, alors que les pages Next.js
 sont pré-rendues au build.
 
-## Décision
+## Décision initiale
+
+Cette décision historique a été remplacée par l’ADR
+[0013](0013-csp-nonce-par-requete.md).
 
 - La CSP est **appliquée** (`Content-Security-Policy`, pas `Report-Only`) sur
   toutes les routes.

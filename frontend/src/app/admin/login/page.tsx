@@ -1,3 +1,5 @@
+// Écran de connexion administrative. Envoie les identifiants à l’API, persiste le jeton pour cet onglet et redirige vers le tableau des dossiers.
+
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -17,6 +19,7 @@ export default function AdminLogin() {
     getAdminToken();
   }, []);
 
+  // Intercepte le formulaire natif, appelle l’API, enregistre le jeton et met à jour les états d’attente et d’erreur.
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
@@ -39,6 +42,7 @@ export default function AdminLogin() {
 
   return (
     <main className={styles.loginPage}>
+      {/* Place le formulaire de connexion et ses messages dans le panneau principal de l’espace admin. */}
       <section className={styles.loginCard} aria-labelledby="admin-login-title">
         <Link href="/" className={styles.loginBrand} aria-label="Retour à Daara Taysiroul Hassir">
           <img src="/Fichier 5.svg" alt="" width="46" height="46" />
@@ -62,7 +66,8 @@ export default function AdminLogin() {
 
         {error && <div className={styles.loginError} role="alert">{error}</div>}
 
-        <form onSubmit={handleLogin} className={styles.loginForm}>
+        {/* Délimite les champs envoyés ensemble. Le gestionnaire de soumission prend en charge l’appel et le retour utilisateur. */}
+        <form onSubmit={handleLogin} className={styles.loginForm} aria-busy={isLoading}>
           <div className={styles.formField}>
             <label htmlFor="admin-username" className={styles.inputLabel}>
               Identifiant ou adresse e-mail

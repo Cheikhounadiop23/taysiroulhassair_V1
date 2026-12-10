@@ -1,5 +1,8 @@
 <?php
 
+// Exerce la commande de création d’un compte et contrôle ses entrées, les droits sélectionnés et le
+// résultat persistant.
+
 namespace Tests\Feature;
 
 use App\Models\User;
@@ -12,6 +15,8 @@ class CreateAdminCommandTest extends TestCase
 {
     use RefreshDatabase;
 
+    // Exécute la commande dans le contexte préparé et vérifie son code de retour, utilisé également par les
+    // scripts d’exploitation.
     public function test_command_creates_an_admin_with_a_hashed_password(): void
     {
         $this->artisan('app:create-admin')
@@ -37,6 +42,8 @@ class CreateAdminCommandTest extends TestCase
         $this->assertTrue(Hash::check('Example-Secure-Password-123!', $admin->hashed_password));
     }
 
+    // Exécute la commande dans le contexte préparé et vérifie son code de retour, utilisé également par les
+    // scripts d’exploitation.
     public function test_command_can_explicitly_grant_document_download_permission(): void
     {
         $this->artisan('app:create-admin')
@@ -52,6 +59,8 @@ class CreateAdminCommandTest extends TestCase
         $this->assertTrue(User::query()->where('email', 'download@example.test')->sole()->can_download_documents);
     }
 
+    // Exécute la commande dans le contexte préparé et vérifie son code de retour, utilisé également par les
+    // scripts d’exploitation.
     public function test_command_can_explicitly_grant_status_update_permission(): void
     {
         $this->artisan('app:create-admin')

@@ -1,5 +1,8 @@
 <?php
 
+// Contrat de validation Laravel pour ClubJoin. La forme validée alimente la logique métier avant tout
+// enregistrement.
+
 namespace App\Http\Requests;
 
 use App\Http\Requests\Concerns\RequiresTrueConsent;
@@ -11,11 +14,15 @@ class ClubJoinStoreRequest extends FormRequest
     use RequiresTrueConsent;
     use UsesConfiguredInputLimits;
 
+    // Autorise le passage au validateur de ce formulaire public. Les contraintes sur les données sont appliquées
+    // ensuite par les règles.
     public function authorize(): bool
     {
         return true;
     }
 
+    // Définit le contrat d’entrée appliqué par Laravel avant le contrôleur. Les champs facultatifs, leurs
+    // types et leurs plafonds sont définis indépendamment des contrôles du navigateur.
     public function rules(): array
     {
         return [
@@ -33,6 +40,8 @@ class ClubJoinStoreRequest extends FormRequest
         ];
     }
 
+    // Associe des messages aux règles de validation afin que la réponse indique au demandeur les champs à
+    // corriger.
     public function messages(): array
     {
         return [

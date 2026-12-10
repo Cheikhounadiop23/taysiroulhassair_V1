@@ -1,3 +1,5 @@
+// Configuration Vite du squelette Laravel. Déclare les entrées d’assets du backend pour le plugin Laravel.
+
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
 import { bunny } from 'laravel-vite-plugin/fonts';

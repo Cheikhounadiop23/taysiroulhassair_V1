@@ -1,5 +1,8 @@
 <?php
 
+// Assemble les routes, les middlewares et le rendu des exceptions avant que le framework traite une requête.
+// C’est le point de jonction entre les conventions Laravel et le contrat JSON du projet.
+
 use App\Http\Middleware\RejectOversizedPost;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;

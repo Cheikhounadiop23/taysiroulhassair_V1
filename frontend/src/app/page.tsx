@@ -1,21 +1,20 @@
+// Page d’accueil du daara. Assemble les sections de présentation, de formation pour orienter le visiteur vers les pages et formulaires dédiés.
+
 'use client';
 import Link from 'next/link';
-import Image from 'next/image';
 import Reveal from '@/components/Reveal';
 import HeroSection from '@/components/home/HeroSection';
 import StatsSection from '@/components/home/StatsSection';
+import { BookMarked, BookOpen, Brain, GraduationCap, Landmark, LibraryBig, Map, School, ScrollText, Sparkles, Zap } from 'lucide-react';
 
 export default function Home() {
   return (
     <main>
-      <div className="geo-bg"></div>
-
       <HeroSection />
       <StatsSection />
 
       <div className="divider"></div>
 
-      {/* ═══ IDENTITÉ ═══ */}
       <section className="sec identity-section">
         <div className="inner identity-grid">
           <Reveal className="identity-left">
@@ -27,37 +26,35 @@ export default function Home() {
                 <div className="el-l"></div><span className="el-t">Notre raison d'être</span>
               </div>
               <h2 className="s-title">Former des <em>bâtisseurs</em><br />pas seulement des diplômés</h2>
-              <p className="s-desc">Depuis 2004, Daara Taysiroul Hassir réunit ce que le monde sépare trop souvent : la rigueur
-                de la tradition islamique et l'audace du génie technologique. Nos diplômés construisent l'Afrique de demain
-                avec une boussole morale intacte.</p>
+              <p className="s-desc">Daara Taysiroul Hassir propose à Touba un enseignement associant apprentissage du Coran, sciences islamiques et formation primaire.</p>
               <Link href="/mission" className="btn-out">Notre mission →</Link>
             </div>
           </Reveal>
           <Reveal className="identity-right" delayClass="reveal-delay-2">
             <div className="identity-pillars">
               <div className="pillar">
-                <div className="pillar-ico">📖</div>
+                <div className="pillar-ico"><BookOpen size={30} strokeWidth={1.8} /></div>
                 <div className="pillar-body">
                   <div className="pillar-name">Section Coranique</div>
                   <div className="pillar-desc">Mémorisation complète du Saint Coran (Hifz) et apprentissage des règles de lecture (Tajwid) pour les enfants et adolescents.</div>
                 </div>
               </div>
               <div className="pillar">
-                <div className="pillar-ico">⚡</div>
+                <div className="pillar-ico"><Zap size={30} strokeWidth={1.8} /></div>
                 <div className="pillar-body">
                   <div className="pillar-name">Primaire Accéléré</div>
                   <div className="pillar-desc">Un programme intensif de rattrapage permettant d'acquérir les bases académiques en un temps réduit après la mémorisation du Coran.</div>
                 </div>
               </div>
               <div className="pillar">
-                <div className="pillar-ico">🏫</div>
+                <div className="pillar-ico"><School size={30} strokeWidth={1.8} /></div>
                 <div className="pillar-body">
-                  <div className="pillar-name">Primaire Classique</div>
+                  <div className="pillar-name">Primaire normal</div>
                   <div className="pillar-desc">Un cursus régulier combinant le programme scolaire officiel et une solide éducation religieuse et spirituelle.</div>
                 </div>
               </div>
               <div className="pillar">
-                <div className="pillar-ico">📚</div>
+                <div className="pillar-ico"><LibraryBig size={30} strokeWidth={1.8} /></div>
                 <div className="pillar-body">
                   <div className="pillar-name">Section Majaliss</div>
                   <div className="pillar-desc">Des cercles de savoir pour l'étude approfondie des sciences islamiques, de la jurisprudence (Fiqh), du dogme (Aqida) et de la langue arabe.</div>
@@ -70,7 +67,6 @@ export default function Home() {
 
       <div className="divider"></div>
 
-      {/* ═══ PROGRAMMES ═══ */}
       <section className="sec programmes-section">
         <div className="inner">
           <Reveal className="progs-header">
@@ -87,12 +83,11 @@ export default function Home() {
               <Link href="/programmes">
                 <div className="prog-stripe" style={{ backgroundColor: 'var(--gold)' }}></div>
                 <div className="prog-cover">
-                  <div className="prog-cover-pattern"></div>
                   <div className="prog-cover-glow"></div>
-                  <span className="prog-icon">📖</span>
+                  <span className="prog-icon"><BookOpen size={50} strokeWidth={1.8} /></span>
                 </div>
                 <div className="prog-body">
-                  <div className="prog-label">📖 Mémorisation & Maîtrise</div>
+                  <div className="prog-label"><BookOpen size={18} strokeWidth={2} aria-hidden="true" /> Mémorisation & Maîtrise</div>
                   <div className="prog-title">Section Coranique</div>
                   <div className="prog-desc">Cette section est dédiée à l'enseignement rigoureux, à la mémorisation (Hifz) et à la maîtrise parfaite de la récitation coranique.</div>
                 </div>
@@ -106,17 +101,16 @@ export default function Home() {
               <Link href="/programmes">
                 <div className="prog-stripe" style={{ backgroundColor: 'var(--blue)' }}></div>
                 <div className="prog-cover">
-                  <div className="prog-cover-pattern"></div>
                   <div className="prog-cover-glow"></div>
-                  <span className="prog-icon">⚡</span>
+                  <span className="prog-icon"><Zap size={50} strokeWidth={1.8} /></span>
                 </div>
                 <div className="prog-body">
-                  <div className="prog-label">⚡ Formation intensive · 3 ans</div>
+                  <div className="prog-label"><Zap size={18} strokeWidth={2} aria-hidden="true" /> Formation intensive · 3 ans</div>
                   <div className="prog-title">Cycle Primaire Accéléré</div>
-                  <div className="prog-desc">Pour les élèves ayant mémorisé le Saint Coran. Ce cursus intensif valide le cycle primaire en 3 ans tout en préservant leurs acquis.</div>
+                  <div className="prog-desc">Une section de trois ans, avec un programme distinct du Primaire normal. Les conditions d’admission sont à confirmer auprès du Daara.</div>
                 </div>
                 <div className="prog-footer">
-                  <span className="pf-meta">3 ans · Mémorisants du Coran</span>
+                  <span className="pf-meta">Section de trois ans</span>
                   <span className="pf-arr">→</span>
                 </div>
               </Link>
@@ -125,13 +119,12 @@ export default function Home() {
               <Link href="/programmes">
                 <div className="prog-stripe" style={{ backgroundColor: 'var(--green)' }}></div>
                 <div className="prog-cover">
-                  <div className="prog-cover-pattern"></div>
                   <div className="prog-cover-glow"></div>
-                  <span className="prog-icon">🎓</span>
+                  <span className="prog-icon"><GraduationCap size={50} strokeWidth={1.8} /></span>
                 </div>
                 <div className="prog-body">
-                  <div className="prog-label">🎓 Formation classique · 6 ans</div>
-                  <div className="prog-title">Cycle Primaire Classique</div>
+                  <div className="prog-label"><GraduationCap size={18} strokeWidth={2} aria-hidden="true" /> Formation primaire · 6 ans</div>
+                  <div className="prog-title">Cycle Primaire normal</div>
                   <div className="prog-desc">Un cursus complet sur 6 ans pour les élèves débutant. Il allie enseignement académique de qualité et éducation religieuse de base.</div>
                 </div>
                 <div className="prog-footer">
@@ -144,12 +137,11 @@ export default function Home() {
               <Link href="/programmes">
                 <div className="prog-stripe" style={{ backgroundColor: 'var(--red)' }}></div>
                 <div className="prog-cover">
-                  <div className="prog-cover-pattern"></div>
                   <div className="prog-cover-glow"></div>
-                  <span className="prog-icon">🕌</span>
+                  <span className="prog-icon"><Landmark size={50} strokeWidth={1.8} /></span>
                 </div>
                 <div className="prog-body">
-                  <div className="prog-label">🕌 Sciences Supérieures</div>
+                  <div className="prog-label"><Landmark size={18} strokeWidth={2} aria-hidden="true" /> Sciences Supérieures</div>
                   <div className="prog-title">Section Majaliss</div>
                   <div className="prog-desc">Le pôle d'érudition théologique consacré à l'étude approfondie des sciences islamiques (jurisprudence, exégèse, hadith, langue arabe).</div>
                 </div>
@@ -165,7 +157,6 @@ export default function Home() {
 
       <div className="divider"></div>
 
-      {/* ═══ BIBLIOTHÈQUE ═══ */}
       <section className="sec biblio-section">
         <div className="inner biblio-layout">
           <div>
@@ -173,49 +164,41 @@ export default function Home() {
               <div className="el-l"></div><span className="el-t">Ressources numériques</span>
             </div>
             <h2 className="s-title">La <em>Bibliothèque</em><br />Taysiroul Hassir</h2>
-            <p className="s-desc">1 428 ressources soigneusement sélectionnées — ouvrages islamiques classiques, manuels
-              techniques, références de hadith, tafsirs et supports pédagogiques. En arabe, français, anglais, wolof et
-              pulaar.</p>
-            <p className="s-desc">280 ressources en accès libre pour tous. L'intégralité du catalogue est accessible aux
-              inscrits Daara Taysiroul Hassir.</p>
+            <p className="s-desc">Un espace consacré aux ressources pédagogiques et aux lectures. Le catalogue sera présenté après validation des documents par le Daara.</p>
+            
             <div>
               <Link href="/bibliotheque" className="btn-gold">Parcourir la bibliothèque</Link>
-              <Link href="/bibliotheque" className="btn-out">Accès libre gratuit →</Link>
+              <Link href="/bibliotheque" className="btn-out">Informations sur les ressources</Link>
             </div>
           </div>
           <div>
             <div className="biblio-books-preview">
               <div className="bbp-book">
-                <div className="bbp-spine"></div>📗
+                <div className="bbp-spine"></div><BookOpen size={18} aria-hidden="true" />
               </div>
               <div className="bbp-book">
-                <div className="bbp-spine"></div>🤖
+                <div className="bbp-spine"></div><Brain size={18} aria-hidden="true" />
               </div>
               <div className="bbp-book">
-                <div className="bbp-spine"></div>📿
+                <div className="bbp-spine"></div><BookMarked size={18} aria-hidden="true" />
               </div>
               <div className="bbp-book">
-                <div className="bbp-spine"></div>✨
+                <div className="bbp-spine"></div><Sparkles size={18} aria-hidden="true" />
               </div>
               <div className="bbp-book">
-                <div className="bbp-spine"></div>🏛️
+                <div className="bbp-spine"></div><Landmark size={18} aria-hidden="true" />
               </div>
               <div className="bbp-book">
-                <div className="bbp-spine"></div>🐍
+                <div className="bbp-spine"></div><Zap size={18} aria-hidden="true" />
               </div>
               <div className="bbp-book">
-                <div className="bbp-spine"></div>📜
+                <div className="bbp-spine"></div><ScrollText size={18} aria-hidden="true" />
               </div>
               <div className="bbp-book">
-                <div className="bbp-spine"></div>🗺️
+                <div className="bbp-spine"></div><Map size={18} aria-hidden="true" />
               </div>
             </div>
-            <div className="biblio-stats">
-              <div className="bbs"><span className="bbs-n">1 428</span><span className="bbs-l">Ressources</span></div>
-              <div className="bbs"><span className="bbs-n">280</span><span className="bbs-l">Accès libre</span></div>
-              <div className="bbs"><span className="bbs-n">18</span><span className="bbs-l">Collections</span></div>
-              <div className="bbs"><span className="bbs-n">7</span><span className="bbs-l">Langues</span></div>
-            </div>
+            
             <div className="biblio-hadith">
               <div className="bh-ar">مَن سَلَكَ طَرِيقًا يَلتَمِسُ فِيهِ عِلمًا سَهَّلَ اللَّهُ بِهِ طَرِيقًا إِلَى الجَنَّة
               </div>
@@ -229,7 +212,6 @@ export default function Home() {
 
       <div className="divider"></div>
 
-      {/* ═══ CAMPUS ═══ */}
       <section className="sec campus-section">
         <div className="inner">
           <Reveal>
@@ -237,205 +219,24 @@ export default function Home() {
               <div className="el-l"></div><span className="el-t">Présence territoriale</span>
               <div className="el-l"></div>
             </div>
-            <h2 className="s-title">8 campus <em>à Dakar</em></h2>
-            <p className="s-desc">Daara Taysiroul Hassir est présente dans 8 quartiers de Dakar pour être proche de chaque
-              famille, chaque communauté.</p>
+            <h2 className="s-title">La Daara <em>à Touba</em></h2>
+            <p className="s-desc">La Daara Taysiroul Hassir exerce à Touba, au Sénégal. Les coordonnées précises et les modalités de visite restent à confirmer auprès de l’établissement.</p>
           </Reveal>
-          <div className="campus-grid">
-            <div className="campus-card principal">
-              <span className="cc-ico">🏛️</span>
-              <div className="cc-name">Plateau</div>
-              <div className="cc-addr">Av. Léopold Sédar Senghor, Dakar-Plateau</div>
-              <div className="cc-meta"><span className="cc-tag">Siège</span><span className="cc-tag">1 200 étudiants</span></div>
-            </div>
-            <div className="campus-card">
-              <span className="cc-ico">🕌</span>
-              <div className="cc-name">Ouakam</div>
-              <div className="cc-addr">Route de l'Aéroport, Ouakam</div>
-              <div className="cc-meta"><span className="cc-tag">480 étudiants</span></div>
-            </div>
-            <div className="campus-card">
-              <span className="cc-ico">🌊</span>
-              <div className="cc-name">Almadies</div>
-              <div className="cc-addr">Route des Almadies, Ngor</div>
-              <div className="cc-meta"><span className="cc-tag">350 étudiants</span></div>
-            </div>
-            <div className="campus-card">
-              <span className="cc-ico">🔬</span>
-              <div className="cc-name">Hann</div>
-              <div className="cc-addr">Cité Hann Marinas, Dakar</div>
-              <div className="cc-meta"><span className="cc-tag">Tech</span><span className="cc-tag">420 étudiants</span></div>
-            </div>
-            <div className="campus-card">
-              <span className="cc-ico">🏘️</span>
-              <div className="cc-name">Parcelles Assainies</div>
-              <div className="cc-addr">Unité 15, Parcelles Assainies</div>
-              <div className="cc-meta"><span className="cc-tag">290 étudiants</span></div>
-            </div>
-            <div className="campus-card">
-              <span className="cc-ico">📚</span>
-              <div className="cc-name">Pikine</div>
-              <div className="cc-addr">Rue 10, Pikine Icotaf</div>
-              <div className="cc-meta"><span className="cc-tag">260 étudiants</span></div>
-            </div>
-            <div className="campus-card">
-              <span className="cc-ico">🌳</span>
-              <div className="cc-name">Guédiawaye</div>
-              <div className="cc-addr">Cité Fadia, Guédiawaye</div>
-              <div className="cc-meta"><span className="cc-tag">Nouveau</span><span className="cc-tag">180 étudiants</span></div>
-            </div>
-            <Link href="/daara" className="campus-card campus-more">
-              + Rufisque en 2026<br /><span>Voir tous les campus →</span>
-            </Link>
-          </div>
+          
         </div>
       </section>
 
       <div className="divider"></div>
-
-      {/* ═══ TÉMOIGNAGES ═══ */}
-      <section className="sec temoins-section">
-        <div className="inner">
-          <Reveal className="temoins-header">
-            <div>
-              <div className="eyelet">
-                <div className="el-l"></div><span className="el-t">Ils nous ont fait confiance</span>
-              </div>
-              <h2 className="s-title">Paroles d'<em>alumni</em></h2>
-            </div>
-            <Link href="/daara" className="btn-out">Tous les témoignages →</Link>
-          </Reveal>
-          <div className="temoins-grid">
-            <Reveal className="temoin-card">
-              <span className="tc-flag">🇸🇳</span>
-              <div className="tc-stars">⭐⭐⭐⭐⭐</div>
-              <div className="tc-quote">« Daara Taysiroul Hassir m'a donné ce que je cherchais depuis des années : une formation
-                technique de niveau international sans sacrifier ma foi. J'ai mémorisé 30 juz tout en obtenant ma licence en
-                informatique. »</div>
-              <div className="tc-bottom">
-                <Image src="https://randomuser.me/api/portraits/men/22.jpg" alt="Ibrahima Sow" className="tc-av" width={48} height={48} style={{ objectFit: 'cover', padding: 0 }} />
-                <div>
-                  <div className="tc-name">Ibrahima Sow</div>
-                  <div className="tc-role">Lead Développeur · Al-Mubtakir Tech · Promo 2021</div>
-                </div>
-              </div>
-              <div className="tc-deco">❝</div>
-            </Reveal>
-
-            <Reveal className="temoin-card" delayClass="reveal-delay-2">
-              <span className="tc-flag">🇬🇳</span>
-              <div className="tc-stars">⭐⭐⭐⭐⭐</div>
-              <div className="tc-quote">« Je venais de Conakry sans connexions à Dakar. La daara m'a offert une famille, un
-                réseau et une formation. Aujourd'hui je dirige une startup d'AgriTech islamique avec 3 projets au Sahel. »
-              </div>
-              <div className="tc-bottom">
-                <Image src="https://randomuser.me/api/portraits/men/54.jpg" alt="Mamadou Kouyaté" className="tc-av" width={48} height={48} style={{ objectFit: 'cover', padding: 0 }} />
-                <div>
-                  <div className="tc-name">Mamadou Kouyaté</div>
-                  <div className="tc-role">CEO · AgriHalal Sahel · Promo 2020</div>
-                </div>
-              </div>
-              <div className="tc-deco">❝</div>
-            </Reveal>
-
-            <Reveal className="temoin-card" delayClass="reveal-delay-4">
-              <span className="tc-flag">🇫🇷</span>
-              <div className="tc-stars">⭐⭐⭐⭐⭐</div>
-              <div className="tc-quote">« J'ai suivi le Master IA & Éthique Islamique en ligne depuis Lyon. La qualité des cours
-                est comparable aux meilleures universités européennes — avec en plus une profondeur spirituelle qu'on ne
-                trouve nulle part ailleurs. »</div>
-              <div className="tc-bottom">
-                <Image src="https://randomuser.me/api/portraits/women/33.jpg" alt="Kenza Benali" className="tc-av" width={48} height={48} style={{ objectFit: 'cover', padding: 0 }} />
-                <div>
-                  <div className="tc-name">Kenza Benali</div>
-                  <div className="tc-role">Data Scientist · ONG IslamicAI · Lyon, France</div>
-                </div>
-              </div>
-              <div className="tc-deco">❝</div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <div className="divider"></div>
-
-      {/* ═══ ACTUALITÉS ═══ */}
-      <section className="sec actu-section">
-        <div className="inner">
-          <Reveal>
-            <div>
-              <div className="eyelet">
-                <div className="el-l"></div><span className="el-t">La vie de la daara</span>
-              </div>
-              <h2 className="s-title">Dernières <em>actualités</em></h2>
-            </div>
-            <Link href="/actualites" className="btn-out">Toutes les actualités →</Link>
-          </Reveal>
-          <div className="actu-grid">
-            <Reveal className="actu-main">
-              <Link href="/actualites">
-                <div className="actu-cover">
-                  <div className="actu-cover-glow"></div>
-                  🤖
-                </div>
-                <div className="actu-body">
-                  <div className="actu-cat">🤖 Tech & Innovation</div>
-                  <div className="actu-title">Daara Taysiroul Hassir lance le premier label HalalAI d'Afrique de l'Ouest</div>
-                  <div className="actu-desc">En partenariat avec l'INRIA et l'ONU, notre équipe a développé un cadre d'évaluation
-                    éthique des systèmes d'IA basé sur les Maqasid Al-Sharia. Une première mondiale.</div>
-                  <div className="actu-date">12 janvier 2025 · 8 min de lecture</div>
-                </div>
-              </Link>
-            </Reveal>
-            <Reveal className="actu-small" delayClass="reveal-delay-2">
-              <Link href="/actualites">
-                <div className="actu-small-cover">
-                  <div></div>
-                  📖
-                </div>
-                <div className="actu-body">
-                  <div className="actu-cat">📖 Coran & Spiritualité</div>
-                  <div className="actu-title">12 étudiants obtiennent leur Ijaza de mémorisation complète</div>
-                  <div className="actu-date">3 février 2025</div>
-                </div>
-              </Link>
-            </Reveal>
-            <Reveal className="actu-small" delayClass="reveal-delay-3">
-              <Link href="/actualites">
-                <div className="actu-small-cover">
-                  <div></div>
-                  🏆
-                </div>
-                <div className="actu-body">
-                  <div className="actu-cat">🏆 Événements</div>
-                  <div className="actu-title">Journées Portes Ouvertes 2025 — Inscriptions ouvertes</div>
-                  <div className="actu-date">28 mars 2025 · Campus Plateau</div>
-                </div>
-              </Link>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <div className="divider"></div>
-
-      {/* ═══ CTA FINAL ═══ */}
-      <section className="cta-section">
+<section className="cta-section">
         <div className="cta-bg"></div>
-        <div className="cta-rings">
-          <div className="cta-ring"></div>
-          <div className="cta-ring"></div>
-          <div className="cta-ring"></div>
-        </div>
         <Reveal className="cta-inner">
           <span className="cta-ar">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</span>
           <span className="cta-ar-tr">Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux</span>
           <div className="cta-line"></div>
           <h2>Rejoignez <em>Daara Taysiroul Hassir</em></h2>
-          <p>Session 2025–2026 ouverte. Candidatures acceptées jusqu'au 30 juin 2025. Bourse d'excellence disponible pour
-            les candidats méritants. Présentiel ou e-learning selon votre situation.</p>
+          <p>Choisissez votre section et transmettez une demande de préinscription. Le Daara vous appellera pour expliquer les étapes suivantes, sans délai fixe annoncé.</p>
           <div className="cta-btns">
-            <Link href="/candidature" className="btn-gold">Déposer ma candidature</Link>
+            <Link href="/inscription" className="btn-gold">Me préinscrire</Link>
             <Link href="/programmes" className="btn-out">Découvrir les programmes</Link>
             <Link href="/contact" className="btn-out">Nous contacter</Link>
           </div>

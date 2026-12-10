@@ -21,6 +21,7 @@ if (-not (Test-Path $backend)) {
     exit 1
 }
 
+# La saisie reste masquee. La zone native temporaire est effacee apres conversion.
 function Lire-MotDePasse($invite) {
     $s = Read-Host $invite -AsSecureString
     $b = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($s)
@@ -28,6 +29,7 @@ function Lire-MotDePasse($invite) {
     finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($b) }
 }
 
+# Applique les contraintes du script avant d'interpoler la valeur dans les ordres SQL.
 function Demander-MotDePasse($compte) {
     $a = Lire-MotDePasse "Mot de passe pour $compte"
     $b = Lire-MotDePasse "Confirme le mot de passe"
@@ -37,6 +39,7 @@ function Demander-MotDePasse($compte) {
     return $a
 }
 
+# Envoie le lot sur l'entree standard de MySQL et s'arrete sur un echec du client.
 function Executer-Sql($lignes) {
     ($lignes -join "`n") | mysql -u root
     if ($LASTEXITCODE -ne 0) {

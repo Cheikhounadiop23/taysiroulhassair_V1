@@ -1,6 +1,9 @@
 #!/usr/bin/env php
 <?php
 
+// Point d’entrée CLI. Initialise l’autoload et l’application Laravel avant de déléguer à Artisan
+// l’exécution de la commande du terminal.
+
 use Illuminate\Foundation\Application;
 use Symfony\Component\Console\Input\ArgvInput;
 

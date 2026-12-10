@@ -1,5 +1,8 @@
 <?php
 
+// Exerce la suppression des dossiers par l’API. Contrôle les permissions et les effets sur la base et le
+// disque privé.
+
 namespace Tests\Feature;
 
 use App\Models\Application;
@@ -18,6 +21,8 @@ class AdminSubmissionDeleteTest extends TestCase
 {
     use RefreshDatabase;
 
+    // Vérifie le résultat visible et les valeurs effectivement enregistrées. Les assertions SQL distinguent
+    // acceptation HTTP et persistance métier.
     public function test_requires_authentication(): void
     {
         $application = Application::factory()->create(['reference' => 'APP-DEL-401']);
@@ -26,6 +31,8 @@ class AdminSubmissionDeleteTest extends TestCase
         $this->assertDatabaseHas('applications', ['id' => $application->id]);
     }
 
+    // Vérifie le résultat visible et les valeurs effectivement enregistrées. Les assertions SQL distinguent
+    // acceptation HTTP et persistance métier.
     public function test_admin_without_the_permission_is_denied_audited_and_changes_nothing(): void
     {
         $application = Application::factory()->create(['reference' => 'APP-DEL-403']);
@@ -54,6 +61,8 @@ class AdminSubmissionDeleteTest extends TestCase
             ->assertNotFound();
     }
 
+    // Vérifie la réponse et l’absence en base de l’enregistrement visé. Une réponse correcte seule
+    // laisserait passer un effet de bord persistant.
     public function test_deleting_an_application_removes_its_attachments_from_the_private_disk(): void
     {
         Storage::fake('private');
@@ -87,6 +96,8 @@ class AdminSubmissionDeleteTest extends TestCase
         ]);
     }
 
+    // Vérifie la réponse et l’absence en base de l’enregistrement visé. Une réponse correcte seule
+    // laisserait passer un effet de bord persistant.
     public function test_deletes_each_dossier_type_and_reports_it(): void
     {
         $admin = $this->admin();
@@ -107,6 +118,8 @@ class AdminSubmissionDeleteTest extends TestCase
         }
     }
 
+    // Vérifie la réponse et l’absence en base de l’enregistrement visé. Une réponse correcte seule
+    // laisserait passer un effet de bord persistant.
     public function test_clears_the_notification_intents_of_the_deleted_dossier(): void
     {
         $contact = Contact::factory()->create(['reference' => 'MSG-DEL-INTENT']);
@@ -130,6 +143,8 @@ class AdminSubmissionDeleteTest extends TestCase
         ]);
     }
 
+    // Vérifie le résultat visible et les valeurs effectivement enregistrées. Les assertions SQL distinguent
+    // acceptation HTTP et persistance métier.
     public function test_keeps_the_dossier_when_a_document_cannot_be_removed(): void
     {
         $application = Application::factory()->create(['reference' => 'APP-DEL-STUCK']);
@@ -156,6 +171,8 @@ class AdminSubmissionDeleteTest extends TestCase
         ]);
     }
 
+    // Vérifie le résultat visible et les valeurs effectivement enregistrées. Les assertions SQL distinguent
+    // acceptation HTTP et persistance métier.
     public function test_deletion_is_not_exposed_on_the_legacy_api_prefix(): void
     {
         $admin = $this->admin();

@@ -1,3 +1,4 @@
+/* Styles du formulaire et des pièces jointes. Sépare l’organisation des champs des retours visuels de sélection, d’erreur, d’attente et de confirmation. */
 .form,
 .success {
   display: grid;
@@ -22,6 +23,8 @@
   font-weight: 600;
 }
 
+/* Règles de présentation de .formHeading p,
+.privacyNote. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .formHeading p,
 .privacyNote {
   margin-top: 6px;
@@ -42,6 +45,7 @@
   min-width: 0;
 }
 
+/* Règles de présentation de .field label. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .field label {
   color: rgba(255, 255, 255, 0.78);
   font-size: 13px;
@@ -86,6 +90,7 @@
   line-height: 1.5;
 }
 
+/* Règles de présentation de .field .fieldError. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .field .fieldError {
   color: #fca5a5;
 }
@@ -109,6 +114,7 @@
   transition: border-color 150ms ease-out, background 150ms ease-out;
 }
 
+/* Règles de présentation de .fileInput::file-selector-button:hover. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .fileInput::file-selector-button:hover {
   border-color: rgba(200, 169, 75, 0.55);
   background: rgba(200, 169, 75, 0.17);
@@ -132,6 +138,7 @@
   background: rgba(4, 10, 6, 0.5);
 }
 
+/* Règles de présentation de .fileName. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .fileName {
   overflow: hidden;
   flex: 1 1 auto;
@@ -162,6 +169,7 @@
   transition: border-color 150ms ease-out, background 150ms ease-out;
 }
 
+/* Règles de présentation de .fileRemove:hover. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .fileRemove:hover {
   border-color: rgba(248, 113, 113, 0.5);
   background: rgba(127, 29, 29, 0.2);
@@ -184,6 +192,7 @@
   accent-color: #c8a94b;
 }
 
+/* Règles de présentation de .formError. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .formError {
   padding: 12px 14px;
   border: 1px solid rgba(248, 113, 113, 0.28);
@@ -225,6 +234,7 @@
   text-align: center;
 }
 
+/* Règles de présentation de .successMark. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .successMark {
   display: grid;
   width: 54px;
@@ -245,6 +255,7 @@
   color: #e6c97a;
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-width: 620px). Les règles de base restent actives en dehors de ce cas. */
 @media (max-width: 620px) {
   .grid {
     grid-template-columns: 1fr;

@@ -1,7 +1,10 @@
+// Cycle de vie du jeton côté navigateur. Centralise la lecture, l’écriture et l’effacement en sessionStorage ainsi que le nettoyage de l’ancienne clé persistante.
+
 const SESSION_KEY = 'taysir_session';
 
 let legacyTokenMigrationAttempted = false;
 
+// Retire l’ancienne copie persistante avant de recourir à la session de l’onglet.
 function removeLegacyToken(): void {
   if (legacyTokenMigrationAttempted || typeof window === 'undefined') {
     return;
@@ -16,6 +19,7 @@ function removeLegacyToken(): void {
   }
 }
 
+// Lit le jeton courant, en traitant séparément le rendu sans fenêtre et l’indisponibilité du stockage.
 export function getAdminToken(): string | null {
   removeLegacyToken();
 
@@ -30,6 +34,7 @@ export function getAdminToken(): string | null {
   }
 }
 
+// Indique si le jeton a pu être enregistré pour les prochains appels authentifiés de l’onglet.
 export function setAdminToken(token: string): boolean {
   removeLegacyToken();
 
@@ -45,6 +50,7 @@ export function setAdminToken(token: string): boolean {
   }
 }
 
+// Efface les traces locales du jeton. La révocation distante se fait via le point d’entrée de déconnexion.
 export function clearAdminSession(): void {
   removeLegacyToken();
 

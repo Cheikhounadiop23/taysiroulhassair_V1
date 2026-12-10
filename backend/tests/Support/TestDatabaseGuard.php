@@ -1,5 +1,8 @@
 <?php
 
+// Garde-fou des tests utilisant MySQL. Valide le contexte de test avant toute manipulation de schéma ou de
+// données afin de protéger les autres bases.
+
 namespace Tests\Support;
 
 use Dotenv\Dotenv;

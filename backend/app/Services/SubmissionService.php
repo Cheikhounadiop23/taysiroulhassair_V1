@@ -1,5 +1,8 @@
 <?php
 
+// Composant métier SubmissionService. Les points d’entrée ci-dessous relient les données validées aux
+// opérations persistantes nécessaires à ce traitement.
+
 namespace App\Services;
 
 use App\Enums\ApplicationStatus;
@@ -121,6 +124,8 @@ class SubmissionService
         return $this->createWithReference('APP', now()->utc()->format('Y'), function (string $reference) use ($data, $uploads, $version, $retentionMonths): Application {
             $application = $this->newApplication($reference, $data, $version);
 
+            // Le chemin physique utilise un UUID. Le nom d’origine reste une métadonnée
+            // d’affichage, ce qui évite de lui donner le rôle de chemin sur le disque.
             foreach ($uploads as $upload) {
                 $file = $upload['file'];
                 $originalName = $file->getClientOriginalName();
@@ -143,6 +148,8 @@ class SubmissionService
                     throw new RuntimeException('Métadonnées de pièce jointe indisponibles.');
                 }
 
+                // La clé documentaire est un libellé normalisé et borné. Le chemin stocké
+                // conserve la valeur générée plus haut pour identifier le contenu réel.
                 $stem = pathinfo($originalName, PATHINFO_FILENAME);
                 $docKey = Str::before($stem, '.');
                 $docKey = mb_substr(preg_replace('/[^a-zA-Z0-9_-]/', '_', $docKey) ?: 'document', 0, 80);
@@ -162,6 +169,8 @@ class SubmissionService
         });
     }
 
+    // Tente de retirer une écriture disque issue d’une transaction annulée et trace l’échec éventuel du
+    // nettoyage.
     private function discardStoredDocument(string $path, string $reference): void
     {
         if (! $this->documentStorage->delete($path) && $this->documentStorage->exists($path)) {
@@ -169,6 +178,8 @@ class SubmissionService
         }
     }
 
+    // Enregistre l’état initial et horodate l’accord côté serveur. Le payload conserve
+    // les champs validés qui ne disposent pas tous d’une colonne dédiée.
     /** @param array<string, mixed> $data */
     private function newApplication(string $reference, array $data, string $version): Application
     {
@@ -188,6 +199,8 @@ class SubmissionService
         ]);
     }
 
+    // Lit la version approuvée de la notice dans la configuration. Une version absente empêche de produire une
+    // preuve de consentement associée au dépôt.
     private function consentVersion(): string
     {
         $version = config('daara.consent_version');
@@ -196,6 +209,8 @@ class SubmissionService
         return $version;
     }
 
+    // Une collision sur la référence autorise un nouveau tirage. Les autres erreurs sont
+    // propagées pour que la transaction englobante traite l’échec réel au lieu de le masquer.
     /** @template TModel of Model
      * @param  callable(string): TModel  $create
      * @return TModel

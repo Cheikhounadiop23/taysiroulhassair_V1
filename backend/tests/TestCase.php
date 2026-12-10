@@ -1,5 +1,8 @@
 <?php
 
+// Classe de base des tests Laravel. Le bootstrap établit l’application utilisée par le scénario et contrôle
+// l’isolement de la base des tests concernés.
+
 namespace Tests;
 
 use Illuminate\Contracts\Console\Kernel;
@@ -9,6 +12,7 @@ use Tests\Support\TestDatabaseGuard;
 
 abstract class TestCase extends BaseTestCase
 {
+    // Crée une candidature avec son état initial en utilisant le générateur de références commun.
     public function createApplication(): Application
     {
         $basePath = Application::inferBasePath();

@@ -1,5 +1,7 @@
 <?php
 
+// Vérifie le statut et le corps du diagnostic HTTP lorsque la base répond ou que sa connexion échoue.
+
 namespace Tests\Feature;
 
 use Illuminate\Support\Facades\DB;

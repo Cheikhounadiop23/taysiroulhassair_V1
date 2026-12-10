@@ -1,5 +1,8 @@
 <?php
 
+// Exerce le changement de statut d’une candidature, son historique et les refus lorsque le profil ou le
+// type de dossier ne conviennent pas.
+
 namespace Tests\Feature;
 
 use App\Models\AdminAuditLog;
@@ -25,6 +28,8 @@ class AdminApplicationStatusUpdateTest extends TestCase
             ->assertUnauthorized();
     }
 
+    // Vérifie le résultat visible et les valeurs effectivement enregistrées. Les assertions SQL distinguent
+    // acceptation HTTP et persistance métier.
     public function test_status_update_permission_denial_is_audited_without_note_content(): void
     {
         $admin = User::factory()->create(['is_admin' => true, 'can_update_submission_status' => false]);
@@ -49,6 +54,8 @@ class AdminApplicationStatusUpdateTest extends TestCase
         $this->assertFalse(in_array('note', Schema::getColumnListing('admin_audit_logs'), true));
     }
 
+    // Vérifie le résultat visible et les valeurs effectivement enregistrées. Les assertions SQL distinguent
+    // acceptation HTTP et persistance métier.
     public function test_permitted_admin_updates_status_history_and_audit_without_overwriting_admin_note(): void
     {
         $admin = User::factory()->create(['is_admin' => true, 'can_update_submission_status' => true]);
@@ -84,6 +91,8 @@ class AdminApplicationStatusUpdateTest extends TestCase
         $this->assertSame('reviewing', $application->fresh()->status->value);
     }
 
+    // Soumet les valeurs limites ou invalides définies ci-dessous. Le statut 422 confirme que la validation a
+    // arrêté le parcours prévu.
     public function test_invalid_status_and_missing_status_are_rejected(): void
     {
         [$token, $application] = $this->authorizedApplication();
@@ -99,6 +108,8 @@ class AdminApplicationStatusUpdateTest extends TestCase
             ->assertJsonStructure(['details' => ['errors' => ['status']]]);
     }
 
+    // Soumet les valeurs limites ou invalides définies ci-dessous. Le statut 422 confirme que la validation a
+    // arrêté le parcours prévu.
     public function test_note_longer_than_configured_limit_is_rejected(): void
     {
         config()->set('daara.admin_status_note_max_length', 5);
@@ -113,6 +124,8 @@ class AdminApplicationStatusUpdateTest extends TestCase
             ->assertJsonStructure(['details' => ['errors' => ['note']]]);
     }
 
+    // Soumet les valeurs limites ou invalides définies ci-dessous. Le statut 422 confirme que la validation a
+    // arrêté le parcours prévu.
     public function test_non_application_dossier_returns_a_clean_validation_error(): void
     {
         [$token] = $this->authorizedApplication();
@@ -181,6 +194,8 @@ class AdminApplicationStatusUpdateTest extends TestCase
             ->assertJsonPath('item.status', 'rejected');
     }
 
+    // Vérifie le résultat visible et les valeurs effectivement enregistrées. Les assertions SQL distinguent
+    // acceptation HTTP et persistance métier.
     public function test_repeating_the_current_status_is_an_accepted_no_op(): void
     {
         [$token, $application] = $this->authorizedApplication();

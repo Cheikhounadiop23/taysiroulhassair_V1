@@ -1,5 +1,8 @@
 <?php
 
+// Configuration de backend de file, tentatives, transactions et stockage des échecs. Les valeurs déployées
+// viennent de l’environnement et les valeurs de repli restent visibles dans la définition ci-dessous.
+
 return [
 
     /*

@@ -1,6 +1,8 @@
+# Larastan fournit à PHPStan les types déduits des conventions Laravel et Eloquent.
 includes:
     - vendor/larastan/larastan/extension.neon
 
+# L’analyse couvre app au niveau 5 et conserve ses résultats intermédiaires dans storage.
 parameters:
     level: 5
     paths:

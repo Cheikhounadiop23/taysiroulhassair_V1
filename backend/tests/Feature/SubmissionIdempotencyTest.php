@@ -1,5 +1,8 @@
 <?php
 
+// Fixe la garantie de rejeu et ses limites. Compare les références, les lignes persistées et, selon le
+// cas, les fichiers et la concurrence.
+
 namespace Tests\Feature;
 
 use App\Services\SubmissionNotificationDispatcher;
@@ -17,6 +20,8 @@ class SubmissionIdempotencyTest extends TestCase
 {
     use RefreshDatabase;
 
+    // Prépare le contexte commun au scénario avant l’action vérifiée. PHPUnit appelle cette méthode pour
+    // chaque test de la classe.
     protected function setUp(): void
     {
         parent::setUp();
@@ -24,6 +29,8 @@ class SubmissionIdempotencyTest extends TestCase
         config(['daara.consent_version' => 'test-consent-v1']);
     }
 
+    // Une seconde soumission identique doit renvoyer la première référence. Le nombre
+    // de lignes garantit qu’un rejeu HTTP ne s’accompagne pas d’un second dépôt.
     public function test_same_key_and_same_content_returns_the_original_response_without_duplicate_submission(): void
     {
         $key = (string) Str::uuid();
@@ -57,7 +64,7 @@ class SubmissionIdempotencyTest extends TestCase
             'email' => 'fatou@example.test',
             'whatsapp' => null,
             'anneeEtudes' => 'Licence 1',
-            'campus' => 'Dakar',
+            'campus' => 'Touba',
             'motivations' => ['Apprendre'],
             'competences' => null,
             'consent' => true,
@@ -109,6 +116,8 @@ class SubmissionIdempotencyTest extends TestCase
         $this->assertDatabaseCount('submission_idempotency_keys', 1);
     }
 
+    // Change le contenu de la pièce pour vérifier que la clé ne permet le rejeu
+    // que si le fichier reçu est identique, au-delà de ses caractéristiques affichées.
     public function test_uploaded_file_content_is_included_in_the_idempotency_fingerprint(): void
     {
         Storage::fake('private');
@@ -168,6 +177,8 @@ class SubmissionIdempotencyTest extends TestCase
         $this->assertDatabaseCount('submission_idempotency_keys', 1);
     }
 
+    // Soumet les valeurs limites ou invalides définies ci-dessous. Le statut 422 confirme que la validation a
+    // arrêté le parcours prévu.
     public function test_non_uuid_idempotency_key_is_rejected(): void
     {
         $this->postJson('/api/v1/contacts', $this->contactPayload(), ['Idempotency-Key' => 'not-an-uuid'])
@@ -195,6 +206,8 @@ class SubmissionIdempotencyTest extends TestCase
         $this->assertStringContainsString('idempotency-key', $allowedHeaders);
     }
 
+    // Exécute la commande dans le contexte préparé et vérifie son code de retour, utilisé également par les
+    // scripts d’exploitation.
     public function test_expired_idempotency_records_are_pruned_hourly(): void
     {
         $key = (string) Str::uuid();
@@ -213,6 +226,8 @@ class SubmissionIdempotencyTest extends TestCase
         $this->assertSame('0 * * * *', $event->expression);
     }
 
+    // Force un échec après l’écriture initiale, avant la réponse de succès. Ce point
+    // vérifie la coordination entre rollback SQL et compensation du stockage privé.
     public function test_a_failure_after_the_dossier_is_created_rolls_it_back_so_the_retry_creates_exactly_one(): void
     {
         Storage::fake('private');
@@ -260,6 +275,8 @@ class SubmissionIdempotencyTest extends TestCase
         $this->assertDatabaseCount('applications', 1);
     }
 
+    // Met le même dépôt en concurrence. Les deux réponses doivent converger vers
+    // la même référence et la base doit conserver un seul dossier.
     public function test_concurrent_requests_with_the_same_key_create_one_submission_and_replay_one_reference(): void
     {
         config(['database.connections.idempotency_cleanup' => config('database.connections.mysql')]);

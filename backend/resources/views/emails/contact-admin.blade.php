@@ -1,4 +1,4 @@
-<html>
+{{-- Alerte interne de contact. Présente les coordonnées et le contenu du message transmis par le formulaire. Les interpolations Blade échappent les valeurs affichées. --}}<html>
   <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
     <h3 style="color: #d32f2f;">Nouveau message reçu</h3>
     <p>Un utilisateur a rempli le formulaire de contact sur le site web.</p>

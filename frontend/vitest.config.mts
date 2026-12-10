@@ -1,3 +1,5 @@
+// Configuration de la suite Vitest : résolution des imports du projet, environnement DOM et fichier de préparation des tests.
+
 import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';

@@ -1,3 +1,6 @@
+// Page de préinscription. Présente la démarche et ses informations pratiques, puis délègue la saisie et l’appel API à InscriptionForm.
+
+import SiteIcon from '@/components/SiteIcon';
 import Link from 'next/link';
 import InscriptionForm from '../../components/InscriptionForm';
 import styles from './inscription.module.css';
@@ -20,7 +23,7 @@ export default function InscriptionPage() {
             </span>
           </Link>
           <Link href="/candidature" className={styles.headerNote}>
-            Déposer une candidature <span aria-hidden="true">↗</span>
+            Dossier avec pièces : candidature <span aria-hidden="true"><SiteIcon symbol="↗" /></span>
           </Link>
         </header>
 
@@ -30,7 +33,7 @@ export default function InscriptionPage() {
           <span>Un parcours pensé pour votre ambition.</span>
           <span className={styles.footerSeal}>
             <span aria-hidden="true">✦</span>
-            Dakar · Sénégal
+            Touba · Sénégal · démonstration
           </span>
         </footer>
       </div>

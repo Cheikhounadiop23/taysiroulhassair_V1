@@ -1,0 +1,29 @@
+{
+  "fileKey": "F8PpEHx3fOE8FdrrLRrmpb",
+  "exports": [
+    {
+      "file": "logo.png",
+      "nodeId": "12:12"
+    },
+    {
+      "file": "couleurs.png",
+      "nodeId": "4:384"
+    },
+    {
+      "file": "typographies.png",
+      "nodeId": "4:416"
+    },
+    {
+      "file": "usages.png",
+      "nodeId": "4:279"
+    },
+    {
+      "file": "papeterie.png",
+      "nodeId": "5:2"
+    },
+    {
+      "file": "interfaces.png",
+      "nodeId": "5:1221"
+    }
+  ]
+}

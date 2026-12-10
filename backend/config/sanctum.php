@@ -1,5 +1,8 @@
 <?php
 
+// Configuration de domaines, gardes, expiration et middlewares propres à Sanctum. Les valeurs déployées
+// viennent de l’environnement et les valeurs de repli restent visibles dans la définition ci-dessous.
+
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Laravel\Sanctum\Http\Middleware\AuthenticateSession;

@@ -1,0 +1,114 @@
+/* Styles isolés du premier écran d’accueil. Fixe la composition entre texte et image puis l’adapte à l’espace disponible. */
+/* Scoped to the homepage: other pages also use the global hero classes. */
+.hero:global(.hero) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: #060c08;
+  isolation: isolate;
+}
+
+.hero > :global(.hero-left) {
+  min-width: 0;
+  background: transparent;
+}
+
+/* Règles de présentation de .hero > :global(.hero-bg). Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
+.hero > :global(.hero-bg) {
+  background: radial-gradient(ellipse at 15% 45%, #0c2012 0%, #060c08 65%);
+}
+
+.photo {
+  position: relative;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 580px;
+  margin: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #060c08;
+}
+
+.image {
+  object-fit: cover;
+  object-position: 54% center;
+  filter: saturate(0.85) contrast(1.04) brightness(0.93);
+}
+
+/* Règles de présentation de .fade. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
+.fade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #060c08 0%, rgba(6, 12, 8, 0.65) 9%, transparent 36%),
+    linear-gradient(0deg, #060c08 0%, rgba(6, 12, 8, 0.8) 10%, transparent 43%),
+    linear-gradient(180deg, rgba(6, 12, 8, 0.6), transparent 22%),
+    linear-gradient(270deg, rgba(6, 12, 8, 0.3), transparent 22%),
+    radial-gradient(ellipse at 75% 18%, rgba(230, 201, 122, 0.14), transparent 60%);
+}
+
+.caption {
+  position: absolute;
+  z-index: 2;
+  right: 8%;
+  bottom: 8%;
+  left: 20%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  color: #e6c97a;
+  text-align: right;
+  text-shadow: 0 2px 18px #060c08;
+}
+
+.captionRule {
+  width: 56px;
+  height: 1px;
+  margin-bottom: 4px;
+  background: linear-gradient(90deg, transparent, #e6c97a);
+}
+
+.captionArabic {
+  font-family: var(--font-amiri), serif;
+  font-size: clamp(1.5rem, 2.3vw, 2.4rem);
+  line-height: 1.5;
+}
+
+.captionText {
+  color: #f5e9c8;
+  font-family: var(--font-cormorant), serif;
+  font-size: 1.15rem;
+  font-style: italic;
+}
+
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-width: 900px). Les règles de base restent actives en dehors de ce cas. */
+@media (max-width: 900px) {
+  .hero:global(.hero) {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+
+  .photo {
+    min-height: clamp(320px, 85vw, 520px);
+    mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+  }
+
+  .image {
+    object-position: 54% center;
+  }
+
+  .fade {
+    background:
+      linear-gradient(180deg, #060c08 0%, rgba(6, 12, 8, 0.3) 16%, transparent 35%),
+      linear-gradient(0deg, #060c08 0%, rgba(6, 12, 8, 0.65) 14%, transparent 40%),
+      linear-gradient(90deg, rgba(6, 12, 8, 0.22), transparent 25%, transparent 75%, rgba(6, 12, 8, 0.22)),
+      radial-gradient(ellipse at 75% 18%, rgba(230, 201, 122, 0.12), transparent 60%);
+  }
+
+  .caption {
+    right: 7%;
+    bottom: 9%;
+  }
+}

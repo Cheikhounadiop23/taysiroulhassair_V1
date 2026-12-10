@@ -1,5 +1,8 @@
 <?php
 
+// Registre des tâches Laravel lancées par le planificateur. Les clés et les échecs de file ont leur propre
+// calendrier. La purge des pièces dépend d’une durée de conservation positive.
+
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;

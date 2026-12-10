@@ -1,2 +1,3 @@
+# Consigne d’indexation destinée aux robots qui consultent directement le serveur Laravel.
 User-agent: *
 Disallow:

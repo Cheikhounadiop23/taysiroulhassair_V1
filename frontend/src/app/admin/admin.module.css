@@ -1,3 +1,4 @@
+/* Styles isolés de l’espace administratif. Les règles structurent la navigation, les listes, les états de chargement, les confirmations et le rendu du détail selon la largeur. */
 .workspace {
   --admin-bg: #080f0b;
   --admin-panel: rgba(15, 28, 19, 0.78);
@@ -41,6 +42,7 @@
   text-decoration: none;
 }
 
+/* Règles de présentation de .brand. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .brand {
   padding: 0 8px 27px;
   border-bottom: 1px solid var(--admin-border-soft);
@@ -59,6 +61,7 @@
   flex-direction: column;
 }
 
+/* Règles de présentation de .brandArabic. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .brandArabic {
   color: var(--admin-gold-light);
   font-family: var(--font-amiri), Amiri, serif;
@@ -82,6 +85,7 @@
   letter-spacing: 0.14em;
 }
 
+/* Règles de présentation de .sidebarNav. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .sidebarNav {
   position: static;
   display: grid;
@@ -140,6 +144,7 @@
   margin-top: auto;
 }
 
+/* Règles de présentation de .profileCard. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .profileCard {
   display: flex;
   align-items: center;
@@ -174,6 +179,7 @@
   white-space: nowrap;
 }
 
+/* Règles de présentation de .profileRole. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .profileRole {
   margin-top: 2px;
   color: var(--admin-faint);
@@ -198,6 +204,7 @@
   transition: color 160ms ease-out, background 160ms ease-out, transform 140ms ease-out;
 }
 
+/* Ces sélecteurs adaptent la présentation lorsque l’élément est dans l’état indiqué. */
 .logoutButton:hover:not(:disabled),
 .mobileLogout:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.055);
@@ -220,6 +227,7 @@
   flex: 1;
 }
 
+/* Règles de présentation de .mobileBar. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .mobileBar {
   display: none;
 }
@@ -238,6 +246,7 @@
   margin-bottom: 34px;
 }
 
+/* Règles de présentation de .eyebrow. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .eyebrow {
   display: flex;
   align-items: center;
@@ -266,6 +275,7 @@
   line-height: 1;
 }
 
+/* Règles de présentation de .pageSubtitle. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .pageSubtitle {
   margin-top: 12px;
   color: var(--admin-muted);
@@ -290,6 +300,7 @@
   border-bottom: 1px solid var(--admin-border-soft);
 }
 
+/* Règles de présentation de .panelTitle. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .panelTitle {
   color: var(--admin-text);
   font-family: var(--font-cormorant), "Cormorant Garamond", serif;
@@ -344,6 +355,7 @@
   transition: border-color 160ms ease-out, background 160ms ease-out;
 }
 
+/* Règles de présentation de .dossierCard:hover. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .dossierCard:hover {
   border-color: rgba(200, 169, 75, 0.22);
   background: rgba(200, 169, 75, 0.035);
@@ -360,6 +372,7 @@
   font-weight: 500;
 }
 
+/* Règles de présentation de .dossierMeta. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .dossierMeta {
   display: flex;
   flex-wrap: wrap;
@@ -388,6 +401,7 @@
   line-height: 1.3;
 }
 
+/* Règles de présentation de .statusBadge. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .statusBadge {
   border-color: var(--admin-border-soft);
   background: rgba(255, 255, 255, 0.04);
@@ -416,6 +430,7 @@
   transition: transform 140ms ease-out, background 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
 }
 
+/* Ces sélecteurs adaptent la présentation lorsque l’élément est dans l’état indiqué. */
 .viewLink:hover,
 .downloadButton:hover:not(:disabled),
 .paginationButton:hover:not(:disabled) {
@@ -447,6 +462,7 @@
   stroke-width: 1.7;
 }
 
+/* Règles de présentation de .pagination. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .pagination {
   position: static;
   display: flex;
@@ -475,6 +491,8 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Règles de présentation de .emptyState,
+.loadingState. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .emptyState,
 .loadingState {
   display: grid;
@@ -508,6 +526,7 @@
   stroke-width: 1.5;
 }
 
+/* Règles de présentation de .emptyTitle. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .emptyTitle {
   color: var(--admin-text);
   font-size: 15px;
@@ -532,6 +551,7 @@
   animation: spin 700ms linear infinite;
 }
 
+/* Séquence « spin » utilisée par les déclarations d’animation correspondantes. Les étapes définissent les valeurs interpolées par le navigateur. */
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
@@ -558,6 +578,7 @@
   transition: color 150ms ease-out;
 }
 
+/* Règles de présentation de .backLink:hover. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .backLink:hover {
   color: var(--admin-gold-light);
 }
@@ -577,6 +598,7 @@
   gap: 8px;
 }
 
+/* Règles de présentation de .detailPanel. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .detailPanel {
   padding: clamp(18px, 3vw, 30px);
 }
@@ -595,6 +617,7 @@
   gap: 0 28px;
 }
 
+/* Règles de présentation de .field. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .field {
   min-width: 0;
   padding: 15px 0;
@@ -617,6 +640,7 @@
   white-space: pre-wrap;
 }
 
+/* Règles de présentation de .statusDialog. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .statusDialog {
   width: min(460px, calc(100vw - 32px));
   max-width: none;
@@ -633,6 +657,7 @@
   box-shadow: 0 28px 90px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.025) inset;
 }
 
+/* Ces sélecteurs adaptent la présentation lorsque l’élément est dans l’état indiqué. */
 .statusDialog::backdrop {
   background: rgba(3, 7, 4, 0.76);
   backdrop-filter: blur(5px);
@@ -645,6 +670,7 @@
   text-align: center;
 }
 
+/* Règles de présentation de .statusDialogIcon. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .statusDialogIcon {
   display: grid;
   width: 48px;
@@ -675,6 +701,7 @@
   text-transform: uppercase;
 }
 
+/* Règles de présentation de .statusDialogTitle. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .statusDialogTitle {
   margin-top: 8px;
   color: var(--admin-text);
@@ -702,6 +729,7 @@
   font-weight: 600;
 }
 
+/* Règles de présentation de .statusDialogNote. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .statusDialogNote {
   margin-top: 13px;
   color: var(--admin-faint);
@@ -727,6 +755,9 @@
   margin-top: 25px;
 }
 
+/* Règles de présentation de .statusDialogCancel,
+.statusDialogConfirm,
+.statusDialogDanger. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .statusDialogCancel,
 .statusDialogConfirm,
 .statusDialogDanger {
@@ -751,12 +782,14 @@
   color: var(--admin-muted);
 }
 
+/* Ces sélecteurs adaptent la présentation lorsque l’élément est dans l’état indiqué. */
 .statusDialogCancel:hover:not(:disabled) {
   border-color: rgba(255, 255, 255, 0.2);
   background: rgba(255, 255, 255, 0.075);
   color: var(--admin-text);
 }
 
+/* Règles de présentation de .statusDialogConfirm. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .statusDialogConfirm {
   flex: 1;
   border: 1px solid #d4b65d;
@@ -771,11 +804,13 @@
   color: #fecaca;
 }
 
+/* Ces sélecteurs adaptent la présentation lorsque l’élément est dans l’état indiqué. */
 .statusDialogDanger:hover:not(:disabled) {
   border-color: rgba(248, 113, 113, 0.66);
   background: rgba(127, 29, 29, 0.58);
 }
 
+/* Règles de présentation de .statusDialogIconDanger. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .statusDialogIconDanger {
   border-color: rgba(248, 113, 113, 0.3);
   background: rgba(127, 29, 29, 0.24);
@@ -838,6 +873,7 @@
   animation: statusDialogSpin 700ms linear infinite;
 }
 
+/* Séquence « statusDialogSpin » utilisée par les déclarations d’animation correspondantes. Les étapes définissent les valeurs interpolées par le navigateur. */
 @keyframes statusDialogSpin {
   to {
     transform: rotate(360deg);
@@ -866,6 +902,7 @@
   background: rgba(6, 13, 8, 0.32);
 }
 
+/* Règles de présentation de .attachmentInfo. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .attachmentInfo {
   display: flex;
   min-width: 0;
@@ -895,6 +932,7 @@
   stroke-width: 1.5;
 }
 
+/* Règles de présentation de .fileName. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .fileName {
   display: block;
   overflow: hidden;
@@ -932,6 +970,8 @@
     var(--admin-bg);
 }
 
+/* Règles de présentation de .loginPage::before,
+.loginPage::after. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .loginPage::before,
 .loginPage::after {
   position: absolute;
@@ -955,6 +995,7 @@
   height: 470px;
 }
 
+/* Règles de présentation de .loginCard. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .loginCard {
   position: relative;
   z-index: 1;
@@ -977,6 +1018,7 @@
   object-fit: contain;
 }
 
+/* Règles de présentation de .loginBrandText. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .loginBrandText {
   display: grid;
   gap: 3px;
@@ -995,6 +1037,7 @@
   letter-spacing: 0.15em;
 }
 
+/* Règles de présentation de .loginIcon. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .loginIcon {
   display: grid;
   width: 46px;
@@ -1026,6 +1069,7 @@
   line-height: 1.1;
 }
 
+/* Règles de présentation de .loginSubtitle. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .loginSubtitle {
   margin-top: 8px;
   color: var(--admin-muted);
@@ -1044,6 +1088,7 @@
   gap: 8px;
 }
 
+/* Règles de présentation de .inputLabel. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .inputLabel {
   color: rgba(255, 255, 255, 0.72);
   font-size: 12px;
@@ -1068,6 +1113,7 @@
   color: rgba(255, 255, 255, 0.3);
 }
 
+/* Règles de présentation de .loginButton. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .loginButton {
   display: flex;
   min-height: 47px;
@@ -1119,6 +1165,7 @@
   border-top: 1px solid var(--admin-border-soft);
 }
 
+/* Règles de présentation de .loginFooter a. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .loginFooter a {
   color: var(--admin-muted);
   font-size: 12px;
@@ -1149,6 +1196,7 @@
   stroke-width: 1.5;
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-width: 850px). Les règles de base restent actives en dehors de ce cas. */
 @media (max-width: 850px) {
   .sidebar {
     flex-basis: 220px;
@@ -1161,6 +1209,7 @@
   }
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-width: 680px). Les règles de base restent actives en dehors de ce cas. */
 @media (max-width: 680px) {
   .workspace {
     display: block;
@@ -1261,6 +1310,7 @@
   }
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (prefers-reduced-motion: reduce). Les règles de base restent actives en dehors de ce cas. */
 @media (prefers-reduced-motion: reduce) {
   .spinner {
     animation-duration: 1600ms;
@@ -1286,6 +1336,7 @@
   }
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-width: 480px). Les règles de base restent actives en dehors de ce cas. */
 @media (max-width: 480px) {
   .statusDialogContent {
     padding: 27px 20px 22px;

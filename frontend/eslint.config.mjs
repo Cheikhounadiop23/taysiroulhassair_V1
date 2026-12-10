@@ -1,3 +1,5 @@
+// Configuration ESLint plate. Assemble les règles Next.js et TypeScript et retire les répertoires de sortie du périmètre de lint.
+
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";

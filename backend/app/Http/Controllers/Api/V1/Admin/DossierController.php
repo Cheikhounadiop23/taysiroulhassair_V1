@@ -1,5 +1,8 @@
 <?php
 
+// Contrôleur HTTP DossierController. Reçoit la requête Laravel et transforme le résultat des traitements en
+// contrat de réponse pour le client.
+
 namespace App\Http\Controllers\Api\V1\Admin;
 
 use App\Enums\ApplicationStatus;
@@ -25,6 +28,8 @@ class DossierController extends Controller
 {
     private const TYPES = ['application', 'contact', 'pre_registration', 'club_join'];
 
+    // Projette les tables métier vers un résumé commun, applique le filtre de type, puis calcule le total et la
+    // page triée.
     public function index(Request $request): JsonResponse
     {
         $parameters = $request->validate([
@@ -45,6 +50,8 @@ class DossierController extends Controller
             $union->unionAll($query);
         }
 
+        // Le compteur porte sur tout le résultat filtré. La requête suivante
+        // se limite à la fenêtre demandée et stabilise le tri à date identique.
         $total = (int) DB::query()->fromSub($union, 'submissions')->count();
         $items = DB::query()
             ->fromSub($union, 'submissions')
@@ -68,6 +75,8 @@ class DossierController extends Controller
         ]);
     }
 
+    // Résout une référence dans les quatre types de dossiers, enregistre la consultation et sérialise le
+    // détail administratif.
     public function show(string $reference, Request $request): JsonResponse
     {
         $item = $this->applicationDetail($reference)
@@ -87,6 +96,8 @@ class DossierController extends Controller
         ]);
     }
 
+    // Contrôle la permission puis verrouille la candidature pendant la modification. Le statut et l’entrée
+    // d’historique suivent la même transaction.
     public function updateStatus(string $reference, Request $request): JsonResponse
     {
         $admin = $request->user();
@@ -133,6 +144,8 @@ class DossierController extends Controller
                 abort(404);
             }
 
+            // Seule une différence de statut crée une transition. L’audit enregistre
+            // aussi une demande autorisée qui laisse la valeur courante en place.
             $currentStatus = $application->status;
             if ($currentStatus !== $newStatus) {
                 $application->status = $newStatus;
@@ -170,6 +183,8 @@ class DossierController extends Controller
         });
     }
 
+    // Vérifie la permission avant la suppression et journalise son résultat. Les fichiers physiques sont
+    // effacés par les événements des modèles associés.
     public function destroy(string $reference, Request $request): JsonResponse
     {
         $admin = $request->user();
@@ -201,6 +216,8 @@ class DossierController extends Controller
                 ], 409);
             }
 
+            // Retire les intentions liées à la demande supprimée. Les jobs déjà
+            // publiés relisent le dossier et gèrent eux-mêmes le cas où il a disparu.
             DB::table('submission_notification_intents')
                 ->where('dossier_type', $dossier['type'])
                 ->where('dossier_id', $dossier['id'])
@@ -254,6 +271,8 @@ class DossierController extends Controller
         return is_array($payload) ? $payload : [];
     }
 
+    // Conserve la trace de l’action avec son acteur et la ressource visée. Les appels donnent le nom de
+    // l’événement selon le résultat du traitement.
     private function audit(User $admin, string $action, string $resourceType, string $reference, Request $request): void
     {
         AdminAuditLog::query()->create([
@@ -266,6 +285,8 @@ class DossierController extends Controller
         ]);
     }
 
+    // Projette le type demandé vers les colonnes communes de la liste. La forme homogène permet de réunir les
+    // requêtes avec UNION ALL.
     private function summaryQuery(string $type): Builder
     {
         // Each literal is written out rather than interpolated from $type, so

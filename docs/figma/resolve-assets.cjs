@@ -1,0 +1,10 @@
+const fs=require('fs'),path=require('path');
+const root=path.resolve(__dirname,'../..');
+const React=require(path.join(root,'frontend/node_modules/react'));
+const {renderToStaticMarkup}=require(path.join(root,'frontend/node_modules/react-dom/server'));
+const icons=require(path.join(root,'frontend/node_modules/lucide-react'));
+const names=['BookOpen','Zap','GraduationCap','Landmark','Menu','ArrowRight'];
+const a={logo:fs.readFileSync(path.join(root,'frontend/public/Fichier 5.svg'),'utf8').replace(/<\?xml[^>]*>/,'').replace('<svg ','<svg width="48" height="48" '),icons:Object.fromEntries(names.map(n=>[n,renderToStaticMarkup(React.createElement(icons[n],{size:24,color:'#c8a94b',strokeWidth:1.8}))]))};
+const output=fs.readFileSync(path.join(__dirname,'build-accueil.js'),'utf8').replace('__SOURCE_ASSETS__',JSON.stringify(a));
+fs.writeFileSync(path.join(__dirname,'build-accueil-resolved.js'),output);
+console.log(Buffer.byteLength(output));

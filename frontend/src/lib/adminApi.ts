@@ -1,5 +1,8 @@
+// Client HTTP partagé de l’espace admin. Définit les contrats TypeScript, transmet le jeton et convertit les réponses et erreurs de Laravel en valeurs utilisables par les écrans.
+
 import { clearAdminSession, getAdminToken } from '@/lib/adminSession';
 
+// Adresse d’API fournie au build. Cette valeur publique est visible dans le client.
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, '');
 
 export type DossierType = 'application' | 'contact' | 'pre_registration' | 'club_join';
@@ -69,6 +72,7 @@ export class AdminApiError extends Error {
   }
 }
 
+// Traduit le statut HTTP selon le contexte de la requête, notamment le cas particulier des identifiants de connexion.
 function errorMessage(response: Response, loginRequest = false): string {
   if (response.status === 401) {
     return loginRequest ? 'Identifiant ou mot de passe incorrect.' : 'Session expirée. Veuillez vous reconnecter.';
@@ -96,6 +100,7 @@ function errorMessage(response: Response, loginRequest = false): string {
   return 'Une erreur est survenue. Réessayez.';
 }
 
+// Pour une session administrative devenue invalide, efface le jeton local et ramène l’utilisateur vers la connexion.
 function handleUnauthorized(loginRequest: boolean): void {
   clearAdminSession();
 
@@ -108,6 +113,8 @@ function handleUnauthorized(loginRequest: boolean): void {
   }
 }
 
+// Point de passage des appels admin. Un appel de connexion peut désactiver le jeton,
+// tandis que les autres reprennent par défaut la session présente dans le navigateur.
 async function request(
   path: string,
   init: RequestInit = {},
@@ -130,6 +137,8 @@ async function request(
       headers,
     });
 
+    // Le serveur décide de la validité de la session. Après un refus 401, l’écran
+    // doit abandonner le jeton avant de proposer une nouvelle authentification.
     if (response.status === 401) {
       handleUnauthorized(options.loginRequest === true);
     }
@@ -148,6 +157,7 @@ async function request(
   }
 }
 
+// Envoie les identifiants dans le format du point d’entrée Laravel et retourne la réponse contenant le jeton.
 export async function login(username: string, password: string): Promise<{ access_token: string; token_type: string }> {
   const body = new URLSearchParams({ username, password });
   const response = await request('/auth/login', {
@@ -159,15 +169,18 @@ export async function login(username: string, password: string): Promise<{ acces
   return response.json() as Promise<{ access_token: string; token_type: string }>;
 }
 
+// Récupère l’identité et les permissions courantes associées au jeton.
 export async function me(): Promise<AdminProfile> {
   const response = await request('/auth/me');
   return response.json() as Promise<AdminProfile>;
 }
 
+// Demande au serveur de révoquer le jeton présenté par le client.
 export async function logout(): Promise<void> {
   await request('/auth/logout', { method: 'POST' });
 }
 
+// Encode filtre, limite et décalage dans la requête de liste pour recevoir les éléments et le total.
 export async function listDossiers(
   limit: number,
   offset: number,
@@ -182,11 +195,13 @@ export async function listDossiers(
   return response.json() as Promise<DossierPage>;
 }
 
+// Encode la référence dans le chemin et récupère la projection détaillée du dossier.
 export async function getDossier(reference: string): Promise<{ ok: true; item: DossierDetail }> {
   const response = await request(`/admin/dossiers/${encodeURIComponent(reference)}`);
   return response.json() as Promise<{ ok: true; item: DossierDetail }>;
 }
 
+// Demande la transition côté API avec la note éventuelle. Le succès fournit l’état et l’historique retenus par le serveur.
 export async function updateStatus(
   reference: string,
   status: ApplicationStatus,
@@ -201,6 +216,7 @@ export async function updateStatus(
   return response.json();
 }
 
+// Déclenche l’effacement sur la route canonique et retourne le résultat de l’opération.
 export async function deleteDossier(
   reference: string,
 ): Promise<{ ok: true; reference: string; type: DossierType }> {
@@ -211,6 +227,7 @@ export async function deleteDossier(
   return response.json();
 }
 
+// Enlève les caractères indésirables du nom proposé au navigateur avant de déclencher le téléchargement.
 function sanitizeFilename(filename: string): string {
   const sanitized = filename
     .split(/[\\/]/).pop()
@@ -221,6 +238,7 @@ function sanitizeFilename(filename: string): string {
   return sanitized && sanitized !== '.' && sanitized !== '..' ? sanitized : 'document';
 }
 
+// Détermine un nom utilisable depuis Content-Disposition et recourt au nom de secours si nécessaire.
 function safeFilename(contentDisposition: string | null, fallbackFilename: string): string {
   const fallback = sanitizeFilename(fallbackFilename);
   if (!contentDisposition) {
@@ -241,6 +259,7 @@ function safeFilename(contentDisposition: string | null, fallbackFilename: strin
   return filename ? sanitizeFilename(filename) : fallback;
 }
 
+// Récupère le fichier avec le jeton et fournit au navigateur une URL objet temporaire nettoyée après usage.
 export async function downloadDocument(reference: string, fileId: number): Promise<void> {
   const response = await request(
     `/admin/dossiers/${encodeURIComponent(reference)}/files/${fileId}`,

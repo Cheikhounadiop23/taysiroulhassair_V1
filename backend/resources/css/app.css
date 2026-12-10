@@ -1,3 +1,4 @@
+/* Entrée CSS Vite de Laravel. Inclut Tailwind et désigne les sources à observer pour générer les styles de cet ensemble d’assets. */
 @import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';

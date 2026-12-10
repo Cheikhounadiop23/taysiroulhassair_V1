@@ -1,5 +1,9 @@
 <?php
 
+// Configuration de disques logiques Laravel, notamment la racine privée séparant les pièces du répertoire
+// public. Les valeurs déployées viennent de l’environnement et les valeurs de repli restent visibles dans la
+// définition ci-dessous.
+
 return [
 
     /*

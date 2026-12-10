@@ -1,5 +1,7 @@
 <?php
 
+// Vérifie les contraintes et évolutions du schéma sur la base MySQL dédiée aux tests.
+
 namespace Tests\Feature;
 
 use Illuminate\Support\Facades\Artisan;

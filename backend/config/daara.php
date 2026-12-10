@@ -1,5 +1,9 @@
 <?php
 
+// Configuration de limites métier des formulaires, rétention, consentement et options propres à
+// l’administration. Les valeurs déployées viennent de l’environnement et les valeurs de repli restent
+// visibles dans la définition ci-dessous.
+
 return [
     'project_name' => env('PROJECT_NAME', 'Daara Taysiroul Hassir API'),
     'project_version' => env('PROJECT_VERSION', '1.0.0'),

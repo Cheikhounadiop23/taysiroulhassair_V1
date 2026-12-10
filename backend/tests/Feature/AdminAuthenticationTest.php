@@ -1,5 +1,8 @@
 <?php
 
+// Vérifie le cycle d’authentification de l’administration, depuis le contrôle des identifiants jusqu’à la
+// révocation du jeton.
+
 namespace Tests\Feature;
 
 use App\Models\User;
@@ -13,6 +16,8 @@ class AdminAuthenticationTest extends TestCase
 {
     use RefreshDatabase;
 
+    // Vérifie le résultat visible et les valeurs effectivement enregistrées. Les assertions SQL distinguent
+    // acceptation HTTP et persistance métier.
     public function test_admin_can_login_with_a_form_and_receive_an_expiring_token(): void
     {
         $user = User::factory()->create([
@@ -184,6 +189,8 @@ class AdminAuthenticationTest extends TestCase
         }
     }
 
+    // Valide les identifiants, normalise la recherche, vérifie le mot de passe et les deux indicateurs du compte,
+    // puis délivre un jeton à durée bornée.
     private function login(string $username, string $password, string $ip = '203.0.113.50')
     {
         return $this->call('POST', '/api/v1/auth/login', [

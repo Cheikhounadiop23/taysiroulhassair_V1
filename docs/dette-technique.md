@@ -193,7 +193,7 @@ cycle de travail ; P3 = quand le sujet est touché.
 - L'image Open Graph est `Fichier 5.svg` (SVG, avec une espace non encodée) :
   la plupart des réseaux sociaux ne l'affichent pas. Il faut un PNG ou JPG de
   1200×630.
-- Titre : « Ecole islamique a Dakar » au lieu de « École islamique à Dakar ».
+- **Résolu :** le titre SEO indique désormais « École islamique à Touba ».
 
 ### DT-18 — Pages entières en `'use client'`
 - **Ce qui se passe :** 12 pages, dont l'accueil, envoient tout leur code au

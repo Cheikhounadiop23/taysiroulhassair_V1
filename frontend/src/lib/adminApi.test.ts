@@ -1,3 +1,5 @@
+// Teste les réactions du client administratif aux réponses simulées. Le stockage de session et le transport remplacé permettent de vérifier les effets dans le navigateur.
+
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   AdminApiError,

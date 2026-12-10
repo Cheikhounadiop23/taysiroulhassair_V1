@@ -1,5 +1,9 @@
 # Guide d'exécution (runbook)
 
+> **État actuel :** le projet reste local. Les procédures de production ci-dessous
+> sont conservées pour référence future et ne font pas partie des prochaines
+> actions.
+
 Ce guide dit **quoi faire** pour faire tourner, déployer, surveiller et réparer
 la plateforme. Il ne décrit pas l'installation d'un poste : pour cela, voir
 [nouvelle-machine.md](nouvelle-machine.md).
@@ -111,8 +115,10 @@ Ne relancez qu'après avoir corrigé la cause (voir § 5). Un email déjà marqu
 
 ## 4. Déployer en production
 
-L'hébergeur réel reste à confirmer (DT-22). La procédure ci-dessous vaut pour un
-mutualisé Apache/cPanel avec SSH ; le détail est dans
+L'hébergeur backend réel reste à confirmer (DT-22). Les critères et les
+informations encore attendues sont dans la
+[fiche de préparation production](preparation-production.md). La procédure
+ci-dessous vaut pour un mutualisé Apache/cPanel avec SSH ; le détail est dans
 [backend/README.md](../backend/README.md).
 
 ### 4.1 Avant
@@ -150,6 +156,11 @@ permanent.
 Vercel déploie depuis `main`. La variable `NEXT_PUBLIC_API_URL` (URL **HTTPS** de
 l'API, suffixe `/api/v1`) doit être définie dans le projet Vercel : elle est lue
 au build, et la CSP en dérive l'origine autorisée.
+
+Le proxy CSP utilise un nonce par requête et rend les pages applicatives
+dynamiques. Le frontend doit donc utiliser le runtime serveur Next.js ; un export
+statique n'est pas compatible. La conséquence de cette décision est détaillée
+dans [l'ADR 0013](adr/0013-csp-nonce-par-requete.md).
 
 ### 4.4 Après
 
@@ -200,8 +211,9 @@ tar -czf daara-fichiers-AAAAMMJJ.tar.gz -C backend/storage/app private
   ignoré, ne le forcez pas).
 - Elles contiennent des données personnelles : accès restreint, chiffrement
   recommandé.
-- **Fréquence et durée de conservation des sauvegardes : à décider** avec le
-  responsable des données (voir la [matrice RACI](matrices/raci.md)).
+- **Conserver les sauvegardes pendant 12 mois**, décision du responsable du
+  projet du 29 novembre 2026. La fréquence, le chiffrement, l’emplacement hors
+  site et le responsable restent à définir (voir la [matrice RACI](matrices/raci.md)).
 - Tester une restauration sur une base de test au moins une fois par trimestre :
   une sauvegarde jamais restaurée n'est pas une sauvegarde.
 

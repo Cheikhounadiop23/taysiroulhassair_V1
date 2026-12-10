@@ -1,3 +1,5 @@
+// Liste administrative des dossiers. Vérifie le profil avant de charger les résultats, puis synchronise le filtre et le décalage avec la pagination API.
+
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -49,9 +51,11 @@ export default function AdminDashboard() {
   const [error, setError] = useState('');
   const [listError, setListError] = useState('');
 
+  // Valide le profil auprès du serveur au montage et protège la mise à jour d’état si l’écran est quitté pendant l’appel.
   useEffect(() => {
     let isCurrent = true;
 
+    // Valide une session locale auprès de l’API avant d’exposer les données et opérations de l’écran.
     async function checkSession() {
       // This guard improves navigation only; the API enforces authorization on every request.
       if (!hasAdminSession()) {
@@ -88,6 +92,7 @@ export default function AdminDashboard() {
     };
   }, [router]);
 
+  // Recharge la page de résultats lorsque le contexte de consultation ou les paramètres de filtrage changent.
   useEffect(() => {
     if (!profile) {
       return;
@@ -118,6 +123,7 @@ export default function AdminDashboard() {
     };
   }, [profile, offset, selectedType]);
 
+  // Orchestre la demande de révocation et la sortie locale de l’espace administratif.
   async function handleLogout() {
     setIsLoggingOut(true);
     try {
@@ -132,8 +138,8 @@ export default function AdminDashboard() {
 
   if (isCheckingSession || !profile) {
     return error ? (
-      <main style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: 'var(--bg)', color: 'var(--fg)' }}>
-        <p role="alert">{error}</p>
+      <main className={styles.loginPage}>
+        <p className={styles.loginError} role="alert">{error}</p>
       </main>
     ) : null;
   }
@@ -141,14 +147,6 @@ export default function AdminDashboard() {
   // Counting the page's own length cannot tell a full last page from a full
   // middle one, and offered a next page that was empty.
   const hasNextPage = offset + items.length < total;
-  if (isCheckingSession || !profile) {
-    return error ? (
-      <main className={styles.loginPage}>
-        <p className={styles.loginError} role="alert">{error}</p>
-      </main>
-    ) : null;
-  }
-
   const pageNumber = Math.floor(offset / PAGE_SIZE) + 1;
   const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
@@ -165,6 +163,7 @@ export default function AdminDashboard() {
 
         {error && <p role="alert" className={styles.alert}>{error}</p>}
 
+        {/* Présente la liste des soumissions, son filtre et ses commandes de pagination après validation du profil. */}
         <section className={styles.panel} aria-labelledby="dossier-list-heading">
           <div className={styles.panelHeader}>
             <div>

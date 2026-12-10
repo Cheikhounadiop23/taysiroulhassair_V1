@@ -1,3 +1,5 @@
+// Questions fréquentes sur le site et les démarches. L’état de l’index détermine quelle réponse de la liste locale est développée.
+
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
@@ -6,33 +8,21 @@ import Reveal from '@/components/Reveal';
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
+  // Collection éditoriale locale, parcourue au rendu pour produire des éléments ayant la même structure.
   const faqs = [
-    {
-      question: "Quelles sont les conditions d'admission au Primaire Accéléré ?",
-      answer: "L'admission au Primaire Accéléré est réservée aux enfants ayant déjà mémorisé intégralement le Saint Coran (Hifz). Un test d'évaluation de la mémorisation et de la maîtrise (Tajwid) est organisé lors des entretiens d'admission."
-    },
-    {
-      question: "Acceptez-vous les élèves venant de l'étranger ?",
-      answer: "Oui, nous accueillons des étudiants de la sous-région et de la diaspora. Nous offrons d'ailleurs des facilités d'hébergement dans certains de nos campus pour les étudiants internationaux majeurs, ou via des familles d'accueil pour les mineurs."
-    },
-    {
-      question: "Comment se déroule la formation en Intelligence Artificielle et Éthique Islamique ?",
-      answer: "Cette spécialisation, intégrée dans notre Section Majaliss Avancée, combine l'étude de la Data Science, du Machine Learning et une analyse profonde de la jurisprudence islamique (Fiqh) appliquée aux nouvelles technologies."
-    },
-    {
-      question: "Y a-t-il des bourses d'études disponibles ?",
-      answer: "Absolument. Daara Taysiroul Hassir dispose d'un fonds de dotation (Waqf) permettant de couvrir jusqu'à 100% des frais de scolarité pour les étudiants méritants issus de milieux modestes. La demande doit être déposée lors de la pré-inscription."
-    },
-    {
-      question: "Quelles sont les langues d'enseignement ?",
-      answer: "L'enseignement est dispensé principalement en Français et en Arabe. Certaines filières techniques (informatique) intègrent également l'Anglais de manière intensive pour préparer nos étudiants au marché international."
-    }
+    { question: "Quelles sont les sections proposées ?", answer: "Le Daara propose quatre sections distinctes : Section Coranique, Section Majaliss, Primaire accéléré et Primaire normal. Le Primaire accéléré dure trois ans et le Primaire normal six ans ; leurs programmes sont différents." },
+    { question: "Quelle est la différence entre préinscription et candidature ?", answer: "La préinscription est un premier contact sans dépôt de pièces. La candidature permet de transmettre un dossier avec des pièces jointes. Si les pièces à fournir ne vous ont pas été précisées, commencez par une préinscription. Aucun de ces envois ne vaut admission définitive." },
+    { question: "Que se passe-t-il après une préinscription ?", answer: "Le Daara vous appellera pour expliquer les étapes suivantes. Aucun délai fixe de rappel n’est annoncé. L’inscription définitive se fait sur place." },
+    { question: "Quelles sont les conditions d’admission et les pièces à fournir ?", answer: "Ces informations restent à confirmer auprès du Daara pour chaque section. Aucune pièce n’est demandée dans le formulaire de préinscription." },
+    { question: "Quels sont les frais et les possibilités de bourse ?", answer: "Les frais et les éventuelles aides ne sont pas confirmés. Demandez ces informations au Daara avant d’engager votre démarche." },
+    { question: "Où se trouve le Daara ?", answer: "Daara Taysiroul Hassir se situe à Touba, au Sénégal. L’adresse précise, les coordonnées et les modalités d’accueil restent à confirmer avant votre déplacement." }
   ];
 
   return (
     <main>
       <div className="geo-bg"></div>
       
+      {/* Affiche les questions fréquentes. Chaque bouton associe son index à l’état de l’accordéon pour développer la réponse correspondante. */}
       <section className="sec" style={{ paddingTop: '160px', paddingBottom: '80px' }}>
         <div className="inner" style={{ maxWidth: '800px', margin: '0 auto' }}>
           <Reveal>

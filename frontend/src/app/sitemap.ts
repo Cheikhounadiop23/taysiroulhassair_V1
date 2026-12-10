@@ -1,3 +1,5 @@
+// Génère le sitemap de Next.js depuis la liste des URL publiques déclarées et les indications de fréquence de mise à jour.
+
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {

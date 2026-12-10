@@ -1,5 +1,8 @@
 <?php
 
+// Exerce le job de messagerie avec un transport contrôlé. Couvre le choix du destinataire et du gabarit
+// ainsi que les échecs de configuration et de livraison.
+
 namespace Tests\Feature;
 
 use App\Jobs\SendSubmissionEmail;
@@ -20,6 +23,8 @@ class SendSubmissionEmailTest extends TestCase
 {
     use RefreshDatabase;
 
+    // Prépare le contexte commun au scénario avant l’action vérifiée. PHPUnit appelle cette méthode pour
+    // chaque test de la classe.
     protected function setUp(): void
     {
         parent::setUp();
@@ -174,6 +179,8 @@ class SendSubmissionEmailTest extends TestCase
         }
     }
 
+    // Exécute la commande dans le contexte préparé et vérifie son code de retour, utilisé également par les
+    // scripts d’exploitation.
     public function test_failed_jobs_exception_and_payload_do_not_contain_personal_data(): void
     {
         $email = 'EMAIL-PRIVATE-SENTINEL@example.test';

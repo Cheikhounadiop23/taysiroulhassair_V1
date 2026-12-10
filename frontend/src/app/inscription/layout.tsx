@@ -1,3 +1,5 @@
+// Layout de la route Inscription. Déclare ses métadonnées sans dupliquer le contenu de la page enfant.
+
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {

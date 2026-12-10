@@ -1,5 +1,8 @@
 <?php
 
+// Commande Artisan PurgeExpiredDocuments. Le nom console définit le point d’entrée opérateur et le code de
+// retour résume le résultat de son exécution.
+
 namespace App\Console\Commands;
 
 use App\Models\ApplicationFile;
@@ -11,6 +14,8 @@ class PurgeExpiredDocuments extends Command
 
     protected $description = 'Supprimer les pièces jointes dont la conservation est échue';
 
+    // Point d’entrée appelé par Laravel. Les premières vérifications établissent si le traitement peut
+    // avancer dans le contexte courant.
     public function handle(): int
     {
         $deleted = 0;

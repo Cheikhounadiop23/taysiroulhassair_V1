@@ -5,8 +5,11 @@
 # Enable: git config core.hooksPath .githooks
 # Override, for a deliberate rewrite: ALLOW_FORCE=1 git push --force-with-lease
 
+# Git utilise ce SHA nul pour représenter une branche absente à l’un des deux bouts du push.
 zero=0000000000000000000000000000000000000000
 
+# L’entrée contient une ligne par référence envoyée. Seules les lignes visant main
+# déclenchent le contrôle de suppression ou d’ascendance ci-dessous.
 while read -r _local_ref local_sha remote_ref remote_sha; do
     [ "$remote_ref" = "refs/heads/main" ] || continue
 

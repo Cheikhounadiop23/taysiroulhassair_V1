@@ -1,0 +1,10 @@
+.page { min-height: 65vh; padding: 11rem 1.5rem 5rem; background: radial-gradient(ellipse at top right, #18332166, transparent 65%); }
+.inner { max-width: 62rem; margin: 0 auto; }
+.eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .16em; font-size: .875rem; margin-bottom: 1rem; }
+.page h1 { font-family: var(--font-cormorant), serif; font-size: clamp(2.6rem, 6vw, 4.5rem); color: var(--gold); line-height: 1.1; margin-bottom: 1.5rem; }
+.description { max-width: 46rem; font-size: 1.125rem; line-height: 1.8; color: #d3dbd5; }
+.panel { margin-top: 2.5rem; padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid #c8a94b40; border-radius: 1rem; background: #0c1a0e; line-height: 1.8; }
+.panel h2 { font-family: var(--font-cormorant), serif; font-size: 2rem; color: #e6c97a; margin-bottom: 1rem; }
+.panel p + p { margin-top: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+@media (max-width: 600px) { .page { padding-top: 9rem; } .actions a { width: 100%; text-align: center; } }

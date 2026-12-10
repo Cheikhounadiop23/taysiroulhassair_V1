@@ -1,5 +1,9 @@
 <?php
 
+// Configuration de stockages de cache, magasin par défaut et préfixes utilisés pour isoler les entrées. Les
+// valeurs déployées viennent de l’environnement et les valeurs de repli restent visibles dans la définition
+// ci-dessous.
+
 use Illuminate\Support\Str;
 
 return [

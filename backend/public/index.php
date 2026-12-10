@@ -1,5 +1,8 @@
 <?php
 
+// Point d’entrée PHP des requêtes web. Charge l’environnement du framework puis remet à Laravel la requête
+// issue du serveur HTTP.
+
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 

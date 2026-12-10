@@ -1,5 +1,7 @@
 <?php
 
+// Vérifie sous quelles conditions le planificateur enregistre la purge périodique des pièces.
+
 namespace Tests\Feature;
 
 use Illuminate\Support\Facades\Schedule;

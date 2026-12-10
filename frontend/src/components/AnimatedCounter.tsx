@@ -1,3 +1,5 @@
+// Anime un nombre depuis sa valeur initiale jusqu’à la cible. Le composant restitue l’état courant dans le libellé visible.
+
 'use client';
 import { useEffect, useRef, useState } from 'react';
 
@@ -5,6 +7,7 @@ export default function AnimatedCounter({ target, className = '' }: { target: nu
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
 
+  // Observe la visibilité depuis le navigateur et libère l’observateur lors du nettoyage de l’effet.
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {

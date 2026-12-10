@@ -37,7 +37,8 @@ la décision, ou ouvrir un nouvel ADR si la décision ne tient plus.
 | [0009](0009-conservation-sans-limite.md) | Conservation des données sans limite de durée | Accepté, à revoir |
 | [0010](0010-alias-api-historique.md) | Alias `/api` conservé pour compatibilité | Accepté, temporaire |
 | [0011](0011-permissions-booleennes-par-compte.md) | Permissions booléennes par compte plutôt que des rôles | Accepté |
-| [0012](0012-csp-stricte-unsafe-inline.md) | CSP appliquée, avec `'unsafe-inline'` pour les scripts | Accepté |
+| [0012](0012-csp-stricte-unsafe-inline.md) | CSP avec `'unsafe-inline'` pour les scripts | Remplacé par 0013 |
+| [0013](0013-csp-nonce-par-requete.md) | Nonce CSP par requête pour les scripts | Accepté |
 
 ## Modèle
 

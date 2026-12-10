@@ -1,5 +1,8 @@
 <?php
 
+// Établit les diagnostics attendus de la commande de contrôle selon les paramètres disponibles et le
+// contexte de déploiement.
+
 namespace Tests\Feature;
 
 use Illuminate\Support\Facades\Artisan;

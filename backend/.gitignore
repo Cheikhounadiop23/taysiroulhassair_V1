@@ -1,3 +1,4 @@
+# Exclut les fichiers locaux de Laravel, les dépendances installées et les données privées.
 *.log
 .DS_Store
 .env*

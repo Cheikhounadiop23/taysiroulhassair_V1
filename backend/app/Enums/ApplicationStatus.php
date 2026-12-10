@@ -1,5 +1,8 @@
 <?php
 
+// Valeurs persistées des statuts de candidature. L’énumération borne les états possibles et fournit la
+// représentation commune à Eloquent et aux contrôleurs.
+
 namespace App\Enums;
 
 enum ApplicationStatus: string

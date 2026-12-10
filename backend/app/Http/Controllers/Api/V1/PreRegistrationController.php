@@ -1,5 +1,8 @@
 <?php
 
+// Contrôleur HTTP PreRegistrationController. Reçoit la requête Laravel et transforme le résultat des
+// traitements en contrat de réponse pour le client.
+
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
@@ -10,6 +13,8 @@ use Illuminate\Http\JsonResponse;
 
 class PreRegistrationController extends Controller
 {
+    // Enregistre la préinscription, programme un accusé de réception et une alerte
+    // administrative, puis répond avec la référence sans attendre les envois.
     public function store(
         PreRegistrationStoreRequest $request,
         SubmissionService $service,

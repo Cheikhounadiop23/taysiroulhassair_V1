@@ -1,3 +1,4 @@
+/* Styles de la fiche programme ouverte au-dessus de la page. L’arrière-plan, le panneau défilant et les éléments interactifs ont des responsabilités distinctes. */
 /* ═══════════════════════════════════════════════
    MODAL PROGRAMMES
 ═══════════════════════════════════════════════ */
@@ -28,6 +29,7 @@
   animation: slideUp 0.3s ease-out;
 }
 
+/* Règles de présentation de .prog-modal-close. Les déclarations de disposition, dimensions ou couleurs s’appliquent aux éléments correspondants. */
 .prog-modal-close {
   position: absolute;
   top: 20px; right: 20px;
@@ -41,11 +43,13 @@
   color: var(--gold);
 }
 
+/* Séquence « fadeIn » utilisée par les déclarations d’animation correspondantes. Les étapes définissent les valeurs interpolées par le navigateur. */
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
+/* Séquence « slideUp » utilisée par les déclarations d’animation correspondantes. Les étapes définissent les valeurs interpolées par le navigateur. */
 @keyframes slideUp {
   from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }

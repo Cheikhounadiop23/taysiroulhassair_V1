@@ -1,5 +1,8 @@
 <?php
 
+// Vérifie les intentions persistantes qui rapprochent un dossier d’un type de courriel et évitent les
+// mises en file répétées.
+
 namespace Tests\Feature;
 
 use App\Jobs\SendSubmissionEmail;
@@ -18,6 +21,8 @@ class SubmissionNotificationIntentTest extends TestCase
 {
     use RefreshDatabase;
 
+    // Prépare le contexte commun au scénario avant l’action vérifiée. PHPUnit appelle cette méthode pour
+    // chaque test de la classe.
     protected function setUp(): void
     {
         parent::setUp();
@@ -34,6 +39,8 @@ class SubmissionNotificationIntentTest extends TestCase
         ]);
     }
 
+    // Vérifie le résultat visible et les valeurs effectivement enregistrées. Les assertions SQL distinguent
+    // acceptation HTTP et persistance métier.
     public function test_repeated_dispatch_and_job_retry_after_success_do_not_send_a_duplicate(): void
     {
         Queue::fake();
@@ -59,6 +66,8 @@ class SubmissionNotificationIntentTest extends TestCase
         $this->assertNotNull(SubmissionNotificationIntent::query()->sole()->sent_at);
     }
 
+    // Vérifie le résultat visible et les valeurs effectivement enregistrées. Les assertions SQL distinguent
+    // acceptation HTTP et persistance métier.
     public function test_failed_notification_can_be_retried_successfully(): void
     {
         $contact = Contact::factory()->create();

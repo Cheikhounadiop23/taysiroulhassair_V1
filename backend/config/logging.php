@@ -1,5 +1,8 @@
 <?php
 
+// Configuration de canaux de journalisation et destination des événements techniques. Les valeurs déployées
+// viennent de l’environnement et les valeurs de repli restent visibles dans la définition ci-dessous.
+
 use Monolog\Handler\NullHandler;
 use Monolog\Handler\StreamHandler;
 use Monolog\Handler\SyslogUdpHandler;

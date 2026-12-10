@@ -1,3 +1,5 @@
+// Détail administratif résolu par la référence de route. Affiche les champs projetés par Laravel et pilote le téléchargement, le changement de statut et la suppression selon le profil.
+
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
@@ -127,6 +129,7 @@ export default function AdminDossierDetail() {
   const deleteCancelButtonRef = useRef<HTMLButtonElement>(null);
   const deleteTriggerRef = useRef<HTMLButtonElement>(null);
 
+  // Synchronise le dialogue natif avec l’état React et place le focus sur le contrôle d’annulation.
   useEffect(() => {
     const dialog = statusDialogRef.current;
     if (!dialog) {
@@ -142,6 +145,7 @@ export default function AdminDossierDetail() {
     }
   }, [isStatusConfirmationOpen]);
 
+  // Synchronise le dialogue natif avec l’état React et place le focus sur le contrôle d’annulation.
   useEffect(() => {
     const dialog = deleteDialogRef.current;
     if (!dialog) {
@@ -157,9 +161,11 @@ export default function AdminDossierDetail() {
     }
   }, [isDeleteConfirmationOpen]);
 
+  // Valide le profil auprès du serveur au montage et protège la mise à jour d’état si l’écran est quitté pendant l’appel.
   useEffect(() => {
     let isCurrent = true;
 
+    // Valide une session locale auprès de l’API avant d’exposer les données et opérations de l’écran.
     async function checkSession() {
       // This guard improves navigation only; the API enforces authorization on every request.
       if (!hasAdminSession()) {
@@ -195,6 +201,7 @@ export default function AdminDossierDetail() {
     };
   }, [router]);
 
+  // Récupère le dossier associé à la référence active après validation de la session.
   useEffect(() => {
     if (!profile) {
       return;
@@ -226,6 +233,7 @@ export default function AdminDossierDetail() {
     };
   }, [profile, reference]);
 
+  // Orchestre la demande de révocation et la sortie locale de l’espace administratif.
   async function handleLogout() {
     setIsLoggingOut(true);
     try {
@@ -238,6 +246,7 @@ export default function AdminDossierDetail() {
     }
   }
 
+  // Gère l’état de téléchargement pour une pièce et répercute les erreurs de l’API dans l’écran.
   async function handleDownload(fileId: number) {
     setDownloadingFileId(fileId);
     setError('');
@@ -250,6 +259,7 @@ export default function AdminDossierDetail() {
     }
   }
 
+  // Applique le changement au dossier courant après confirmation. Le verrou local empêche deux validations simultanées.
   async function handleStatusUpdate() {
     if (!dossier || dossier.type !== 'application' || statusUpdateLock.current || isUpdatingStatus) {
       return;
@@ -273,6 +283,7 @@ export default function AdminDossierDetail() {
     }
   }
 
+  // Déclenche la suppression confirmée et traite navigation, verrou local et message d’erreur selon le résultat.
   async function handleDelete() {
     if (!dossier || deleteLock.current || isDeleting) {
       return;
@@ -493,6 +504,7 @@ export default function AdminDossierDetail() {
           </div>
         )}
       </main>
+      {/* Dialogue de confirmation. Les contrôles et gestionnaires ci-dessous pilotent l’action et son annulation. */}
       <dialog
         ref={statusDialogRef}
         className={styles.statusDialog}
@@ -556,6 +568,7 @@ export default function AdminDossierDetail() {
           </div>
         </div>
       </dialog>
+      {/* Dialogue de confirmation. Les contrôles et gestionnaires ci-dessous pilotent l’action et son annulation. */}
       <dialog
         ref={deleteDialogRef}
         className={styles.statusDialog}

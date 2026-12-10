@@ -1,3 +1,5 @@
+// Formulaire de candidature et sélection des pièces avant transfert. Les contrôles navigateur fournissent un retour rapide et l’API réapplique les limites et règles faisant autorité.
+
 'use client';
 
 import { useRef, useState } from 'react';
@@ -11,17 +13,20 @@ const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const MAX_TOTAL_BYTES = 20 * 1024 * 1024;
 const ALLOWED_EXTENSIONS = ['pdf', 'jpg', 'jpeg', 'png'];
 
+// Extrait et normalise le suffixe qui sera comparé aux extensions prévues par le formulaire.
 function extensionOf(name: string): string {
   const dot = name.lastIndexOf('.');
   return dot < 0 ? '' : name.slice(dot + 1).toLowerCase();
 }
 
+// Transforme les octets en unité lisible pour les informations affichées au candidat.
 function formatSize(bytes: number): string {
   return bytes < 1024 * 1024
     ? `${Math.max(1, Math.round(bytes / 1024))} Ko`
     : `${(bytes / (1024 * 1024)).toFixed(1).replace('.', ',')} Mo`;
 }
 
+// Compare la pièce aux formats et limites restants. Le message retourné explique au candidat pourquoi elle ne rejoint pas la sélection.
 function rejectReason(file: File, accepted: File[]): string | null {
   if (!ALLOWED_EXTENSIONS.includes(extensionOf(file.name))) {
     return `« ${file.name} » : seuls les fichiers PDF, JPG et PNG sont acceptés.`;
@@ -72,6 +77,7 @@ const INITIAL_FIELDS: ApplicationFields = {
   anneeDiplome: '',
 };
 
+// Rapproche le nom reçu dans les erreurs API d’un champ affiché afin de placer le message près de sa saisie.
 function fieldErrorKey(field: string): ApplicationField | null {
   const aliases: Record<string, ApplicationField> = {
     parcours: 'parcours',
@@ -90,6 +96,7 @@ function fieldErrorKey(field: string): ApplicationField | null {
   return aliases[field] ?? null;
 }
 
+// Interprète Retry-After pour afficher une indication compatible avec les formats de réponse du serveur.
 function retryDelay(response: Response): number {
   const retryAfter = response.headers.get('Retry-After');
   if (!retryAfter) {
@@ -105,6 +112,8 @@ function retryDelay(response: Response): number {
 }
 
 export default function ApplicationForm() {
+  // Les champs et les erreurs influencent le rendu. Les références mutables pilotent la
+  // requête entre deux rendus, y compris si deux événements arrivent avant le rafraîchissement.
   const [fields, setFields] = useState(INITIAL_FIELDS);
   const [consent, setConsent] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -128,6 +137,8 @@ export default function ApplicationForm() {
       return;
     }
 
+    // Repart de la sélection courante pour appliquer les plafonds cumulés. Une pièce
+    // rejetée laisse les autres pièces sélectionnées être évaluées individuellement.
     const accepted = [...files];
     let firstError = '';
     for (const file of Array.from(selected)) {
@@ -167,6 +178,7 @@ export default function ApplicationForm() {
     setFormError('');
 
     try {
+      // Adresse d’API fournie au build. Cette valeur publique est visible dans le client.
       const apiUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, '');
       if (!apiUrl) {
         setFormError('Le service de candidature est indisponible. Réessayez plus tard.');
@@ -188,6 +200,8 @@ export default function ApplicationForm() {
         payload.append('files[]', file);
       }
 
+      // Une réponse perdue peut masquer un dossier déjà créé. Réutiliser la clé permet
+      // au serveur de retrouver sa référence si le contenu de la tentative est identique.
       idempotencyKey.current ??= createIdempotencyKey();
       const response = await fetch(`${apiUrl}/applications`, {
         method: 'POST',
@@ -208,6 +222,8 @@ export default function ApplicationForm() {
         return;
       }
 
+      // Le détail du validateur Laravel est indexé par nom d’entrée. La table de
+      // correspondance l’associe aux contrôles visibles, en traitant les pièces à part.
       if (response.status === 422) {
         idempotencyKey.current = null;
         const body = await response.json() as {
@@ -230,6 +246,8 @@ export default function ApplicationForm() {
         return;
       }
 
+      // Un conflit invalide la clé locale. Les refus temporaires qui suivent conservent
+      // au contraire cette clé afin que la reprise puisse retrouver le résultat initial.
       if (response.status === 409) {
         idempotencyKey.current = null;
         setFormError('Cette tentative a été modifiée. Vérifiez les informations et envoyez à nouveau.');
@@ -251,6 +269,7 @@ export default function ApplicationForm() {
     } catch {
       setFormError('Impossible de joindre le service. Vérifiez votre connexion puis réessayez.');
     } finally {
+      // Libère l’envoi même si le décodage, le transport ou la validation a échoué.
       setIsSubmitting(false);
       submitLock.current = false;
     }

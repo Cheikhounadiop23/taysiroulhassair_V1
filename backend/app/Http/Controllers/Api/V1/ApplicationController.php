@@ -1,5 +1,8 @@
 <?php
 
+// Contrôleur HTTP ApplicationController. Reçoit la requête Laravel et transforme le résultat des traitements
+// en contrat de réponse pour le client.
+
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
@@ -12,6 +15,8 @@ use Illuminate\Support\Arr;
 
 class ApplicationController extends Controller
 {
+    // Aplatit les fichiers reçus pour le service de stockage, enregistre le dossier
+    // et crée les deux intentions de courriel. La réponse expose les métadonnées publiques.
     public function store(
         ApplicationStoreRequest $request,
         SubmissionService $service,

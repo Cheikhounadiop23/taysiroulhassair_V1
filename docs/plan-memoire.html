@@ -1,0 +1,302 @@
+# Plan détaillé du mémoire de licence 3
+
+> **Document de travail — à valider avec l’encadrant et l’établissement.**
+> Ce plan s’appuie sur le dépôt logiciel consulté le 27 novembre 2026. Il
+> distingue les éléments observables dans le code des informations à recueillir.
+> Il ne présente pas comme résultats les tests, déploiements ou retours qui
+> n’ont pas été vérifiés pour la version finale.
+
+## 1. Proposition de sujet
+
+**Conception et réalisation d’une plateforme web de gestion des candidatures
+et des demandes administratives pour Daara Taysiroul Hassir.**
+
+Le sujet porte sur l’analyse du besoin, la conception, l’implémentation et
+l’évaluation d’une application web qui reçoit plusieurs types de demandes et
+permet à une équipe autorisée de les consulter et de les traiter.
+
+### Problématique provisoire
+
+**Comment concevoir et sécuriser une plateforme web permettant de centraliser
+les demandes de candidature et de faciliter leur traitement administratif pour
+Daara Taysiroul Hassir ?**
+
+Cette problématique doit être confirmée à partir du fonctionnement réel de
+l’établissement et des attentes de l’encadrant. Ne pas affirmer que le processus
+antérieur est manuel, lent ou source d’erreurs sans l’avoir observé ou fait
+confirmer.
+
+### Questions de recherche / questions de travail
+
+1. Quels sont les acteurs, les informations et les étapes du traitement des
+   demandes à couvrir ?
+2. Quelle architecture web répond aux besoins fonctionnels et aux contraintes
+   d’accès, de confidentialité et d’exploitation identifiées ?
+3. Dans quelle mesure la solution réalisée satisfait-elle les exigences
+   fonctionnelles et techniques définies ?
+
+### Objectif général
+
+Concevoir, réaliser et évaluer une plateforme web adaptée à la réception et au
+suivi de demandes administratives et de candidatures.
+
+### Objectifs spécifiques
+
+- recueillir et formaliser les besoins des utilisateurs concernés ;
+- décrire les rôles, les cas d’utilisation, les données et les règles métier ;
+- concevoir une architecture séparant interface web, API et persistance ;
+- implémenter les formulaires publics, l’administration et les contrôles
+  d’accès prévus ;
+- évaluer la conformité de la réalisation aux exigences au moyen de scénarios
+  reproductibles et de retours utilisateurs si ceux-ci sont recueillis ;
+- analyser les limites de la solution et proposer des améliorations réalistes.
+
+## 2. Résumé et mots-clés (à rédiger après l’étude)
+
+Le résumé final présentera, en une page maximum selon les consignes de
+l’établissement, le contexte vérifié, la problématique, la méthode, les
+fonctionnalités réalisées, les résultats mesurés et la conclusion. Ne pas
+rédiger de chiffres de performance, de taux de satisfaction ou de résultats de
+tests avant de les avoir obtenus.
+
+**Mots-clés provisoires :** application web ; gestion des candidatures ; API ;
+sécurité ; données personnelles ; Sénégal.
+
+## 3. Structure proposée
+
+### Pages liminaires
+
+- page de garde selon le modèle officiel de l’établissement ;
+- dédicace et remerciements, si demandés ;
+- résumé et mots-clés en français, et abstract en anglais si requis ;
+- liste des sigles, figures et tableaux ;
+- table des matières.
+
+### Introduction générale
+
+1. Contexte de l’étude, limité aux faits confirmés sur l’établissement et ses
+   processus.
+2. Constat de départ et justification du projet, appuyés par des observations
+   ou des entretiens.
+3. Problématique et questions de travail.
+4. Objectif général et objectifs spécifiques.
+5. Périmètre fonctionnel et limites.
+6. Démarche méthodologique.
+7. Annonce du plan.
+
+### Chapitre 1 — Contexte, besoins et étude de l’existant
+
+1. Présentation vérifiée de l’organisme d’accueil et de ses activités.
+2. Description du processus de demande et de candidature tel qu’il existe
+   réellement.
+3. Identification des acteurs et de leurs responsabilités.
+4. Étude des difficultés et attentes : entretiens, observation ou documents
+   internes, avec dates, participants et méthode consignés.
+5. Analyse de solutions ou de pratiques comparables, avec sources.
+6. Synthèse des besoins fonctionnels et non fonctionnels.
+
+**Éléments à recueillir :** nom officiel de l’organisme, interlocuteurs,
+processus actuel, volume approximatif de demandes, règles d’admission et
+contraintes métier. Ces éléments ne doivent pas être déduits des textes
+promotionnels du site.
+
+### Chapitre 2 — Analyse et spécification des besoins
+
+1. Périmètre et acteurs : visiteur/candidat, administrateur et, si confirmé,
+   responsable de traitement ou gestionnaire.
+2. Cas d’utilisation : envoyer un contact, une préinscription, une adhésion ou
+   une candidature ; consulter un dossier ; télécharger une pièce autorisée ;
+   mettre à jour le statut d’une candidature ; supprimer un dossier selon les
+   droits.
+3. Exigences fonctionnelles et critères d’acceptation.
+4. Exigences de qualité : sécurité, disponibilité, intégrité, accessibilité,
+   maintenabilité et facilité d’utilisation, dans la mesure où elles sont
+   effectivement évaluées.
+5. Règles de validation, pièces jointes, références et statuts.
+6. Données manipulées, finalités, accès et cycle de vie à confirmer par les
+   responsables compétents.
+
+**Figures possibles :** diagramme de cas d’utilisation ; diagramme d’activité
+du dépôt et du traitement d’une candidature ; tableau de traçabilité des
+exigences. Les diagrammes doivent représenter le comportement réel de la version
+retenue.
+
+### Chapitre 3 — Conception de la solution
+
+1. Architecture logique et déploiement visé : frontend Next.js, API Laravel,
+   base MySQL et services d’arrière-plan, conformément à la configuration
+   réellement retenue.
+2. Échanges entre interface et API : routes, formats et erreurs utiles à la
+   compréhension.
+3. Modèle conceptuel et modèle relationnel des entités de demandes, pièces,
+   utilisateurs, historiques et notifications.
+4. Conception de l’administration : authentification, rôles et permissions.
+5. Conception des mécanismes de sécurité et d’intégrité : validation,
+   limitation des requêtes, idempotence, stockage privé et audit.
+6. Choix technologiques et comparaison avec les alternatives considérées.
+7. Décisions de conception importantes et compromis assumés.
+
+**Figures possibles :** diagramme de contexte ; diagramme de composants ou de
+déploiement ; modèle entité-association ; séquence de soumission avec pièces
+jointes ; séquence d’authentification et d’accès administrateur.
+
+### Chapitre 4 — Réalisation et mise en œuvre
+
+1. Environnement de développement et versions réellement utilisées.
+2. Organisation du code et responsabilités frontend/backend.
+3. Réalisation des formulaires et de leurs validations.
+4. Réalisation des services API et de la persistance.
+5. Réalisation de l’espace d’administration et des permissions.
+6. Traitement des pièces jointes et des notifications.
+7. Gestion des erreurs, de l’idempotence et des journaux d’audit.
+8. Difficultés rencontrées et corrections apportées, appuyées par l’historique
+   Git ou des preuves disponibles.
+
+Présenter des extraits courts et expliqués plutôt que de reproduire de grandes
+quantités de code. Les documents historiques FastAPI doivent être distingués de
+l’implémentation Laravel actuelle.
+
+### Chapitre 5 — Vérification, résultats et discussion
+
+1. Protocole : version du code, environnement, données de test et limites.
+2. Tests des exigences fonctionnelles : cas, résultat attendu, résultat
+   observé, preuve et statut.
+3. Tests techniques pertinents : validation, permissions, fichiers, erreurs,
+   idempotence et compatibilité des routes.
+4. Résultats chiffrés uniquement s’ils ont été mesurés et reproductibles.
+5. Évaluation utilisateur éventuelle : méthode, profil des participants,
+   questionnaire/scénarios, résultats et limites de l’échantillon.
+6. Discussion : exigences satisfaites, écarts, dette restante et menaces à la
+   validité.
+7. État de déploiement : distinguer tests locaux, CI, préproduction et
+   production réellement vérifiée.
+
+La matrice de traçabilité existante peut être adaptée comme point de départ,
+mais son état doit être actualisé et ses résultats confirmés sur le commit
+évalué.
+
+### Conclusion générale et perspectives
+
+- rappel de la problématique et des objectifs ;
+- synthèse des réalisations et des résultats vérifiés ;
+- réponse nuancée à la problématique ;
+- limites techniques, méthodologiques et de périmètre ;
+- perspectives hiérarchisées, sans les présenter comme déjà implémentées.
+
+### Bibliographie et annexes
+
+Bibliographie conforme au style demandé. Annexes possibles : cahier des charges,
+guide d’entretien, questionnaire, matrice de tests, diagrammes complets, guide
+utilisateur, extraits de configuration expurgés de tout secret, et captures
+d’écran représentatives. Ne jamais inclure de données personnelles réelles ou
+de credentials.
+
+## 4. Périmètre fonctionnel observé dans le dépôt
+
+À confirmer sur la version finale avant rédaction :
+
+- interface publique comportant des pages d’information ;
+- soumission de contacts, préinscriptions, adhésions à des clubs et
+  candidatures ;
+- validation et enregistrement des demandes via l’API ;
+- dépôt de pièces jointes pour les candidatures ;
+- espace d’administration protégé pour la consultation des dossiers ;
+- permissions distinctes pour le téléchargement, le changement de statut et la
+  suppression ;
+- historique de statut pour les candidatures et journalisation d’actions ;
+- envoi de notifications par file d’attente, selon la configuration.
+
+**Hors périmètre à confirmer :** gestion éditoriale par CMS, gestion des
+inscriptions pédagogiques après admission, paiement, statistiques métier,
+application mobile, déploiement réellement exploité et conformité juridique
+validée. Ne pas revendiquer ces fonctions sans preuve.
+
+## 5. Méthode d’évaluation à préparer
+
+Construire une matrice d’essais avec au minimum les colonnes suivantes :
+
+| ID | Exigence | Préconditions | Étapes | Résultat attendu | Résultat observé | Preuve | Statut |
+|---|---|---|---|---|---|---|---|
+| EX-01 | Soumettre un formulaire valide | Environnement de test configuré | Remplir et envoyer le formulaire | Demande enregistrée et référence affichée | À mesurer | Capture/log/test | À faire |
+| EX-02 | Refuser une demande invalide | Environnement de test configuré | Omettre un champ obligatoire | Erreur compréhensible, aucune demande créée | À mesurer | Réponse API/capture | À faire |
+| EX-03 | Protéger l’administration | Aucun jeton valide | Appeler une route protégée | Accès refusé | À mesurer | Réponse HTTP | À faire |
+| EX-04 | Appliquer les permissions | Comptes de test aux droits distincts | Essayer une action autorisée puis interdite | L’action interdite est refusée et auditée | À mesurer | Réponse et journal | À faire |
+| EX-05 | Gérer les pièces jointes | Fichier d’essai conforme et fichier invalide | Déposer puis télécharger/refuser | Seuls les fichiers attendus sont traités | À mesurer | Réponse, empreinte, capture | À faire |
+| EX-06 | Éviter le doublon lors d’un renvoi | Même clé de soumission | Envoyer deux fois | Une seule demande logique est créée | À mesurer | Base/test automatisé | À faire |
+
+Ajouter les essais sur les quatre formulaires, les erreurs réseau, les
+notifications, le cycle de statut et la suppression. Indiquer si chaque résultat
+provient d’un test automatisé, d’un test manuel ou d’une observation utilisateur.
+
+## 6. Informations à obtenir avant la rédaction complète
+
+### Consignes universitaires
+
+- nom de l’établissement, filière, niveau exact et année académique ;
+- guide de rédaction, modèle de couverture et normes de citation ;
+- longueur attendue, structure imposée et langue(s) requise(s) ;
+- nom et fonction de l’encadrant ; échéances de dépôt et de soutenance.
+
+### Contexte et besoin
+
+- dénomination et présentation officielles de l’organisme ;
+- personne qui a commandé ou validé le projet ;
+- processus antérieur réellement utilisé et problème constaté ;
+- utilisateurs concernés et besoins recueillis ;
+- exigences validées et fonctions qui doivent être livrées.
+
+### Réalisation et preuves
+
+- auteur(s), période de réalisation et contributions individuelles ;
+- commit/version évaluée ;
+- résultats récents de tests, lint et build ;
+- résultats d’essais manuels ou retours d’utilisateurs ;
+- état réel de l’hébergement et du déploiement ;
+- captures d’écran et données de démonstration non personnelles.
+
+### Données, confidentialité et autorisations
+
+- validation par l’organisme du contenu public, des témoignages et des chiffres ;
+- notice d’information, consentement et durée de conservation approuvés ;
+- autorisation de présenter le nom, le logo, les captures et le code dans le
+  mémoire ;
+- confirmation que les données de démonstration ne concernent pas de vraies
+  personnes.
+
+## 7. Règles de rédaction et de preuve
+
+- Employer « le dépôt contient » pour les constats statiques et « les essais ont
+  montré » uniquement lorsqu’un essai a effectivement été exécuté et consigné.
+- Ne pas inventer d’entretiens, d’utilisateurs, de volumes, de délais, de taux,
+  de gains ou de satisfaction.
+- Distinguer objectif prévu, fonctionnalité codée, fonctionnalité testée et
+  service déployé.
+- Citer les documentations officielles des technologies et les références
+  académiques consultées ; conserver auteur, titre, date et URL.
+- Anonymiser les personnes et expurger secrets, identifiants, adresses et
+  données personnelles des captures et annexes.
+- Faire valider la problématique, le plan et les références par l’encadrant.
+
+## 8. Sources techniques de départ
+
+Sources internes à vérifier sur la version finale :
+
+- `README.md` : architecture et installation ;
+- `docs/matrices/tracabilite.md` : exigences et couverture de tests ;
+- `docs/matrices/risques.md` et `docs/dette-technique.md` : limites et risques ;
+- `docs/adr/` : décisions d’architecture ;
+- `backend/docs/api-administration.md` : contrat de l’API d’administration ;
+- `backend/database/migrations/` : structure persistée ;
+- `backend/tests/` et `frontend/src/` : preuves de tests présentes dans le dépôt.
+
+Référence réglementaire à étudier et citer dans son texte officiel, si le
+mémoire traite du cadre sénégalais des données personnelles : [Loi n° 2008-12
+— textes législatifs de la CDP](https://www.cdp.sn/legislation/textes-legislatifs).
+La présente référence n’est pas une conclusion de conformité juridique ; le
+responsable du traitement doit confirmer les obligations applicables.
+
+---
+
+**Étape suivante :** compléter la section 6 avec l’étudiant et l’encadrant,
+valider la problématique, puis produire le mémoire Word à partir des éléments
+confirmés et des preuves d’évaluation.

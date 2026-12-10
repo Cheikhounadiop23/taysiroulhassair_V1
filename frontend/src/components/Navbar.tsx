@@ -1,3 +1,5 @@
+// Navigation transversale. Configure les liens et les variantes de menu, puis gère l’interaction côté navigateur sur les écrans qui en ont besoin.
+
 "use client";
 
 import Link from 'next/link';

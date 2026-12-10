@@ -1,5 +1,8 @@
 <?php
 
+// Traitement asynchrone des notifications. À partir du type et de l’identifiant transmis par la file, relit le
+// dossier, arbitre l’intention persistée et effectue l’envoi.
+
 namespace App\Jobs;
 
 use App\Models\Application;
@@ -22,6 +25,7 @@ class SendSubmissionEmail implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
+    // Le worker borne les tentatives et espace les reprises après les premiers échecs.
     public int $tries = 3;
 
     /** @var array<int, int> */
@@ -32,11 +36,15 @@ class SendSubmissionEmail implements ShouldQueue
         public int $submissionId,
     ) {}
 
+    // Traite une tentative en verrouillant le dossier et l’intention. L’état enregistré après l’appel
+    // SMTP contrôle le comportement des reprises.
     public function handle(): void
     {
         $missingSubmission = false;
         $failure = null;
 
+        // Le verrou du dossier précède celui de l’intention. Il empêche une suppression du dossier
+        // pendant la tentative. Une intention déjà marquée sent court-circuite un deuxième envoi.
         DB::transaction(function () use (&$missingSubmission, &$failure): void {
             $submission = $this->findSubmission(lockForUpdate: true);
             if ($submission === null) {
@@ -45,6 +53,8 @@ class SendSubmissionEmail implements ShouldQueue
                 return;
             }
 
+            // Un ancien job peut arriver sans intention créée par le dispatcher. La contrainte
+            // d’unicité laisse l’intention existante en place et le job la relit sous verrou.
             $dossierType = $this->dossierType($submission);
             DB::table('submission_notification_intents')->insertOrIgnore([
                 'dossier_type' => $dossierType,
@@ -68,6 +78,8 @@ class SendSubmissionEmail implements ShouldQueue
 
             $details = $this->messageDetails($submission);
 
+            // Les échecs sont enregistrés avant de relancer l’exception hors de la transaction.
+            // Ainsi, le worker peut réessayer et l’état failed reste visible en base entre les essais.
             try {
                 $this->assertMailConfiguration($details['recipient'], $details['administrator']);
             } catch (Throwable $exception) {
@@ -77,6 +89,8 @@ class SendSubmissionEmail implements ShouldQueue
                 return;
             }
 
+            // La transaction reste ouverte pendant SMTP. Une interruption après acceptation
+            // du courriel et avant le commit peut laisser l’issue de livraison incertaine.
             try {
                 Mail::send($details['view'], $details['data'], function (Message $message) use ($details): void {
                     $message->to($details['recipient'], $details['recipient_name'])
@@ -115,6 +129,8 @@ class SendSubmissionEmail implements ShouldQueue
         }
     }
 
+    // Le worker appelle cette méthode lorsque le job échoue définitivement. La trace reprend
+    // les identifiants utiles au diagnostic sans reproduire le corps ni le destinataire du courriel.
     public function failed(Throwable $exception): void
     {
         $context = [
@@ -135,6 +151,8 @@ class SendSubmissionEmail implements ShouldQueue
         Log::error('email.delivery_failed', $context);
     }
 
+    // Retrouve le modèle correspondant à la notification et peut verrouiller sa ligne si le traitement
+    // l’exige.
     private function findSubmission(bool $lockForUpdate = false): ?Model
     {
         $query = match ($this->kind) {
@@ -151,6 +169,7 @@ class SendSubmissionEmail implements ShouldQueue
         return $query->find($this->submissionId);
     }
 
+    // Convertit le modèle Eloquent en discriminant persistant utilisé dans les intentions.
     private function dossierType(Model $submission): string
     {
         return match (true) {
@@ -161,6 +180,8 @@ class SendSubmissionEmail implements ShouldQueue
         };
     }
 
+    // Reporte l’échec sur l’intention correspondante tout en préservant le résultat d’un envoi déjà
+    // marqué comme réussi.
     private function markNotificationFailed(string $dossierType): void
     {
         DB::table('submission_notification_intents')
@@ -255,6 +276,8 @@ class SendSubmissionEmail implements ShouldQueue
         throw new RuntimeException('Le type de notification ne correspond pas à la soumission.');
     }
 
+    // Vérifie le destinataire et les paramètres attendus pour le transport Brevo avant de remettre le message au
+    // mailer.
     private function assertMailConfiguration(string $recipient, bool $administrator): void
     {
         $smtp = (array) config('mail.mailers.smtp', []);

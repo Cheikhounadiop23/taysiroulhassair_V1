@@ -1,54 +1,49 @@
+// Formulaire de préinscription. Les composants de champs réutilisent la mise en page, puis le gestionnaire traduit les valeurs React vers le contrat JSON Laravel.
+
 'use client';
 
+import SiteIcon from '@/components/SiteIcon';
 import { useId, useRef, useState, type CSSProperties } from 'react';
 import { createIdempotencyKey } from '@/lib/idempotency';
 import styles from '../app/inscription/inscription.module.css';
 
 const PROJECT_TYPES = [
   {
-    id: 'daara',
-    icon: '🕌',
-    title: 'Daara Taysiroul Hassir',
-    desc: 'Formation présentielle — Hifz, Sciences islamiques & Informatique sur campus',
-    tags: ['PRÉSENTIEL', '3–5 ANS', '8 CAMPUS'],
+    id: 'coranique',
+    icon: 'Moon',
+    title: 'Section Coranique',
+    desc: 'Choisissez cette section pour demander des renseignements ou une préinscription.',
+    tags: ['SECTION'],
     color: '#c8a94b'
   },
   {
-    id: 'elearning',
-    icon: '💻',
-    title: 'E-Learning Taysiroul Hassir',
-    desc: 'Apprenez à votre rythme, depuis n\'importe où — 320+ cours en ligne avec certificat',
-    tags: ['EN LIGNE', 'FLEXIBLE', '18 PAYS'],
+    id: 'majaliss',
+    icon: 'BookOpen',
+    title: 'Section Majaliss',
+    desc: 'Choisissez cette section pour demander des renseignements ou une préinscription.',
+    tags: ['SECTION'],
     color: '#4ade80'
   },
   {
-    id: 'associatif',
-    icon: '🤝',
-    title: 'Vie Associative',
-    desc: 'Rejoignez l\'une de nos 6 associations étudiantes — tech, Coran, sport, arts, débat, solidarité',
-    tags: ['ÉTUDIANT DAN', '6 CLUBS', '480 MEMBRES'],
+    id: 'primaire_accelere',
+    icon: 'GraduationCap',
+    title: 'Primaire Accéléré',
+    desc: 'Section de trois ans, avec un programme distinct du Primaire normal.',
+    tags: ['SECTION', '3 ANS'],
     color: '#60a5fa'
   },
   {
-    id: 'partenariat',
-    icon: '🏛️',
-    title: 'Partenariat / Institution',
-    desc: 'Vous représentez une école, mosquée, entreprise ou ONG souhaitant collaborer',
-    tags: ['INSTITUTION', 'SUR MESURE'],
+    id: 'primaire_classique',
+    icon: 'GraduationCap',
+    title: 'Primaire normal',
+    desc: 'Section de six ans, avec un programme distinct du Primaire accéléré.',
+    tags: ['SECTION', '6 ANS'],
     color: '#a78bfa'
   }
 ];
 
-const PARCOURS_OPTIONS = [
-  "Cours de Tajwid – Débutant / Avancé", "Python pour l'IslamTech",
-  "Arabe Classique Intensif", "Fiqh des Muamalat numériques",
-  "IA & Éthique Islamique", "Parcours certifiant complet"
-];
-
 const SOURCES_OPTIONS = [
-  "Bouche à oreille / famille", "Réseaux sociaux",
-  "Mosquée / imam", "Journée Portes Ouvertes",
-  "Un alumni de la daara", "Médias / presse"
+  'Site internet', 'Téléphone', 'WhatsApp', 'Recommandation', 'Autre'
 ];
 
 type InscriptionFormData = {
@@ -58,17 +53,16 @@ type InscriptionFormData = {
   nationalite: string;
   pays_residence: string;
   email: string;
-  whatsapp: string;
+  telephone: string;
   dernier_diplome: string;
   motivation: string;
-  parcours: string[];
   sources: string[];
-  docs: { cni: boolean; diplome: boolean; photo: boolean };
   consent: boolean;
 };
 
-type TextFieldName = Exclude<keyof InscriptionFormData, 'type_projet' | 'parcours' | 'sources' | 'docs' | 'consent'>;
+type TextFieldName = Exclude<keyof InscriptionFormData, 'type_projet' | 'sources' | 'consent'>;
 
+// Interprète le statut et le corps d’erreur pour présenter un message adapté au parcours.
 function getSubmissionErrorMessage(responseText: string, status: number): string {
   let body: unknown;
   try {
@@ -172,32 +166,19 @@ function CheckboxGroup({
   );
 }
 
-function FileCard({ title, description, icon }: { title: string; description: string; icon: string }) {
-  return (
-    <article className={styles.documentCard}>
-      <span className={styles.documentIcon} aria-hidden="true">{icon}</span>
-      <span className={styles.documentCopy}>
-        <span className={styles.documentTitle}>{title}</span>
-        <span className={styles.documentDescription}>{description}</span>
-      </span>
-      <span className={styles.documentStatus}>À transmettre plus tard</span>
-    </article>
-  );
-}
-
 export default function InscriptionForm() {
   const [step, setStep] = useState(0); // 0 (projet) to 5 (recap)
   const [formData, setFormData] = useState<InscriptionFormData>({
     type_projet: '',
-    nom_complet: '', date_naissance: '', nationalite: '', pays_residence: '', email: '', whatsapp: '',
+    nom_complet: '', date_naissance: '', nationalite: '', pays_residence: '', email: '', telephone: '',
     dernier_diplome: '', motivation: '',
-    parcours: [] as string[], sources: [] as string[],
-    docs: { cni: false, diplome: false, photo: false },
+    sources: [] as string[],
     consent: false
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  // Retient l’UUID de la tentative logique entre les rendus et les reprises décidées par le formulaire.
   const submissionKey = useRef<string | null>(null);
   const submissionInProgress = useRef(false);
 
@@ -206,7 +187,7 @@ export default function InscriptionForm() {
     setFormData(prev => ({ ...prev, [key]: value }));
   };
 
-  const toggleArray = (key: 'parcours' | 'sources', value: string) => {
+  const toggleArray = (key: 'sources', value: string) => {
     setFormData(prev => {
       const arr = prev[key];
       return { ...prev, [key]: arr.includes(value) ? arr.filter(i => i !== value) : [...arr, value] };
@@ -231,8 +212,10 @@ export default function InscriptionForm() {
     try {
       const idempotencyKey = submissionKey.current ?? createIdempotencyKey();
       submissionKey.current = idempotencyKey;
-      const API_URL = process.env.NEXT_PUBLIC_API_URL;
+      // Adresse d’API fournie au build. Cette valeur publique est visible dans le client.
+      const API_URL = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, '');
       if (!API_URL) throw new Error('API URL not configured');
+      // Envoie les données HTTP préparées ci-dessus. Le statut distingue le succès de transport des erreurs métier et des refus.
       const res = await fetch(`${API_URL}/pre-registrations`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey },
@@ -240,8 +223,8 @@ export default function InscriptionForm() {
           sourcePage: "inscription_v2",
           fullName: formData.nom_complet,
           email: formData.email,
-          telephone: formData.whatsapp,
-          programme: `[${formData.type_projet}] ` + formData.parcours.join(', '),
+          telephone: formData.telephone,
+          programme: selectedProject?.title ?? '',
           niveauEtudes: formData.dernier_diplome,
           nationalite: formData.nationalite,
           pays: formData.pays_residence,
@@ -272,7 +255,7 @@ export default function InscriptionForm() {
     <div className={styles.success}>
       <span className={styles.successIcon} aria-hidden="true">✓</span>
       <h2 className={styles.successTitle}>Préinscription reçue !</h2>
-      <p className={styles.successCopy}>Votre dossier a été transmis avec succès. Notre équipe vous contactera sur WhatsApp sous 48 à 72 heures.</p>
+      <p className={styles.successCopy}>Votre préinscription a été transmise à la Daara. L’équipe vous appellera pour vous expliquer les étapes suivantes. Aucun délai précis de rappel n’est annoncé.</p>
     </div>
   );
 
@@ -285,10 +268,10 @@ export default function InscriptionForm() {
           <div className={styles.projectIntro}>
             <p className={styles.eyebrow}>Votre prochaine étape commence ici</p>
             <h1 className={styles.projectTitle}>
-              Quel est votre <em>projet</em> ?
+              Quelle <em>section</em> souhaitez-vous rejoindre ?
             </h1>
             <p className={styles.projectDescription}>
-              Choisissez le parcours qui correspond à votre ambition. Votre formulaire sera adapté en conséquence — précis, sans questions inutiles.
+              Choisissez l’une de nos quatre sections. Le Primaire accéléré dure trois ans et le Primaire normal six ans. Cette préinscription est un premier contact, sans dépôt de pièces. Elle ne vaut pas admission définitive.
             </p>
           </div>
 
@@ -306,8 +289,8 @@ export default function InscriptionForm() {
                   style={{ '--project-accent': p.color } as CSSProperties}
                 >
                   <span className={styles.projectCardTop}>
-                    <span className={styles.projectIcon} aria-hidden="true">{p.icon}</span>
-                    <span className={styles.projectArrow} aria-hidden="true">↗</span>
+                    <span className={styles.projectIcon} aria-hidden="true"><SiteIcon name={p.icon} /></span>
+                    <span className={styles.projectArrow} aria-hidden="true"><SiteIcon symbol="↗" /></span>
                   </span>
                   <span className={styles.projectTitleText}>{p.title}</span>
                   <span className={styles.projectCopy}>{p.desc}</span>
@@ -357,12 +340,12 @@ export default function InscriptionForm() {
             <h2 className={styles.stepTitle}>
               {step === 1 && <>Votre <em>identité</em></>}
               {step === 2 && <>Votre <em>projet</em></>}
-              {step === 3 && <>Vos <em>parcours</em></>}
+              {step === 3 && <>Comment nous avez-vous <em>connus ?</em></>}
               {step === 4 && <>Vos <em>documents</em></>}
               {step === 5 && <>Vérifiez votre <em>dossier</em></>}
             </h2>
             <p className={styles.stepDescription}>
-              {step === 4 && "Ces documents ne sont pas à téléverser ici. L’équipe vous indiquera les pièces attendues après votre préinscription."}
+              {step === 4 && "Aucune pièce n’est demandée à cette étape. La Daara précisera si des documents sont nécessaires."}
               {step === 5 && "Relisez les informations avant d’envoyer votre demande de préinscription. Cliquez sur « Retour » pour corriger une section."}
             </p>
           </div>
@@ -377,7 +360,7 @@ export default function InscriptionForm() {
                 <InputField label="Nationalité" id="nationalite" placeholder="Ex. Sénégalaise" value={formData.nationalite} onChange={value => updateForm('nationalite', value)} />
                 <InputField label="Pays de résidence" id="pays_residence" placeholder="Ex. Sénégal" value={formData.pays_residence} onChange={value => updateForm('pays_residence', value)} />
                 <InputField label="Email" id="email" type="email" placeholder="vous@exemple.com" value={formData.email} onChange={value => updateForm('email', value)} />
-                <InputField label="WhatsApp" id="whatsapp" type="tel" placeholder="+221 77 000 00 00" value={formData.whatsapp} onChange={value => updateForm('whatsapp', value)} />
+                <InputField label="Numéro de téléphone" id="telephone" type="tel" placeholder="+221 77 000 00 00" value={formData.telephone} onChange={value => updateForm('telephone', value)} />
               </div>
             )}
 
@@ -386,36 +369,31 @@ export default function InscriptionForm() {
                 <InputField label="Dernier diplôme ou niveau d'étude" id="dernier_diplome" placeholder="Ex. Baccalauréat scientifique" value={formData.dernier_diplome} onChange={value => updateForm('dernier_diplome', value)} />
                 
                 <div className={styles.motivationField}>
-                  <label className={styles.motivationLabel} htmlFor="motivation">Parlez-nous de votre projet et de vos motivations</label>
+                  <label className={styles.motivationLabel} htmlFor="motivation">Votre message ou votre démarche</label>
                   <textarea 
                     id="motivation"
                     name="motivation"
                     value={formData.motivation} onChange={e => updateForm('motivation', e.target.value)}
-                    placeholder="Décrivez pourquoi vous souhaitez rejoindre Daara Taysiroul Hassir, votre projet de vie, vos compétences actuelles..."
+                    placeholder="Présentez brièvement votre demande ou posez vos questions sur la section ou le parcours choisi."
                     className={styles.motivationInput}
                   />
-                  <p className={styles.fieldHint}>Un minimum de 80 mots est recommandé. Soyez précis et sincère — nous étudierons votre demande de préinscription.</p>
+                  <p className={styles.fieldHint}>Décrivez brièvement votre demande ou les renseignements que vous souhaitez obtenir.</p>
                 </div>
               </div>
             )}
 
             {step === 3 && (
               <div className={styles.choices}>
-                <CheckboxGroup label="Parcours ou cours principal visé" options={PARCOURS_OPTIONS} selectedValues={formData.parcours} onToggle={value => toggleArray('parcours', value)} />
-                <CheckboxGroup label="Comment nous avez-vous connus ?" options={SOURCES_OPTIONS} selectedValues={formData.sources} onToggle={value => toggleArray('sources', value)} />
+                <CheckboxGroup label="Comment avez-vous connu la Daara ? (facultatif)" options={SOURCES_OPTIONS} selectedValues={formData.sources} onToggle={value => toggleArray('sources', value)} />
               </div>
             )}
 
             {step === 4 && (
               <div className={styles.documents}>
-                <FileCard title="Pièce d'identité" description="Carte nationale d'identité ou passeport" icon="▤" />
-                <FileCard title="Diplômes & relevés de notes" description="Dernier diplôme obtenu, si disponible" icon="✦" />
-                <FileCard title="Attestation coranique" description="Facultative — pour les parcours concernés" icon="◈" />
-                
                 <div className={styles.documentNote}>
                   <span className={styles.documentNoteIcon} aria-hidden="true">i</span>
                   <p>
-                    <strong>Pas de souci si vous ne les avez pas sous la main.</strong> Ces documents ne sont pas à téléverser ici. Notre équipe vous indiquera comment les transmettre après votre préinscription.
+                    <strong>Aucune pièce n’est demandée dans cette préinscription.</strong> Si des documents sont nécessaires, la Daara vous précisera lesquels et comment les transmettre.
                   </p>
                 </div>
               </div>
@@ -423,10 +401,11 @@ export default function InscriptionForm() {
 
             {step === 5 && (
               <div className={styles.review}>
+                {/* Récapitule l’identité et les coordonnées renseignées avant l’envoi. */}
                 <section className={styles.reviewSection} aria-labelledby="review-identity">
                   <header className={styles.reviewHeader}>
                     <h3 id="review-identity" className={styles.reviewHeading}>Identité & coordonnées</h3>
-                    <button type="button" onClick={() => setStep(1)} className={styles.editButton}>Modifier <span aria-hidden="true">↗</span></button>
+                    <button type="button" onClick={() => setStep(1)} className={styles.editButton}>Modifier <span aria-hidden="true"><SiteIcon symbol="↗" /></span></button>
                   </header>
                   <dl className={styles.reviewGrid}>
                     <div className={styles.reviewRow}><dt>Nom complet</dt><dd>{formData.nom_complet || 'Non renseigné'}</dd></div>
@@ -434,39 +413,41 @@ export default function InscriptionForm() {
                     <div className={styles.reviewRow}><dt>Nationalité</dt><dd>{formData.nationalite || 'Non renseignée'}</dd></div>
                     <div className={styles.reviewRow}><dt>Pays de résidence</dt><dd>{formData.pays_residence || 'Non renseigné'}</dd></div>
                     <div className={styles.reviewRow}><dt>Email</dt><dd>{formData.email || 'Non renseigné'}</dd></div>
-                    <div className={styles.reviewRow}><dt>WhatsApp</dt><dd>{formData.whatsapp || 'Non renseigné'}</dd></div>
+                    <div className={styles.reviewRow}><dt>Téléphone</dt><dd>{formData.telephone || 'Non renseigné'}</dd></div>
                   </dl>
                 </section>
 
+                {/* Récapitule les informations de projet et les motivations choisies. */}
                 <section className={styles.reviewSection} aria-labelledby="review-project">
                   <header className={styles.reviewHeader}>
                     <h3 id="review-project" className={styles.reviewHeading}>Projet & motivations</h3>
-                    <button type="button" onClick={() => setStep(2)} className={styles.editButton}>Modifier <span aria-hidden="true">↗</span></button>
+                    <button type="button" onClick={() => setStep(2)} className={styles.editButton}>Modifier <span aria-hidden="true"><SiteIcon symbol="↗" /></span></button>
                   </header>
                   <dl className={styles.reviewGrid}>
                     <div className={styles.reviewRow}><dt>Dernier diplôme</dt><dd>{formData.dernier_diplome || 'Non renseigné'}</dd></div>
-                    <div className={styles.reviewRow}><dt>Motivations</dt><dd>{formData.motivation ? 'Renseignées' : 'Non renseignées'}</dd></div>
+                    <div className={`${styles.reviewRow} ${styles.reviewRowFull}`}><dt>Votre message ou votre démarche</dt><dd className={styles.reviewMessage}>{formData.motivation || 'Non renseigné'}</dd></div>
                   </dl>
                 </section>
 
+                {/* Rappelle le parcours sélectionné dans l’étape de relecture. */}
                 <section className={styles.reviewSection} aria-labelledby="review-path">
                   <header className={styles.reviewHeader}>
                     <h3 id="review-path" className={styles.reviewHeading}>Parcours choisi</h3>
-                    <button type="button" onClick={() => setStep(3)} className={styles.editButton}>Modifier <span aria-hidden="true">↗</span></button>
+                    <button type="button" onClick={() => setStep(3)} className={styles.editButton}>Modifier <span aria-hidden="true"><SiteIcon symbol="↗" /></span></button>
                   </header>
                   <dl className={styles.reviewGrid}>
-                    <div className={styles.reviewRow}><dt>Projet</dt><dd>{selectedProject?.title ?? 'Non renseigné'}</dd></div>
-                    <div className={styles.reviewRow}><dt>Spécialités</dt><dd>{formData.parcours.join(', ') || 'Aucune sélection'}</dd></div>
+                    <div className={styles.reviewRow}><dt>Section ou parcours</dt><dd>{selectedProject?.title ?? 'Non renseigné'}</dd></div>
                     <div className={styles.reviewRow}><dt>Comment nous avez-vous connus ?</dt><dd>{formData.sources.join(', ') || 'Non renseigné'}</dd></div>
                   </dl>
                 </section>
 
+                {/* Liste les documents annoncés à cette étape de la préinscription. */}
                 <section className={styles.reviewSection} aria-labelledby="review-documents">
                   <header className={styles.reviewHeader}>
                     <h3 id="review-documents" className={styles.reviewHeading}>Documents à transmettre</h3>
-                    <button type="button" onClick={() => setStep(4)} className={styles.editButton}>Voir les consignes <span aria-hidden="true">↗</span></button>
+                    <button type="button" onClick={() => setStep(4)} className={styles.editButton}>Voir les consignes <span aria-hidden="true"><SiteIcon symbol="↗" /></span></button>
                   </header>
-                  <p className={styles.reviewNote}>Les pièces justificatives pourront être transmises après cette préinscription.</p>
+                  <p className={styles.reviewNote}>Aucune pièce n’est jointe à cette préinscription. La Daara précisera le cas échéant les documents à fournir et leurs modalités de transmission.</p>
                 </section>
 
                 <label className={styles.consentCard}>
@@ -485,7 +466,7 @@ export default function InscriptionForm() {
                 <aside className={styles.nextSteps}>
                   <span className={styles.nextStepsIcon} aria-hidden="true">✦</span>
                   <p>
-                    <strong>Et ensuite ?</strong> Vous recevrez un email de confirmation après l&apos;envoi. Notre équipe vous contactera sur WhatsApp sous <strong>48 à 72&nbsp;h</strong> pour vous informer de la suite.
+                    <strong>Et ensuite ?</strong> Après l’envoi, la Daara vous appellera pour vous expliquer les étapes suivantes. Aucun délai précis de rappel n’est annoncé.
                     <span className={styles.blessing} lang="ar" dir="rtl">بارك الله فيكم</span>
                   </p>
                 </aside>
@@ -512,7 +493,7 @@ export default function InscriptionForm() {
               </button>
             ) : (
               <button type="button" onClick={handleSubmit} disabled={!formData.consent || isSubmitting} className={styles.nextButton}>
-                {isSubmitting ? 'ENVOI...' : 'SOUMETTRE MA CANDIDATURE ✦'}
+                {isSubmitting ? 'ENVOI...' : 'ENVOYER MA PRÉINSCRIPTION ✦'}
               </button>
             )}
           </div>

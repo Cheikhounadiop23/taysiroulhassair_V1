@@ -1,16 +1,15 @@
+// Premier écran de l’accueil. Assemble le message d’introduction, les appels à l’action et le visuel, avec des styles propres à la section.
+
 import Link from 'next/link';
 import Image from 'next/image';
+import styles from './HeroSection.module.css';
 
 export default function HeroSection() {
   return (
-    <section className="hero">
+    <section className={`hero ${styles.hero}`}>
       <div className="hero-bg"></div>
 
       <div className="hero-left">
-        <div className="hero-badge">
-          <span className="hero-badge-dot"></span>
-          Dakar, Sénégal · 8 campus · Fondée en 2004
-        </div>
         <div className="hero-ar">دار تيسير العسير</div>
         <span className="hero-ar-small">نُورٌ عَلَى نُور — Lumière sur Lumière</span>
         <h1 className="hero-h1">
@@ -19,12 +18,11 @@ export default function HeroSection() {
           <em>Sciences, Foi, Technologie.</em>
         </h1>
         <p className="hero-desc">
-          Daara Taysiroul Hassir forme les ingénieurs, juristes et leaders de demain dans une tradition
-          islamique vivante, ancrée à Dakar depuis 2004. 3 200 étudiants. 18 pays. Un seul objectif : l'excellence au
-          service d'Allah.
+          Daara Taysiroul Hassir forme les apprenants dans une tradition islamique vivante à Touba.
+          Découvrez ses quatre sections et commencez votre démarche de préinscription en ligne.
         </p>
         <div className="hero-btns">
-          <Link href="/candidature" className="btn-gold">Déposer ma candidature</Link>
+          <Link href="/inscription" className="btn-gold">Me préinscrire</Link>
           <Link href="/programmes" className="btn-out">Découvrir les programmes</Link>
         </div>
         <div className="hero-scroll">
@@ -33,29 +31,23 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <div className="hero-right">
-        <div className="hero-visual">
-          <div className="hero-ring"></div>
-          <div className="hero-ring"></div>
-
-          <div className="hero-lantern">
-            <div className="hl-content">
-              <span className="hl-mosque">
-                <Image src="/Fichier 5.svg" alt="Logo de Daara Taysiroul Hassir" width={70} height={70} priority />
-              </span>
-              <div className="hl-title-ar">دار تيسير العسير</div>
-              <div className="hl-separator"></div>
-              <div className="hl-tagline-fr">Lumière sur Lumière<br />Science · Foi · Excellence</div>
-              <div className="hl-year">Dakar · Sénégal · 2004</div>
-            </div>
-          </div>
-
-          <div className="hero-stat-float"><span className="hsf-n">3 200</span><span className="hsf-l">Étudiants actifs</span></div>
-          <div className="hero-stat-float"><span className="hsf-n">95%</span><span className="hsf-l">Insertion pro</span></div>
-          <div className="hero-stat-float"><span className="hsf-n">18</span><span className="hsf-l">Pays représentés</span></div>
-          <div className="hero-stat-float"><span className="hsf-n">2004</span><span className="hsf-l">Fondée</span></div>
-        </div>
-      </div>
+      <figure className={styles.photo}>
+        <Image
+          src="/hero-daara.webp"
+          alt="Mosquée au minaret et à la coupole verts, entourée d’arbres"
+          fill
+          sizes="(max-width: 900px) 160vw, max(50vw, 160vh)"
+          loading="eager"
+          fetchPriority="high"
+          className={styles.image}
+        />
+        <div className={styles.fade} aria-hidden="true" />
+        <figcaption className={styles.caption}>
+          <span className={styles.captionRule} aria-hidden="true" />
+          <span className={styles.captionArabic} lang="ar" dir="rtl">نور على نور</span>
+          <span className={styles.captionText}>Lumière sur Lumière</span>
+        </figcaption>
+      </figure>
     </section>
   );
 }

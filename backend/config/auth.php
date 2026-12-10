@@ -1,5 +1,9 @@
 <?php
 
+// Configuration de gardes et fournisseurs d’utilisateurs ainsi que le courtier de réinitialisation des mots de
+// passe. Les valeurs déployées viennent de l’environnement et les valeurs de repli restent visibles dans la
+// définition ci-dessous.
+
 use App\Models\User;
 
 return [

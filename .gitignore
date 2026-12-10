@@ -1,4 +1,4 @@
-# Local credentials and environment files
+# Les fichiers locaux peuvent contenir des secrets. Seuls les modèles .env.example sont suivis.
 .env*
 !.env.example
 
@@ -35,3 +35,7 @@ __pycache__/
 *.code-workspace
 .DS_Store
 Thumbs.db
+.vercel
+
+# Livraisons Word, aperçus et sauvegardes générés localement pour le mémoire
+/docs/livraison/

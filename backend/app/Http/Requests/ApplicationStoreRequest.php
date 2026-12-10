@@ -1,5 +1,8 @@
 <?php
 
+// Contrat de validation Laravel pour Application. La forme validée alimente la logique métier avant tout
+// enregistrement.
+
 namespace App\Http\Requests;
 
 use App\Http\Requests\Concerns\RequiresTrueConsent;
@@ -14,13 +17,19 @@ class ApplicationStoreRequest extends FormRequest
     use RequiresTrueConsent;
     use UsesConfiguredInputLimits;
 
+    // Autorise le passage au validateur de ce formulaire public. Les contraintes sur les données sont appliquées
+    // ensuite par les règles.
     public function authorize(): bool
     {
         return true;
     }
 
+    // Met les variantes du format reçu dans la forme attendue par les règles, avant que Laravel construise les
+    // données validées.
     protected function prepareForValidation(): void
     {
+        // Le JSON natif transporte déjà booléens et tableaux. Dans un formulaire
+        // multipart, PHP reçoit les champs ordinaires sous forme de chaînes.
         $contentType = strtolower((string) $this->header('Content-Type'));
         if (str_contains($contentType, 'application/json')) {
             $body = json_decode($this->getContent(), true);
@@ -41,6 +50,8 @@ class ApplicationStoreRequest extends FormRequest
             $this->merge(['rgpdChecked' => false]);
         }
 
+        // Ces champs ont une structure JSON à l’intérieur du multipart. Le parseur
+        // traite une syntaxe illisible avant l’application des règles de forme.
         $parsed = [];
         foreach (['programmesSelectionnes', 'niveauxSelectionnes', 'sources', 'uploadedDocs'] as $field) {
             $value = $this->input($field);
@@ -60,6 +71,8 @@ class ApplicationStoreRequest extends FormRequest
         }
     }
 
+    // Définit le contrat d’entrée appliqué par Laravel avant le contrôleur. Les champs facultatifs, leurs
+    // types et leurs plafonds sont définis indépendamment des contrôles du navigateur.
     public function rules(): array
     {
         return [
@@ -88,8 +101,12 @@ class ApplicationStoreRequest extends FormRequest
         ];
     }
 
+    // Contrôle les pièces déjà reçues après validation des champs. Le nombre, les tailles, l’extension et
+    // le MIME détecté déterminent si le dossier peut être écrit.
     protected function passedValidation(): void
     {
+        // Seuls les noms attendus peuvent transporter des pièces. Le service peut
+        // ensuite traiter la liste aplatie sans accepter des fichiers hors contrat.
         $allowedFileFields = (array) config('daara.input_limits.file_fields', ['files']);
         $unexpectedFileFields = array_diff(array_keys($this->allFiles()), $allowedFileFields);
         if ($unexpectedFileFields !== []) {
@@ -108,6 +125,8 @@ class ApplicationStoreRequest extends FormRequest
             throw ValidationException::withMessages(['files' => "Le dossier ne peut pas contenir plus de {$maxFiles} fichiers."]);
         }
 
+        // Les erreurs signalées par PHP sont distinguées des limites applicatives.
+        // La somme mesure le contenu des fichiers, indépendamment de la taille du multipart.
         $total = 0;
         foreach ($files as $file) {
             if ($file->getError() === UPLOAD_ERR_INI_SIZE || $file->getError() === UPLOAD_ERR_FORM_SIZE) {
@@ -147,6 +166,8 @@ class ApplicationStoreRequest extends FormRequest
                 throw ValidationException::withMessages(['files' => 'Seuls les fichiers PDF, JPG et PNG sont acceptés.']);
             }
 
+            // Fileinfo inspecte le contenu temporaire reçu. La comparaison ne repose
+            // donc pas uniquement sur le nom du fichier ni sur le MIME annoncé par le client.
             $realPath = $file->getRealPath();
             $mime = $realPath === false ? false : (new \finfo(FILEINFO_MIME_TYPE))->file($realPath);
             if ($mime !== $expectedMime) {
@@ -159,6 +180,8 @@ class ApplicationStoreRequest extends FormRequest
         }
     }
 
+    // Associe des messages aux règles de validation afin que la réponse indique au demandeur les champs à
+    // corriger.
     public function messages(): array
     {
         return [

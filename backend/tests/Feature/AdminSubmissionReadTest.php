@@ -1,5 +1,8 @@
 <?php
 
+// Vérifie la pagination, les projections et les chemins de consultation des quatre types de dossiers dans
+// l’administration.
+
 namespace Tests\Feature;
 
 use App\Models\Application;
@@ -15,6 +18,7 @@ class AdminSubmissionReadTest extends TestCase
 {
     use RefreshDatabase;
 
+    // Exerce l’opération avec un profil dépourvu du droit requis, puis attend le refus de l’API.
     public function test_submissions_are_unauthenticated_without_a_token_and_non_admins_are_forbidden(): void
     {
         $this->getJson('/api/v1/admin/dossiers')->assertUnauthorized();
@@ -158,6 +162,8 @@ class AdminSubmissionReadTest extends TestCase
         DB::disableQueryLog();
     }
 
+    // Soumet les valeurs limites ou invalides définies ci-dessous. Le statut 422 confirme que la validation a
+    // arrêté le parcours prévu.
     public function test_unknown_submission_type_is_rejected(): void
     {
         $this->adminToken();
@@ -174,13 +180,13 @@ class AdminSubmissionReadTest extends TestCase
             'reference' => 'MSG-PAYLOAD-1',
             'payload' => [
                 'profile' => 'Parent',
-                'ville' => 'Rufisque',
+                'ville' => 'Touba',
                 'source' => 'Bouche à oreille',
                 'sujet' => 'Admissions',
                 'urgence' => 'Urgente',
                 'contact_pref' => 'WhatsApp',
                 'prog' => 'Hifz',
-                'campus' => 'Plateau',
+                'campus' => 'Touba — site principal',
                 'rentree' => 'Octobre 2026',
                 'niveau' => 'Débutant',
                 'internat' => 'Oui',
@@ -192,13 +198,13 @@ class AdminSubmissionReadTest extends TestCase
         $this->withToken($this->token)->getJson('/api/v1/admin/dossiers/MSG-PAYLOAD-1')
             ->assertOk()
             ->assertJsonPath('item.profile', 'Parent')
-            ->assertJsonPath('item.ville', 'Rufisque')
+            ->assertJsonPath('item.ville', 'Touba')
             ->assertJsonPath('item.source', 'Bouche à oreille')
             ->assertJsonPath('item.sujet', 'Admissions')
             ->assertJsonPath('item.urgence', 'Urgente')
             ->assertJsonPath('item.contactPref', 'WhatsApp')
             ->assertJsonPath('item.prog', 'Hifz')
-            ->assertJsonPath('item.campus', 'Plateau')
+            ->assertJsonPath('item.campus', 'Touba — site principal')
             ->assertJsonPath('item.rentree', 'Octobre 2026')
             ->assertJsonPath('item.niveau', 'Débutant')
             ->assertJsonPath('item.internat', 'Oui');

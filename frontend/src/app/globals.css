@@ -1,5 +1,7 @@
+/* Styles transversaux Next.js et sections historiques des pages publiques. Les variables au début fixent palette et typographie. Les blocs suivants sont organisés par composant et page, avec des variantes par largeur. L’ordre des règles fait partie de la cascade. */
 @import "tailwindcss";
 
+/* Définit les variables de thème accessibles aux composants via var(), ainsi que les valeurs de repli communes. */
 :root {
   /* Biblio Categories */
   --c-isl: #c8a94b;
@@ -81,10 +83,52 @@ body {
   background-size: 110px 110px;
 }
 
+/* Icônes SVG partagées : contraste et taille cohérents sur toutes les pages. */
+.site-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-xl, #f0cf69);
+  font-size: 1.35em;
+  line-height: 1;
+  vertical-align: -0.14em;
+  margin-inline: 0.06em;
+  filter: drop-shadow(0 1px 6px rgba(200, 169, 75, 0.28));
+}
+
+.site-icon svg {
+  width: 1em;
+  height: 1em;
+  stroke-width: 2;
+}
+
 /* ─── NAV ─── */
+.demo-notice {
+  position: sticky;
+  top: 0;
+  z-index: 1001;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: #f5e9c8;
+  color: #182116;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.demo-notice strong {
+  flex: 0 0 auto;
+  letter-spacing: 0.06em;
+}
+
 nav {
   position: fixed;
-  top: 0;
+  top: 38px;
   left: 0;
   right: 0;
   z-index: 1000;
@@ -105,6 +149,21 @@ nav.scrolled {
   background: rgba(6, 12, 8, 0.97);
   backdrop-filter: blur(22px);
   border-bottom-color: var(--border);
+}
+
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-width: 680px). Les règles de base restent actives en dehors de ce cas. */
+@media (max-width: 680px) {
+  .demo-notice {
+    min-height: 44px;
+    flex-direction: column;
+    gap: 1px;
+    padding: 5px 10px;
+    font-size: 0.66rem;
+  }
+
+  nav {
+    top: 44px;
+  }
 }
 
 .nav-logo {
@@ -835,10 +894,13 @@ nav.scrolled {
 }
 
 .pillar-ico {
-  font-size: 1.8rem;
+  color: var(--gold-xl);
+  background: rgba(200, 169, 75, 0.1);
+  border: 1px solid rgba(200, 169, 75, 0.28);
+  border-radius: 13px;
   flex-shrink: 0;
-  width: 44px;
-  height: 44px;
+  width: 54px;
+  height: 54px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -955,11 +1017,16 @@ nav.scrolled {
 }
 
 .prog-icon {
-  font-size: 2.6rem;
+  color: var(--gold-xl);
   position: relative;
   z-index: 1;
+  filter: drop-shadow(0 4px 12px rgba(200, 169, 75, 0.3));
   transition: transform 0.3s;
 }
+
+.prog-card:nth-child(2) .prog-icon { color: #79c7e8; }
+.prog-card:nth-child(3) .prog-icon { color: #88c99a; }
+.prog-card:nth-child(4) .prog-icon { color: #d8b85a; }
 
 .prog-card:hover .prog-icon {
   transform: scale(1.1);
@@ -977,6 +1044,11 @@ nav.scrolled {
   display: flex;
   align-items: center;
   gap: 6px;
+}
+
+.prog-label svg {
+  color: var(--gold-xl);
+  flex: 0 0 auto;
 }
 
 .prog-title {
@@ -1289,6 +1361,13 @@ nav.scrolled {
   transform: translateY(-3px);
 }
 
+.bbp-book svg {
+  width: 24px;
+  height: 24px;
+  color: var(--gold-xl);
+  stroke-width: 1.7;
+}
+
 .bbp-spine {
   position: absolute;
   left: 0;
@@ -1413,10 +1492,22 @@ nav.scrolled {
 }
 
 .cc-ico {
-  font-size: 1.8rem;
+  color: var(--gold-xl);
   margin-bottom: 10px;
-  display: block;
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  background: rgba(200, 169, 75, 0.08);
+  border: 1px solid rgba(200, 169, 75, 0.2);
+  border-radius: 14px;
 }
+
+.campus-card:nth-child(2) .cc-ico { color: #88c99a; }
+.campus-card:nth-child(3) .cc-ico { color: #79c7e8; }
+.campus-card:nth-child(4) .cc-ico { color: #d8b85a; }
+.campus-card:nth-child(5) .cc-ico { color: #c493d5; }
 
 .cc-name {
   font-family: "Cormorant Garamond", serif;
@@ -1622,6 +1713,16 @@ nav.scrolled {
   letter-spacing: 2px;
   text-transform: uppercase;
   margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.actu-cat svg {
+  width: 17px;
+  height: 17px;
+  color: var(--gold-xl);
+  flex: 0 0 auto;
 }
 
 .actu-title {
@@ -1786,6 +1887,7 @@ nav.scrolled {
   }
 }
 
+/* Séquence « pls » utilisée par les déclarations d’animation correspondantes. Les étapes définissent les valeurs interpolées par le navigateur. */
 @keyframes pls {
 
   0%,
@@ -1800,6 +1902,7 @@ nav.scrolled {
   }
 }
 
+/* Séquence « floatY » utilisée par les déclarations d’animation correspondantes. Les étapes définissent les valeurs interpolées par le navigateur. */
 @keyframes floatY {
 
   0%,
@@ -1812,6 +1915,7 @@ nav.scrolled {
   }
 }
 
+/* Séquence « scrollPulse » utilisée par les déclarations d’animation correspondantes. Les étapes définissent les valeurs interpolées par le navigateur. */
 @keyframes scrollPulse {
   0% {
     width: 40px;
@@ -1824,6 +1928,7 @@ nav.scrolled {
   }
 }
 
+/* Séquence « countUp » utilisée par les déclarations d’animation correspondantes. Les étapes définissent les valeurs interpolées par le navigateur. */
 @keyframes countUp {
   from {
     opacity: 0;
@@ -1921,6 +2026,7 @@ nav.scrolled {
   }
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-width: 768px). Les règles de base restent actives en dehors de ce cas. */
 @media (max-width: 768px) {
 
   .nav-links,
@@ -2072,6 +2178,7 @@ nav.scrolled {
   }
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-width: 480px). Les règles de base restent actives en dehors de ce cas. */
 @media (max-width: 480px) {
   .logo-text {
     display: flex;
@@ -3203,6 +3310,7 @@ nav.scrolled {
   display: block;
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (min-width: 900px). Les règles de base restent actives en dehors de ce cas. */
 @media (min-width: 900px) {
   .accordion-panel.visible {
     padding: 0 !important;
@@ -5146,6 +5254,7 @@ nav.scrolled {
   }
 }
 
+/* Séquence « rotateSlow » utilisée par les déclarations d’animation correspondantes. Les étapes définissent les valeurs interpolées par le navigateur. */
 @keyframes rotateSlow {
   from {
     transform: rotate(0deg);
@@ -5156,6 +5265,7 @@ nav.scrolled {
   }
 }
 
+/* Séquence « rotateSlowRev » utilisée par les déclarations d’animation correspondantes. Les étapes définissent les valeurs interpolées par le navigateur. */
 @keyframes rotateSlowRev {
   from {
     transform: rotate(0deg);
@@ -5166,6 +5276,7 @@ nav.scrolled {
   }
 }
 
+/* Séquence « pulse » utilisée par les déclarations d’animation correspondantes. Les étapes définissent les valeurs interpolées par le navigateur. */
 @keyframes pulse {
 
   0%,
@@ -5239,6 +5350,7 @@ nav.scrolled {
   }
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-width: 768px). Les règles de base restent actives en dehors de ce cas. */
 @media (max-width: 768px) {
 
   .nav-links,
@@ -5372,6 +5484,7 @@ nav.scrolled {
   }
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-width: 480px). Les règles de base restent actives en dehors de ce cas. */
 @media (max-width: 480px) {
   .logo-text {
     display: flex;
@@ -6524,7 +6637,7 @@ nav.scrolled {
 }
 
 /* ══════════════════════════════════════════
-   LES 8 CAMPUS — MAP + CARDS
+   CARTE ET CARTES DE CAMPUS
 ══════════════════════════════════════════ */
 .campus-section {
   background: var(--bg-dark);
@@ -6537,7 +6650,7 @@ nav.scrolled {
   align-items: start;
 }
 
-/* Fausse carte de Dakar */
+/* Carte territoriale de démonstration — Touba */
 .campus-map {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -7760,6 +7873,7 @@ nav.scrolled {
   }
 }
 
+/* Séquence « ripple » utilisée par les déclarations d’animation correspondantes. Les étapes définissent les valeurs interpolées par le navigateur. */
 @keyframes ripple {
   0% {
     width: 26px;
@@ -7858,6 +7972,7 @@ nav.scrolled {
   }
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-width: 768px). Les règles de base restent actives en dehors de ce cas. */
 @media (max-width: 768px) {
 
   .nav-links,
@@ -7950,6 +8065,7 @@ nav.scrolled {
   }
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-width: 480px). Les règles de base restent actives en dehors de ce cas. */
 @media (max-width: 480px) {
   .logo-text {
     display: flex;
@@ -10160,6 +10276,7 @@ nav.scrolled {
   }
 }
 
+/* Séquence « slideIn » utilisée par les déclarations d’animation correspondantes. Les étapes définissent les valeurs interpolées par le navigateur. */
 @keyframes slideIn {
   from {
     opacity: 0;
@@ -10199,6 +10316,7 @@ nav.scrolled {
   }
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-width: 960px). Les règles de base restent actives en dehors de ce cas. */
 @media (max-width: 960px) {
   .catalogue-layout {
     grid-template-columns: 1fr;
@@ -10230,6 +10348,7 @@ nav.scrolled {
   }
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-width: 640px). Les règles de base restent actives en dehors de ce cas. */
 @media (max-width: 640px) {
   nav {
     padding: 0 20px;
@@ -10276,6 +10395,7 @@ nav.scrolled {
   }
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-width: 480px). Les règles de base restent actives en dehors de ce cas. */
 @media (max-width: 480px) {
   .logo-text {
     display: flex;
@@ -12468,6 +12588,7 @@ nav.scrolled {
   }
 }
 
+/* Séquence « float » utilisée par les déclarations d’animation correspondantes. Les étapes définissent les valeurs interpolées par le navigateur. */
 @keyframes float {
 
   0%,
@@ -12494,6 +12615,7 @@ nav.scrolled {
   }
 }
 
+/* Séquence « ripple2 » utilisée par les déclarations d’animation correspondantes. Les étapes définissent les valeurs interpolées par le navigateur. */
 @keyframes ripple2 {
   0% {
     width: 22px;
@@ -12552,6 +12674,7 @@ nav.scrolled {
   }
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-width: 768px). Les règles de base restent actives en dehors de ce cas. */
 @media (max-width: 768px) {
 
   .nav-links,
@@ -12660,6 +12783,7 @@ nav.scrolled {
   }
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-width: 480px). Les règles de base restent actives en dehors de ce cas. */
 @media (max-width: 480px) {
   .logo-text {
     display: flex;
@@ -15460,6 +15584,7 @@ footer {
   }
 }
 
+/* Séquence « ticker » utilisée par les déclarations d’animation correspondantes. Les étapes définissent les valeurs interpolées par le navigateur. */
 @keyframes ticker {
   0% {
     transform: translateX(0);
@@ -15519,6 +15644,7 @@ footer {
   }
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-width: 768px). Les règles de base restent actives en dehors de ce cas. */
 @media (max-width: 768px) {
 
   .nav-links,
@@ -15587,6 +15713,7 @@ footer {
   }
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-width: 480px). Les règles de base restent actives en dehors de ce cas. */
 @media (max-width: 480px) {
   .logo-text {
     display: flex;
@@ -20087,6 +20214,7 @@ body,
   display: none !important;
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-height: 700px). Les règles de base restent actives en dehors de ce cas. */
 @media (max-height: 700px) {
   .hero-ar {
     font-size: clamp(2rem, 5vw, 4rem);
@@ -20148,6 +20276,7 @@ body,
   }
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-width: 480px). Les règles de base restent actives en dehors de ce cas. */
 @media (max-width: 480px) {
   .hero-ar {
     font-size: 2.2rem !important;
@@ -20173,12 +20302,14 @@ body,
   }
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-width: 900px). Les règles de base restent actives en dehors de ce cas. */
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr !important;
   }
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-width: 900px). Les règles de base restent actives en dehors de ce cas. */
 @media (max-width: 900px) {
   .hero-left {
     justify-content: flex-start !important;
@@ -20198,6 +20329,7 @@ body,
   transform: rotate(-45deg) translate(4px, -5px) !important;
 }
 
+/* Les adaptations de ce bloc s’appliquent quand le contexte vérifie (max-width: 1100px). Les règles de base restent actives en dehors de ce cas. */
 @media (max-width: 1100px) {
 
   .nav-links:not(.mobile-open),
@@ -20267,4 +20399,28 @@ body,
   .articles-layout {
     grid-template-columns: 1fr !important;
   }
+}
+
+/* Retirer les motifs géométriques décoratifs et les anneaux répétitifs du thème. */
+.geo-bg,
+.geo-fixed,
+.prog-cover-pattern,
+.hero-right-pattern,
+.map-geo,
+.map-grid-overlay,
+.bc-pattern,
+.feat-cover-pattern,
+.hero-visual-pattern,
+.interview-visual-pattern,
+.lp-pattern,
+.hero-rings,
+.hero-ring,
+.cta-rings,
+.cta-ring,
+.success-rings,
+.success-ring,
+.geo-octagon,
+.daara-hero-geo,
+.horloge-svg {
+  display: none !important;
 }

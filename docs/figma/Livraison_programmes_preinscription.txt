@@ -1,0 +1,35 @@
+LIVRAISON FIGMA — PROGRAMMES ET PRÉINSCRIPTION
+Date : 6 décembre 2026
+
+Fichier : https://www.figma.com/design/01MC00eI69NifwgGkpcDUS
+Programmes ordinateur : node-id=22-544
+Programmes mobile : node-id=22-1300
+Préinscription ordinateur : node-id=23-3771
+Préinscription mobile : node-id=23-4839
+
+Livré : catalogue et filtres ; quatre fiches détaillées ; choix de section ;
+identité ; projet et message ; moyens de découverte ; consignes documentaires ;
+récapitulatif complet ; consentement ; confirmation. Versions 1440 et 390 px.
+Les nouveaux écrans sont composés de textes, icônes et composants modifiables.
+
+68 nouveaux écrans/états, dont les déclinaisons par section et par format.
+416 nœuds reliés par des interactions. Les deux accueils existants sont reliés.
+Contrôle structurel des huit parcours (4 sections × 2 formats) : aucune
+destination manquante ; section conservée ; envoi inactif avant consentement.
+Contrôle visuel de vues représentatives et correction du contraste du nom
+de section ainsi que de l’espacement des boutons mobiles.
+
+Le prototype utilise des données fictives préremplies. La saisie et les choix
+de canaux de découverte ne sont pas simulés librement. Aucun envoi réel.
+Les interactions avancées de variables étant indisponibles sur le forfait,
+chaque section utilise une branche de navigation avec des écrans dédiés.
+
+Utilisation : sélectionner Programmes, puis Présenter (triangle).
+Cliquer une section, Me préinscrire, Étape suivante, Vérifier mon dossier,
+cocher le consentement et Envoyer ma préinscription.
+Les filtres et les liens Modifier sont reliés. Les autres rubriques du site,
+hors périmètre Programmes/préinscription, ne constituent pas des parcours complets.
+
+Pour le mémoire : présenter ces maquettes comme une formalisation réalisée
+après le développement, et préciser l’assistance utilisée selon les règles ISI.
+Ne pas les décrire comme des maquettes antérieures au site.

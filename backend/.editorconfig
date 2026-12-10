@@ -1,3 +1,4 @@
+# Ce fichier fixe les conventions de mise en forme du backend pour les éditeurs compatibles.
 root = true
 
 [*]

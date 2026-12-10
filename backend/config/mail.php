@@ -1,5 +1,8 @@
 <?php
 
+// Configuration de transports de messagerie et identité de l’expéditeur. Les valeurs déployées viennent de
+// l’environnement et les valeurs de repli restent visibles dans la définition ci-dessous.
+
 return [
 
     /*

@@ -1,5 +1,8 @@
 <?php
 
+// Configuration de stockage, durée de vie, cookies et propriétés des sessions Laravel. Les valeurs déployées
+// viennent de l’environnement et les valeurs de repli restent visibles dans la définition ci-dessous.
+
 use Illuminate\Support\Str;
 
 return [

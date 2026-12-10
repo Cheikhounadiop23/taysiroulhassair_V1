@@ -1,5 +1,8 @@
 <?php
 
+// Composant du pipeline HTTP EnsureActiveAdministrator. Décide si et avec quelles garanties la requête poursuit
+// son chemin vers le contrôleur.
+
 namespace App\Http\Middleware;
 
 use Closure;
@@ -8,6 +11,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 class EnsureActiveAdministrator
 {
+    // Point d’entrée appelé par Laravel. Les premières vérifications établissent si le traitement peut
+    // avancer dans le contexte courant.
     public function handle(Request $request, Closure $next): Response
     {
         $user = $request->user();

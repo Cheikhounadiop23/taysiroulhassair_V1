@@ -1,3 +1,5 @@
+// Composant d’apparition au défilement. Associe l’observation du conteneur aux classes visuelles et nettoie cette observation quand le composant est retiré.
+
 'use client';
 import { useEffect, useRef, useState } from 'react';
 
@@ -5,6 +7,7 @@ export default function Reveal({ children, className = '', delayClass = '' }: { 
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
+  // Observe la visibilité depuis le navigateur et libère l’observateur lors du nettoyage de l’effet.
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {

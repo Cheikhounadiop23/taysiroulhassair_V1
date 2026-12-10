@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-06",
+  "fileKey": "01MC00eI69NifwgGkpcDUS",
+  "sessionId": "07d508c6-f243-48c0-9e62-4d3f819f46e7",
+  "page": "0:1",
+  "desktop": "7:165",
+  "mobile": "7:530",
+  "components": "7:26",
+  "presentation": "7:880",
+  "captureReferenceRemoved": true,
+  "validation": {
+    "desktopSize": [1440, 4003],
+    "mobileSize": [390, 6606],
+    "editableTexts": 175,
+    "componentInstances": 96,
+    "missingTextStyles": 0,
+    "fontFamilies": ["Jost", "Cormorant Garamond", "Amiri"],
+    "rasterAssets": "Photographie originale uniquement, une occurrence par écran.",
+    "visualReview": "Deux vues examinées. Hauteur des quatre cartes ordinateur harmonisée, puis aperçu vérifié."
+  },
+  "scope": "Accueil ordinateur et mobile ; maquettes visuelles modifiables, interactions de prototype non raccordées.",
+  "chronology": "Formalisation du site existant après son développement.",
+  "next": "Page Programmes et détail de section, puis préinscription."
+}

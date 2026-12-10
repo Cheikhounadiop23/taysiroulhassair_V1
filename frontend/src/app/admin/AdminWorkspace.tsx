@@ -1,3 +1,5 @@
+// Cadre partagé des écrans administratifs connectés. Présente le profil, la navigation et le point d’entrée de déconnexion autour du contenu fourni.
+
 'use client';
 
 import Image from 'next/image';

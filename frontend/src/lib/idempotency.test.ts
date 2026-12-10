@@ -1,3 +1,5 @@
+// Vérifie la forme et les branches de génération de clé via des implémentations contrôlées de l’API aléatoire du navigateur.
+
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createIdempotencyKey } from './idempotency';
 

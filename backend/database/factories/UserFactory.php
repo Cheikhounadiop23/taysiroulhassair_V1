@@ -1,5 +1,8 @@
 <?php
 
+// Fabrique Eloquent pour User. Sert à composer des enregistrements synthétiques cohérents pour les tests et les
+// seeders qui l’utilisent.
+
 namespace Database\Factories;
 
 use App\Models\User;
@@ -9,6 +12,8 @@ use Illuminate\Support\Facades\Hash;
 /** @extends Factory<User> */
 class UserFactory extends Factory
 {
+    // Produit les attributs par défaut d’un modèle synthétique. Les tests peuvent surcharger les champs
+    // nécessaires à leur scénario.
     public function definition(): array
     {
         $email = fake()->unique()->safeEmail();

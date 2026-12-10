@@ -1,5 +1,8 @@
 <?php
 
+// Vérifie que les fabriques produisent des modèles insérables et que leurs relations répondent aux
+// attentes des scénarios.
+
 namespace Tests\Feature;
 
 use App\Enums\ApplicationStatus;

@@ -1,5 +1,8 @@
 <?php
 
+// Composant métier SubmissionNotificationDispatcher. Les points d’entrée ci-dessous relient les données
+// validées aux opérations persistantes nécessaires à ce traitement.
+
 namespace App\Services;
 
 use App\Jobs\SendSubmissionEmail;
@@ -12,6 +15,8 @@ use InvalidArgumentException;
 
 class SubmissionNotificationDispatcher
 {
+    // Déduit le type métier, réserve une seule intention par dossier et type de courriel, puis programme le job
+    // après validation de la transaction.
     public function dispatch(string $notificationType, Model $submission): void
     {
         $dossierType = match (true) {
@@ -21,6 +26,8 @@ class SubmissionNotificationDispatcher
             default => throw new InvalidArgumentException('Type de dossier non pris en charge.'),
         };
 
+        // Regroupe les opérations SQL de ce bloc. Les effets externes, comme le disque et le SMTP, suivent leurs
+        // propres règles de reprise.
         DB::transaction(function () use ($notificationType, $dossierType, $submission): void {
             $created = DB::table('submission_notification_intents')->insertOrIgnore([
                 'dossier_type' => $dossierType,

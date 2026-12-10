@@ -1,5 +1,8 @@
 <?php
 
+// Soumet des valeurs et corps aux limites de taille ou de structure pour fixer le comportement des
+// validations serveur.
+
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -11,6 +14,8 @@ class InputLimitsTest extends TestCase
 {
     use RefreshDatabase;
 
+    // Soumet les valeurs limites ou invalides définies ci-dessous. Le statut 422 confirme que la validation a
+    // arrêté le parcours prévu.
     public function test_contact_text_field_accepts_the_limit_and_rejects_limit_plus_one(): void
     {
         Queue::fake();
@@ -23,6 +28,8 @@ class InputLimitsTest extends TestCase
             ->assertJsonStructure(['details' => ['errors' => ['message']]]);
     }
 
+    // Soumet les valeurs limites ou invalides définies ci-dessous. Le statut 422 confirme que la validation a
+    // arrêté le parcours prévu.
     public function test_club_motivations_enforce_item_count_and_nested_string_length(): void
     {
         $base = [
@@ -40,6 +47,8 @@ class InputLimitsTest extends TestCase
             ->assertJsonStructure(['details' => ['errors' => ['motivations.0']]]);
     }
 
+    // Soumet les valeurs limites ou invalides définies ci-dessous. Le statut 422 confirme que la validation a
+    // arrêté le parcours prévu.
     public function test_application_arrays_reject_malformed_and_oversized_nested_values(): void
     {
         $base = [
@@ -69,6 +78,8 @@ class InputLimitsTest extends TestCase
             ->assertJsonPath('success', false);
     }
 
+    // Soumet les valeurs limites ou invalides définies ci-dessous. Le statut 422 confirme que la validation a
+    // arrêté le parcours prévu.
     public function test_application_rejects_unrecognized_file_field_names(): void
     {
         $validPayload = [

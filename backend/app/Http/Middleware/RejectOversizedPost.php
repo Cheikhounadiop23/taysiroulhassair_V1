@@ -1,5 +1,8 @@
 <?php
 
+// Composant du pipeline HTTP RejectOversizedPost. Décide si et avec quelles garanties la requête poursuit son
+// chemin vers le contrôleur.
+
 namespace App\Http\Middleware;
 
 use Closure;
@@ -8,6 +11,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 class RejectOversizedPost
 {
+    // Point d’entrée appelé par Laravel. Les premières vérifications établissent si le traitement peut
+    // avancer dans le contexte courant.
     public function handle(Request $request, Closure $next): Response
     {
         $maximum = $this->maximumFor($request);
@@ -27,6 +32,7 @@ class RejectOversizedPost
         return $next($request);
     }
 
+    // Choisit le plafond applicable à partir du type de contenu réellement annoncé.
     private function maximumFor(Request $request): ?int
     {
         if (! $request->isMethod('POST')) {
@@ -49,6 +55,7 @@ class RejectOversizedPost
             : 'daara.input_limits.json_body_bytes');
     }
 
+    // Détermine la taille disponible pour le contrôle en utilisant les informations de la requête.
     private function measuredBodyBytes(Request $request): int
     {
         $contentType = strtolower((string) $request->header('Content-Type'));

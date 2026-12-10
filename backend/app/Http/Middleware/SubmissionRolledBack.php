@@ -1,5 +1,8 @@
 <?php
 
+// Composant du pipeline HTTP SubmissionRolledBack. Décide si et avec quelles garanties la requête poursuit son
+// chemin vers le contrôleur.
+
 namespace App\Http\Middleware;
 
 use RuntimeException;

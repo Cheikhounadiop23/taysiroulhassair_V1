@@ -1,5 +1,8 @@
 <?php
 
+// Contrôleur HTTP DocumentDownloadController. Reçoit la requête Laravel et transforme le résultat des
+// traitements en contrat de réponse pour le client.
+
 namespace App\Http\Controllers\Api\V1\Admin;
 
 use App\Http\Controllers\Controller;
@@ -17,6 +20,8 @@ class DocumentDownloadController extends Controller
 {
     public function __construct(private readonly DocumentStorage $documents) {}
 
+    // Contrôle la permission et l’association dossier–pièce, puis ouvre un flux privé. La réponse force le
+    // téléchargement et journalise l’accès.
     public function download(string $reference, int $fileId, Request $request): JsonResponse|StreamedResponse
     {
         $admin = $request->user();
@@ -39,6 +44,7 @@ class DocumentDownloadController extends Controller
             ], 403);
         }
 
+        // Ouvre le contenu après les contrôles de permission et d’appartenance, pour le transmettre en flux.
         $stream = $this->documents->readStream($file->storage_path);
 
         if (! is_resource($stream)) {
@@ -84,6 +90,8 @@ class DocumentDownloadController extends Controller
         ]);
     }
 
+    // Conserve la trace de l’action avec son acteur et la ressource visée. Les appels donnent le nom de
+    // l’événement selon le résultat du traitement.
     private function audit(User $admin, string $action, string $fileId, Request $request): void
     {
         AdminAuditLog::query()->create([
@@ -96,6 +104,7 @@ class DocumentDownloadController extends Controller
         ]);
     }
 
+    // Construit la réponse publique commune aux cas où la pièce ne peut pas être servie.
     private function unavailable(): JsonResponse
     {
         return response()->json([

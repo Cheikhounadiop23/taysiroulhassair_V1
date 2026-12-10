@@ -1,5 +1,8 @@
 <?php
 
+// Adaptateur du disque privé Laravel. Transforme un fichier reçu en contenu stocké et permet aux appels
+// autorisés d’ouvrir ou retirer ce contenu.
+
 namespace App\Services\Documents;
 
 use Illuminate\Http\UploadedFile;
@@ -9,6 +12,8 @@ use RuntimeException;
 
 class LocalPrivateDocumentStorage implements DocumentStorage
 {
+    // Orchestre le dépôt à partir de la requête validée. Construit ensuite la réponse métier attendue par
+    // le formulaire appelant.
     public function store(UploadedFile $file, string $path): bool
     {
         $realPath = $file->getRealPath();

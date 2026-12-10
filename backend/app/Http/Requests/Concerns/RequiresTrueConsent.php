@@ -1,5 +1,8 @@
 <?php
 
+// Contrat de validation Laravel pour RequiresTrueConsent. La forme validée alimente la logique métier avant tout
+// enregistrement.
+
 namespace App\Http\Requests\Concerns;
 
 use Closure;

@@ -1,5 +1,9 @@
 <?php
 
+// Configuration de points de configuration des fournisseurs externes prévus par l’application. Les valeurs
+// déployées viennent de l’environnement et les valeurs de repli restent visibles dans la définition
+// ci-dessous.
+
 return [
 
     /*

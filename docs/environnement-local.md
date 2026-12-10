@@ -2,6 +2,19 @@
 
 Vérifications effectuées le 19 octobre 2026.
 
+## État local actuel — 29 novembre 2026
+
+Le projet reste utilisé en local ; aucun hébergement ni domaine de production
+n’est à configurer. Versions actuellement observées : PHP CLI 8.3.28, Composer
+2.11.2, Node.js 26.13.0 et MySQL CLI 8.4.7. Les services WAMP
+`wampmysqld64` et `wampmariadb64` étaient arrêtés au dernier contrôle ;
+`127.0.0.1:3306` ne répondait donc pas. Les tests Laravel sont verrouillés sur
+`daara_test_phase6` dans `.env.testing` et reprendront une fois MySQL démarré.
+
+La configuration de production qui suit dans les autres guides est mise en
+pause. Pour les usages locaux, les services attendus sont MySQL WAMP, l’API
+Laravel sur `127.0.0.1:8000` et Next.js sur `localhost:3000`.
+
 | Outil | Résultat observé |
 |---|---|
 | PHP CLI | `php` n’est pas dans le `PATH`; WAMP fournit PHP **8.3.6** dans `C:\wamp64\bin\php\php8.3.6\php.exe`. Le fichier INI chargé est `C:\wamp64\bin\php\php8.3.6\php.ini`. |

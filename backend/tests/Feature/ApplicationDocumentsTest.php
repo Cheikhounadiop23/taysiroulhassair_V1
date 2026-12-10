@@ -1,5 +1,8 @@
 <?php
 
+// Envoie des fichiers synthétiques à l’API pour vérifier la validation multipart, les métadonnées et le
+// résultat sur le stockage privé.
+
 namespace Tests\Feature;
 
 use App\Models\Application;
@@ -18,6 +21,8 @@ class ApplicationDocumentsTest extends TestCase
 {
     use RefreshDatabase;
 
+    // Prépare le contexte commun au scénario avant l’action vérifiée. PHPUnit appelle cette méthode pour
+    // chaque test de la classe.
     protected function setUp(): void
     {
         parent::setUp();
@@ -25,6 +30,8 @@ class ApplicationDocumentsTest extends TestCase
         Storage::fake('private');
     }
 
+    // Vérifie le résultat visible et les valeurs effectivement enregistrées. Les assertions SQL distinguent
+    // acceptation HTTP et persistance métier.
     public function test_pdf_is_stored_privately_with_generated_path_and_verified_metadata(): void
     {
         $file = $this->pdf('identity.pdf');
@@ -74,6 +81,8 @@ class ApplicationDocumentsTest extends TestCase
         $this->assertDatabaseCount('application_files', 1);
     }
 
+    // Soumet les valeurs limites ou invalides définies ci-dessous. Le statut 422 confirme que la validation a
+    // arrêté le parcours prévu.
     public function test_rejects_forbidden_type_spoofed_content_empty_files_and_double_extensions(): void
     {
         $this->post('/api/v1/applications', $this->payload(['files' => [$this->file('payload.txt', 'not a document')]]), $this->multipartHeaders())
@@ -100,6 +109,8 @@ class ApplicationDocumentsTest extends TestCase
         $this->assertDatabaseCount('application_files', 0);
     }
 
+    // Soumet les valeurs limites ou invalides définies ci-dessous. Le statut 422 confirme que la validation a
+    // arrêté le parcours prévu.
     public function test_rejects_individual_file_limit_file_count_and_total_size(): void
     {
         $tooLarge = $this->file('large.pdf', "%PDF-1.4\n".str_repeat('x', (5 * 1024 * 1024) + 1));
@@ -165,6 +176,8 @@ class ApplicationDocumentsTest extends TestCase
         $this->assertDatabaseCount('application_files', 0);
     }
 
+    // Vérifie la réponse et l’absence en base de l’enregistrement visé. Une réponse correcte seule
+    // laisserait passer un effet de bord persistant.
     public function test_purge_command_removes_expired_private_file_and_metadata(): void
     {
         $application = Application::factory()->create();

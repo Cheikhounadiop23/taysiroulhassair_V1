@@ -1,5 +1,9 @@
 <?php
 
+// Configuration de connexions SQL et Redis, source des paramètres et table d’historique des migrations. Les
+// valeurs déployées viennent de l’environnement et les valeurs de repli restent visibles dans la définition
+// ci-dessous.
+
 use Illuminate\Support\Str;
 use Pdo\Mysql;
 

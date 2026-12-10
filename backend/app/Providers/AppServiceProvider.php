@@ -1,5 +1,8 @@
 <?php
 
+// Relie les interfaces du projet à leurs implémentations et enregistre les comportements globaux. Les
+// contrôleurs utilisent ces réglages via le conteneur Laravel.
+
 namespace App\Providers;
 
 use App\Services\Documents\DocumentStorage;
