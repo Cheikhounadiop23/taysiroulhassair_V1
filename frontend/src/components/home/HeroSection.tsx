@@ -36,7 +36,7 @@ export default function HeroSection() {
           src="/hero-daara.webp"
           alt="Mosquée au minaret et à la coupole verts, entourée d’arbres"
           fill
-          sizes="(max-width: 900px) 160vw, max(50vw, 160vh)"
+          unoptimized
           loading="eager"
           fetchPriority="high"
           className={styles.image}
