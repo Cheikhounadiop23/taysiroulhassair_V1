@@ -2,9 +2,10 @@
 
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import DossierDetail from './dossiers/DossierDetail';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   AdminApiError,
   AdminProfile,
@@ -39,6 +40,21 @@ function typeLabel(type: DossierType): string {
 }
 
 export default function AdminDashboard() {
+  return (
+    <Suspense fallback={<p>Chargement…</p>}>
+      <DashboardContent />
+    </Suspense>
+  );
+}
+
+function DashboardContent() {
+  const reference = useSearchParams().get('dossier');
+  return reference
+    ? <DossierDetail key={reference} reference={reference} />
+    : <DossierList />;
+}
+
+function DossierList() {
   const router = useRouter();
   const [profile, setProfile] = useState<AdminProfile | null>(null);
   const [items, setItems] = useState<DossierSummary[]>([]);
@@ -223,7 +239,7 @@ export default function AdminDashboard() {
                     </div>
                   </div>
                   <Link
-                    href={`/admin/dashboard/dossiers/${encodeURIComponent(item.reference)}`}
+                    href={`/admin/dashboard?dossier=${encodeURIComponent(item.reference)}`}
                     className={styles.viewLink}
                     aria-label={`Consulter le dossier ${item.reference}`}
                   >
